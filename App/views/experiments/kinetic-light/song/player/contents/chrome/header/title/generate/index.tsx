@@ -44,27 +44,31 @@ const Generate: React.FunctionComponent = () => {
       <FormField
         control={form.control}
         name='file'
-        render={({ field: { name, onBlur, onChange, ref } }) => (
-          <FormItem>
-            <FormLabel>{t('label', { context: 'file' })}</FormLabel>
-            <FormControl>
-              <FileInput
-                accept={ACCEPT}
-                after={<Submit />}
-                disabled={busy || spent || cooling}
-                inline
-                name={name}
-                onBlur={onBlur}
-                onChange={(event) => onChange(event.target.files?.[0])}
-                ref={ref}
-              />
-            </FormControl>
-            <FormDescription role='status'>
-              <Status />
-            </FormDescription>
-            <FormMessage />
-          </FormItem>
-        )}
+        render={({ field: { name, onBlur, onChange, ref } }) => {
+          return (
+            <FormItem>
+              <FormLabel>{t('label', { context: 'file' })}</FormLabel>
+              <FormControl>
+                <FileInput
+                  accept={ACCEPT}
+                  after={<Submit />}
+                  disabled={busy || spent || cooling}
+                  inline
+                  name={name}
+                  onBlur={onBlur}
+                  onChange={(event) => {
+                    return onChange(event.target.files?.[0]);
+                  }}
+                  ref={ref}
+                />
+              </FormControl>
+              <FormDescription role='status'>
+                <Status />
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          );
+        }}
       />
     </Form>
   );

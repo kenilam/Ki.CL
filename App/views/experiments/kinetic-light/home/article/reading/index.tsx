@@ -14,7 +14,9 @@ import { reading } from './diagrams/reading';
 
 const Reading: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const spec = useMemo(() => reading(t), [t]);
+  const spec = useMemo(() => {
+    return reading(t);
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.reading.title')}>

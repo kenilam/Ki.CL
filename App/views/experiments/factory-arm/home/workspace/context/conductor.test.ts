@@ -17,23 +17,30 @@ import { now } from './planners';
 import { type Plan, plan } from './planner';
 import { extent, world } from './world';
 
-const standard = (obstacles: Solid[] = OBSTACLES) =>
-  world(stack({ layers: 4, seed: 7 }), obstacles);
+const standard = (obstacles: Solid[] = OBSTACLES) => {
+  return world(stack({ layers: 4, seed: 7 }), obstacles);
+};
 
 /** The top case at the front of the stack. */
-const front = (state: ReturnType<typeof standard>) =>
-  Object.values(state.cases).reduce((a, b) =>
-    b.at.y > a.at.y + 0.01 ||
-    (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
+const front = (state: ReturnType<typeof standard>) => {
+  return Object.values(state.cases).reduce((a, b) => {
+    return b.at.y > a.at.y + 0.01 ||
+      (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
       ? b
-      : a
-  );
+      : a;
+  });
+};
 
 /** A case in the bottom layer, at the front. */
-const buried = (state: ReturnType<typeof standard>) =>
-  Object.values(state.cases)
-    .filter(({ id }) => id.startsWith('0-'))
-    .reduce((a, b) => (b.at.z > a.at.z ? b : a));
+const buried = (state: ReturnType<typeof standard>) => {
+  return Object.values(state.cases)
+    .filter(({ id }) => {
+      return id.startsWith('0-');
+    })
+    .reduce((a, b) => {
+      return b.at.z > a.at.z ? b : a;
+    });
+};
 
 /**
  * A conductor driving an arm that goes where it's told each frame, and what
@@ -43,7 +50,9 @@ const cell = (state = standard(), planner: Planner = now) => {
   const conductor = conduct({
     world: state,
     planners: { arm: planner, background: planner },
-    resting: () => 0,
+    resting: () => {
+      return 0;
+    },
   });
   const events: Event[] = [];
   let pad = forward(HOME);
@@ -68,10 +77,21 @@ const cell = (state = standard(), planner: Planner = now) => {
     }
   };
 
-  const notes = () =>
-    events.flatMap((event) => (event.type === 'note' ? [event.note] : []));
+  const notes = () => {
+    return events.flatMap((event) => {
+      return event.type === 'note' ? [event.note] : [];
+    });
+  };
 
-  return { conductor, events, notes, pad: () => pad, run };
+  return {
+    conductor,
+    events,
+    notes,
+    pad: () => {
+      return pad;
+    },
+    run,
+  };
 };
 
 /** A planner that answers only when told to, as a worker does, some frames later. */
@@ -79,11 +99,23 @@ const deferred = () => {
   const queue: (() => void)[] = [];
 
   const planner: Planner = {
-    plan: (request, done) =>
-      queue.push(() => now.plan(request, (plan: Plan) => done(plan))),
+    plan: (request, done) => {
+      return queue.push(() => {
+        return now.plan(request, (plan: Plan) => {
+          return done(plan);
+        });
+      });
+    },
   };
 
-  return { planner, answer: () => queue.splice(0).forEach((reply) => reply()) };
+  return {
+    planner,
+    answer: () => {
+      return queue.splice(0).forEach((reply) => {
+        return reply();
+      });
+    },
+  };
 };
 
 describe('conductor', () => {
@@ -93,21 +125,21 @@ describe('conductor', () => {
     const { conductor, notes, run } = cell(state);
 
     conductor.ask(target);
-    run(6000, () => !conductor.busy());
+    run(6000, () => {
+      return !conductor.busy();
+    });
 
     assert.equal(conductor.state.world.cases[target], undefined);
     assert.ok(conductor.state.riders.has(target) || !conductor.busy());
     assert.ok(
-      notes().some(
-        ({ context, values }) =>
-          context.startsWith('picked_') && values?.id === target
-      )
+      notes().some(({ context, values }) => {
+        return context.startsWith('picked_') && values?.id === target;
+      })
     );
     assert.ok(
-      notes().some(
-        ({ context, values }) =>
-          context === 'set_down_belt' && values?.id === target
-      )
+      notes().some(({ context, values }) => {
+        return context === 'set_down_belt' && values?.id === target;
+      })
     );
   });
 
@@ -160,10 +192,9 @@ describe('conductor', () => {
     };
     const blocked = { ...state, obstacles: [beam] };
     // A case the beam doesn't stop.
-    const other = Object.values(state.cases).find(
-      ({ id }) =>
-        id !== target.id && 'moves' in plan(blocked, id, forward(HOME))
-    );
+    const other = Object.values(state.cases).find(({ id }) => {
+      return id !== target.id && 'moves' in plan(blocked, id, forward(HOME));
+    });
 
     assert.ok(other);
 
@@ -171,13 +202,15 @@ describe('conductor', () => {
 
     conductor.ask(target.id);
     conductor.ask(other.id);
-    run(6000, () => !conductor.busy());
+    run(6000, () => {
+      return !conductor.busy();
+    });
 
     assert.deepEqual(conductor.state.parked.get(target.id), ['beam']);
     assert.ok(
-      events.some(
-        (event) => event.type === 'refuse' && event.target === target.id
-      )
+      events.some((event) => {
+        return event.type === 'refuse' && event.target === target.id;
+      })
     );
     assert.equal(
       conductor.state.world.cases[other.id],

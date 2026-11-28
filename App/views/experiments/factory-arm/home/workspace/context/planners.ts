@@ -4,8 +4,9 @@ import { type Plan, plan } from './planner';
 
 /** Plans on the spot, on this thread. */
 const now: Planner = {
-  plan: ({ pad, target, world, ...options }, done) =>
-    done(plan(world, target, pad, options)),
+  plan: ({ pad, target, world, ...options }, done) => {
+    return done(plan(world, target, pad, options));
+  },
 };
 
 /**

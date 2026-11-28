@@ -23,11 +23,13 @@ const MAX_TONES = 4;
 const BASS_VELOCITY = 0.6;
 const TONE_VELOCITY = 0.5;
 
-const pitchClass = (letter: string, accidental: string): number =>
-  (LETTERS[letter] + ACCIDENTALS[accidental] + 12) % 12;
+const pitchClass = (letter: string, accidental: string): number => {
+  return (LETTERS[letter] + ACCIDENTALS[accidental] + 12) % 12;
+};
 
-const place = (value: number, floor: number): number =>
-  floor + ((((value - floor) % 12) + 12) % 12);
+const place = (value: number, floor: number): number => {
+  return floor + ((((value - floor) % 12) + 12) % 12);
+};
 
 const intervals = (quality: string): number[] => {
   const q = quality.replace(/[()]/g, '');
@@ -87,7 +89,13 @@ const intervals = (quality: string): number[] => {
     extended.push(ninth);
   }
 
-  return [...new Set(extended.map((step) => step % 12))];
+  return [
+    ...new Set(
+      extended.map((step) => {
+        return step % 12;
+      })
+    ),
+  ];
 };
 
 const parseChord = (symbol: string): Chord | null => {
@@ -106,11 +114,17 @@ const parseChord = (symbol: string): Chord | null => {
   const root = pitchClass(letter, accidental);
   const steps = intervals(quality);
   const tones =
-    steps.length > MAX_TONES ? steps.filter((step) => step !== 7) : steps;
+    steps.length > MAX_TONES
+      ? steps.filter((step) => {
+          return step !== 7;
+        })
+      : steps;
 
   return {
     bass: bassLetter ? pitchClass(bassLetter, bassAccidental ?? '') : root,
-    tones: tones.slice(0, MAX_TONES).map((step) => (root + step) % 12),
+    tones: tones.slice(0, MAX_TONES).map((step) => {
+      return (root + step) % 12;
+    }),
   };
 };
 
@@ -118,11 +132,11 @@ const evenBars = (
   count: number,
   beatsPerBar: number,
   secondsPerBeat: number
-): number[] =>
-  Array.from(
-    { length: count + 1 },
-    (_, index) => index * beatsPerBar * secondsPerBeat
-  );
+): number[] => {
+  return Array.from({ length: count + 1 }, (_, index) => {
+    return index * beatsPerBar * secondsPerBeat;
+  });
+};
 
 const toChordNotes = (
   marks: readonly Mark[],
@@ -131,13 +145,19 @@ const toChordNotes = (
   loudness = 1
 ): Note[] => {
   const timed = marks
-    .filter(({ bar }) => bar >= 1 && bar < bars.length)
-    .map(({ bar, beat, symbol }) => ({
-      chord: parseChord(symbol),
-      end: bars[bar],
-      start: bars[bar - 1] + (Math.max(1, beat) - 1) * secondsPerBeat,
-    }))
-    .sort((a, b) => a.start - b.start);
+    .filter(({ bar }) => {
+      return bar >= 1 && bar < bars.length;
+    })
+    .map(({ bar, beat, symbol }) => {
+      return {
+        chord: parseChord(symbol),
+        end: bars[bar],
+        start: bars[bar - 1] + (Math.max(1, beat) - 1) * secondsPerBeat,
+      };
+    })
+    .sort((a, b) => {
+      return a.start - b.start;
+    });
 
   return timed.flatMap(({ chord, end, start }, index) => {
     const duration = (timed[index + 1]?.start ?? end) - start;
@@ -153,12 +173,14 @@ const toChordNotes = (
         time: start,
         velocity: BASS_VELOCITY * loudness,
       },
-      ...chord.tones.map((tone) => ({
-        duration,
-        pitch: place(tone, TONE_FLOOR),
-        time: start,
-        velocity: TONE_VELOCITY * loudness,
-      })),
+      ...chord.tones.map((tone) => {
+        return {
+          duration,
+          pitch: place(tone, TONE_FLOOR),
+          time: start,
+          velocity: TONE_VELOCITY * loudness,
+        };
+      }),
     ];
   });
 };
@@ -170,7 +192,11 @@ const readChords = (reading: {
   title: string;
 }): Piece => {
   const secondsPerBeat = 60 / reading.tempo;
-  const lastBar = Math.max(...reading.chords.map(({ bar }) => bar));
+  const lastBar = Math.max(
+    ...reading.chords.map(({ bar }) => {
+      return bar;
+    })
+  );
 
   return toPiece({
     beatsPerBar: reading.beatsPerBar,

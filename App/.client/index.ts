@@ -127,8 +127,8 @@ const getConfig = ({
   root = DEFAULT.root,
   proxy,
   tsconfig = DEFAULT.tsconfig,
-}: Props = DEFAULT) =>
-  defineConfig(async (env) => {
+}: Props = DEFAULT) => {
+  return defineConfig(async (env) => {
     const production = env.mode === 'production';
 
     console.log(`Running in ${env.mode} mode`);
@@ -174,7 +174,9 @@ const getConfig = ({
         target: COLOR_SWATCHES_URL,
         changeOrigin: true,
         secure: false,
-        rewrite: (path) => path.replace(/^\/experiments\/color-swatches/, ''),
+        rewrite: (path) => {
+          return path.replace(/^\/experiments\/color-swatches/, '');
+        },
       },
       '/notification': {
         target: NOTIFICATION_URL,
@@ -201,14 +203,16 @@ const getConfig = ({
        * by prefix, and the site's own `taxon-visual-*.js` chunk starts the same.
        */
       ...Object.fromEntries(
-        ASSET_SEGMENTS.map((segment) => [
-          `/assets/${segment}/`,
-          {
-            target: DEV_URL,
-            changeOrigin: true,
-            secure: true,
-          },
-        ])
+        ASSET_SEGMENTS.map((segment) => {
+          return [
+            `/assets/${segment}/`,
+            {
+              target: DEV_URL,
+              changeOrigin: true,
+              secure: true,
+            },
+          ];
+        })
       ),
       '/experiments/color-swatches/files/': {
         target: DEV_URL,
@@ -354,12 +358,15 @@ const getConfig = ({
       }),
       {
         name: 'kicl-remote-entries',
-        transformIndexHtml: () =>
-          [API_REMOTE_ENTRY, DESIGN_REMOTE_ENTRY].map((href) => ({
-            tag: 'link',
-            attrs: { rel: 'modulepreload', crossorigin: true, href },
-            injectTo: 'head',
-          })),
+        transformIndexHtml: () => {
+          return [API_REMOTE_ENTRY, DESIGN_REMOTE_ENTRY].map((href) => {
+            return {
+              tag: 'link',
+              attrs: { rel: 'modulepreload', crossorigin: true, href },
+              injectTo: 'head',
+            };
+          });
+        },
       },
       dynamicImport(),
       inspect(),
@@ -407,7 +414,9 @@ const getConfig = ({
             );
           });
         },
-        transformIndexHtml: (html) => texts.fill(html),
+        transformIndexHtml: (html) => {
+          return texts.fill(html);
+        },
       },
       // robots.txt, sitemap.xml, llms.txt and link previews, built as the server builds them.
       {
@@ -695,5 +704,6 @@ const getConfig = ({
 
     return result;
   });
+};
 
 export { getConfig };

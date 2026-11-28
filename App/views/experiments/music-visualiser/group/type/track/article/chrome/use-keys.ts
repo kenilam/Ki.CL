@@ -29,6 +29,8 @@ export function useKeys() {
 
     window.addEventListener('keydown', onKey);
 
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      return window.removeEventListener('keydown', onKey);
+    };
   }, [skip, stop]);
 }

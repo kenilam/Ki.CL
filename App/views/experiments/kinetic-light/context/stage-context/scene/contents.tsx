@@ -28,7 +28,9 @@ const BLOOM_PER_GLOW = 0.3;
 const Contents: React.FunctionComponent = () => {
   const { settings } = useSceneContext();
   const { gl } = Fiber.useThree();
-  const palette = useMemo(() => readPalette(gl.domElement), [gl]);
+  const palette = useMemo(() => {
+    return readPalette(gl.domElement);
+  }, [gl]);
   const bloom = useRef<BloomEffect>(null);
 
   Fiber.useFrame(() => {

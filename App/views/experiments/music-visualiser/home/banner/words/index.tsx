@@ -28,7 +28,9 @@ const CLASS_NAME = `${HOME}__banner__words`;
 
 /** The page's header: the title, a line about it, and a link to a random track. */
 const Words: React.FunctionComponent = () => {
-  const [track] = useState(() => draw());
+  const [track] = useState(() => {
+    return draw();
+  });
   const translations = {
     common: useTranslation(),
     musicVisualiser: useTranslation('music-visualiser'),

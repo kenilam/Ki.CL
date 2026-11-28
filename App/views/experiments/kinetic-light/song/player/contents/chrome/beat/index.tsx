@@ -40,9 +40,9 @@ const Beat: React.FunctionComponent = () => {
       <Select
         aria-label={t('label', { context: 'beat' })}
         inline
-        onValueChange={(value) =>
-          save('beat', value.toUpperCase() as KineticLightBeat)
-        }
+        onValueChange={(value) => {
+          return save('beat', value.toUpperCase() as KineticLightBeat);
+        }}
         value={player.beat}
       >
         <SelectTrigger>

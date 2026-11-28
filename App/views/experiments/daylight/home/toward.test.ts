@@ -4,10 +4,14 @@ import { describe, test } from 'node:test';
 import { PLACES, type Place } from '@/views/experiments/daylight/constants';
 import { toNearestToward, type Arrow } from './toward';
 
-const at = (context: Place['context']) =>
-  PLACES.find((place) => place.context === context) as Place;
-const toward = (context: Place['context'], arrow: Arrow) =>
-  toNearestToward(at(context), arrow)?.context;
+const at = (context: Place['context']) => {
+  return PLACES.find((place) => {
+    return place.context === context;
+  }) as Place;
+};
+const toward = (context: Place['context'], arrow: Arrow) => {
+  return toNearestToward(at(context), arrow)?.context;
+};
 
 describe('toNearestToward', () => {
   test('goes east and west along the map', () => {

@@ -14,19 +14,29 @@ const KEY = 'kicl--views--experiments--factory-arm--presets';
  */
 const useSaved = () => {
   const storage = useLocalStorageContext();
-  const saved = (storage.getItem<Preset[] | null>(KEY) ?? []).map((preset) => ({
-    ...preset,
-    saved: true,
-  }));
+  const saved = (storage.getItem<Preset[] | null>(KEY) ?? []).map((preset) => {
+    return {
+      ...preset,
+      saved: true,
+    };
+  });
 
   const save = useCallback(
-    (preset: Preset) => storage.setItem(KEY, [...saved, preset] as never),
+    (preset: Preset) => {
+      return storage.setItem(KEY, [...saved, preset] as never);
+    },
     [saved, storage]
   );
 
   const discard = useCallback(
-    (id: string) =>
-      storage.setItem(KEY, saved.filter((preset) => preset.id !== id) as never),
+    (id: string) => {
+      return storage.setItem(
+        KEY,
+        saved.filter((preset) => {
+          return preset.id !== id;
+        }) as never
+      );
+    },
     [saved, storage]
   );
 

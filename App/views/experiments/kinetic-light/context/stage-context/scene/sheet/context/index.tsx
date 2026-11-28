@@ -30,10 +30,18 @@ const SheetProvider: React.FunctionComponent<PropsWithChildren> = ({
 }) => {
   const { sheet } = useSceneContext();
   const { gl } = Fiber.useThree();
-  const palette = useMemo(() => readPalette(gl.domElement), [gl]);
-  const geometry = useMemo(() => toGeometry(sheet.svg), [sheet]);
+  const palette = useMemo(() => {
+    return readPalette(gl.domElement);
+  }, [gl]);
+  const geometry = useMemo(() => {
+    return toGeometry(sheet.svg);
+  }, [sheet]);
 
-  useEffect(() => () => geometry?.dispose(), [geometry]);
+  useEffect(() => {
+    return () => {
+      return geometry?.dispose();
+    };
+  }, [geometry]);
 
   if (!geometry) {
     return null;

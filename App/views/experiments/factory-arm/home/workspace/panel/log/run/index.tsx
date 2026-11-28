@@ -25,7 +25,9 @@ type Props = {
 const Run: React.FunctionComponent<Props> = ({ id: run }) => {
   const { i18n, t } = useTranslation('factory-arm');
   const { log } = useWorkspaceContext();
-  const entries = log.filter((entry) => entry.run === run);
+  const entries = log.filter((entry) => {
+    return entry.run === run;
+  });
   // Oldest last: the step that started that run. A run the page opened with wasn't started by a step.
   const first = entries[entries.length - 1];
   const name = first.start

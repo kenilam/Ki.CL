@@ -21,7 +21,9 @@ import { turn } from './diagrams/turn';
  */
 const SendingAMessage: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const specs = useMemo(() => ({ overview: overview(t), turn: turn(t) }), [t]);
+  const specs = useMemo(() => {
+    return { overview: overview(t), turn: turn(t) };
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.sending.title')}>

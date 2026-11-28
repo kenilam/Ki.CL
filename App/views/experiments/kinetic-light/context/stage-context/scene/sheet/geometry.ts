@@ -17,15 +17,15 @@ const toGeometry = (svg: string): THREE.BufferGeometry | null => {
     const { fill, stroke } = style;
     const filled =
       fill && fill !== 'none'
-        ? SVGLoader.createShapes(path).map(
-            (shape) => new THREE.ShapeGeometry(shape)
-          )
+        ? SVGLoader.createShapes(path).map((shape) => {
+            return new THREE.ShapeGeometry(shape);
+          })
         : [];
     const stroked =
       stroke && stroke !== 'none'
-        ? path.subPaths.map((subPath) =>
-            SVGLoader.pointsToStroke(subPath.getPoints(), style)
-          )
+        ? path.subPaths.map((subPath) => {
+            return SVGLoader.pointsToStroke(subPath.getPoints(), style);
+          })
         : [];
 
     return [...filled, ...stroked];

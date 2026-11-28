@@ -88,14 +88,13 @@ const soften = (input: number): number => {
   return Math.sign(input) * (KNEE + (CEILING - KNEE) * over);
 };
 
-const ready = (keys: Keys): boolean =>
-  keys instanceof Tone.Sampler ? keys.loaded : true;
+const ready = (keys: Keys): boolean => {
+  return keys instanceof Tone.Sampler ? keys.loaded : true;
+};
 
-const parts = ({ drums, instruments, sustain }: Sound) => [
-  ...Object.values(drums),
-  ...Object.values(instruments),
-  sustain,
-];
+const parts = ({ drums, instruments, sustain }: Sound) => {
+  return [...Object.values(drums), ...Object.values(instruments), sustain];
+};
 
 function useTransportContext({
   piece,
@@ -116,7 +115,9 @@ function useTransportContext({
     setPlaybackState('idle');
   }
 
-  const length = useMemo(() => lengthOf(piece), [piece]);
+  const length = useMemo(() => {
+    return lengthOf(piece);
+  }, [piece]);
   const sections = arrangement?.sections;
   const steps = arrangement?.steps ?? 0;
   const hits = useMemo(() => {
@@ -131,7 +132,9 @@ function useTransportContext({
     };
 
     return Object.fromEntries(
-      STYLES.map((style) => [style, toHits(style)])
+      STYLES.map((style) => {
+        return [style, toHits(style)];
+      })
     ) as Record<Style, Note[]>;
   }, [length, piece, sections, steps]);
 
@@ -280,7 +283,9 @@ function useTransportContext({
     transport.loopEnd = LEAD_SECONDS + length + END_HOLD_SECONDS;
     transport.schedule(
       (time) => {
-        Tone.getDraw().schedule(() => setPlaybackState('ended'), time);
+        Tone.getDraw().schedule(() => {
+          return setPlaybackState('ended');
+        }, time);
       },
       LEAD_SECONDS + length + ASK_AFTER_SECONDS
     );
@@ -324,7 +329,9 @@ function useTransportContext({
     Tone.getTransport().pause();
 
     if (sound.current) {
-      parts(sound.current).forEach((part) => part?.releaseAll());
+      parts(sound.current).forEach((part) => {
+        return part?.releaseAll();
+      });
     }
 
     setPlaybackState('paused');
@@ -336,7 +343,9 @@ function useTransportContext({
     transport.seconds = LEAD_SECONDS + seconds;
 
     if (sound.current) {
-      parts(sound.current).forEach((part) => part?.releaseAll());
+      parts(sound.current).forEach((part) => {
+        return part?.releaseAll();
+      });
     }
 
     setPlaybackState(transport.state === 'started' ? 'playing' : 'paused');
@@ -365,8 +374,8 @@ function useTransportContext({
     sound.current.reverb.wet.rampTo(settings.reverb, RAMP_SECONDS);
   }, [keysOf, voice]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    return () => {
       const transport = Tone.getTransport();
 
       transport.stop();
@@ -374,7 +383,9 @@ function useTransportContext({
       transport.loop = false;
 
       if (sound.current) {
-        parts(sound.current).forEach((part) => part?.dispose());
+        parts(sound.current).forEach((part) => {
+          return part?.dispose();
+        });
         sound.current.shelf.dispose();
         sound.current.delay.dispose();
         sound.current.reverb.dispose();
@@ -383,9 +394,8 @@ function useTransportContext({
       }
 
       sound.current = null;
-    },
-    [load]
-  );
+    };
+  }, [load]);
 
   return useMemo(() => {
     return { beat, pause, play, playbackState, seek, voice };

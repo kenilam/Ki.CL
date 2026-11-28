@@ -11,11 +11,13 @@ import { toTracks } from './path';
 
 const Balls: React.FunctionComponent = () => {
   const { playhead, sheet } = useSceneContext();
-  const tracks = useMemo(() => toTracks(sheet, playhead), [playhead, sheet]);
+  const tracks = useMemo(() => {
+    return toTracks(sheet, playhead);
+  }, [playhead, sheet]);
 
-  return tracks.map((track, index) => (
-    <Ball key={index} place={index / tracks.length} track={track} />
-  ));
+  return tracks.map((track, index) => {
+    return <Ball key={index} place={index / tracks.length} track={track} />;
+  });
 };
 
 export { Balls };

@@ -19,25 +19,31 @@ const HOME: Preview = {
 
 /** A page inside a section comes before the section, which would match it too. */
 const PREVIEWS: readonly Preview[] = [
-  ...POSTS.map(({ context, to }) => ({
-    description: Words.BLOG[`description_${context}`],
-    section: Words.COMMON.blog,
-    title: Words.BLOG[`title_${context}`],
-    to,
-    type: 'article' as const,
-  })),
-  ...EXPERIMENTS.map(({ context, to }) => ({
-    description: Words.fill(Words.EXPERIMENTS[`description_${context}`]),
-    section: Words.COMMON.experiments,
-    title: Words.COMMON[`experiment_${context}`],
-    to,
-  })),
-  ...TOPICS.map(({ context, to }) => ({
-    description: Words.WORKSHOP[`description_${context}`],
-    section: Words.COMMON.workshop,
-    title: Words.COMMON[context],
-    to,
-  })),
+  ...POSTS.map(({ context, to }) => {
+    return {
+      description: Words.BLOG[`description_${context}`],
+      section: Words.COMMON.blog,
+      title: Words.BLOG[`title_${context}`],
+      to,
+      type: 'article' as const,
+    };
+  }),
+  ...EXPERIMENTS.map(({ context, to }) => {
+    return {
+      description: Words.fill(Words.EXPERIMENTS[`description_${context}`]),
+      section: Words.COMMON.experiments,
+      title: Words.COMMON[`experiment_${context}`],
+      to,
+    };
+  }),
+  ...TOPICS.map(({ context, to }) => {
+    return {
+      description: Words.WORKSHOP[`description_${context}`],
+      section: Words.COMMON.workshop,
+      title: Words.COMMON[context],
+      to,
+    };
+  }),
   {
     description: Words.ABOUT.lead,
     section: Words.COMMON.about,
@@ -73,7 +79,9 @@ const PREVIEWS: readonly Preview[] = [
 
 const preview = (path: string) => {
   return (
-    PREVIEWS.find(({ to }) => path === to || path.startsWith(`${to}/`)) ?? HOME
+    PREVIEWS.find(({ to }) => {
+      return path === to || path.startsWith(`${to}/`);
+    }) ?? HOME
   );
 };
 

@@ -51,7 +51,9 @@ const useCloseOnCover = (sheet: HTMLElement | null) => {
             offsetTop + offsetHeight - clientHeight,
             -offsetLeft,
           ]
-            .map((margin) => `${margin}px`)
+            .map((margin) => {
+              return `${margin}px`;
+            })
             .join(' '),
         }
       );

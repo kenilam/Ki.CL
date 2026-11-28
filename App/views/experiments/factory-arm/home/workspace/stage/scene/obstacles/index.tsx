@@ -18,9 +18,9 @@ const Obstacles: React.FunctionComponent = () => {
 
   return (
     <>
-      {standing.map((id) => (
-        <Obstacle id={id} key={id} />
-      ))}
+      {standing.map((id) => {
+        return <Obstacle id={id} key={id} />;
+      })}
     </>
   );
 };

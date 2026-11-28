@@ -18,7 +18,9 @@ const useCells = () => {
   const { prefersReducedMotion: still } = useResponsive();
   const { pick } = useMarkContext();
   const shown = useRef<{ at: number; from: Glyph; to: Glyph } | null>(null);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const dummy = useMemo(() => {
+    return new THREE.Object3D();
+  }, []);
   const cells = useMemo(() => {
     return Array.from({ length: SIZE * SIZE }, (_, index) => {
       const column = index % SIZE;

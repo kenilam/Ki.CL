@@ -22,26 +22,30 @@ type Claims = {
   exp: number;
 };
 
-const encode = (value: object) =>
-  Buffer.from(JSON.stringify(value)).toString('base64url');
+const encode = (value: object) => {
+  return Buffer.from(JSON.stringify(value)).toString('base64url');
+};
 
-const decode = (value: string): unknown =>
-  JSON.parse(Buffer.from(value, 'base64url').toString());
+const decode = (value: string): unknown => {
+  return JSON.parse(Buffer.from(value, 'base64url').toString());
+};
 
 /** One-line base64 DER, so the keys fit in an environment variable. */
-const toPublicKey = (value: string) =>
-  crypto.createPublicKey({
+const toPublicKey = (value: string) => {
+  return crypto.createPublicKey({
     key: Buffer.from(value, 'base64'),
     format: 'der',
     type: 'spki',
   });
+};
 
-const toPrivateKey = (value: string) =>
-  crypto.createPrivateKey({
+const toPrivateKey = (value: string) => {
+  return crypto.createPrivateKey({
     key: Buffer.from(value, 'base64'),
     format: 'der',
     type: 'pkcs8',
   });
+};
 
 function sign(claims: Claims, privateKey: crypto.KeyObject): string {
   const body = `${encode({ alg: 'EdDSA', typ: 'JWT' })}.${encode(claims)}`;
@@ -93,7 +97,9 @@ const publicKey = process.env.KICL_CLIENT_PUBLIC_KEY
 const denied = new Set(
   (process.env.KICL_CLIENT_DENY ?? '')
     .split(',')
-    .map((sub) => sub.trim())
+    .map((sub) => {
+      return sub.trim();
+    })
     .filter(Boolean)
 );
 

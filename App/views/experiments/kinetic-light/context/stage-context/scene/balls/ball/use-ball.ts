@@ -55,7 +55,9 @@ type Props = { place: number; track: Track };
 
 type Tube = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
 
-const SAMPLES = Array.from({ length: 96 }, () => new THREE.Vector3());
+const SAMPLES = Array.from({ length: 96 }, () => {
+  return new THREE.Vector3();
+});
 const SWAY = new THREE.Vector3();
 const COLOR = new THREE.Color();
 const MIRRORED_EYE = new THREE.Vector3();
@@ -63,12 +65,24 @@ const MIRRORED_EYE = new THREE.Vector3();
 const useBall = ({ place, track }: Props) => {
   const { clock, playhead, settings } = useSceneContext();
   const { gl } = Fiber.useThree();
-  const palette = useMemo(() => readPalette(gl.domElement), [gl]);
-  const ribbon = useMemo(() => createRibbon(SAMPLES.length), []);
-  const reflection = useMemo(() => createRibbon(SAMPLES.length), []);
-  const tube = useMemo(() => createTube(TRAIL_GLOW), []);
-  const mirrored = useMemo(() => createTube(MIRROR_GLOW, 1), []);
-  const glow = useMemo(() => createGlow(), []);
+  const palette = useMemo(() => {
+    return readPalette(gl.domElement);
+  }, [gl]);
+  const ribbon = useMemo(() => {
+    return createRibbon(SAMPLES.length);
+  }, []);
+  const reflection = useMemo(() => {
+    return createRibbon(SAMPLES.length);
+  }, []);
+  const tube = useMemo(() => {
+    return createTube(TRAIL_GLOW);
+  }, []);
+  const mirrored = useMemo(() => {
+    return createTube(MIRROR_GLOW, 1);
+  }, []);
+  const glow = useMemo(() => {
+    return createGlow();
+  }, []);
   const sphere =
     useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>(null);
   const halo = useRef<THREE.Sprite>(null);
@@ -78,16 +92,15 @@ const useBall = ({ place, track }: Props) => {
   const paused = useRef({ time: Number.NaN, weight: 0 });
   const mirror = useRef<Tube>(null);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    return () => {
       ribbon.dispose();
       reflection.dispose();
       tube.dispose();
       mirrored.dispose();
       glow.dispose();
-    },
-    [glow, mirrored, reflection, ribbon, tube]
-  );
+    };
+  }, [glow, mirrored, reflection, ribbon, tube]);
 
   Fiber.useFrame(({ camera, clock: frames }, delta) => {
     if (

@@ -11,12 +11,14 @@ import { layout } from './layout';
 
 const require = createRequire(import.meta.url);
 
-const font = (name: string, file: string, weight: 400 | 500 | 700) => ({
-  data: readFileSync(require.resolve(`@fontsource/${file}`)),
-  name,
-  style: 'normal' as const,
-  weight,
-});
+const font = (name: string, file: string, weight: 400 | 500 | 700) => {
+  return {
+    data: readFileSync(require.resolve(`@fontsource/${file}`)),
+    name,
+    style: 'normal' as const,
+    weight,
+  };
+};
 
 /* Satori reads WOFF, not the WOFF2 the site serves. */
 const FONTS = [

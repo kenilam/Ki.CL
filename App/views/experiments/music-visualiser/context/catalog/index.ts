@@ -28,24 +28,29 @@ const TOTAL = TRACKS.length;
 
 const TYPES = CATEGORIES;
 
-const idOf = (entry: Entry) => entry.filename.replace(/\.mp3$/, '');
+const idOf = (entry: Entry) => {
+  return entry.filename.replace(/\.mp3$/, '');
+};
 
-const toTrack = (entry: Entry): Track => ({
-  group: GROUP,
-  id: idOf(entry),
-  type: entry.category,
-  url: `${BASE_URL}/${entry.filename}`,
-});
+const toTrack = (entry: Entry): Track => {
+  return {
+    group: GROUP,
+    id: idOf(entry),
+    type: entry.category,
+    url: `${BASE_URL}/${entry.filename}`,
+  };
+};
 
 /** What a track is remembered by, so a draw can avoid it. */
-const keyOf = (track: Pick<Track, 'id' | 'type'>) =>
-  `${track.type}/${track.id}`;
+const keyOf = (track: Pick<Track, 'id' | 'type'>) => {
+  return `${track.type}/${track.id}`;
+};
 
 /** The track at `/:type/:id`, or `null` if the catalogue has none. */
 function find(type: string, id: string): Track | null {
-  const entry = TRACKS.find(
-    (item) => item.category === type && idOf(item) === id
-  );
+  const entry = TRACKS.find((item) => {
+    return item.category === type && idOf(item) === id;
+  });
 
   return entry ? toTrack(entry) : null;
 }
@@ -58,10 +63,12 @@ function draw({
   played = [],
   type,
 }: { played?: readonly string[]; type?: string } = {}): Track {
-  const pool = TRACKS.map(toTrack).filter(
-    (track) => !type || track.type === type
-  );
-  const fresh = pool.filter((track) => !played.includes(keyOf(track)));
+  const pool = TRACKS.map(toTrack).filter((track) => {
+    return !type || track.type === type;
+  });
+  const fresh = pool.filter((track) => {
+    return !played.includes(keyOf(track));
+  });
   const choices = fresh.length > 0 ? fresh : pool;
 
   return choices[Math.floor(Math.random() * choices.length)];

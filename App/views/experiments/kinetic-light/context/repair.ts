@@ -10,11 +10,13 @@ const VALUES: readonly [number, string, boolean][] = [
   [0.25, '16th', false],
 ];
 
-const child = (parent: Element, selector: string) =>
-  parent.querySelector(`:scope > ${selector}`);
+const child = (parent: Element, selector: string) => {
+  return parent.querySelector(`:scope > ${selector}`);
+};
 
-const durationOf = (element: Element): number =>
-  Number(child(element, 'duration')?.textContent) || 0;
+const durationOf = (element: Element): number => {
+  return Number(child(element, 'duration')?.textContent) || 0;
+};
 
 const chordOf = (note: Element): Element[] => {
   const notes = [note];
@@ -31,7 +33,9 @@ const chordOf = (note: Element): Element[] => {
 const shorten = (note: Element, length: number, divisions: number): void => {
   const duration = child(note, 'duration');
   const type = child(note, 'type');
-  const value = VALUES.find(([quarters]) => quarters * divisions === length);
+  const value = VALUES.find(([quarters]) => {
+    return quarters * divisions === length;
+  });
 
   if (duration) {
     duration.textContent = String(length);
@@ -43,7 +47,9 @@ const shorten = (note: Element, length: number, divisions: number): void => {
 
   const [, name, dotted] = value;
 
-  note.querySelectorAll(':scope > dot').forEach((dot) => dot.remove());
+  note.querySelectorAll(':scope > dot').forEach((dot) => {
+    return dot.remove();
+  });
   type.textContent = name;
 
   if (dotted) {
@@ -113,11 +119,9 @@ const repairMusicXml = (xml: string): string => {
 
       voices.forEach(({ notes, total }) => {
         const overflow = total - length;
-        const longest = notes.reduce<Element | null>(
-          (found, note) =>
-            !found || durationOf(note) > durationOf(found) ? note : found,
-          null
-        );
+        const longest = notes.reduce<Element | null>((found, note) => {
+          return !found || durationOf(note) > durationOf(found) ? note : found;
+        }, null);
 
         if (!longest || overflow <= 0 || overflow * 2 !== durationOf(longest)) {
           return;
@@ -125,7 +129,9 @@ const repairMusicXml = (xml: string): string => {
 
         const fixed = durationOf(longest) - overflow;
 
-        chordOf(longest).forEach((note) => shorten(note, fixed, divisions));
+        chordOf(longest).forEach((note) => {
+          return shorten(note, fixed, divisions);
+        });
         repaired = true;
       });
     });

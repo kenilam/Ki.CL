@@ -29,12 +29,12 @@ const Seed: React.FunctionComponent = () => {
       </Text>
       <Button
         before={<Tb.TbArrowsShuffle aria-hidden />}
-        onClick={() =>
-          setDraft({
+        onClick={() => {
+          return setDraft({
             ...draft,
             pile: { ...draft.pile, seed: Math.floor(Math.random() * 1000) },
-          })
-        }
+          });
+        }}
         size='small'
         variant='ghost'
       >

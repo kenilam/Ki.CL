@@ -21,18 +21,22 @@ const useNudge = () => {
   const { clear, near } = useRoom();
 
   return (id: string, way: Point) => {
-    const solid = obstacles.current.find((each) => each.id === id);
+    const solid = obstacles.current.find((each) => {
+      return each.id === id;
+    });
 
     if (!solid) {
       return;
     }
 
     const by = { x: way.x * STEP, y: way.y * STEP, z: way.z * STEP };
-    const shift = ({ x, y, z }: Point) => ({
-      x: x + by.x,
-      y: y + by.y,
-      z: z + by.z,
-    });
+    const shift = ({ x, y, z }: Point) => {
+      return {
+        x: x + by.x,
+        y: y + by.y,
+        z: z + by.z,
+      };
+    };
     const moved = { id, min: shift(solid.min), max: shift(solid.max) };
 
     if (clear(moved) && !(near(moved) && !near(solid))) {

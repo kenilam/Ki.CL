@@ -36,9 +36,9 @@ function useSenderContext({
   const send = useCallback(
     async (text: string) => {
       try {
-        const { data } = await challenged(() =>
-          mutate({ variables: { text, threadId } })
-        );
+        const { data } = await challenged(() => {
+          return mutate({ variables: { text, threadId } });
+        });
         if (!data?.imageAgentSend) {
           return false;
         }
@@ -56,9 +56,9 @@ function useSenderContext({
   const retry = useCallback(
     async (messageId: string) => {
       try {
-        const { data } = await challenged(() =>
-          again({ variables: { messageId, threadId } })
-        );
+        const { data } = await challenged(() => {
+          return again({ variables: { messageId, threadId } });
+        });
         if (!data?.imageAgentRetry) {
           return false;
         }

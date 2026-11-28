@@ -31,13 +31,15 @@ const useRoom = () => {
   const { joints } = useStageContext();
   const { rapier, world } = useRapier();
 
-  const near = (solid: Solid) => collides(joints.current, undefined, [solid]);
+  const near = (solid: Solid) => {
+    return collides(joints.current, undefined, [solid]);
+  };
 
   const clear = ({ id, min, max }: Solid) => {
     // The arm's base isn't a physics body, and doesn't move.
-    const onBase = (['x', 'y', 'z'] as const).every(
-      (axis) => min[axis] < BASE.max[axis] && max[axis] > BASE.min[axis]
-    );
+    const onBase = (['x', 'y', 'z'] as const).every((axis) => {
+      return min[axis] < BASE.max[axis] && max[axis] > BASE.min[axis];
+    });
 
     if (min.y < 0 || max.y > CEILING || onBase) {
       return false;
@@ -67,9 +69,12 @@ const useRoom = () => {
       undefined,
       undefined,
       // Not itself.
-      (collider) =>
-        (collider.parent()?.userData as { obstacle?: string } | undefined)
-          ?.obstacle !== id
+      (collider) => {
+        return (
+          (collider.parent()?.userData as { obstacle?: string } | undefined)
+            ?.obstacle !== id
+        );
+      }
     );
 
     // The arm isn't a physics body; `near` checks it, as the planner sees it.

@@ -7,8 +7,11 @@ import { readMusicXml } from './musicxml';
 import type { Piece } from './piece';
 import { readSheet } from './sheet';
 
-const fromBase64 = (data: string): ArrayBuffer =>
-  Uint8Array.from(atob(data), (character) => character.charCodeAt(0)).buffer;
+const fromBase64 = (data: string): ArrayBuffer => {
+  return Uint8Array.from(atob(data), (character) => {
+    return character.charCodeAt(0);
+  }).buffer;
+};
 
 type Song = Pick<
   NonNullable<Kicl_KineticLightReadingQuery['kineticLightReading']>,

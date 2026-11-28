@@ -8,7 +8,13 @@ import { createNavigation } from './index';
 
 const app = express();
 
-app.use(createNavigation({ fill: (page) => page }));
+app.use(
+  createNavigation({
+    fill: (page) => {
+      return page;
+    },
+  })
+);
 
 // Stands in for the proxy, which replaces `Vary` with the service's own.
 app.use((_, response) => {
@@ -27,8 +33,14 @@ const ask = (path: string, dest?: string) => {
 };
 
 describe('navigation', () => {
-  before(() => new Promise((resolve) => server.once('listening', resolve)));
-  after(() => server.close());
+  before(() => {
+    return new Promise((resolve) => {
+      return server.once('listening', resolve);
+    });
+  });
+  after(() => {
+    return server.close();
+  });
 
   test('a script opened as a page is refused with the gate page', async () => {
     const response = await ask('/design/remoteEntry.js', 'document');

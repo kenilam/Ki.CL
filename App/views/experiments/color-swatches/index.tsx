@@ -28,9 +28,9 @@ const ColorSwatches = (
   <Route
     path={`${PATH}/*`}
     handle={{
-      back: ({ className }: React.ComponentProps<typeof Back>) => (
-        <Back className={className} />
-      ),
+      back: ({ className }: React.ComponentProps<typeof Back>) => {
+        return <Back className={className} />;
+      },
     }}
     errorElement={<ErrorElement />}
     element={

@@ -30,12 +30,12 @@ const Layers: React.FunctionComponent = () => {
       <label htmlFor={id}>{t('label', { context: 'layers' })}</label>
       <Select
         id={id}
-        onValueChange={(value) =>
-          setDraft({
+        onValueChange={(value) => {
+          return setDraft({
             ...draft,
             pile: { ...draft.pile, layers: Number(value) },
-          })
-        }
+          });
+        }}
         value={String(draft.pile.layers)}
       >
         {LAYERS.map((layers) => {

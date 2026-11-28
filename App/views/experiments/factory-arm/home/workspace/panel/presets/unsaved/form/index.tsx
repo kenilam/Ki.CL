@@ -25,7 +25,9 @@ const Form: React.FunctionComponent = () => {
     >
       <Input
         aria-label={t('label', { context: 'preset_name' })}
-        onChange={(event) => setName(event.currentTarget.value)}
+        onChange={(event) => {
+          return setName(event.currentTarget.value);
+        }}
         placeholder={next}
         value={name}
       />

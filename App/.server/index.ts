@@ -72,7 +72,9 @@ async function Server() {
     // Before the gate, which lets a verified client through.
     clientToken.apply(app);
 
-    const texts = createTexts(() => idToken.current(proxy.BACKEND_URL));
+    const texts = createTexts(() => {
+      return idToken.current(proxy.BACKEND_URL);
+    });
 
     // Ahead of the proxy and the built files, so it covers both.
     app.use(createNavigation(texts));
@@ -129,7 +131,9 @@ async function Server() {
       })
     );
 
-    const middlewarePaths = middlewares.map(({ path }) => path);
+    const middlewarePaths = middlewares.map(({ path }) => {
+      return path;
+    });
 
     app.get('/health', (_, responses) => {
       responses.status(200).send('ok');

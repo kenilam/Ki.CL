@@ -13,10 +13,9 @@ import { useTranslation } from 'design/hooks';
 /** Rate limiting: the limits, who a person is, and what gets counted. */
 const Limits: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const specs = useMemo(
-    () => ({ allowance: allowance(t), howItWorks: howItWorks(t) }),
-    [t]
-  );
+  const specs = useMemo(() => {
+    return { allowance: allowance(t), howItWorks: howItWorks(t) };
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.limits.title')}>

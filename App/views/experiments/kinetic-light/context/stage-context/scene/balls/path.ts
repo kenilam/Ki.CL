@@ -28,7 +28,9 @@ const toSteps = (sheet: Sheet, staff: number): Landing[][] => {
   const steps: Landing[][] = [];
 
   sheet.heads
-    .filter((head) => head.staff === staff && head.sounded)
+    .filter((head) => {
+      return head.staff === staff && head.sounded;
+    })
     .forEach(({ time, x, y }) => {
       const step = steps[steps.length - 1];
       const landing = { time, x: x * SCALE, z: y * SCALE };
@@ -41,7 +43,11 @@ const toSteps = (sheet: Sheet, staff: number): Landing[][] => {
       steps.push([landing]);
     });
 
-  return steps.map((step) => step.sort((a, b) => a.z - b.z));
+  return steps.map((step) => {
+    return step.sort((a, b) => {
+      return a.z - b.z;
+    });
+  });
 };
 
 const toTrack = (notes: Landing[], playhead: Playhead): Track => {
@@ -54,28 +60,38 @@ const toTrack = (notes: Landing[], playhead: Playhead): Track => {
         ]
       : notes;
 
-  return { landings, times: landings.map(({ time }) => time) };
+  return {
+    landings,
+    times: landings.map(({ time }) => {
+      return time;
+    }),
+  };
 };
 
-const toTracks = (sheet: Sheet, playhead: Playhead): Track[] =>
-  sheet.staves.flatMap((_, staff) => {
+const toTracks = (sheet: Sheet, playhead: Playhead): Track[] => {
+  return sheet.staves.flatMap((_, staff) => {
     const steps = toSteps(sheet, staff);
-    const balls = Math.max(0, ...steps.map(({ length }) => length));
-
-    return Array.from({ length: balls }, (_, ball) =>
-      toTrack(
-        steps.map(
-          (step) =>
-            step[
-              balls === 1
-                ? 0
-                : Math.round((ball * (step.length - 1)) / (balls - 1))
-            ]
-        ),
-        playhead
-      )
+    const balls = Math.max(
+      0,
+      ...steps.map(({ length }) => {
+        return length;
+      })
     );
+
+    return Array.from({ length: balls }, (_, ball) => {
+      return toTrack(
+        steps.map((step) => {
+          return step[
+            balls === 1
+              ? 0
+              : Math.round((ball * (step.length - 1)) / (balls - 1))
+          ];
+        }),
+        playhead
+      );
+    });
   });
+};
 
 const drop = (landing: Landing, time: number, point: Point): number => {
   const left = (landing.time - time) / DROP_SECONDS;
@@ -91,11 +107,13 @@ const shift = (
   landing: Landing,
   rounds: number,
   playhead: Playhead
-): Landing => ({
-  ...landing,
-  time: landing.time + rounds * periodOf(playhead),
-  x: landing.x + rounds * playhead.width,
-});
+): Landing => {
+  return {
+    ...landing,
+    time: landing.time + rounds * periodOf(playhead),
+    x: landing.x + rounds * playhead.width,
+  };
+};
 
 const rise = (
   from: Landing,
@@ -178,10 +196,12 @@ const segmentStart = (
   { times }: Track,
   playhead: Playhead,
   time: number
-): number =>
-  roundOf(time, playhead) === 0 && indexAt(times, localOf(time, playhead)) < 0
+): number => {
+  return roundOf(time, playhead) === 0 &&
+    indexAt(times, localOf(time, playhead)) < 0
     ? times[0] - DROP_SECONDS
     : Number.NEGATIVE_INFINITY;
+};
 
 const sinceLanding = (
   { times }: Track,

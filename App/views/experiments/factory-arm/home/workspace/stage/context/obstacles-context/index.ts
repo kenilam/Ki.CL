@@ -32,28 +32,32 @@ const useObstaclesContext = ({
   /** The operator's last move of an obstacle: which, which way, and when. */
   const moving = useRef<{ id: string; by: Point; at: number } | null>(null);
   // The obstacles in the cell, by id, to draw one each.
-  const [standing, setStanding] = useState(() =>
-    applied.obstacles.map(({ id }) => id)
-  );
+  const [standing, setStanding] = useState(() => {
+    return applied.obstacles.map(({ id }) => {
+      return id;
+    });
+  });
 
-  const write = useMemo(
-    () => ({
+  const write = useMemo(() => {
+    return {
       /**
        * Moves an obstacle by `by`. The arm is told where it now stands, and
        * checks its way again, so it never moves into one the operator placed.
        */
       move: (id: string, by: Point) => {
-        const shift = ({ x, y, z }: Point) => ({
-          x: x + by.x,
-          y: y + by.y,
-          z: z + by.z,
-        });
+        const shift = ({ x, y, z }: Point) => {
+          return {
+            x: x + by.x,
+            y: y + by.y,
+            z: z + by.z,
+          };
+        };
 
-        obstacles.current = obstacles.current.map((solid) =>
-          solid.id === id
+        obstacles.current = obstacles.current.map((solid) => {
+          return solid.id === id
             ? { id, min: shift(solid.min), max: shift(solid.max) }
-            : solid
-        );
+            : solid;
+        });
 
         edit(obstacles.current);
         placed(id);
@@ -65,30 +69,34 @@ const useObstaclesContext = ({
         obstacles.current = [...obstacles.current, solid];
         edit(obstacles.current);
         placed(solid.id);
-        setStanding((ids) => [...ids, solid.id]);
+        setStanding((ids) => {
+          return [...ids, solid.id];
+        });
       },
       /** Takes an obstacle out of the cell. */
       withdraw: (id: string) => {
         note({ context: 'removed', values: { id } }, 'info');
-        obstacles.current = obstacles.current.filter(
-          (solid) => solid.id !== id
-        );
+        obstacles.current = obstacles.current.filter((solid) => {
+          return solid.id !== id;
+        });
         edit(obstacles.current);
         removed(id);
-        setStanding((ids) => ids.filter((each) => each !== id));
+        setStanding((ids) => {
+          return ids.filter((each) => {
+            return each !== id;
+          });
+        });
       },
       /** Asks for a shape from the panel, for the stage to put where there is room. */
       ask: (shape: Shape) => {
         asked.current.push(shape);
       },
-    }),
-    [edit, note, placed, removed]
-  );
+    };
+  }, [edit, note, placed, removed]);
 
-  return useMemo(
-    () => ({ asked, moving, obstacles, standing, ...write }),
-    [standing, write]
-  );
+  return useMemo(() => {
+    return { asked, moving, obstacles, standing, ...write };
+  }, [standing, write]);
 };
 
 export { useObstaclesContext };

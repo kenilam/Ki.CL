@@ -130,33 +130,35 @@ const NESTED = /\$t\(((?:common:)?[\w.]+)\)/g;
 const read = (key: string) => {
   const [name, namespace] = key.split(':').reverse();
 
-  return name
-    .split('.')
-    .reduce<unknown>(
-      (branch, step) => (branch as Record<string, unknown> | undefined)?.[step],
-      namespace ? COMMON : RESUME
-    ) as string | undefined;
+  return name.split('.').reduce<unknown>(
+    (branch, step) => {
+      return (branch as Record<string, unknown> | undefined)?.[step];
+    },
+    namespace ? COMMON : RESUME
+  ) as string | undefined;
 };
 
 /**
  * A line as the files have it: the version's own wording when there is one,
  * as i18next picks it by context. The page has it from the database.
  */
-const written = (key: Key, context: Context): string =>
-  (read(`${key}_${context}`) ?? read(key) ?? key).replace(
+const written = (key: Key, context: Context): string => {
+  return (read(`${key}_${context}`) ?? read(key) ?? key).replace(
     NESTED,
-    (_, nested: Key) => written(nested, context)
+    (_, nested: Key) => {
+      return written(nested, context);
+    }
   );
+};
 
 /** What the page's fingerprint is when the database holds what the files say. */
-const expected = (version: Version) =>
-  fingerprint(
-    withText(
-      version,
-      written,
-      (organisation) => COMMON[`organisation_${organisation}`]
-    )
+const expected = (version: Version) => {
+  return fingerprint(
+    withText(version, written, (organisation) => {
+      return COMMON[`organisation_${organisation}`];
+    })
   );
+};
 
 const fail = (message: string): never => {
   console.error(message);
@@ -174,8 +176,9 @@ const localUrl = () => {
 
 const base = (values.url ?? localUrl()).replace(/\/$/, '');
 
-const toUrl = ({ slug }: Version) =>
-  slug === MASTER.slug ? `${base}/${PATH}` : `${base}/${PATH}/${slug}`;
+const toUrl = ({ slug }: Version) => {
+  return slug === MASTER.slug ? `${base}/${PATH}` : `${base}/${PATH}/${slug}`;
+};
 
 /**
  * Runs in the page. Waits for the version to render and for the brand
@@ -221,8 +224,11 @@ const READY = `(async () => {
   };
 })()`;
 
-const countPages = (pdf: Buffer) =>
-  pdf.toString('latin1').match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0;
+const countPages = (pdf: Buffer) => {
+  return (
+    pdf.toString('latin1').match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0
+  );
+};
 
 /** Prints one job. Returns the page count, or why nothing was written. */
 const print = async (tab: Tab, job: Job): Promise<number | string> => {
@@ -378,7 +384,13 @@ const run = async () => {
   }
 
   if (refused.length) {
-    fail(`Not written:\n${refused.map((line) => `  ${line}`).join('\n')}`);
+    fail(
+      `Not written:\n${refused
+        .map((line) => {
+          return `  ${line}`;
+        })
+        .join('\n')}`
+    );
   }
 
   return pages;

@@ -29,8 +29,9 @@ const BEATS = [
   'machine',
 ] as const;
 
-const toPath = (id?: string): string =>
-  id ? `/${EXPERIMENTS}/${PATH}/${id}` : `/${EXPERIMENTS}/${PATH}`;
+const toPath = (id?: string): string => {
+  return id ? `/${EXPERIMENTS}/${PATH}/${id}` : `/${EXPERIMENTS}/${PATH}`;
+};
 
 export {
   ACCEPT,

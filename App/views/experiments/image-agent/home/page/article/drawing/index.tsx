@@ -15,7 +15,9 @@ import { drawing } from './diagrams/drawing';
 /** Drawing: the fixed loop, the reviewer, and where pictures are kept. */
 const Drawing: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const spec = useMemo(() => drawing(t), [t]);
+  const spec = useMemo(() => {
+    return drawing(t);
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.drawing.title')}>

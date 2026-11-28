@@ -24,16 +24,18 @@ const piece: Piece = {
   title: 'Test',
 };
 
-const pattern = (drums: Partial<Record<string, string>>) => ({
-  hat: REST,
-  highTom: REST,
-  kick: REST,
-  lowTom: REST,
-  openHat: REST,
-  ride: REST,
-  snare: REST,
-  ...drums,
-});
+const pattern = (drums: Partial<Record<string, string>>) => {
+  return {
+    hat: REST,
+    highTom: REST,
+    kick: REST,
+    lowTom: REST,
+    openHat: REST,
+    ride: REST,
+    snare: REST,
+    ...drums,
+  };
+};
 
 const arrangement: Arrangement = {
   beat: 'KIT',
@@ -53,8 +55,15 @@ const arrangement: Arrangement = {
   voice: 'GRAND',
 } as Arrangement;
 
-const times = (hits: Note[], pitch: number): number[] =>
-  hits.filter((hit) => hit.pitch === pitch).map(({ time }) => time);
+const times = (hits: Note[], pitch: number): number[] => {
+  return hits
+    .filter((hit) => {
+      return hit.pitch === pitch;
+    })
+    .map(({ time }) => {
+      return time;
+    });
+};
 
 describe('toArrangedBeat', () => {
   test('plays the pattern, then the fill on the last bar, with a crash at the start', () => {
@@ -74,7 +83,9 @@ describe('toArrangedBeat', () => {
       arrangement,
       8,
       'kit'
-    ).filter((hit) => hit.pitch === KICK);
+    ).filter((hit) => {
+      return hit.pitch === KICK;
+    });
 
     assert.ok(accented.velocity > plain.velocity);
   });
@@ -94,7 +105,11 @@ describe('toArrangedBeat', () => {
       'kit'
     );
 
-    assert.ok(hits.every(({ time }) => time < 4));
+    assert.ok(
+      hits.every(({ time }) => {
+        return time < 4;
+      })
+    );
   });
 });
 

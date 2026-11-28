@@ -23,7 +23,14 @@ declare global {
 }
 
 /** Codes for a wrong site key or an unlisted domain, which no retry can fix. */
-const SETUP_ERRORS = new Set(['110100', '110110', '110200', '400020', '400021', '400070']);
+const SETUP_ERRORS = new Set([
+  '110100',
+  '110110',
+  '110200',
+  '400020',
+  '400021',
+  '400070',
+]);
 
 let script: Promise<void> | null = null;
 
@@ -33,7 +40,9 @@ function loadScript(): Promise<void> {
     const element = document.createElement('script');
     element.src = SCRIPT_SRC;
     element.async = true;
-    element.onload = () => resolve();
+    element.onload = () => {
+      return resolve();
+    };
     element.onerror = () => {
       script = null;
       reject(new Error('Turnstile script failed to load'));
@@ -92,8 +101,12 @@ function useTurnstile(siteKey: string | undefined) {
 
             return true;
           },
-          'expired-callback': () => setToken(null),
-          'before-interactive-callback': () => setInteractive(true),
+          'expired-callback': () => {
+            return setToken(null);
+          },
+          'before-interactive-callback': () => {
+            return setInteractive(true);
+          },
         });
       } catch (error) {
         console.error('Session: Turnstile unavailable', error);

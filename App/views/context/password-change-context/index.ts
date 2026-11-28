@@ -105,12 +105,16 @@ function usePasswordChangeContext() {
         setLocal({ id, stage: 'expired' });
       }
     },
-    onError: () => setLocal({ id, stage: 'failed' }),
+    onError: () => {
+      return setLocal({ id, stage: 'failed' });
+    },
     skip: stage !== 'waiting',
     variables: { id },
   });
 
-  const reset = useCallback(() => setLocal({ id: '', stage: 'idle' }), []);
+  const reset = useCallback(() => {
+    return setLocal({ id: '', stage: 'idle' });
+  }, []);
 
   return { reset, stage, start };
 }

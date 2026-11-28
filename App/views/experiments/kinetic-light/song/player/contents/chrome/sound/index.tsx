@@ -40,9 +40,9 @@ const Sound: React.FunctionComponent = () => {
       <Select
         aria-label={t('label', { context: 'voice' })}
         inline
-        onValueChange={(value) =>
-          save('voice', value.toUpperCase() as KineticLightVoice)
-        }
+        onValueChange={(value) => {
+          return save('voice', value.toUpperCase() as KineticLightVoice);
+        }}
         value={player.voice}
       >
         <SelectTrigger>

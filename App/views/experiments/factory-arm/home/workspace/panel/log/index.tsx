@@ -24,7 +24,13 @@ const Log: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
   const { log } = useWorkspaceContext();
   // The runs, newest first.
-  const [latest, ...earlier] = [...new Set(log.map(({ run }) => run))];
+  const [latest, ...earlier] = [
+    ...new Set(
+      log.map(({ run }) => {
+        return run;
+      })
+    ),
+  ];
 
   return (
     <>

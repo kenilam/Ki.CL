@@ -11,15 +11,15 @@ type ProxyRequest = Parameters<
   NonNullable<NonNullable<Options['on']>['proxyReq']>
 >[0];
 
-const authorize =
-  ({ target }: (typeof ROUTES)[number]) =>
-  (proxyRequest: ProxyRequest) => {
+const authorize = ({ target }: (typeof ROUTES)[number]) => {
+  return (proxyRequest: ProxyRequest) => {
     const token = idToken.current(target);
 
     if (token) {
       proxyRequest.setHeader('Authorization', `Bearer ${token}`);
     }
   };
+};
 
 export async function warm(): Promise<void> {
   await idToken.warm(AUDIENCES);

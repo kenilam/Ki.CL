@@ -10,7 +10,9 @@ import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/
 import { PANEL } from '@/views/experiments/factory-arm/constants';
 
 const useShift = () => {
-  const { width, height } = Fiber.useThree((state) => state.size);
+  const { width, height } = Fiber.useThree((state) => {
+    return state.size;
+  });
   const { open } = useStageContext();
   const shift = useRef(0);
 

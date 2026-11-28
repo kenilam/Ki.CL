@@ -36,14 +36,14 @@ export function useClip(): Clip {
   const [recording, setRecording] = useState(false);
   const recorder = useRef<MediaRecorder | null>(null);
 
-  const type = useMemo(
-    () =>
-      typeof MediaRecorder === 'undefined' ||
+  const type = useMemo(() => {
+    return typeof MediaRecorder === 'undefined' ||
       !('captureStream' in HTMLCanvasElement.prototype)
-        ? null
-        : pickType((candidate) => MediaRecorder.isTypeSupported(candidate)),
-    []
-  );
+      ? null
+      : pickType((candidate) => {
+          return MediaRecorder.isTypeSupported(candidate);
+        });
+  }, []);
 
   const record = useCallback(() => {
     const sound = control.capture();
@@ -55,10 +55,9 @@ export function useClip(): Clip {
     const picture = stage.current.captureStream(FRAME_RATE);
     const chunks: Blob[] = [];
     const name = toFileName(track, type);
-    const timer = window.setTimeout(
-      () => recorder.current?.stop(),
-      CLIP_SECONDS * 1000
-    );
+    const timer = window.setTimeout(() => {
+      return recorder.current?.stop();
+    }, CLIP_SECONDS * 1000);
     let done = false;
     const finish = (saved: boolean) => {
       /* A recorder that fails still stops. */
@@ -69,7 +68,9 @@ export function useClip(): Clip {
       done = true;
       window.clearTimeout(timer);
       /* The sound's tracks belong to the player and stay open. */
-      picture.getTracks().forEach((each) => each.stop());
+      picture.getTracks().forEach((each) => {
+        return each.stop();
+      });
       recorder.current = null;
       setFailed(!saved);
       setRecording(false);
@@ -81,8 +82,12 @@ export function useClip(): Clip {
         { mimeType: type }
       );
 
-      next.ondataavailable = ({ data }) => chunks.push(data);
-      next.onerror = () => finish(false);
+      next.ondataavailable = ({ data }) => {
+        return chunks.push(data);
+      };
+      next.onerror = () => {
+        return finish(false);
+      };
       next.onstop = () => {
         if (!done) {
           save(new Blob(chunks, { type }), name);
@@ -100,7 +105,11 @@ export function useClip(): Clip {
   }, [control, stage, track, type]);
 
   /* Pausing takes the controls away: keep what was recorded so far. */
-  useEffect(() => () => recorder.current?.stop(), []);
+  useEffect(() => {
+    return () => {
+      return recorder.current?.stop();
+    };
+  }, []);
 
   return { failed, record, recording, supported: Boolean(type) };
 }

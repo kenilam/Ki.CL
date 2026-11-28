@@ -17,9 +17,14 @@ const Password: React.FunctionComponent = () => {
     <FormField
       control={control}
       name='password'
-      render={({ field }) => (
-        <PasswordInput {...field} label={t('label', { context: 'password' })} />
-      )}
+      render={({ field }) => {
+        return (
+          <PasswordInput
+            {...field}
+            label={t('label', { context: 'password' })}
+          />
+        );
+      }}
     />
   );
 };

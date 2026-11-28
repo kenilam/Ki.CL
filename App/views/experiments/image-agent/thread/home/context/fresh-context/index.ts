@@ -18,7 +18,13 @@ function useFreshContext({
 
   useEffect(() => {
     if (thread && !loaded) {
-      setLoaded(new Set(thread.messages.map(({ id }) => id)));
+      setLoaded(
+        new Set(
+          thread.messages.map(({ id }) => {
+            return id;
+          })
+        )
+      );
     }
   }, [loaded, thread]);
 

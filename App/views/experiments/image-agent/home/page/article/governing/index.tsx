@@ -15,7 +15,9 @@ import { governing } from './diagrams/governing';
 /** Governing: the four checks, their order, and how each one fails. */
 const Governing: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const spec = useMemo(() => governing(t), [t]);
+  const spec = useMemo(() => {
+    return governing(t);
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.governing.title')}>

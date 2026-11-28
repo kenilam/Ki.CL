@@ -9,7 +9,11 @@ const Contents = React.lazy(async () => {
     // The card still shows, without its preview.
     console.warn(error);
 
-    return { default: () => null };
+    return {
+      default: () => {
+        return null;
+      },
+    };
   }
 });
 

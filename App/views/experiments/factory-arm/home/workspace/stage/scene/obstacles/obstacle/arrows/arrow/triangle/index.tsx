@@ -36,7 +36,9 @@ const Triangle: React.FunctionComponent<Props> = ({ axis, id }) => {
         event.stopPropagation();
         nudge(id, way);
       }}
-      onPointerOut={() => (document.body.style.cursor = '')}
+      onPointerOut={() => {
+        return (document.body.style.cursor = '');
+      }}
       onPointerOver={(event) => {
         event.stopPropagation();
         document.body.style.cursor = 'pointer';

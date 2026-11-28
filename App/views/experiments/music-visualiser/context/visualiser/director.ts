@@ -59,7 +59,9 @@ type Director = {
 
 /** Any scene not seen lately, at random. */
 function choose(recent: SceneName[]): SceneName {
-  const fresh = SCENES.filter((scene) => !recent.includes(scene));
+  const fresh = SCENES.filter((scene) => {
+    return !recent.includes(scene);
+  });
 
   return fresh[Math.floor(Math.random() * fresh.length)];
 }

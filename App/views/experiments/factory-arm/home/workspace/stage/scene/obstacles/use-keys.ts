@@ -25,7 +25,9 @@ const KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
  */
 const useKeys = () => {
   const { select, selected, withdraw } = useStageContext();
-  const camera = Fiber.useThree((state) => state.camera);
+  const camera = Fiber.useThree((state) => {
+    return state.camera;
+  });
   const nudge = useNudge();
 
   useEffect(() => {
@@ -66,7 +68,9 @@ const useKeys = () => {
               { x: -Math.sign(z), y: 0, z: 0 },
             ];
       const up: Point = { x: 0, y: 1, z: 0 };
-      const back = (way: Point) => ({ x: -way.x, y: -way.y, z: -way.z });
+      const back = (way: Point) => {
+        return { x: -way.x, y: -way.y, z: -way.z };
+      };
       const ways: Record<string, Point> = event.shiftKey
         ? { ArrowUp: up, ArrowDown: back(up) }
         : {
@@ -84,7 +88,9 @@ const useKeys = () => {
 
     window.addEventListener('keydown', press);
 
-    return () => window.removeEventListener('keydown', press);
+    return () => {
+      return window.removeEventListener('keydown', press);
+    };
   }, [camera, nudge, select, selected, withdraw]);
 };
 

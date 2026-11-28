@@ -4,7 +4,9 @@ import type { Track } from '@/views/experiments/music-visualiser/context';
 import { useTranslation } from 'design/hooks';
 
 /** A slug or a file name as a key: `late-night` is `late_night`. */
-const toKey = (text: string) => text.replace(/[^a-z0-9]+/g, '_');
+const toKey = (text: string) => {
+  return text.replace(/[^a-z0-9]+/g, '_');
+};
 
 /**
  * A track's title and its category's name. The catalogue holds where each

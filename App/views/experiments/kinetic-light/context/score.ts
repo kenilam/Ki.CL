@@ -27,20 +27,34 @@ const SPLIT_ABOVE = 64;
 const BAR_TOLERANCE = 0.001;
 
 const toStaves = (notes: Written[]): Staff[] => {
-  const pitches = notes.map(({ pitch }) => pitch);
+  const pitches = notes.map(({ pitch }) => {
+    return pitch;
+  });
 
   if (
     Math.min(...pitches) < SPLIT_BELOW &&
     Math.max(...pitches) > SPLIT_ABOVE
   ) {
     return [
-      { clef: 'G', notes: notes.filter(({ pitch }) => pitch >= MIDDLE_C) },
-      { clef: 'F', notes: notes.filter(({ pitch }) => pitch < MIDDLE_C) },
+      {
+        clef: 'G',
+        notes: notes.filter(({ pitch }) => {
+          return pitch >= MIDDLE_C;
+        }),
+      },
+      {
+        clef: 'F',
+        notes: notes.filter(({ pitch }) => {
+          return pitch < MIDDLE_C;
+        }),
+      },
     ];
   }
 
   const average =
-    pitches.reduce((sum, pitch) => sum + pitch, 0) / pitches.length;
+    pitches.reduce((sum, pitch) => {
+      return sum + pitch;
+    }, 0) / pitches.length;
 
   return [{ clef: average >= MIDDLE_C ? 'G' : 'F', notes }];
 };
@@ -54,37 +68,44 @@ const readMidiScore = (data: ArrayBuffer, title: string): Score => {
   const written = new Map<string, Written>();
 
   midi.tracks
-    .filter(
-      ({ channel, instrument }) =>
+    .filter(({ channel, instrument }) => {
+      return (
         channel !== PERCUSSION_CHANNEL && !UNPITCHED.includes(instrument.family)
-    )
-    .forEach(({ notes }) =>
-      notes.forEach(({ durationTicks, midi: pitch, ticks }) => {
+      );
+    })
+    .forEach(({ notes }) => {
+      return notes.forEach(({ durationTicks, midi: pitch, ticks }) => {
         const key = `${ticks}:${pitch}`;
         const length = durationTicks / ppq;
 
         if ((written.get(key)?.length ?? 0) < length) {
           written.set(key, { length, pitch, start: ticks / ppq });
         }
-      })
-    );
+      });
+    });
 
   const parts: Part[] = written.size
     ? [{ name: title, staves: toStaves([...written.values()]) }]
     : [];
   const end = Math.max(
     0,
-    ...midi.tracks.flatMap(({ notes }) =>
-      notes.map(({ durationTicks, ticks }) => (ticks + durationTicks) / ppq)
-    )
+    ...midi.tracks.flatMap(({ notes }) => {
+      return notes.map(({ durationTicks, ticks }) => {
+        return (ticks + durationTicks) / ppq;
+      });
+    })
   );
   const quarters = Array.from(
     { length: Math.max(1, Math.ceil(end / bar - BAR_TOLERANCE)) + 1 },
-    (_, index) => index * bar
+    (_, index) => {
+      return index * bar;
+    }
   );
 
   return {
-    bars: quarters.map((quarter) => midi.header.ticksToSeconds(quarter * ppq)),
+    bars: quarters.map((quarter) => {
+      return midi.header.ticksToSeconds(quarter * ppq);
+    }),
     musicxml: writeScore(title, parts, { beatType, beats }, quarters),
     quarters,
   };
@@ -94,29 +115,35 @@ const toChordPart = (
   marks: readonly Mark[],
   bars: readonly number[],
   secondsPerBeat: number
-): Part => ({
-  name: CHORDS,
-  staves: [
-    {
-      clef: 'F',
-      notes: toChordNotes(marks, bars, secondsPerBeat).map(
-        ({ duration, pitch, time }) => ({
-          length: duration / secondsPerBeat,
-          pitch,
-          start: time / secondsPerBeat,
-        })
-      ),
-    },
-  ],
-  words: marks
-    .filter(
-      ({ bar, symbol }) => bar >= 1 && bar < bars.length && parseChord(symbol)
-    )
-    .map(({ bar, beat, symbol }) => ({
-      start: bars[bar - 1] / secondsPerBeat + Math.max(1, beat) - 1,
-      text: symbol,
-    })),
-});
+): Part => {
+  return {
+    name: CHORDS,
+    staves: [
+      {
+        clef: 'F',
+        notes: toChordNotes(marks, bars, secondsPerBeat).map(
+          ({ duration, pitch, time }) => {
+            return {
+              length: duration / secondsPerBeat,
+              pitch,
+              start: time / secondsPerBeat,
+            };
+          }
+        ),
+      },
+    ],
+    words: marks
+      .filter(({ bar, symbol }) => {
+        return bar >= 1 && bar < bars.length && parseChord(symbol);
+      })
+      .map(({ bar, beat, symbol }) => {
+        return {
+          start: bars[bar - 1] / secondsPerBeat + Math.max(1, beat) - 1,
+          text: symbol,
+        };
+      }),
+  };
+};
 
 const withPart = (
   musicxml: string,
@@ -137,11 +164,12 @@ const withPart = (
     beatType: Number(time?.querySelector('beat-type')?.textContent) || 4,
     beats: Number(time?.querySelector('beats')?.textContent) || 4,
   };
-  const parse = (markup: string) =>
-    document.importNode(
+  const parse = (markup: string) => {
+    return document.importNode(
       parser.parseFromString(markup, 'application/xml').documentElement,
       true
     );
+  };
 
   list.append(parse(writeScorePart(CHORDS, part)));
   score.append(parse(writePart(CHORDS, part, meter, quarters)));
@@ -182,11 +210,17 @@ const readSheetScore = (song: Song): Score | null => {
 
   const secondsPerBeat = 60 / song.tempo;
   const bars = evenBars(
-    Math.max(...song.chords.map(({ bar }) => bar)),
+    Math.max(
+      ...song.chords.map(({ bar }) => {
+        return bar;
+      })
+    ),
     song.beatsPerBar,
     secondsPerBeat
   );
-  const quarters = bars.map((bar) => bar / secondsPerBeat);
+  const quarters = bars.map((bar) => {
+    return bar / secondsPerBeat;
+  });
 
   return {
     bars,
@@ -207,7 +241,9 @@ const readNotesScore = (piece: Piece): Score => {
     piece.beatsPerBar,
     secondsPerBeat
   );
-  const quarters = bars.map((bar) => bar / secondsPerBeat);
+  const quarters = bars.map((bar) => {
+    return bar / secondsPerBeat;
+  });
 
   return {
     bars,
@@ -217,11 +253,13 @@ const readNotesScore = (piece: Piece): Score => {
         {
           name: piece.title,
           staves: toStaves(
-            piece.notes.map(({ duration, pitch, time }) => ({
-              length: duration / secondsPerBeat,
-              pitch,
-              start: time / secondsPerBeat,
-            }))
+            piece.notes.map(({ duration, pitch, time }) => {
+              return {
+                length: duration / secondsPerBeat,
+                pitch,
+                start: time / secondsPerBeat,
+              };
+            })
           ),
         },
       ],

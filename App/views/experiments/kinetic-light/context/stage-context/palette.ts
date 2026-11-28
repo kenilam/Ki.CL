@@ -35,7 +35,9 @@ const readPalette = (element: Element): Palette => {
   return {
     ink: read('ink'),
     paper: read('paper'),
-    ramp: Array.from({ length: RAMP }, (_, index) => read(`ramp-${index + 1}`)),
+    ramp: Array.from({ length: RAMP }, (_, index) => {
+      return read(`ramp-${index + 1}`);
+    }),
   };
 };
 

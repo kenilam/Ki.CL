@@ -5,8 +5,9 @@ import { toVector, type Coordinates } from './sun';
 const MINUTES_A_DEGREE = 4;
 
 /** How far apart two longitudes are, the short way round. */
-const apart = (a: number, b: number): number =>
-  Math.abs(((((a - b + 180) % 360) + 360) % 360) - 180);
+const apart = (a: number, b: number): number => {
+  return Math.abs(((((a - b + 180) % 360) + 360) % 360) - 180);
+};
 
 /**
  * The place nearest the visitor, from their clock alone: the one in their
@@ -17,12 +18,15 @@ export function toNearest(timeZone: string, offsetMinutes: number): Place {
   const longitude = -offsetMinutes / MINUTES_A_DEGREE;
 
   return (
-    PLACES.find((place) => place.timeZone === timeZone) ??
-    PLACES.reduce((nearest, place) =>
-      apart(place.longitude, longitude) < apart(nearest.longitude, longitude)
+    PLACES.find((place) => {
+      return place.timeZone === timeZone;
+    }) ??
+    PLACES.reduce((nearest, place) => {
+      return apart(place.longitude, longitude) <
+        apart(nearest.longitude, longitude)
         ? place
-        : nearest
-    )
+        : nearest;
+    })
   );
 }
 
@@ -36,9 +40,9 @@ export function toNearestTo(point: Coordinates): Place {
     return x * px + y * py + z * pz;
   };
 
-  return PLACES.reduce((nearest, place) =>
-    close(place) > close(nearest) ? place : nearest
-  );
+  return PLACES.reduce((nearest, place) => {
+    return close(place) > close(nearest) ? place : nearest;
+  });
 }
 
 /** The same, read from this browser. */

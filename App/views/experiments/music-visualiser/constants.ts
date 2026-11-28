@@ -56,12 +56,14 @@ const toPath = ({ group, type, id }: Location = {}): string => {
 };
 
 /** A track's own path: its gate. */
-const toTrackPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string =>
-  toPath(track);
+const toTrackPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string => {
+  return toPath(track);
+};
 
 /** The path that plays a track. */
-const toPlayPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string =>
-  `${toTrackPath(track)}/${PLAY}`;
+const toPlayPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string => {
+  return `${toTrackPath(track)}/${PLAY}`;
+};
 
 export {
   CLASS_NAME,

@@ -16,10 +16,9 @@ const STOPPED = new THREE.Color(tokenColor('red-600'));
 const useStatus = () => {
   const { joints, stopped } = useStageContext();
 
-  const material = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: IDLE, emissive: IDLE }),
-    []
-  );
+  const material = useMemo(() => {
+    return new THREE.MeshStandardMaterial({ color: IDLE, emissive: IDLE });
+  }, []);
 
   Fiber.useFrame(() => {
     if (stopped) {

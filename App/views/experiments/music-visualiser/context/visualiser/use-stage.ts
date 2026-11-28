@@ -172,7 +172,9 @@ export function useStage({
     };
 
     const onRestored = () => {
-      setGeneration((current) => current + 1);
+      setGeneration((current) => {
+        return current + 1;
+      });
     };
 
     canvas.addEventListener('webglcontextlost', onLost);

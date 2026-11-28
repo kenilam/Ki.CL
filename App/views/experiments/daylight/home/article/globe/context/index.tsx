@@ -36,10 +36,12 @@ const GlobeProvider: React.FunctionComponent<PropsWithChildren> = ({
         return place;
       }}
       /* The title's colour follows the globe as it turns, not the place open. */
-      onFace={(facing) =>
-        article.current && setGradient(article.current, facing, now)
-      }
-      onPick={(place) => navigate(toPath(PLACES[place]))}
+      onFace={(facing) => {
+        return article.current && setGradient(article.current, facing, now);
+      }}
+      onPick={(place) => {
+        return navigate(toPath(PLACES[place]));
+      }}
       places={PLACES}
     >
       {children}

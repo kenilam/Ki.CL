@@ -31,24 +31,28 @@ const Field: React.FunctionComponent = () => {
     <FormField
       control={form.control}
       name='file'
-      render={({ field: { name, onBlur, onChange, ref } }) => (
-        <FormItem>
-          <FormLabel>{t('label', { context: 'file' })}</FormLabel>
-          <FormControl>
-            <FileInput
-              accept={ACCEPT}
-              name={name}
-              onBlur={onBlur}
-              onChange={(event) => onChange(event.target.files?.[0])}
-              ref={ref}
-            />
-          </FormControl>
-          <FormDescription>
-            {t('hint', { context: 'file', size: MAX_FILE_SIZE })}
-          </FormDescription>
-          <FormMessage />
-        </FormItem>
-      )}
+      render={({ field: { name, onBlur, onChange, ref } }) => {
+        return (
+          <FormItem>
+            <FormLabel>{t('label', { context: 'file' })}</FormLabel>
+            <FormControl>
+              <FileInput
+                accept={ACCEPT}
+                name={name}
+                onBlur={onBlur}
+                onChange={(event) => {
+                  return onChange(event.target.files?.[0]);
+                }}
+                ref={ref}
+              />
+            </FormControl>
+            <FormDescription>
+              {t('hint', { context: 'file', size: MAX_FILE_SIZE })}
+            </FormDescription>
+            <FormMessage />
+          </FormItem>
+        );
+      }}
     />
   );
 };

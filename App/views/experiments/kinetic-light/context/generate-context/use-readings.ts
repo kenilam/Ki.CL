@@ -10,9 +10,9 @@ function useReadings() {
   const { data } = useQuery(Kicl_KineticLightReadingsDocument, {
     fetchPolicy: 'cache-and-network',
   });
-  const running = data?.kineticLightReadings.find(
-    ({ status }) => status === 'READING'
-  );
+  const running = data?.kineticLightReadings.find(({ status }) => {
+    return status === 'READING';
+  });
 
   useSubscription(Kicl_KineticLightReadingUpdatedDocument, { skip: !running });
 

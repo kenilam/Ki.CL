@@ -20,16 +20,18 @@ const Email: React.FunctionComponent = () => {
     <FormField
       control={control}
       name='email'
-      render={({ field }) => (
-        <EmailInput
-          {...field}
-          label={translations.common.t('label', { context: 'email' })}
-          autoComplete='username'
-          placeholder={translations.portfolio.t('placeholder', {
-            context: 'email',
-          })}
-        />
-      )}
+      render={({ field }) => {
+        return (
+          <EmailInput
+            {...field}
+            label={translations.common.t('label', { context: 'email' })}
+            autoComplete='username'
+            placeholder={translations.portfolio.t('placeholder', {
+              context: 'email',
+            })}
+          />
+        );
+      }}
     />
   );
 };

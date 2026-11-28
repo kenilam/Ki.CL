@@ -58,8 +58,8 @@ const createRibbon = (points: number): THREE.BufferGeometry => {
   return geometry;
 };
 
-const createTube = (strength: number, blur = 0): THREE.ShaderMaterial =>
-  new THREE.ShaderMaterial({
+const createTube = (strength: number, blur = 0): THREE.ShaderMaterial => {
+  return new THREE.ShaderMaterial({
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     fragmentShader: FRAGMENT,
@@ -72,6 +72,7 @@ const createTube = (strength: number, blur = 0): THREE.ShaderMaterial =>
     },
     vertexShader: VERTEX,
   });
+};
 
 const createGlow = (): THREE.CanvasTexture => {
   const size = 128;

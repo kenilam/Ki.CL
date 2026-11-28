@@ -65,14 +65,18 @@ function useThreadContext(): ThreadState {
   useEffect(() => {
     const next = live?.imageAgentThreadUpdated;
     if (next && next.id === id) {
-      setPushed((current) => newest(current, next));
+      setPushed((current) => {
+        return newest(current, next);
+      });
     }
   }, [id, live]);
 
   useCatchUp(refetch);
 
   const accept = useCallback((thread: Thread) => {
-    setPushed((current) => newest(current, thread));
+    setPushed((current) => {
+      return newest(current, thread);
+    });
   }, []);
 
   const queried = data?.imageAgentThread;

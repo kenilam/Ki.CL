@@ -18,8 +18,8 @@ const useFeel = () => {
 
   return () => {
     const held = conductor.state.holding?.own;
-    const felt = obstacles.current.filter(
-      (solid) =>
+    const felt = obstacles.current.filter((solid) => {
+      return (
         !known.current.has(solid.id) &&
         collides(
           joints.current,
@@ -31,14 +31,25 @@ const useFeel = () => {
           [solid],
           FEEL
         )
-    );
+      );
+    });
 
     if (felt.length) {
-      learn(felt.map(({ id }) => id));
+      learn(
+        felt.map(({ id }) => {
+          return id;
+        })
+      );
       note(
         {
           context: 'felt',
-          values: { ids: felt.map(({ id }) => id).join(', ') },
+          values: {
+            ids: felt
+              .map(({ id }) => {
+                return id;
+              })
+              .join(', '),
+          },
         },
         'warning'
       );

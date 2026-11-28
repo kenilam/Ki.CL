@@ -21,6 +21,8 @@ const clock = (): number => {
   );
 };
 
-const playing = (): boolean => Tone.getTransport().state === 'started';
+const playing = (): boolean => {
+  return Tone.getTransport().state === 'started';
+};
 
 export { clock, LEAD_SECONDS, playing };

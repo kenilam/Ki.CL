@@ -16,28 +16,30 @@ import {
 // Constants
 import { CLASS_NAME as BANNER } from '@/views/experiments/tree-of-life/home/banner/constants';
 
-const Default: React.FunctionComponent = () => (
-  <Layout
-    alignContent='end'
-    autoFlow='row'
-    gap='narrow'
-    justifyItems='start'
-    justifyContent='stretch'
-  >
-    <Frame grow>
-      <header
-        className={classNames(
-          BANNER,
-          'kicl-padding-block-frame',
-          'kicl-position-relative'
-        )}
-      >
-        <Plate />
-        <Intro />
-        <More />
-      </header>
-    </Frame>
-  </Layout>
-);
+const Default: React.FunctionComponent = () => {
+  return (
+    <Layout
+      alignContent='end'
+      autoFlow='row'
+      gap='narrow'
+      justifyItems='start'
+      justifyContent='stretch'
+    >
+      <Frame grow>
+        <header
+          className={classNames(
+            BANNER,
+            'kicl-padding-block-frame',
+            'kicl-position-relative'
+          )}
+        >
+          <Plate />
+          <Intro />
+          <More />
+        </header>
+      </Frame>
+    </Layout>
+  );
+};
 
 export { Default };

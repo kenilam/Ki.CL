@@ -12,7 +12,9 @@ import { useTranslation } from 'design/hooks';
 /** Retrieval: what the models are given, and the one lookup that retrieves. */
 const Retrieval: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const spec = useMemo(() => context(t), [t]);
+  const spec = useMemo(() => {
+    return context(t);
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.retrieval.title')}>

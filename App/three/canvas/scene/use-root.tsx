@@ -48,19 +48,21 @@ const useRoot = (
         events: Fiber.events,
         frameloop,
         gl,
-        onCreated: (state) => state.events.connect?.(element),
+        onCreated: (state) => {
+          return state.events.connect?.(element);
+        },
         shadows,
         size,
       })
-      .then(() =>
-        current.render(
+      .then(() => {
+        return current.render(
           <Bridge>
             <Catch onError={onError}>
               <Suspense fallback={null}>{children}</Suspense>
             </Catch>
           </Bridge>
-        )
-      );
+        );
+      });
   });
 
   useEffect(() => {

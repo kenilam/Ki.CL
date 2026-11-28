@@ -28,7 +28,9 @@ const useSize = (canvas: RefObject<HTMLCanvasElement | null>) => {
     observer.observe(parent);
     measure();
 
-    return () => observer.disconnect();
+    return () => {
+      return observer.disconnect();
+    };
   }, [canvas]);
 
   return size;

@@ -8,7 +8,9 @@ const useSize = (id: string) => {
   const { obstacles } = useStageContext();
 
   const [size] = useState(() => {
-    const { min, max } = obstacles.current.find((solid) => solid.id === id)!;
+    const { min, max } = obstacles.current.find((solid) => {
+      return solid.id === id;
+    })!;
 
     return [max.x - min.x, max.y - min.y, max.z - min.z] as [
       number,

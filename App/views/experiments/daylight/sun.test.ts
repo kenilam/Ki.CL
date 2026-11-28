@@ -11,11 +11,12 @@ import {
   toView,
 } from './sun';
 
-const near = (actual: number, expected: number, within: number) =>
-  assert.ok(
+const near = (actual: number, expected: number, within: number) => {
+  return assert.ok(
     Math.abs(actual - expected) <= within,
     `${actual} is not within ${within} of ${expected}`
   );
+};
 
 describe('toSubsolar', () => {
   test('is over the tropic of Cancer at the June solstice', () => {

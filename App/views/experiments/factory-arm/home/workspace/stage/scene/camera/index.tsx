@@ -23,7 +23,9 @@ const HALF = THREE.MathUtils.degToRad(FOV / 2);
  * view shows, and the whole cell stays in frame.
  */
 const Camera: React.FunctionComponent = () => {
-  const { width, height } = Fiber.useThree((state) => state.size);
+  const { width, height } = Fiber.useThree((state) => {
+    return state.size;
+  });
 
   useShift();
 

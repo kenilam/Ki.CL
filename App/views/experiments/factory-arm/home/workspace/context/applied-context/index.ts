@@ -44,7 +44,9 @@ const useAppliedContext = () => {
 
   // A removed preset can't stay the active one.
   const forget = useCallback((id: string) => {
-    setActive((current) => (current === id ? null : current));
+    setActive((current) => {
+      return current === id ? null : current;
+    });
   }, []);
 
   return { active, applied, apply, edit, edited, forget };

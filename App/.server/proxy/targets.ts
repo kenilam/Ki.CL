@@ -32,10 +32,12 @@ const ROUTES: Array<{
     target: BACKEND_URL,
   },
   { path: '/api', target: BACKEND_URL, ws: true },
-  ...ASSET_SEGMENTS.map((segment) => ({
-    path: `/assets/${segment}`,
-    target: BACKEND_URL,
-  })),
+  ...ASSET_SEGMENTS.map((segment) => {
+    return {
+      path: `/assets/${segment}`,
+      target: BACKEND_URL,
+    };
+  }),
   { path: '/design', target: DESIGN_URL },
   { path: '/moonshot', target: MOONSHOT_URL },
   { path: '/notification', target: NOTIFICATION_URL },

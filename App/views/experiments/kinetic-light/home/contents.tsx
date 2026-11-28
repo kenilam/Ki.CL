@@ -13,13 +13,15 @@ import { Banner } from './banner';
 // Constants
 import { CLASS_NAME } from './constants';
 
-const Contents: React.FunctionComponent = () => (
-  <Layout autoFlow='row' gap='none'>
-    <article className={classNames(CLASS_NAME, 'kicl-inline-size-full')}>
-      <Banner />
-      <Article />
-    </article>
-  </Layout>
-);
+const Contents: React.FunctionComponent = () => {
+  return (
+    <Layout autoFlow='row' gap='none'>
+      <article className={classNames(CLASS_NAME, 'kicl-inline-size-full')}>
+        <Banner />
+        <Article />
+      </article>
+    </Layout>
+  );
+};
 
 export { Contents };

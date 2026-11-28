@@ -15,12 +15,15 @@ const TICK_MS = 250;
 const useProgress = () => {
   const { piece } = useSongContext();
   const { playbackState, seek } = usePlayerContext();
-  const length = useMemo(() => Math.floor(lengthOf(piece)), [piece]);
+  const length = useMemo(() => {
+    return Math.floor(lengthOf(piece));
+  }, [piece]);
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    const read = () =>
-      setElapsed(Math.min(length, Math.max(0, Math.floor(clock()))));
+    const read = () => {
+      return setElapsed(Math.min(length, Math.max(0, Math.floor(clock()))));
+    };
 
     read();
 
@@ -30,7 +33,9 @@ const useProgress = () => {
 
     const timer = window.setInterval(read, TICK_MS);
 
-    return () => window.clearInterval(timer);
+    return () => {
+      return window.clearInterval(timer);
+    };
   }, [length, playbackState]);
 
   const move = (seconds: number) => {

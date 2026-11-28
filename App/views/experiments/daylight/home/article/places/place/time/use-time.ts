@@ -11,7 +11,9 @@ import { PLACES } from '@/views/experiments/daylight/constants';
 
 const useTime = (context: (typeof PLACES)[number]['context']) => {
   const { now } = useDaylightHomeContext();
-  const subsolar = useMemo(() => toSubsolar(now), [now]);
+  const subsolar = useMemo(() => {
+    return toSubsolar(now);
+  }, [now]);
   const place = PLACES.find((each) => {
     return each.context === context;
   });

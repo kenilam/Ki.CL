@@ -21,11 +21,14 @@ type Joints = {
  * The pad is a rectangle, so it lines up the same turned half a turn either
  * way. This picks the roll within a quarter turn of straight.
  */
-const quarter = (angle: number) =>
-  angle - Math.PI * Math.round(angle / Math.PI);
+const quarter = (angle: number) => {
+  return angle - Math.PI * Math.round(angle / Math.PI);
+};
 
 /** The pad's heading on the floor plan, the way `rotation.y` turns. */
-const bearing = ({ yaw, roll }: Joints) => yaw + roll;
+const bearing = ({ yaw, roll }: Joints) => {
+  return yaw + roll;
+};
 
 /**
  * Joint angles that put the suction pad on `target` with the hand pointing
@@ -102,19 +105,23 @@ const forward = ({ yaw, shoulder, elbow, wrist }: Joints): Point => {
   };
 };
 
-const approach = (from: number, to: number, limit: number) =>
-  from + Math.min(limit, Math.max(-limit, to - from));
+const approach = (from: number, to: number, limit: number) => {
+  return from + Math.min(limit, Math.max(-limit, to - from));
+};
 
 /** Shortest signed turn from one heading to another, in `[-π, π]`. */
-const shortest = (from: number, to: number) =>
-  Math.atan2(Math.sin(to - from), Math.cos(to - from));
+const shortest = (from: number, to: number) => {
+  return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+};
 
 /** Turns a point about the vertical axis the way `rotation.y` does. */
-const turn = ({ x, y, z }: Point, angle: number): Point => ({
-  x: x * Math.cos(angle) + z * Math.sin(angle),
-  y,
-  z: -x * Math.sin(angle) + z * Math.cos(angle),
-});
+const turn = ({ x, y, z }: Point, angle: number): Point => {
+  return {
+    x: x * Math.cos(angle) + z * Math.sin(angle),
+    y,
+    z: -x * Math.sin(angle) + z * Math.cos(angle),
+  };
+};
 
 /**
  * Moves each joint toward `goal` by no more than its speed allows in `delta`
@@ -126,9 +133,9 @@ const turn = ({ x, y, z }: Point, angle: number): Point => ({
  * has far more to turn than the shoulder, and the pad sags until it catches up.
  */
 const step = (current: Joints, goal: Joints, delta: number): Joints => {
-  const limb = (['shoulder', 'elbow', 'wrist'] as const).map(
-    (joint) => goal[joint] - current[joint]
-  );
+  const limb = (['shoulder', 'elbow', 'wrist'] as const).map((joint) => {
+    return goal[joint] - current[joint];
+  });
   const share = Math.min(
     1,
     (SPEED.joint * delta) / Math.max(...limb.map(Math.abs), 1e-9)

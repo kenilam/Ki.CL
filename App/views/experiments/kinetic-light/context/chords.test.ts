@@ -9,7 +9,11 @@ const spell = (symbol: string) => {
   const chord = parseChord(symbol);
 
   return chord
-    ? `${NAMES[chord.bass]}: ${chord.tones.map((tone) => NAMES[tone]).join(' ')}`
+    ? `${NAMES[chord.bass]}: ${chord.tones
+        .map((tone) => {
+          return NAMES[tone];
+        })
+        .join(' ')}`
     : null;
 };
 
@@ -50,10 +54,14 @@ describe('toChordNotes', () => {
       evenBars(2, 4, 0.5),
       0.5
     );
-    const bass = notes.filter(({ pitch }) => pitch < 55);
+    const bass = notes.filter(({ pitch }) => {
+      return pitch < 55;
+    });
 
     assert.deepEqual(
-      bass.map(({ duration, time }) => [time, duration]),
+      bass.map(({ duration, time }) => {
+        return [time, duration];
+      }),
       [
         [0, 3],
         [3, 1],
@@ -69,7 +77,11 @@ describe('toChordNotes', () => {
     );
     const [bass, ...tones] = notes;
 
-    assert.ok(tones.every(({ pitch }) => pitch > bass.pitch));
+    assert.ok(
+      tones.every(({ pitch }) => {
+        return pitch > bass.pitch;
+      })
+    );
     assert.equal(bass.pitch % 12, 4);
   });
 
@@ -84,10 +96,14 @@ describe('toChordNotes', () => {
       1,
       0.5
     );
-    const bass = notes.filter(({ pitch }) => pitch < 55);
+    const bass = notes.filter(({ pitch }) => {
+      return pitch < 55;
+    });
 
     assert.deepEqual(
-      bass.map(({ duration, time, velocity }) => [time, duration, velocity]),
+      bass.map(({ duration, time, velocity }) => {
+        return [time, duration, velocity];
+      }),
       [
         [0, 1, 0.3],
         [1, 4, 0.3],

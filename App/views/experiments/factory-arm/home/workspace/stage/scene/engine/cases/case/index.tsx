@@ -39,7 +39,9 @@ const Case: React.FunctionComponent<Props> = ({ id }) => {
         position={box.position}
         ref={visual}
         rotation={[0, box.yaw, 0]}
-        onPointerOut={() => (document.body.style.cursor = '')}
+        onPointerOut={() => {
+          return (document.body.style.cursor = '');
+        }}
         onPointerOver={hover}
       >
         <mesh castShadow material={cardboard} receiveShadow>

@@ -30,70 +30,76 @@ const STEPS = [
 ] as const;
 
 /** One turn, from the send to the picture. */
-const turn = (t: TFunction<'image-agent'>): DiagramSpec => ({
-  title: t('diagram.turn.title'),
-  legend: [
-    {
-      label: t('diagram.turn.label', { context: 'inside' }),
-      value: t('diagram.turn.legend', { context: 'inside' }),
-    },
-    {
-      label: t('diagram.turn.label', { context: 'runs' }),
-      value: t('diagram.turn.legend', { context: 'runs' }),
-    },
-    {
-      label: t('diagram.label', { context: 'dashed' }),
-      value: t('diagram.turn.legend', { context: 'dashed' }),
-    },
-  ],
-  description: t('diagram.turn.description'),
-  width: 760,
-  height: 550,
-  nodes: ACTORS.map(({ context, x }) => ({
-    title: t('diagram.node', { context }),
-    x: x - 65,
-    y: TOP,
-    w: 130,
-    h: 40,
-  })),
-  edges: [
-    ...ACTORS.map(({ x }) => ({
-      dashed: true,
-      points: [
-        [x, TOP + 40],
-        [x, BOTTOM],
-      ] as Array<[number, number]>,
-    })),
-    ...STEPS.map(({ context, from, reply, to, y }) => {
-      const label = t('diagram.turn.step', { context });
-
-      return from === to
-        ? {
-            accent: 'green' as const,
-            anchor: 'start' as const,
-            label,
-            lx: from + 48,
-            ly: y + 11,
-            points: [
-              [from, y],
-              [from + 40, y],
-              [from + 40, y + 15],
-              [from, y + 15],
-            ] as Array<[number, number]>,
-          }
-        : {
-            accent: reply ? undefined : ('green' as const),
-            dashed: reply,
-            label,
-            lx: (from + to) / 2,
-            ly: y - 8,
-            points: [
-              [from, y],
-              [to, y],
-            ] as Array<[number, number]>,
-          };
+const turn = (t: TFunction<'image-agent'>): DiagramSpec => {
+  return {
+    title: t('diagram.turn.title'),
+    legend: [
+      {
+        label: t('diagram.turn.label', { context: 'inside' }),
+        value: t('diagram.turn.legend', { context: 'inside' }),
+      },
+      {
+        label: t('diagram.turn.label', { context: 'runs' }),
+        value: t('diagram.turn.legend', { context: 'runs' }),
+      },
+      {
+        label: t('diagram.label', { context: 'dashed' }),
+        value: t('diagram.turn.legend', { context: 'dashed' }),
+      },
+    ],
+    description: t('diagram.turn.description'),
+    width: 760,
+    height: 550,
+    nodes: ACTORS.map(({ context, x }) => {
+      return {
+        title: t('diagram.node', { context }),
+        x: x - 65,
+        y: TOP,
+        w: 130,
+        h: 40,
+      };
     }),
-  ],
-});
+    edges: [
+      ...ACTORS.map(({ x }) => {
+        return {
+          dashed: true,
+          points: [
+            [x, TOP + 40],
+            [x, BOTTOM],
+          ] as Array<[number, number]>,
+        };
+      }),
+      ...STEPS.map(({ context, from, reply, to, y }) => {
+        const label = t('diagram.turn.step', { context });
+
+        return from === to
+          ? {
+              accent: 'green' as const,
+              anchor: 'start' as const,
+              label,
+              lx: from + 48,
+              ly: y + 11,
+              points: [
+                [from, y],
+                [from + 40, y],
+                [from + 40, y + 15],
+                [from, y + 15],
+              ] as Array<[number, number]>,
+            }
+          : {
+              accent: reply ? undefined : ('green' as const),
+              dashed: reply,
+              label,
+              lx: (from + to) / 2,
+              ly: y - 8,
+              points: [
+                [from, y],
+                [to, y],
+              ] as Array<[number, number]>,
+            };
+      }),
+    ],
+  };
+};
 
 export { turn };

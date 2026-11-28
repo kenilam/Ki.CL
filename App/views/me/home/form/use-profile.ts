@@ -21,7 +21,9 @@ import { profileSchema, type ProfileValues } from './schema';
 const useProfile = () => {
   const { t } = useTranslation('me');
   const { me } = useViewsContext();
-  const schema = useMemo(() => profileSchema(t), [t]);
+  const schema = useMemo(() => {
+    return profileSchema(t);
+  }, [t]);
 
   const form = useForm<ProfileValues>({
     defaultValues: {

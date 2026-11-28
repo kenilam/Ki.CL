@@ -34,31 +34,33 @@ const Field: React.FunctionComponent = () => {
     <FormField
       control={control}
       name='text'
-      render={({ field }) => (
-        <FormItem>
-          <InputGroup disabled={disabled}>
-            <FormControl>
-              <InputGroupTextarea
-                {...field}
-                aria-label={t('label', { context: 'message' })}
-                className={CLASS_NAME}
-                autoComplete='off'
-                maxLength={MAX_LENGTH}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault();
-                    void submit();
-                  }
-                }}
-                placeholder={t('placeholder')}
-                rows={1}
-              />
-            </FormControl>
-            <Send />
-          </InputGroup>
-          <FormMessage />
-        </FormItem>
-      )}
+      render={({ field }) => {
+        return (
+          <FormItem>
+            <InputGroup disabled={disabled}>
+              <FormControl>
+                <InputGroupTextarea
+                  {...field}
+                  aria-label={t('label', { context: 'message' })}
+                  className={CLASS_NAME}
+                  autoComplete='off'
+                  maxLength={MAX_LENGTH}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                      event.preventDefault();
+                      void submit();
+                    }
+                  }}
+                  placeholder={t('placeholder')}
+                  rows={1}
+                />
+              </FormControl>
+              <Send />
+            </InputGroup>
+            <FormMessage />
+          </FormItem>
+        );
+      }}
     />
   );
 };

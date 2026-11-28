@@ -17,13 +17,15 @@ const Password: React.FunctionComponent = () => {
     <FormField
       control={control}
       name='currentPassword'
-      render={({ field }) => (
-        <PasswordInput
-          {...field}
-          label={common('label', { context: 'password' })}
-          autoComplete='current-password'
-        />
-      )}
+      render={({ field }) => {
+        return (
+          <PasswordInput
+            {...field}
+            label={common('label', { context: 'password' })}
+            autoComplete='current-password'
+          />
+        );
+      }}
     />
   );
 };

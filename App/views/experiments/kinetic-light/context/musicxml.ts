@@ -21,13 +21,17 @@ const DEFAULT_BEATS_PER_BAR = 4;
 const DEFAULT_VELOCITY = 0.75;
 const FORTE_VELOCITY = 90 / 127;
 
-const child = (parent: Element | null | undefined, selector: string) =>
-  parent?.querySelector(`:scope > ${selector}`) ?? null;
+const child = (parent: Element | null | undefined, selector: string) => {
+  return parent?.querySelector(`:scope > ${selector}`) ?? null;
+};
 
-const text = (parent: Element | null | undefined, selector: string) =>
-  child(parent, selector)?.textContent?.trim() ?? null;
+const text = (parent: Element | null | undefined, selector: string) => {
+  return child(parent, selector)?.textContent?.trim() ?? null;
+};
 
-const isStop = (element: Element) => element.getAttribute('type') === 'stop';
+const isStop = (element: Element) => {
+  return element.getAttribute('type') === 'stop';
+};
 
 const tempoOf = (element: Element): number | null => {
   const sound = element.tagName === 'sound' ? element : child(element, 'sound');
@@ -98,7 +102,9 @@ const spanOf = (
 
 const unzipMusicXml = (bytes: Uint8Array): string | null => {
   const container = unzipSync(bytes, {
-    filter: (file) => file.name === CONTAINER,
+    filter: (file) => {
+      return file.name === CONTAINER;
+    },
   })[CONTAINER];
   const root = container
     ? strFromU8(container).match(/full-path="([^"]+)"/)?.[1]
@@ -109,8 +115,9 @@ const unzipMusicXml = (bytes: Uint8Array): string | null => {
   }
 
   const file = unzipSync(bytes, {
-    filter: (entry) =>
-      entry.name === root && entry.originalSize <= MAX_UNZIPPED_BYTES,
+    filter: (entry) => {
+      return entry.name === root && entry.originalSize <= MAX_UNZIPPED_BYTES;
+    },
   })[root];
 
   return file ? strFromU8(file) : null;
@@ -130,12 +137,15 @@ const readMusicXml = (
 
   const percussion = new Set(
     [...score.querySelectorAll(':scope > part-list > score-part')]
-      .filter(
-        (scorePart) =>
+      .filter((scorePart) => {
+        return (
           Number(text(child(scorePart, 'midi-instrument'), 'midi-channel')) ===
           PERCUSSION_CHANNEL
-      )
-      .map((scorePart) => scorePart.getAttribute('id'))
+        );
+      })
+      .map((scorePart) => {
+        return scorePart.getAttribute('id');
+      })
   );
 
   const notes: Note[] = [];
@@ -213,11 +223,12 @@ const readMusicXml = (
               ...(notations?.querySelectorAll(':scope > tied, :scope > slur') ??
                 []),
             ].some(isStop)
-              ? played.find(
-                  (note) =>
+              ? played.find((note) => {
+                  return (
                     note.pitch === midi &&
                     Math.abs(note.time + note.duration - start) < 0.01
-                )
+                  );
+                })
               : undefined;
             const dynamics = Number(element.getAttribute('dynamics'));
 
@@ -260,14 +271,18 @@ const readMusicXml = (
   const secondsPerBeat = 60 / beatsPerMinute;
 
   return toPiece({
-    bars: bars.map((bar) => bar * secondsPerBeat),
+    bars: bars.map((bar) => {
+      return bar * secondsPerBeat;
+    }),
     quarters: bars,
     beatsPerBar: beatsPerBar ?? DEFAULT_BEATS_PER_BAR,
-    notes: notes.map((note) => ({
-      ...note,
-      duration: note.duration * secondsPerBeat,
-      time: note.time * secondsPerBeat,
-    })),
+    notes: notes.map((note) => {
+      return {
+        ...note,
+        duration: note.duration * secondsPerBeat,
+        time: note.time * secondsPerBeat,
+      };
+    }),
     source: 'notes',
     tempo: Math.round(beatsPerMinute),
     title:

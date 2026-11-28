@@ -35,18 +35,18 @@ type Props = { link: keyof typeof HOSES };
  * moves with it and never has to stretch across a joint.
  */
 const Hose: React.FunctionComponent<Props> = ({ link }) => {
-  const geometry = useMemo(
-    () =>
-      new THREE.TubeGeometry(
-        new THREE.CatmullRomCurve3(
-          HOSES[link].map((point) => new THREE.Vector3(...point))
-        ),
-        48,
-        0.028,
-        10
+  const geometry = useMemo(() => {
+    return new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(
+        HOSES[link].map((point) => {
+          return new THREE.Vector3(...point);
+        })
       ),
-    [link]
-  );
+      48,
+      0.028,
+      10
+    );
+  }, [link]);
 
   return (
     <mesh

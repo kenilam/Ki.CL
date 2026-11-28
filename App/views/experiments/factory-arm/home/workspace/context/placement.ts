@@ -31,11 +31,14 @@ const EDGES = {
 /** A place on the buffer: where the case's centre goes, and the queued cases it would bury. */
 type Spot = { at: Point; turned: boolean; buries: string[] };
 
-const onBuffer = ({ at }: { at: Point }) =>
-  at.x > EDGES.x[0] &&
-  at.x < EDGES.x[1] &&
-  at.z > EDGES.z[0] &&
-  at.z < EDGES.z[1];
+const onBuffer = ({ at }: { at: Point }) => {
+  return (
+    at.x > EDGES.x[0] &&
+    at.x < EDGES.x[1] &&
+    at.z > EDGES.z[0] &&
+    at.z < EDGES.z[1]
+  );
+};
 
 /** How many of a box's four sides touch a wall of the buffer or a neighbour. */
 const contact = (box: Extent, loaded: Extent[]) => {
@@ -56,10 +59,18 @@ const contact = (box: Extent, loaded: Extent[]) => {
     const alongX =
       other.min.x < box.max.x - LEVEL && other.max.x > box.min.x + LEVEL;
 
-    if (alongZ && Math.abs(other.max.x - box.min.x) < TOUCH) sides[0] = true;
-    if (alongZ && Math.abs(other.min.x - box.max.x) < TOUCH) sides[1] = true;
-    if (alongX && Math.abs(other.max.z - box.min.z) < TOUCH) sides[2] = true;
-    if (alongX && Math.abs(other.min.z - box.max.z) < TOUCH) sides[3] = true;
+    if (alongZ && Math.abs(other.max.x - box.min.x) < TOUCH) {
+      sides[0] = true;
+    }
+    if (alongZ && Math.abs(other.min.x - box.max.x) < TOUCH) {
+      sides[1] = true;
+    }
+    if (alongX && Math.abs(other.max.z - box.min.z) < TOUCH) {
+      sides[2] = true;
+    }
+    if (alongX && Math.abs(other.min.z - box.max.z) < TOUCH) {
+      sides[3] = true;
+    }
   });
 
   return sides.filter(Boolean).length;
@@ -81,12 +92,21 @@ const spots = (state: World, id: string, reserved: string[] = []): Spot[] => {
     return [];
   }
 
-  const others = cases(state).filter((other) => other.id !== id);
+  const others = cases(state).filter((other) => {
+    return other.id !== id;
+  });
   const boxes = others.map(extent);
   const loaded = others.filter(onBuffer).map(extent);
-  const levels = [...new Set([DECK, ...loaded.map(({ max }) => max.y)])].sort(
-    (a, b) => a - b
-  );
+  const levels = [
+    ...new Set([
+      DECK,
+      ...loaded.map(({ max }) => {
+        return max.y;
+      }),
+    ]),
+  ].sort((a, b) => {
+    return a - b;
+  });
   const solids = [...boxes, ...state.obstacles];
   const found: (Spot & { rank: number[] })[] = [];
 
@@ -97,18 +117,16 @@ const spots = (state: World, id: string, reserved: string[] = []): Spot[] => {
     const xs = [
       EDGES.x[0] + w / 2,
       EDGES.x[1] - w / 2,
-      ...loaded.flatMap(({ min, max }) => [
-        max.x + GAP + w / 2,
-        min.x - GAP - w / 2,
-      ]),
+      ...loaded.flatMap(({ min, max }) => {
+        return [max.x + GAP + w / 2, min.x - GAP - w / 2];
+      }),
     ];
     const zs = [
       EDGES.z[0] + d / 2,
       EDGES.z[1] - d / 2,
-      ...loaded.flatMap(({ min, max }) => [
-        max.z + GAP + d / 2,
-        min.z - GAP - d / 2,
-      ]),
+      ...loaded.flatMap(({ min, max }) => {
+        return [max.z + GAP + d / 2, min.z - GAP - d / 2];
+      }),
     ];
 
     for (const level of levels) {
@@ -120,7 +138,9 @@ const spots = (state: World, id: string, reserved: string[] = []): Spot[] => {
           };
 
           if (
-            solids.some((solid) => intersects(box, solid)) ||
+            solids.some((solid) => {
+              return intersects(box, solid);
+            }) ||
             !standing(box, boxes)
           ) {
             continue;
@@ -156,15 +176,21 @@ const spots = (state: World, id: string, reserved: string[] = []): Spot[] => {
 
   const before = (a: number[], b: number[]) => {
     for (let index = 0; index < a.length; index++) {
-      if (Math.abs(a[index] - b[index]) > 1e-6) return a[index] - b[index];
+      if (Math.abs(a[index] - b[index]) > 1e-6) {
+        return a[index] - b[index];
+      }
     }
 
     return 0;
   };
 
   return found
-    .sort((a, b) => before(a.rank, b.rank))
-    .map(({ at, buries, turned }) => ({ at, buries, turned }));
+    .sort((a, b) => {
+      return before(a.rank, b.rank);
+    })
+    .map(({ at, buries, turned }) => {
+      return { at, buries, turned };
+    });
 };
 
 export { EDGES, spots, type Spot };

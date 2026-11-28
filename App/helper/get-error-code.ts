@@ -6,8 +6,9 @@ const getErrorCode = (error: unknown): string | undefined => {
     return undefined;
   }
 
-  const code = error.errors.find(({ extensions }) => extensions?.code)
-    ?.extensions?.code;
+  const code = error.errors.find(({ extensions }) => {
+    return extensions?.code;
+  })?.extensions?.code;
 
   return typeof code === 'string' ? code : undefined;
 };

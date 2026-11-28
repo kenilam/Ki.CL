@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "jsx-a11y",
-    "oxc"
-  ],
+  "plugins": ["typescript", "react", "jsx-a11y", "oxc", "import", "unicorn"],
   "categories": {
     "correctness": "error"
   },
@@ -38,6 +33,28 @@
     "react-hooks/exhaustive-deps": "warn",
     "react/purity": "warn",
     "react/refs": "warn",
-    "react/set-state-in-effect": "warn"
-  }
+    "react/set-state-in-effect": "warn",
+    "arrow-body-style": ["error", "always"],
+    "curly": ["error", "all"],
+    "no-else-return": [
+      "error",
+      {
+        "allowElseIf": false
+      }
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.config.{ts,js,mjs,cjs}", "**/codegen.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    }
+  ]
 }

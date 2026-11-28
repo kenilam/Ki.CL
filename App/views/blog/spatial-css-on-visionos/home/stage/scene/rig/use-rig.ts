@@ -23,7 +23,9 @@ const useRig = () => {
   const group = useRef<THREE.Group>(null);
   const { isWider, prefersReducedMotion: still } = useResponsive();
   const { i18n } = useTranslation();
-  const invalidate = Fiber.useThree(({ invalidate }) => invalidate);
+  const invalidate = Fiber.useThree(({ invalidate }) => {
+    return invalidate;
+  });
   const side = SIDES[i18n.dir()];
   const pointer = usePointer();
   const room = useRoom();

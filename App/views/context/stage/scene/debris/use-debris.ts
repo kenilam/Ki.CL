@@ -19,8 +19,12 @@ const useDebris = () => {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const travelled = useRef<number | null>(null);
   const pieces = usePieces();
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const geometry = useMemo(() => new RoundedBoxGeometry(1, 1, 1, 4, 0.18), []);
+  const dummy = useMemo(() => {
+    return new THREE.Object3D();
+  }, []);
+  const geometry = useMemo(() => {
+    return new RoundedBoxGeometry(1, 1, 1, 4, 0.18);
+  }, []);
   const material = useMemo(() => {
     return new THREE.MeshPhysicalMaterial({
       clearcoat: 1,

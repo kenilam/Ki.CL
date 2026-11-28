@@ -14,8 +14,12 @@ const NO_PLACES = [] as const;
 const PlateProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const [date] = useState(() => new Date());
-  const [centre] = useState(() => toNearestHere(date));
+  const [date] = useState(() => {
+    return new Date();
+  });
+  const [centre] = useState(() => {
+    return toNearestHere(date);
+  });
 
   return (
     <OrbProvider

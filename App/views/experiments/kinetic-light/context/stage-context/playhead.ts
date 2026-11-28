@@ -33,18 +33,23 @@ const indexAt = (times: readonly number[], time: number): number => {
   return low - 1;
 };
 
-const widthOf = ({ end }: Sheet): number => end * SCALE + SHEET_GAP;
+const widthOf = ({ end }: Sheet): number => {
+  return end * SCALE + SHEET_GAP;
+};
 
-const periodOf = ({ descent, hold, length }: Timing): number =>
-  descent + length + hold;
+const periodOf = ({ descent, hold, length }: Timing): number => {
+  return descent + length + hold;
+};
 
-const roundOf = (time: number, timing: Timing): number =>
-  time < -timing.descent || timing.length <= 0
+const roundOf = (time: number, timing: Timing): number => {
+  return time < -timing.descent || timing.length <= 0
     ? 0
     : Math.floor((time + timing.descent) / periodOf(timing));
+};
 
-const localOf = (time: number, timing: Timing): number =>
-  time - roundOf(time, timing) * periodOf(timing);
+const localOf = (time: number, timing: Timing): number => {
+  return time - roundOf(time, timing) * periodOf(timing);
+};
 
 const hoverAt = (time: number, timing: Timing): number => {
   const local = localOf(time, timing);
@@ -149,10 +154,13 @@ const between = (
   to: number,
   fromX: number,
   toX: number
-): number =>
-  fromX +
-  (toX - fromX) *
-    Math.min(1, Math.max(0, (time - from) / Math.max(SAME_TIME, to - from)));
+): number => {
+  return (
+    fromX +
+    (toX - fromX) *
+      Math.min(1, Math.max(0, (time - from) / Math.max(SAME_TIME, to - from)))
+  );
+};
 
 const playheadAt = (playhead: Playhead, time: number): number => {
   const { hold, length, times, width, xs } = playhead;

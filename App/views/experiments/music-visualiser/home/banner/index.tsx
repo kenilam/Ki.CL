@@ -21,16 +21,22 @@ const CLASS_NAME = `${HOME}__banner`;
  * the title, a line about it, a link to a random track, and a chevron down
  * to the article.
  */
-const Banner: React.FunctionComponent = () => (
-  <Layout alignContent='center' justifyContent='stretch' justifyItems='center'>
-    <Frame grow>
-      <section className={classNames(CLASS_NAME, 'kicl-position-relative')}>
-        <Visualiser />
-        <Words />
-        <More />
-      </section>
-    </Frame>
-  </Layout>
-);
+const Banner: React.FunctionComponent = () => {
+  return (
+    <Layout
+      alignContent='center'
+      justifyContent='stretch'
+      justifyItems='center'
+    >
+      <Frame grow>
+        <section className={classNames(CLASS_NAME, 'kicl-position-relative')}>
+          <Visualiser />
+          <Words />
+          <More />
+        </section>
+      </Frame>
+    </Layout>
+  );
+};
 
 export { Banner };

@@ -35,7 +35,9 @@ const Play: React.FunctionComponent = () => {
         aria-keyshortcuts='Space'
         aria-label={t('action', { context: playing ? 'pause' : 'play' })}
         busy={playbackState === 'loading' || arranging}
-        onClick={() => (playing ? pause() : void play())}
+        onClick={() => {
+          return playing ? pause() : void play();
+        }}
         ref={button}
         size='small'
         variant='secondary'

@@ -34,7 +34,9 @@ const Shape: React.FunctionComponent<Props> = ({ shape }) => {
         className='kicl-inline-size-full'
         draggable
         justifyContent='space-between'
-        onClick={() => cell.current?.ask(shape)}
+        onClick={() => {
+          return cell.current?.ask(shape);
+        }}
         onDragStart={(event) => {
           event.dataTransfer.setData(SHAPE_TYPE, shape);
           event.dataTransfer.effectAllowed = 'copy';

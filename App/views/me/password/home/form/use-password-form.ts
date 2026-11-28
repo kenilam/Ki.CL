@@ -19,7 +19,9 @@ import {
 const usePasswordForm = () => {
   const { t } = useTranslation('me');
   const { start } = useViewsContext();
-  const schema = useMemo(() => passwordSchema(t), [t]);
+  const schema = useMemo(() => {
+    return passwordSchema(t);
+  }, [t]);
 
   const form = useForm<PasswordValues>({
     defaultValues: { currentPassword: '', password: '' },

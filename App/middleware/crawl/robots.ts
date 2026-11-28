@@ -9,7 +9,9 @@ const robots = (gated: boolean) => {
   return [
     'User-agent: *',
     'Allow: /',
-    ...PRIVATE.map((path) => `Disallow: ${path}`),
+    ...PRIVATE.map((path) => {
+      return `Disallow: ${path}`;
+    }),
     '',
     `Sitemap: ${ORIGIN}/sitemap.xml`,
     '',

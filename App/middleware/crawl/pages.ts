@@ -3,11 +3,19 @@ import { EXPERIMENTS, PAGES, POSTS, ROUTES, TOPICS } from '@/views/routes';
 
 const INDEXED = [
   PAGES.home,
-  ...ROUTES.map(({ to }) => to),
-  ...EXPERIMENTS.map(({ to }) => to),
-  ...TOPICS.map(({ to }) => to),
+  ...ROUTES.map(({ to }) => {
+    return to;
+  }),
+  ...EXPERIMENTS.map(({ to }) => {
+    return to;
+  }),
+  ...TOPICS.map(({ to }) => {
+    return to;
+  }),
   PAGES.blog,
-  ...POSTS.map(({ to }) => to),
+  ...POSTS.map(({ to }) => {
+    return to;
+  }),
   PAGES.resume,
   FILE,
 ];

@@ -11,9 +11,13 @@ const TINT = 0.1;
 const useInk = (material: THREE.MeshPhysicalMaterial) => {
   const { theme } = useResponsive();
   const { ink } = useMarkContext();
-  const invalidate = Fiber.useThree(({ invalidate }) => invalidate);
+  const invalidate = Fiber.useThree(({ invalidate }) => {
+    return invalidate;
+  });
   const painted = useRef<{ material: THREE.Material; theme: string }>(null);
-  const other = useMemo(() => new THREE.Color(), []);
+  const other = useMemo(() => {
+    return new THREE.Color();
+  }, []);
 
   useEffect(() => {
     invalidate();

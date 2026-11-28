@@ -24,7 +24,9 @@ const SessionProvider: React.FunctionComponent<React.PropsWithChildren> = ({
   const session = useSession();
   const { restart } = session;
 
-  useEffect(() => onUnauthenticated(restart), [restart]);
+  useEffect(() => {
+    return onUnauthenticated(restart);
+  }, [restart]);
 
   return <Context.Provider value={session}>{children}</Context.Provider>;
 };

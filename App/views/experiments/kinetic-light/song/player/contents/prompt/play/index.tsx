@@ -24,7 +24,9 @@ const Play: React.FunctionComponent<Props> = (props) => {
     <Button
       {...props}
       busy={busy}
-      onClick={() => void play()}
+      onClick={() => {
+        return void play();
+      }}
       ref={button}
       size='large'
       variant='secondary'

@@ -12,27 +12,40 @@ const OPEN_HAT = 46;
 const CRASH = 49;
 const HIGH_BONGO = 51;
 
-const piece = (notes: Note[], beatsPerBar = 4): Piece => ({
-  beatsPerBar,
-  notes,
-  source: 'notes',
-  tempo: 60,
-  title: '',
-});
+const piece = (notes: Note[], beatsPerBar = 4): Piece => {
+  return {
+    beatsPerBar,
+    notes,
+    source: 'notes',
+    tempo: 60,
+    title: '',
+  };
+};
 
-const note = (time: number, pitch = 72, duration = 0.5): Note => ({
-  duration,
-  pitch,
-  time,
-  velocity: 0.8,
-});
+const note = (time: number, pitch = 72, duration = 0.5): Note => {
+  return {
+    duration,
+    pitch,
+    time,
+    velocity: 0.8,
+  };
+};
 
-const eighths = piece([0, 0.5, 1, 1.5, 2, 3].map((time) => note(time)));
+const eighths = piece(
+  [0, 0.5, 1, 1.5, 2, 3].map((time) => {
+    return note(time);
+  })
+);
 
-const times = (hits: Note[], pitch: number): number[] =>
-  hits
-    .filter((hit) => hit.pitch === pitch)
-    .map(({ time }) => Math.round(time * 1000) / 1000);
+const times = (hits: Note[], pitch: number): number[] => {
+  return hits
+    .filter((hit) => {
+      return hit.pitch === pitch;
+    })
+    .map(({ time }) => {
+      return Math.round(time * 1000) / 1000;
+    });
+};
 
 describe('toBeat on the drum kit', () => {
   test('plays eighth hats, a kick on the first beat and a snare on two and four', () => {
@@ -46,7 +59,11 @@ describe('toBeat on the drum kit', () => {
 
   test('moves the hats to triplets when the notes are in triplets', () => {
     const hits = toBeat(
-      piece([0, 1 / 3, 2 / 3, 1].map((time) => note(time))),
+      piece(
+        [0, 1 / 3, 2 / 3, 1].map((time) => {
+          return note(time);
+        })
+      ),
       1,
       'kit'
     );
@@ -56,7 +73,11 @@ describe('toBeat on the drum kit', () => {
 
   test('moves the hats to sixteenths when the notes are in sixteenths', () => {
     const hits = toBeat(
-      piece([0, 0.25, 0.5, 0.75].map((time) => note(time))),
+      piece(
+        [0, 0.25, 0.5, 0.75].map((time) => {
+          return note(time);
+        })
+      ),
       1,
       'kit'
     );
@@ -82,7 +103,9 @@ describe('toBeat on the drum kit', () => {
   test('keeps the kick to the first beat of each bar in three', () => {
     const hits = toBeat(
       piece(
-        [0, 1, 2, 3, 4, 5].map((time) => note(time)),
+        [0, 1, 2, 3, 4, 5].map((time) => {
+          return note(time);
+        }),
         3
       ),
       6,
@@ -111,7 +134,11 @@ describe('toBeat on the drum machine', () => {
 
   test('opens the hat on the last triplet when the notes are in triplets', () => {
     const hits = toBeat(
-      piece([0, 1 / 3, 2 / 3, 1].map((time) => note(time))),
+      piece(
+        [0, 1 / 3, 2 / 3, 1].map((time) => {
+          return note(time);
+        })
+      ),
       1,
       'machine'
     );

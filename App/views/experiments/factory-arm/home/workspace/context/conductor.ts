@@ -72,12 +72,13 @@ type Frame = {
 type Command = { target: Point; grip: number; facing: number };
 
 /** Where a point is, for the log. */
-const where = (point: Point): Place =>
-  Math.abs(point.x - CONVEYOR.x) < CONVEYOR.width
+const where = (point: Point): Place => {
+  return Math.abs(point.x - CONVEYOR.x) < CONVEYOR.width
     ? 'belt'
     : point.z > 1
       ? 'buffer'
       : 'pallet';
+};
 
 /** The cell after `move`, its case set down; `holding` it already off the pallet. */
 const after = (cell: World, move: Move, own: Case) => {
@@ -161,12 +162,16 @@ const conduct = ({
     rest: { token: number; move: number } | null;
   } = { next: null, replan: null, rest: null };
 
-  const emit = (event: Event) => outbox.push(event);
+  const emit = (event: Event) => {
+    return outbox.push(event);
+  };
   const note = (
     context: Note['context'],
     values: Note['values'],
     level: Level
-  ) => emit({ type: 'note', note: { context, values }, level });
+  ) => {
+    return emit({ type: 'note', note: { context, values }, level });
+  };
 
   /** Works out `clearing` again, after a click or once a case has moved. */
   const refresh = () => {
@@ -174,11 +179,13 @@ const conduct = ({
     const asking = [...(current ? [current.target] : []), ...state.targets];
 
     state.clearing = new Set(
-      asking.flatMap((target) =>
-        state.world.cases[target]
-          ? order(state.world, target).filter((id) => id !== target)
-          : []
-      )
+      asking.flatMap((target) => {
+        return state.world.cases[target]
+          ? order(state.world, target).filter((id) => {
+              return id !== target;
+            })
+          : [];
+      })
     );
   };
 
@@ -197,7 +204,9 @@ const conduct = ({
       pad: frame.pad,
       facing: frame.facing,
       holding: state.holding?.own,
-      reserved: state.targets.filter((id) => id !== target),
+      reserved: state.targets.filter((id) => {
+        return id !== target;
+      }),
       touching: touching || ease === 'arrive' || ease === 'leave',
     };
   };
@@ -224,8 +233,8 @@ const conduct = ({
   };
 
   /** Tries the refused cases again, in the background: any with a way now go back in the queue. */
-  const retry = (frame: Frame) =>
-    [...state.parked.keys()].forEach((target) => {
+  const retry = (frame: Frame) => {
+    return [...state.parked.keys()].forEach((target) => {
       if (!state.world.cases[target]) {
         unpark(target);
 
@@ -240,6 +249,7 @@ const conduct = ({
         }
       });
     });
+  };
 
   /** Plans the job under way again from here; the arm holds till it's back. */
   const replan = (frame: Frame) => {
@@ -306,9 +316,11 @@ const conduct = ({
 
     if (
       move.to === 'buffer' &&
-      state.targets.some((id) =>
-        over(then, id).some((above) => above.id === move.id)
-      )
+      state.targets.some((id) => {
+        return over(then, id).some((above) => {
+          return above.id === move.id;
+        });
+      })
     ) {
       replan(frame);
 
@@ -325,7 +337,9 @@ const conduct = ({
         target: current.target,
         pad: end.target,
         facing: end.facing,
-        reserved: state.targets.filter((id) => id !== current.target),
+        reserved: state.targets.filter((id) => {
+          return id !== current.target;
+        }),
         touching: true,
       },
       (plan) => {
@@ -384,13 +398,13 @@ const conduct = ({
       } else {
         stalled = 0;
         waiting.delete(target);
-        plan.moves.forEach(({ id, to }) =>
-          note(
+        plan.moves.forEach(({ id, to }) => {
+          return note(
             to === 'belt' ? 'moving_belt' : 'moving_buffer',
             { id },
             to === 'belt' ? 'confirm' : 'warning'
-          )
-        );
+          );
+        });
         begin(target, plan.moves);
       }
     });
@@ -485,11 +499,13 @@ const conduct = ({
   };
 
   const frame = (input: Frame): Command => {
-    const hold = () => ({
-      target: input.pad,
-      grip: state.holding ? 1 : 0,
-      facing: input.facing,
-    });
+    const hold = () => {
+      return {
+        target: input.pad,
+        grip: state.holding ? 1 : 0,
+        facing: input.facing,
+      };
+    };
 
     /*
      * The belt carries what's on it off. Past the end, the belt takes it out
@@ -569,7 +585,9 @@ const conduct = ({
     if (
       waypoint.action === 'place' &&
       move.to === 'belt' &&
-      [...state.riders.values()].some(({ z }) => Math.abs(z - move.at.z) < ROOM)
+      [...state.riders.values()].some(({ z }) => {
+        return Math.abs(z - move.at.z) < ROOM;
+      })
     ) {
       return hold();
     }
@@ -643,11 +661,14 @@ const conduct = ({
   };
 
   /** Whether the arm has work: a case on the pad, a job, or any queued. */
-  const busy = () =>
-    state.targets.length > 0 ||
-    state.job !== null ||
-    state.holding !== null ||
-    pending.next !== null;
+  const busy = () => {
+    return (
+      state.targets.length > 0 ||
+      state.job !== null ||
+      state.holding !== null ||
+      pending.next !== null
+    );
+  };
 
   return { ask, busy, flush, frame, sense, state };
 };

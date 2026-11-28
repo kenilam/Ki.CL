@@ -28,7 +28,9 @@ const useArrangerContext = ({
       return;
     }
 
-    arrange(song, piece).catch((caught: Error) => setError(caught));
+    arrange(song, piece).catch((caught: Error) => {
+      return setError(caught);
+    });
   }, [arrange, due, piece, song]);
 
   return useMemo(() => {

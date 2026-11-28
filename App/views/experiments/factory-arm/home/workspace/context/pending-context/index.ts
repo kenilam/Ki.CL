@@ -35,7 +35,9 @@ const usePendingContext = ({
     setPending(null);
   }, []);
 
-  return useMemo(() => ({ cancel, pending, start }), [cancel, pending, start]);
+  return useMemo(() => {
+    return { cancel, pending, start };
+  }, [cancel, pending, start]);
 };
 
 export { usePendingContext };

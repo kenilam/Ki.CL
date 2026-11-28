@@ -31,7 +31,9 @@ const useAccess = () => {
 
     addEventListener(SESSION_ENDED, ended);
 
-    return () => removeEventListener(SESSION_ENDED, ended);
+    return () => {
+      return removeEventListener(SESSION_ENDED, ended);
+    };
   }, [refetch]);
 
   const me = error ? undefined : data?.me;

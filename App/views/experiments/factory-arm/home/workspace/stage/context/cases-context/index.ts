@@ -21,14 +21,20 @@ const useCasesContext = ({
   applied,
 }: Pick<ReturnType<typeof useWorkspaceContext>, 'applied'>) => {
   const bodies = useRef(new Map<string, Body>());
-  const [boxes, setBoxes] = useState(() => stack(applied.pile, applied.stacks));
+  const [boxes, setBoxes] = useState(() => {
+    return stack(applied.pile, applied.stacks);
+  });
 
   const remove = useCallback((id: string) => {
-    setBoxes((current) => current.filter((box) => box.id !== id));
+    setBoxes((current) => {
+      return current.filter((box) => {
+        return box.id !== id;
+      });
+    });
   }, []);
 
-  const write = useMemo(
-    () => ({
+  const write = useMemo(() => {
+    return {
       /** Registers a case's body, and returns what unregisters it. */
       track: (id: string, entry: Body) => {
         bodies.current.set(id, entry);
@@ -37,14 +43,12 @@ const useCasesContext = ({
           bodies.current.delete(id);
         };
       },
-    }),
-    []
-  );
+    };
+  }, []);
 
-  return useMemo(
-    () => ({ bodies, boxes, remove, ...write }),
-    [boxes, remove, write]
-  );
+  return useMemo(() => {
+    return { bodies, boxes, remove, ...write };
+  }, [boxes, remove, write]);
 };
 
 export { useCasesContext };

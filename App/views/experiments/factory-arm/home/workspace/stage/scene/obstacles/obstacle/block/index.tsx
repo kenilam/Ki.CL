@@ -38,7 +38,9 @@ const Block: React.FunctionComponent<Props> = ({ id }) => {
       castShadow
       material={material}
       onClick={pick}
-      onPointerOut={() => (document.body.style.cursor = '')}
+      onPointerOut={() => {
+        return (document.body.style.cursor = '');
+      }}
       onPointerOver={(event) => {
         event.stopPropagation();
         document.body.style.cursor = 'pointer';

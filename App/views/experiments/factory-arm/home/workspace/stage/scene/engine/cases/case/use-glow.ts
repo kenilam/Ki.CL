@@ -34,18 +34,18 @@ const useGlow = (box: Box) => {
     hint,
   } = useEngineContext();
 
-  const [born] = useState(() => performance.now());
+  const [born] = useState(() => {
+    return performance.now();
+  });
 
-  const cardboard = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: CARDBOARD,
-        emissive: GLOW.none,
-        emissiveIntensity: 0.55,
-        roughness: 0.9,
-      }),
-    []
-  );
+  const cardboard = useMemo(() => {
+    return new THREE.MeshStandardMaterial({
+      color: CARDBOARD,
+      emissive: GLOW.none,
+      emissiveIntensity: 0.55,
+      roughness: 0.9,
+    });
+  }, []);
 
   Fiber.useFrame(() => {
     // Its glow: asked for, in the way of one asked for, or refused.

@@ -15,28 +15,39 @@ import { stack } from './stack';
 import { transfer } from './motion';
 import { extent, world } from './world';
 
-const standard = (obstacles: Solid[] = OBSTACLES) =>
-  world(stack({ layers: 4, seed: 7 }), obstacles);
+const standard = (obstacles: Solid[] = OBSTACLES) => {
+  return world(stack({ layers: 4, seed: 7 }), obstacles);
+};
 
 /** The top case at the front of the stack, nothing on it and clear of the beam. */
-const front = (state: ReturnType<typeof standard>) =>
-  Object.values(state.cases).reduce((a, b) =>
-    b.at.y > a.at.y + 0.01 ||
-    (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
+const front = (state: ReturnType<typeof standard>) => {
+  return Object.values(state.cases).reduce((a, b) => {
+    return b.at.y > a.at.y + 0.01 ||
+      (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
       ? b
-      : a
+      : a;
+  });
+};
+
+const around = (state: ReturnType<typeof standard>) => {
+  return {
+    cases: Object.values(state.cases).map((one) => {
+      return {
+        id: one.id,
+        ...extent(one),
+      };
+    }),
+    obstacles: state.obstacles,
+  };
+};
+
+const highest = (state: ReturnType<typeof standard>) => {
+  return Math.max(
+    ...Object.values(state.cases).map((one) => {
+      return extent(one).max.y;
+    })
   );
-
-const around = (state: ReturnType<typeof standard>) => ({
-  cases: Object.values(state.cases).map((one) => ({
-    id: one.id,
-    ...extent(one),
-  })),
-  obstacles: state.obstacles,
-});
-
-const highest = (state: ReturnType<typeof standard>) =>
-  Math.max(...Object.values(state.cases).map((one) => extent(one).max.y));
+};
 
 describe('motion', () => {
   test('from rest, the pad reaches down onto the top case at the front', () => {
@@ -49,7 +60,12 @@ describe('motion', () => {
       top,
       [0, 0],
       undefined,
-      { ...others, cases: others.cases.filter(({ id }) => id !== target.id) },
+      {
+        ...others,
+        cases: others.cases.filter(({ id }) => {
+          return id !== target.id;
+        }),
+      },
       highest(state),
       { rise: false, fall: true }
     );
