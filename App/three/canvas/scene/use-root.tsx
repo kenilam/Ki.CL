@@ -26,7 +26,6 @@ const useRoot = (
 ) => {
   const Bridge = useContextBridge();
   const root = useRef<Fiber.ReconcilerRoot<HTMLCanvasElement> | null>(null);
-  const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   useLayoutEffect(() => {
     const element = canvas.current;
@@ -42,33 +41,28 @@ const useRoot = (
 
     const current = root.current;
 
-    // `configure` is asynchronous the first time, while it creates the renderer, so a size measured during that wait
-    // would land first and the older one after it. Each waits for the one before, so the latest size is the last applied.
-    queue.current = queue.current
-      .then(() => {
-        return current.configure({
-          camera,
-          dpr,
-          events: Fiber.events,
-          frameloop,
-          gl,
-          onCreated: (state) => {
-            return state.events.connect?.(element);
-          },
-          shadows,
-          size,
-        });
+    void current
+      .configure({
+        camera,
+        dpr,
+        events: Fiber.events,
+        frameloop,
+        gl,
+        onCreated: (state) => {
+          return state.events.connect?.(element);
+        },
+        shadows,
+        size,
       })
-      .catch(onError);
-    void queue.current.then(() => {
-      return current.render(
-        <Bridge>
-          <Catch onError={onError}>
-            <Suspense fallback={null}>{children}</Suspense>
-          </Catch>
-        </Bridge>
-      );
-    });
+      .then(() => {
+        return current.render(
+          <Bridge>
+            <Catch onError={onError}>
+              <Suspense fallback={null}>{children}</Suspense>
+            </Catch>
+          </Bridge>
+        );
+      });
   });
 
   useEffect(() => {
