@@ -5,5 +5,5 @@ export { Preview as KineticLightPreview } from '@/views/experiments/kinetic-ligh
 export { SCENES as MUSIC_VISUALISER_SCENES } from '@/views/experiments/music-visualiser/spec';
 export { Visualiser as MusicVisualiser } from '@/views/experiments/music-visualiser/context';
 export { Preview as ColorSwatchesPreview } from '@/views/experiments/color-swatches/preview';
-export { Plate as TreeOfLifePlate } from '@/views/experiments/tree-of-life/plate';
-export { TITLE_CLASS_NAME as TREE_OF_LIFE_TITLE_CLASS_NAME } from '@/views/experiments/tree-of-life/title';
+export { Plate as TreeOfLifePlate } from '@/views/experiments/tree-of-life/context';
+export { TITLE_CLASS_NAME as TREE_OF_LIFE_TITLE_CLASS_NAME } from '@/views/experiments/tree-of-life/context';

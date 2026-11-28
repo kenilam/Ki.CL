@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import './styles.scss';
 
 // Constants
-import { CLASS_NAME as PLATE } from '@/views/experiments/tree-of-life/plate/constants';
+import { CLASS_NAME as PLATE } from '@/views/experiments/tree-of-life/context/plate/constants';
 
 const CLASS_NAME = `${PLATE}--default`;
 

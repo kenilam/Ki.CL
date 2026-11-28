@@ -4,7 +4,7 @@ import React from 'react';
 import { Layout } from 'design/components';
 
 // Partials
-import { Provider } from './context';
+import { SearchProvider } from './context';
 import { Field } from './field';
 import { Options } from './options';
 import { Status } from './status';
@@ -17,11 +17,11 @@ const Search: React.FunctionComponent = () => {
   return (
     <Layout gap='narrow'>
       <search>
-        <Provider>
+        <SearchProvider>
           <Field />
           <Options />
           <Status />
-        </Provider>
+        </SearchProvider>
       </search>
     </Layout>
   );

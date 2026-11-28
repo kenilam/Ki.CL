@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Partials
-import { Provider } from './context';
+import { TaxonProvider } from './context';
 import { Growing } from './growing';
 
 // Spec
@@ -29,9 +29,9 @@ const Taxon: React.FunctionComponent<Props> = ({ nodeId }) => {
   }
 
   return (
-    <Provider nodeId={nodeId}>
+    <TaxonProvider nodeId={nodeId}>
       <Growing />
-    </Provider>
+    </TaxonProvider>
   );
 };
 

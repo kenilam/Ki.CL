@@ -2,7 +2,7 @@ import React from 'react';
 
 // Partials
 import { Cage } from './cage';
-import { Provider } from './context';
+import { GlobeProvider } from './context';
 
 /**
  * The cage the tree grows inside, centred on the origin of life. It never takes
@@ -10,9 +10,9 @@ import { Provider } from './context';
  */
 const Globe: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <GlobeProvider>
       <Cage />
-    </Provider>
+    </GlobeProvider>
   );
 };
 

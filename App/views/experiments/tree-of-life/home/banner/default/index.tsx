@@ -7,9 +7,11 @@ import classNames from 'classnames';
 import { Frame, Layout } from 'design/components';
 
 // Partials
-import { Intro } from '@/views/experiments/tree-of-life/home/banner/intro';
-import { More } from '@/views/experiments/tree-of-life/home/banner/more';
-import { Plate } from '@/views/experiments/tree-of-life/plate';
+import { Plate } from '@/views/experiments/tree-of-life/context';
+import {
+  Intro,
+  More,
+} from '@/views/experiments/tree-of-life/home/banner/context';
 
 // Constants
 import { CLASS_NAME as BANNER } from '@/views/experiments/tree-of-life/home/banner/constants';

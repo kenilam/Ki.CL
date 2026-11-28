@@ -4,7 +4,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 // Constants
-import { CLASS_NAME } from '@/views/experiments/tree-of-life/plate/constants';
+import { CLASS_NAME } from '@/views/experiments/tree-of-life/context/plate/constants';
 
 /** Centred, with no wash, as the picture is on a narrow banner. */
 const Normal: React.FunctionComponent = () => {

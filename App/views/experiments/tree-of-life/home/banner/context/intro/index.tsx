@@ -13,7 +13,7 @@ import {
   ROOT_NODE_ID,
   toPath,
 } from '@/views/experiments/tree-of-life/constants';
-import { TITLE_CLASS_NAME } from '@/views/experiments/tree-of-life/title';
+import { TITLE_CLASS_NAME } from '@/views/experiments/tree-of-life/context';
 
 const Intro: React.FunctionComponent = () => {
   const translations = {

@@ -11,25 +11,28 @@ import type * as Spec from '@/views/experiments/tree-of-life/node/scene/taxon/sp
 
 type Props = PropsWithChildren<Pick<Spec.Taxon, 'nodeId'>>;
 
-const TaxonContext = createContext<ReturnType<typeof useTaxon> | null>(null);
+type ContextValue = ReturnType<typeof useTaxon>;
 
-const Provider: React.FunctionComponent<Props> = ({ children, nodeId }) => {
-  const parent = useContext(TaxonContext);
+const Context = createContext<ContextValue | null>(null);
+
+const TaxonProvider: React.FunctionComponent<Props> = ({
+  children,
+  nodeId,
+}) => {
+  const parent = useContext(Context);
   const taxon = useTaxon(nodeId, parent ? parent.offer : ROOT);
 
-  return (
-    <TaxonContext.Provider value={taxon}>{children}</TaxonContext.Provider>
-  );
+  return <Context.Provider value={taxon}>{children}</Context.Provider>;
 };
 
 const useTaxonContext = () => {
-  const taxon = useContext(TaxonContext);
+  const taxon = useContext(Context);
 
   if (!taxon) {
-    throw new Error('useTaxonContext needs a Taxon around it.');
+    throw new Error('useTaxonContext needs the TaxonProvider around it.');
   }
 
   return taxon;
 };
 
-export { Provider, useTaxonContext };
+export { TaxonProvider, useTaxonContext };

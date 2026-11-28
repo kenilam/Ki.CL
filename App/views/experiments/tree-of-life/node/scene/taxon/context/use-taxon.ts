@@ -22,8 +22,7 @@ import { useShape } from './use-shape';
 import type * as Spec from '@/views/experiments/tree-of-life/node/scene/taxon/spec';
 
 const useTaxon = (nodeId: string, growth: Spec.Growth) => {
-  const { find } = useNodeContext();
-  const { focus } = useNodeContext();
+  const { find, focus } = useNodeContext();
 
   const taxon = useMemo(() => {
     return find(nodeId);

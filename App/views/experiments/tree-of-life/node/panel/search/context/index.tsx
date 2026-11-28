@@ -3,24 +3,26 @@ import React, { PropsWithChildren, createContext, useContext } from 'react';
 // Hooks
 import { useSearch } from './use-search';
 
-const SearchContext = createContext<ReturnType<typeof useSearch> | null>(null);
+type ContextValue = ReturnType<typeof useSearch>;
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const Context = createContext<ContextValue | null>(null);
+
+const SearchProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const search = useSearch();
 
-  return (
-    <SearchContext.Provider value={search}>{children}</SearchContext.Provider>
-  );
+  return <Context.Provider value={search}>{children}</Context.Provider>;
 };
 
 const useSearchContext = () => {
-  const search = useContext(SearchContext);
+  const search = useContext(Context);
 
   if (!search) {
-    throw new Error('useSearchContext needs a Search around it.');
+    throw new Error('useSearchContext needs the SearchProvider around it.');
   }
 
   return search;
 };
 
-export { Provider, useSearchContext };
+export { SearchProvider, useSearchContext };

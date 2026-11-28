@@ -3,22 +3,26 @@ import React, { PropsWithChildren, createContext, useContext } from 'react';
 // Hooks
 import { useCage } from './use-cage';
 
-const GlobeContext = createContext<ReturnType<typeof useCage> | null>(null);
+type ContextValue = ReturnType<typeof useCage>;
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const Context = createContext<ContextValue | null>(null);
+
+const GlobeProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const cage = useCage();
 
-  return <GlobeContext.Provider value={cage}>{children}</GlobeContext.Provider>;
+  return <Context.Provider value={cage}>{children}</Context.Provider>;
 };
 
 const useGlobeContext = () => {
-  const cage = useContext(GlobeContext);
+  const cage = useContext(Context);
 
   if (!cage) {
-    throw new Error('useGlobeContext needs a Globe around it.');
+    throw new Error('useGlobeContext needs the GlobeProvider around it.');
   }
 
   return cage;
 };
 
-export { Provider, useGlobeContext };
+export { GlobeProvider, useGlobeContext };
