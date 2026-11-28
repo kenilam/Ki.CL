@@ -4,10 +4,7 @@ import classNames from 'classnames';
 
 import { Layout } from 'design/components';
 
-import { Lead } from '@/views/about/home/intro/lead';
-import { Links } from '@/views/about/home/intro/links';
-import { Name } from '@/views/about/home/intro/name';
-import { Title } from '@/views/about/home/intro/title';
+import { Lead, Links, Name, Title } from '@/views/about/home/intro/context';
 
 const Narrow: React.FunctionComponent = () => {
   return (

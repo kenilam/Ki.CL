@@ -3,7 +3,7 @@ import React from 'react';
 import { Animation, Button } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
-import { ENTRY_ID } from '@/views/resume/constants';
+import { RESUME_ENTRY_ID } from '@/views/constants';
 import { useSeen } from '@/views/use-seen';
 
 const Resume: React.FunctionComponent = () => {
@@ -22,7 +22,7 @@ const Resume: React.FunctionComponent = () => {
       <Button
         className='kicl-font-size-medium'
         command='show-modal'
-        commandfor={ENTRY_ID}
+        commandfor={RESUME_ENTRY_ID}
         lookLikeHyperLink
         ref={ref}
       >

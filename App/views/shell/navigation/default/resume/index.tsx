@@ -7,13 +7,13 @@ import { Button } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { ENTRY_ID } from '@/views/resume/constants';
+import { RESUME_ENTRY_ID } from '@/views/constants';
 
 const Resume: React.FunctionComponent = () => {
   const { t } = useTranslation();
 
   return (
-    <Button command='show-modal' commandfor={ENTRY_ID} lookLikeHyperLink>
+    <Button command='show-modal' commandfor={RESUME_ENTRY_ID} lookLikeHyperLink>
       {t('resume')}
     </Button>
   );

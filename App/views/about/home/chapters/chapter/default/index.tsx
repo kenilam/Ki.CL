@@ -2,9 +2,11 @@ import React from 'react';
 
 import { Layout } from 'design/components';
 
-import { Body } from '@/views/about/home/chapters/chapter/body';
-import { Title } from '@/views/about/home/chapters/chapter/title';
-import { Years } from '@/views/about/home/chapters/chapter/years';
+import {
+  Body,
+  Title,
+  Years,
+} from '@/views/about/home/chapters/chapter/context';
 
 import type { Props } from '@/views/about/home/chapters/chapter';
 

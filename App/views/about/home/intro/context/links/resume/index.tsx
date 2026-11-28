@@ -3,7 +3,7 @@ import React from 'react';
 import { Button, ListItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
-import { ENTRY_ID } from '@/views/resume/constants';
+import { RESUME_ENTRY_ID } from '@/views/constants';
 
 const Resume: React.FunctionComponent = () => {
   const { t } = useTranslation();
@@ -13,7 +13,7 @@ const Resume: React.FunctionComponent = () => {
       <Button
         className='kicl-font-family-mono'
         command='show-modal'
-        commandfor={ENTRY_ID}
+        commandfor={RESUME_ENTRY_ID}
         lookLikeHyperLink
       >
         {t('resume')}
