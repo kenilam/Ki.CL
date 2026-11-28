@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Anchors
 import { setAnchor } from '@/views/experiments/tree-of-life/node/scene/anchors';
@@ -37,7 +37,7 @@ type Props = Pick<ReturnType<typeof useShape>, 'color' | 'isRoot' | 'tip'> & {
  */
 const usePublish = ({ color, isRoot, nodeId, radius, taxon, tip }: Props) => {
   const { t } = useTranslation('tree-of-life');
-  const { chains, focus } = useTreeOfLifeContext();
+  const { chains, focus } = useNodeContext();
 
   // The routed taxon outranks the origin, which outranks the lineage, then a fan.
   useEffect(() => {

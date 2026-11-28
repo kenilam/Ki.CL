@@ -7,7 +7,7 @@ import { Canvas } from '@/three';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Partials
 import { CameraRig } from './camera-rig';
@@ -22,7 +22,7 @@ import { OPENING_DISTANCE } from '@/views/experiments/tree-of-life/node/constant
 
 const Scene: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
-  const { chains, rooted } = useTreeOfLifeContext();
+  const { chains, rooted } = useNodeContext();
 
   /*
    * `chains` runs focus → root. Nothing is drawn until it reaches the origin,

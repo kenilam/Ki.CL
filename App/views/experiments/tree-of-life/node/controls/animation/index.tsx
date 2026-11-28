@@ -13,7 +13,7 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Styles
 import './styles.scss';
@@ -25,7 +25,7 @@ const CLASS_NAME = `${EXPLORER}__controls__animation`;
 
 const Animation: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
-  const { animate, setAnimate } = useTreeOfLifeContext();
+  const { animate, setAnimate } = useNodeContext();
 
   return (
     <Button

@@ -15,8 +15,8 @@ type ContextValue = ReturnType<typeof useAnimateContext> &
 
 const Context = createContext<ContextValue | null>(null);
 
-// Mounted by the tree of life route itself, so moving from one node to another changes the value without remounting it.
-const TreeOfLifeProvider: React.FunctionComponent<PropsWithChildren> = ({
+// The node route stays mounted while the visitor moves from one taxon to another, so the value changes without a remount.
+const NodeProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
   const subtree = useSubtreeContext();
@@ -28,16 +28,14 @@ const TreeOfLifeProvider: React.FunctionComponent<PropsWithChildren> = ({
   return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-const useTreeOfLifeContext = () => {
+const useNodeContext = () => {
   const context = useContext(Context);
 
   if (!context) {
-    throw new Error(
-      'useTreeOfLifeContext needs the tree of life route around it.'
-    );
+    throw new Error('useNodeContext needs the tree of life node around it.');
   }
 
   return context;
 };
 
-export { TreeOfLifeProvider, useTreeOfLifeContext };
+export { NodeProvider, useNodeContext };

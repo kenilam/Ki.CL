@@ -10,7 +10,7 @@ import {
 } from '@/views/experiments/tree-of-life/chain';
 
 // Context
-import type { useSubtreeContext } from '@/views/experiments/tree-of-life/context/subtree-context';
+import type { useSubtreeContext } from '@/views/experiments/tree-of-life/node/context/subtree-context';
 
 // Spec
 import type * as Spec from '@/views/experiments/tree-of-life/spec';

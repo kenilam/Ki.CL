@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Labels
 import {
@@ -15,7 +15,7 @@ import type { Option } from '@/views/experiments/tree-of-life/node/panel/search/
 
 /** The taxa drawn right now, which the dropdown offers before anything is typed. */
 const useOnScreen = () => {
-  const { find } = useTreeOfLifeContext();
+  const { find } = useNodeContext();
 
   // The version is the snapshot: `drawnTaxa` builds a fresh array each call.
   const version = useSyncExternalStore(

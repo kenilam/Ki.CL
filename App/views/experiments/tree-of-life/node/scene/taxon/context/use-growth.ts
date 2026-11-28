@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Three } from '@/three';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Constants
 import { SPRING } from '@/views/experiments/tree-of-life/node/scene/taxon/constants';
@@ -19,7 +19,7 @@ type Props = Pick<Spec.Growth, 'play' | 'withinFocus'>;
  * yet", not "retracted".
  */
 const useGrowth = ({ play, withinFocus = false }: Props) => {
-  const { animate } = useTreeOfLifeContext();
+  const { animate } = useNodeContext();
 
   // A taxon that never arrived has nothing to leave.
   const entered = useRef(false);

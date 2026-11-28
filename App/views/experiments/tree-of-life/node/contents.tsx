@@ -9,6 +9,9 @@ import { Outlet } from 'design/router';
 // Hooks
 import { useTranslation } from 'design/hooks';
 
+// Context
+import { NodeProvider } from './context';
+
 // Partials
 import { Back } from './back';
 import { Controls } from './controls';
@@ -21,7 +24,7 @@ const Contents: React.FunctionComponent = () => {
   const { t } = useTranslation();
 
   return (
-    <>
+    <NodeProvider>
       <Heading is='h1' className='kicl-hidden'>
         {t('experiment', { context: 'tree_of_life' })}
       </Heading>
@@ -41,7 +44,7 @@ const Contents: React.FunctionComponent = () => {
       <Back />
 
       <Outlet />
-    </>
+    </NodeProvider>
   );
 };
 

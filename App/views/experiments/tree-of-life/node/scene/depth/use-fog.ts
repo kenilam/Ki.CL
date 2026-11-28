@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { THREE, Fiber } from '@/three';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 
 // Anchors
 import { getAnchor } from '@/views/experiments/tree-of-life/node/scene/anchors';
@@ -23,7 +23,7 @@ const FAR_AT = 2.1;
 const AIR = tokenColor('black-400');
 
 const useFog = () => {
-  const { focus } = useTreeOfLifeContext();
+  const { focus } = useNodeContext();
   const scene = Fiber.useThree((state) => state.scene);
   const camera = Fiber.useThree((state) => state.camera);
 

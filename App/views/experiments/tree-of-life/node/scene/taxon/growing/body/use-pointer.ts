@@ -5,7 +5,7 @@ import type { Fiber } from '@/three';
 import { useNavigate } from 'design/router';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 import { useTaxonContext } from '@/views/experiments/tree-of-life/node/scene/taxon/context';
 
 // Constants
@@ -21,7 +21,7 @@ import { setHovered } from '@/views/experiments/tree-of-life/node/label-store';
  */
 const usePointer = () => {
   const { nodeId } = useTaxonContext();
-  const { focus } = useTreeOfLifeContext();
+  const { focus } = useNodeContext();
   const navigate = useNavigate();
 
   return {

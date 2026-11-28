@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 // Context
-import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
+import { useNodeContext } from '@/views/experiments/tree-of-life/node/context';
 import { useTaxonContext } from '@/views/experiments/tree-of-life/node/scene/taxon/context';
 
 // Zoom
@@ -23,8 +23,8 @@ import type { TaxonNode } from '@/views/experiments/tree-of-life/spec';
 /** The descendants to draw, let through a slice per frame. */
 const useDescendants = () => {
   const { state, taxon, withinFocus } = useTaxonContext();
-  const { animate } = useTreeOfLifeContext();
-  const { chains, focus } = useTreeOfLifeContext();
+  const { animate } = useNodeContext();
+  const { chains, focus } = useNodeContext();
   const { nodeId } = taxon;
 
   // Whether the camera has arrived. Flips twice per navigation, not per frame.
