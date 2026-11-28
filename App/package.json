@@ -24,7 +24,7 @@
     "@react-spring/three": "10.1.2",
     "@react-three/drei": "10.7.7",
     "@react-three/fiber": "9.8.2",
-    "@react-three/postprocessing": "3.2.0",
+    "@react-three/postprocessing": "patch:@react-three/postprocessing@npm%3A3.2.0#~/.yarn/patches/@react-three-postprocessing-npm-3.2.0-45e2a3273c.patch",
     "@react-three/rapier": "2.2.0",
     "@resvg/resvg-js": "2.6.2",
     "@tonejs/midi": "2.0.28",
