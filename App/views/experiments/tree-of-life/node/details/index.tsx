@@ -1,19 +1,19 @@
+import React from 'react';
+
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
+
+// Views
+import { Home } from './home';
 
 // Constants
 import { PATH } from '@/views/experiments/tree-of-life/node/details-path';
 
-/** Nested under the taxon, so the tree stays mounted while the dialog opens and closes. */
 const Details = (
-  <Route
-    path={PATH}
-    lazy={async () => {
-      const { Details: Component } = await import('./contents');
-
-      return { Component };
-    }}
-  />
+  <Route path={PATH}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
 );
 
-export { PATH, Details };
+export { Details };

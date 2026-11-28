@@ -1,11 +1,11 @@
 import React from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Views
 import { Home } from './home';
-import { SpatialCss } from './spatial-css-on-visionos';
+import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
 
 // Constants
 import { PATH } from './constants';
@@ -13,7 +13,8 @@ import { PATH } from './constants';
 const Blog = (
   <Route path={PATH}>
     {Home}
-    {SpatialCss}
+    {SpatialCssOnVisionos}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

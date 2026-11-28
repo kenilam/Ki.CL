@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 
 // Context
-import { useLineageContext } from '@/views/experiments/tree-of-life/lineage-context';
-import { useSubtreeContext } from '@/views/experiments/tree-of-life/subtree-context';
+import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
 
 // Constants
 import {
@@ -23,8 +22,8 @@ import { useShape } from './use-shape';
 import type * as Spec from '@/views/experiments/tree-of-life/node/scene/taxon/spec';
 
 const useTaxon = (nodeId: string, growth: Spec.Growth) => {
-  const { find } = useSubtreeContext();
-  const { focus } = useLineageContext();
+  const { find } = useTreeOfLifeContext();
+  const { focus } = useTreeOfLifeContext();
 
   const taxon = useMemo(() => {
     return find(nodeId);

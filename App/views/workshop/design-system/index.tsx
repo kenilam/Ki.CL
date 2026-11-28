@@ -9,7 +9,7 @@ import { Spinner } from 'design/components';
 // Constants
 import { PATH } from './constants';
 
-const Docs = React.lazy(async () => {
+const Contents = React.lazy(async () => {
   const { Docs } = await import('design/docs');
 
   return { default: Docs };
@@ -21,7 +21,7 @@ const DesignSystem = (
     path={`${PATH}/*`}
     element={
       <Suspense fallback={<Spinner />}>
-        <Docs />
+        <Contents />
       </Suspense>
     }
   />

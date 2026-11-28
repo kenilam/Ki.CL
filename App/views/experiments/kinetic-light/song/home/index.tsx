@@ -1,15 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Partials
-import { Picture } from './picture';
-import { Provider } from './context';
+// Routes
+import { Route } from 'design/router';
 
-const Stage: React.FunctionComponent = () => {
-  return (
-    <Provider>
-      <Picture />
-    </Provider>
-  );
-};
+// Components
+import { Spinner } from 'design/components';
 
-export { Stage };
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
+
+  return { default: Contents };
+});
+
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
+
+export { Home };

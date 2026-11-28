@@ -1,39 +1,36 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
+// Views
+import { Home } from './home';
+import { Thread } from './thread';
+
 // Constants
-import { PATH, THREAD_PATTERN } from './constants';
+import { PATH } from './constants';
 
 const Contents = React.lazy(async () => {
-  const { ImageAgent } = await import('./contents');
+  const { Contents } = await import('./contents');
 
-  return { default: ImageAgent };
-});
-const Start = React.lazy(async () => {
-  const { Start } = await import('./home');
-
-  return { default: Start };
-});
-const Chat = React.lazy(async () => {
-  const { Chat } = await import('./thread');
-
-  return { default: Chat };
+  return { default: Contents };
 });
 
-const lazy = (element: React.ReactNode) => (
-  <Suspense fallback={<Spinner position='inline' />}>{element}</Suspense>
-);
-
-/** `/experiments/image-agent` starts a conversation; `/:threadId` shows one. */
 const ImageAgent = (
-  <Route path={PATH} element={lazy(<Contents />)}>
-    <Route index element={lazy(<Start />)} />
-    <Route path={THREAD_PATTERN} element={lazy(<Chat />)} />
+  <Route
+    path={PATH}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
+    {Home}
+    {Thread}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

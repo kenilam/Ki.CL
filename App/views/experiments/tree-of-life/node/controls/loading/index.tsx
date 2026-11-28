@@ -4,10 +4,10 @@ import React from 'react';
 import { Spinner } from 'design/components';
 
 // Context
-import { useSubtreeContext } from '@/views/experiments/tree-of-life/subtree-context';
+import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
 
 const Loading: React.FunctionComponent = () => {
-  const { loading } = useSubtreeContext();
+  const { loading } = useTreeOfLifeContext();
 
   return <Spinner in={loading} position='inline' size='small' />;
 };

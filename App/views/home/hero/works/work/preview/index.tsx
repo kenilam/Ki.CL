@@ -6,7 +6,7 @@ import { DARK_THEME_CLASS_NAME } from 'design/hooks';
 
 import {
   DaylightPreview,
-  FederatedPreview,
+  ColorSwatchesPreview,
   KineticLightBackdrop,
   MusicVisualiser,
 } from '@/views/experiments/previews';
@@ -21,7 +21,7 @@ const PREVIEWS: Record<Props['plate'], React.ReactNode> = {
   daylight: <DaylightPreview />,
   'kinetic-light': <KineticLightBackdrop />,
   'music-visualiser': <MusicVisualiser />,
-  'color-swatches': <FederatedPreview name='color-swatches' />,
+  'color-swatches': <ColorSwatchesPreview />,
 };
 
 const Preview: React.FunctionComponent<Props> = ({ plate }) => {

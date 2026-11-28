@@ -1,48 +1,36 @@
-import React from 'react';
-
-// Components
-import { Frame, Heading } from 'design/components';
+import React, { Suspense } from 'react';
 
 // Routes
-import { Outlet } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
-// Hooks
-import { useTranslation } from 'design/hooks';
+// Components
+import { Spinner } from 'design/components';
 
-// Partials
-import { Back } from './back';
-import { Controls } from './controls';
-import { Labels } from './labels';
-import { Panel } from './panel';
-import { Scene } from './scene';
+// Views
+import { Details } from './details';
 
-// The `h1` is the experiment's name: the taxon's title is missing until the lineage resolves.
-const Canvas: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+// Constants
+import { NODE_PATTERN } from '@/views/experiments/tree-of-life/constants';
 
-  return (
-    <>
-      <Heading is='h1' className='kicl-hidden'>
-        {t('experiment', { context: 'tree_of_life' })}
-      </Heading>
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-      {/* The labels are placed in the canvas's own coordinates, so they share its box. */}
-      <Frame>
-        <figure className='kicl-position-relative'>
-          <Scene />
-          <Labels />
-        </figure>
-      </Frame>
+  return { default: Contents };
+});
 
-      <Panel />
+// The tree around a taxon; its details open over it, so it stays mounted.
+const Node = (
+  <Route
+    path={NODE_PATTERN}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
+    {Details}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
+);
 
-      <Controls />
-
-      <Back />
-
-      <Outlet />
-    </>
-  );
-};
-
-export { Canvas };
+export { Node };

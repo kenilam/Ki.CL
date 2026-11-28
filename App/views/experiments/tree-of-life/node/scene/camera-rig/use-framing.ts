@@ -3,8 +3,7 @@ import { useMemo } from 'react';
 import { THREE, Fiber } from '@/three';
 
 // Context
-import { useSubtreeContext } from '@/views/experiments/tree-of-life/subtree-context';
-import { useLineageContext } from '@/views/experiments/tree-of-life/lineage-context';
+import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
 
 // Anchors
 import { getAnchor } from '@/views/experiments/tree-of-life/node/scene/anchors';
@@ -32,8 +31,8 @@ import type { Rig } from './use-rig';
 
 /** Frames the taxon the route is on, then flies and zooms on one parameter each. */
 const useFraming = (rig: Rig) => {
-  const { find } = useSubtreeContext();
-  const { chains, focus } = useLineageContext();
+  const { find } = useTreeOfLifeContext();
+  const { chains, focus } = useTreeOfLifeContext();
   const offsetPx = useOffset();
   const camera = Fiber.useThree((state) => state.camera);
   const size = Fiber.useThree((state) => state.size);

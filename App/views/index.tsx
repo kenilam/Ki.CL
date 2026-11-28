@@ -14,9 +14,7 @@ import { Home } from './home';
 import { Me } from './me';
 import { Portfolio } from './portfolio';
 import { Resume } from './resume';
-import { ResumeRedirect } from './resume/redirect';
 import { Workshop } from './workshop';
-import { DesignSystemRedirect } from './workshop/design-system/redirect';
 
 // Partials
 import { Element } from './element';
@@ -25,17 +23,15 @@ const Views: React.FunctionComponent = () => {
   return (
     <Router>
       <Route path='/' errorElement={<ErrorElement />} element={<Element />}>
-        <Route path='*' element={<Status404 />} />
+        {Home}
         {About}
         {Blog}
-        {DesignSystemRedirect}
         {Experiments}
-        {Home}
         {Me}
         {Portfolio}
         {Resume}
-        {ResumeRedirect}
         {Workshop}
+        <Route path='*' element={<Status404 />} />
       </Route>
     </Router>
   );

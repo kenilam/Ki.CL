@@ -1,51 +1,41 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
-// Versions
-import { Details } from './node/details';
-import { VersionsRedirect } from './redirect';
+// Context
+import { TreeOfLifeProvider } from '@/views/experiments/tree-of-life/context';
+
+// Views
+import { Home } from './home';
+import { Node } from './node';
 
 // Constants
-import { NODE_PATTERN, PATH } from './constants';
+import { PATH } from './constants';
 
 const Contents = React.lazy(async () => {
-  const { TreeOfLife } = await import('./contents');
+  const { Contents } = await import('./contents');
 
-  return { default: TreeOfLife };
+  return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => {
-  return (
-    <Suspense fallback={<Spinner position='inline' />}>
-      <Contents />
-    </Suspense>
-  );
-};
-
 const TreeOfLife = (
-  <Route path={PATH} element={<Lazy />}>
-    <Route
-      index
-      lazy={async () => {
-        const { Home: Component } = await import('./home');
-
-        return { Component };
-      }}
-    />
-    <Route
-      path={NODE_PATTERN}
-      lazy={async () => ({
-        Component: (await import('./node')).Canvas,
-      })}
-    >
-      {Details}
-    </Route>
-    {VersionsRedirect}
+  <Route
+    path={PATH}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <TreeOfLifeProvider>
+          <Contents />
+        </TreeOfLifeProvider>
+      </Suspense>
+    }
+  >
+    {Home}
+    {Node}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

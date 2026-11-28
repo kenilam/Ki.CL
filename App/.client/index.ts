@@ -58,28 +58,12 @@ const MOONSHOT_DEV_URL = process.env.KICL_MOONSHOT_DEV_URL;
 const MOONSHOT_REMOTE_ENTRY =
   process.env.KICL_MOONSHOT_REMOTE_ENTRY || '/moonshot/remoteEntry.js';
 
-// Experiments with a service of their own, from a local registry's records:
-// each record's mount gets its `client/` forwarded to the service.
-const experimentProxies = (): Record<string, { target: string; changeOrigin: boolean; secure: boolean }> => {
-  const registry = process.env.KICL_REGISTRY;
-  const folder = registry && nodePath.join(registry, 'services');
-
-  if (!folder || !fs.existsSync(folder)) {
-    return {};
-  }
-
-  return Object.fromEntries(
-    fs
-      .readdirSync(folder)
-      .filter((name) => name.endsWith('.json'))
-      .map((name) => JSON.parse(fs.readFileSync(nodePath.join(folder, name), 'utf8')) as { mount?: string; url: string })
-      .filter(({ mount }) => mount?.startsWith('experiments/'))
-      .map(({ mount, url }) => [
-        `/${mount}/client`,
-        { target: url.replace(/\/api$/, ''), changeOrigin: true, secure: false },
-      ])
-  );
-};
+// Color swatches, from Ki.CL-color-swatches, at /experiments/color-swatches.
+const COLOR_SWATCHES_URL =
+  process.env.KICL_COLOR_SWATCHES_URL || 'http://localhost:3601';
+const COLOR_SWATCHES_REMOTE_ENTRY =
+  process.env.KICL_COLOR_SWATCHES_REMOTE_ENTRY ||
+  '/experiments/color-swatches/client/remoteEntry.js';
 
 // The language switcher and i18next backend, from Ki.CL-i18n, at /i18n.
 const I18N_URL = process.env.KICL_I18N_URL || 'http://localhost:3501';
@@ -185,7 +169,11 @@ const getConfig = ({
         secure: false,
         ws: true,
       },
-      ...experimentProxies(),
+      '/experiments/color-swatches/client': {
+        target: COLOR_SWATCHES_URL,
+        changeOrigin: true,
+        secure: false,
+      },
       '/notification': {
         target: NOTIFICATION_URL,
         changeOrigin: true,
@@ -220,7 +208,7 @@ const getConfig = ({
           },
         ])
       ),
-      '^/experiments/[^/]+/files/': {
+      '/experiments/color-swatches/files/': {
         target: DEV_URL,
         changeOrigin: true,
         secure: true,
@@ -261,6 +249,11 @@ const getConfig = ({
             type: 'module',
             name: 'i18n',
             entry: I18N_REMOTE_ENTRY,
+          },
+          'color-swatches': {
+            type: 'module',
+            name: 'color-swatches',
+            entry: COLOR_SWATCHES_REMOTE_ENTRY,
           },
         },
         shared: {
@@ -347,6 +340,11 @@ const getConfig = ({
                 alias: 'i18n',
                 api: `${I18N_URL}/i18n/@mf-types.d.ts`,
                 zip: `${I18N_URL}/i18n/@mf-types.zip`,
+              },
+              'color-swatches': {
+                alias: 'color-swatches',
+                api: `${COLOR_SWATCHES_URL}/experiments/color-swatches/client/@mf-types.d.ts`,
+                zip: `${COLOR_SWATCHES_URL}/experiments/color-swatches/client/@mf-types.zip`,
               },
             },
           },

@@ -13,23 +13,23 @@ import { Moonshot } from './moonshot';
 import { PATH } from './constants';
 
 const Contents = React.lazy(async () => {
-  const { Portfolio } = await import('./contents');
+  const { Contents } = await import('./contents');
 
-  return { default: Portfolio };
+  return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => {
-  return (
-    <Suspense fallback={<Spinner />}>
-      <Contents />
-    </Suspense>
-  );
-};
-
 const Portfolio = (
-  <Route path={PATH} element={<Lazy />}>
+  <Route
+    path={PATH}
+    element={
+      <Suspense fallback={<Spinner />}>
+        <Contents />
+      </Suspense>
+    }
+  >
     <Route index element={<Navigate replace to='..' />} />
     {Moonshot}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

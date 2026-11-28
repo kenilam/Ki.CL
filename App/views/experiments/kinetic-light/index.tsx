@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
@@ -30,6 +30,7 @@ const KineticLight = (
   >
     {Home}
     {Song}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

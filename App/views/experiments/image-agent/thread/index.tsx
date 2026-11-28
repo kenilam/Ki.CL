@@ -1,17 +1,19 @@
 import React from 'react';
 
-// Partials
-import { Page } from './page';
-import { Provider } from './context';
-import { Reply } from './reply';
+// Routes
+import { Navigate, Route } from 'design/router';
 
-const Chat: React.FunctionComponent = () => {
-  return (
-    <Provider>
-      <Page />
-      <Reply />
-    </Provider>
-  );
-};
+// Views
+import { Home } from './home';
 
-export { Chat };
+// Constants
+import { THREAD_PATTERN } from '@/views/experiments/image-agent/constants';
+
+const Thread = (
+  <Route path={THREAD_PATTERN}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
+);
+
+export { Thread };

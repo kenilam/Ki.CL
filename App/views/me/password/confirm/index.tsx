@@ -1,16 +1,19 @@
 import React from 'react';
 
-// Partials
-import { Card } from './card';
-import { Provider } from './context';
+// Routes
+import { Navigate, Route } from 'design/router';
 
-/** Where the emailed link lands. */
-const Confirm: React.FunctionComponent = () => {
-  return (
-    <Provider>
-      <Card />
-    </Provider>
-  );
-};
+// Views
+import { Home } from './home';
+
+// Constants
+import { CONFIRM_PATH } from '@/views/me/password/constants';
+
+const Confirm = (
+  <Route path={CONFIRM_PATH}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
+);
 
 export { Confirm };

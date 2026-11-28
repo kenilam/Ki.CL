@@ -1,12 +1,12 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
-// Play
+// Views
 import { Play } from './play';
 
 // Constants
@@ -18,16 +18,18 @@ const Contents = React.lazy(async () => {
   return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => (
-  <Suspense fallback={<Spinner position='inline' />}>
-    <Contents />
-  </Suspense>
-);
-
-/** `/:track` - one track: its gate, and `/play` beneath it. */
+// One track: its gate, and `/play` beneath it.
 const Track = (
-  <Route path={`:${PARAMS.track}`} element={<Lazy />}>
+  <Route
+    path={`:${PARAMS.id}`}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
     {Play}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

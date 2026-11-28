@@ -60,7 +60,7 @@ export function useAudio(): Audio {
   const isPlay = Boolean(useMatch(PLAY_ROUTE));
 
   const type = trackMatch?.params[PARAMS.type];
-  const id = trackMatch?.params[PARAMS.track];
+  const id = trackMatch?.params[PARAMS.id];
   const track = useMemo(() => (type && id ? find(type, id) : null), [id, type]);
   const key = track ? keyOf(track) : null;
 

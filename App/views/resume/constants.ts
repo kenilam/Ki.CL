@@ -39,4 +39,7 @@ const MOMENTS = {
   tesla: 'tesla',
 } as const;
 
-export { CLASS_NAME, ENTRY_ID, FILE, MOMENTS, OBJECT, PATH, PHONE_KEY };
+// A tailored version's segment, matched against its `slug`.
+const PARAM = 'slug';
+
+export { CLASS_NAME, ENTRY_ID, FILE, MOMENTS, OBJECT, PARAM, PATH, PHONE_KEY };

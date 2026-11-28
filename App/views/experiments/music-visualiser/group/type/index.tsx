@@ -1,15 +1,13 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
-// Partials
+// Views
 import { AnyTrack } from './any-track';
-
-// Track
 import { Track } from './track';
 
 // Constants
@@ -21,18 +19,20 @@ const Contents = React.lazy(async () => {
   return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => (
-  <Suspense fallback={<Spinner position='inline' />}>
-    <Contents />
-  </Suspense>
-);
-
-/** `/:type` - a category of the station; its index goes to one of its tracks. */
-const Types = (
-  <Route path={`:${PARAMS.type}`} element={<Lazy />}>
+// A category of the station; its index goes to one of its tracks.
+const Type = (
+  <Route
+    path={`:${PARAMS.type}`}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
     <Route index element={<AnyTrack />} />
     {Track}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 
-export { Types };
+export { Type };

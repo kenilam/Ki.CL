@@ -8,9 +8,8 @@ import { Spinner } from 'design/components';
 
 // Views
 import { useAccount } from '@/views/account/use-account';
-import { PAGES } from '@/views/routes';
 
-/** The routes inside need a signed-in user. Anyone else is sent home. */
+/** The routes inside need a signed-in user. Anyone else goes to the parent page. */
 const Gate: React.FunctionComponent = () => {
   const { loading, me } = useAccount();
 
@@ -19,7 +18,7 @@ const Gate: React.FunctionComponent = () => {
   }
 
   if (!me) {
-    return <Navigate replace to={PAGES.home} />;
+    return <Navigate replace to='..' />;
   }
 
   return <Outlet />;

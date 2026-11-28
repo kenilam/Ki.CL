@@ -1,47 +1,26 @@
-import React, { useId } from 'react';
+import React, { Suspense } from 'react';
 
-// Libraries
-import classNames from 'classnames';
+// Routes
+import { Route } from 'design/router';
 
 // Components
-import { Heading, Layout, ScrollIndicator } from 'design/components';
+import { Spinner } from 'design/components';
 
-// Hooks
-import { useTranslation } from 'design/hooks';
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-// Partials
-import { More } from './more';
-import { Stage } from './stage';
+  return { default: Contents };
+});
 
-// Styles
-import './styles.scss';
-
-// Constants
-import { CLASS_NAME } from './constants';
-
-/**
- * The experiments index: a pinned stage of full-screen panels, then a
- * closing section in normal flow.
- */
-const Home: React.FunctionComponent = () => {
-  const { t } = useTranslation();
-  const titleId = useId();
-
-  return (
-    <Layout gap='none' justifyItems='stretch'>
-      <section
-        aria-labelledby={titleId}
-        className={classNames(CLASS_NAME, 'kicl-inline-size-full')}
-      >
-        <Heading className='kicl-hidden' id={titleId}>
-          {t('experiments')}
-        </Heading>
-        <ScrollIndicator />
-        <Stage />
-        <More />
-      </section>
-    </Layout>
-  );
-};
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
 
 export { Home };

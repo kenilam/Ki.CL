@@ -1,26 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Libraries
-import classNames from 'classnames';
+// Routes
+import { Route } from 'design/router';
 
 // Components
-import { Layout } from 'design/components';
+import { Spinner } from 'design/components';
 
-// Partials
-import { Article } from './article';
-import { Banner } from './banner';
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-// Constants
-import { CLASS_NAME } from './constants';
+  return { default: Contents };
+});
 
-/** The view's index: the banner with its play link, then how it was made. */
-const Home: React.FunctionComponent = () => (
-  <Layout autoFlow='row' gap='none'>
-    <article className={classNames(CLASS_NAME, 'kicl-inline-size-full')}>
-      <Banner />
-      <Article />
-    </article>
-  </Layout>
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  />
 );
 
-export { CLASS_NAME, Home };
+export { Home };

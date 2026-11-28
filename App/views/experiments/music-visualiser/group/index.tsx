@@ -6,11 +6,11 @@ import { Navigate, Route } from 'design/router';
 // Components
 import { Spinner } from 'design/components';
 
+// Views
+import { Type } from './type';
+
 // Catalog
 import { GROUP, TYPES } from '@/views/experiments/music-visualiser/catalog';
-
-// Types
-import { Types } from './type';
 
 // Constants
 import { PARAMS, toPath } from '@/views/experiments/music-visualiser/constants';
@@ -21,23 +21,25 @@ const Contents = React.lazy(async () => {
   return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => (
-  <Suspense fallback={<Spinner position='inline' />}>
-    <Contents />
-  </Suspense>
-);
-
-/** `/:group` - the station; its index goes to its first type. */
-const Groups = (
-  <Route path={`:${PARAMS.group}`} element={<Lazy />}>
+// The station; its index goes to its first type.
+const Group = (
+  <Route
+    path={`:${PARAMS.group}`}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
     <Route
       index
       element={
-        <Navigate to={toPath({ group: GROUP, type: TYPES[0] })} replace />
+        <Navigate replace to={toPath({ group: GROUP, type: TYPES[0] })} />
       }
     />
-    {Types}
+    {Type}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 
-export { Groups };
+export { Group };

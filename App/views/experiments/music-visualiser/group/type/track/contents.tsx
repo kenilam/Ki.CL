@@ -4,7 +4,7 @@ import React from 'react';
 import { Article } from './article';
 import { Provider } from './context';
 
-/** `/:track` - the track the URL names, its audio and its picture. */
+/** `/:id` - the track the URL names, its audio and its picture. */
 const Contents: React.FunctionComponent = () => {
   return (
     <Provider>

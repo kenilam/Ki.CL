@@ -9,7 +9,7 @@ import { useScreenContext } from '@/views/experiments/home/stage/screen/context'
 // Partials
 import {
   DaylightPlate,
-  FederatedPreview,
+  ColorSwatchesPreview,
   ImageAgentBackdrop,
   KineticLightBackdrop,
   MusicVisualiser,
@@ -27,7 +27,7 @@ const BACKDROPS = {
   'image-agent': <ImageAgentBackdrop />,
   'kinetic-light': <KineticLightBackdrop />,
   'music-visualiser': <MusicVisualiser />,
-  'color-swatches': <FederatedPreview name='color-swatches' />,
+  'color-swatches': <ColorSwatchesPreview />,
   'tree-of-life': <TreeOfLifePlate />,
 };
 

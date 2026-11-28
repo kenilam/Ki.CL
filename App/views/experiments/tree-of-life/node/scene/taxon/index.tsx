@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 // Context
-import { useSubtreeContext } from '@/views/experiments/tree-of-life/subtree-context';
+import { useTreeOfLifeContext } from '@/views/experiments/tree-of-life/context';
 
 // Partials
 import { Provider } from './context';
@@ -17,7 +17,7 @@ type Props = Pick<Spec.Taxon, 'nodeId'>;
  * looked up from the cache by id, so it is never drawn from a stale copy.
  */
 const Taxon: React.FunctionComponent<Props> = ({ nodeId }) => {
-  const { find } = useSubtreeContext();
+  const { find } = useTreeOfLifeContext();
 
   const taxon = useMemo(() => {
     return find(nodeId);

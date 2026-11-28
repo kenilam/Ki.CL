@@ -5,10 +5,10 @@ import type { Track } from './catalog';
 /** Route segment for this view. */
 const PATH = 'music-visualiser';
 
-/** The dynamic segments beneath it: `/:group/:type/:track`, then `/play`. */
+/** The dynamic segments beneath it, named after a track's fields: `/:group/:type/:id`, then `/play`. */
 const PARAMS = {
   group: 'group',
-  track: 'track',
+  id: 'id',
   type: 'type',
 } as const;
 
@@ -17,7 +17,7 @@ const PLAY = 'play';
 const BASE = `/${EXPERIMENTS}/${PATH}`;
 
 /** Whole patterns, for `useMatch`: a track, and a track that is playing. */
-const TRACK_ROUTE = `${BASE}/:${PARAMS.group}/:${PARAMS.type}/:${PARAMS.track}`;
+const TRACK_ROUTE = `${BASE}/:${PARAMS.group}/:${PARAMS.type}/:${PARAMS.id}`;
 const PLAY_ROUTE = `${TRACK_ROUTE}/${PLAY}`;
 
 /** Root of every class and custom property this view owns. */
@@ -28,7 +28,7 @@ const VOLUME_STORAGE_KEY = `${CLASS_NAME}--volume`;
 
 type Location = {
   group?: string | null;
-  track?: string | null;
+  id?: string | null;
   type?: string | null;
 };
 
@@ -37,7 +37,7 @@ type Location = {
  * the view itself when nothing is given. Deeper segments are only written
  * when the shallower ones are, so the result is always a valid prefix.
  */
-const toPath = ({ group, type, track }: Location = {}): string => {
+const toPath = ({ group, type, id }: Location = {}): string => {
   const segments = [BASE];
 
   if (group) {
@@ -46,8 +46,8 @@ const toPath = ({ group, type, track }: Location = {}): string => {
     if (type) {
       segments.push(type);
 
-      if (track) {
-        segments.push(track);
+      if (id) {
+        segments.push(id);
       }
     }
   }
@@ -57,7 +57,7 @@ const toPath = ({ group, type, track }: Location = {}): string => {
 
 /** A track's own path: its gate. */
 const toTrackPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string =>
-  toPath({ group: track.group, track: track.id, type: track.type });
+  toPath(track);
 
 /** The path that plays a track. */
 const toPlayPath = (track: Pick<Track, 'group' | 'id' | 'type'>): string =>

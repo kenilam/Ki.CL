@@ -1,33 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+
+// Routes
+import { Route } from 'design/router';
 
 // Components
-import { Card } from 'design/components';
+import { Spinner } from 'design/components';
 
-// Views
-import { useAccount } from '@/views/account/use-account';
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-// Partials
-import { Delete } from './delete';
-import { Form } from './form';
-import { Header } from './header';
+  return { default: Contents };
+});
 
-const Profile: React.FunctionComponent = () => {
-  const { me } = useAccount();
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
 
-  // The gate above only renders this for a signed-in user.
-  if (!me) {
-    return null;
-  }
-
-  return (
-    <>
-      <Card is='section' size='max' variant='secondary'>
-        <Header />
-        <Form />
-      </Card>
-      <Delete />
-    </>
-  );
-};
-
-export { Profile };
+export { Home };

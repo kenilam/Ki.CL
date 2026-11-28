@@ -1,24 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+
+// Routes
+import { Route } from 'design/router';
 
 // Components
-import { Layout } from 'design/components';
+import { Spinner } from 'design/components';
 
-// Partials
-import { Article } from './article';
-import { Banner } from './banner';
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-// Constants
-import { CLASS_NAME } from './constants';
+  return { default: Contents };
+});
 
-const Home: React.FunctionComponent = () => {
-  return (
-    <Layout gap='wide'>
-      <article className={CLASS_NAME}>
-        <Banner />
-        <Article />
-      </article>
-    </Layout>
-  );
-};
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
 
 export { Home };

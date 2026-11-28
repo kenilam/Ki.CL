@@ -5,7 +5,7 @@ chosen at random one after another; the whole viewport is a generative
 picture that answers the sound and reshapes itself as a track moves through
 its sections.
 
-Route: `/experiments/music-visualiser/:group/:type/:track/play`, wired in
+Route: `/experiments/music-visualiser/:group/:type/:id/play`, wired in
 `App/views/experiments/index.tsx`. There is one group, `open-lofi`; a type
 is one of its ten categories; a track is one file.
 
@@ -45,14 +45,14 @@ music-visualiser/
     renderer.ts        program, quad, uniforms
     palette.ts         inks and paper read off the canvas's custom properties
   home/                title, lede, a link to a random track
-  groups/
+  group/
     index.tsx          /:group; index goes to the first type
     contents.tsx       any group but open-lofi goes back to the view
-    types/
+    type/
       index.tsx        /:type; index goes to a random track of it
       contents.tsx     an unknown type goes back to the group
       track/
-        index.tsx      /:track, with Play beneath
+        index.tsx      /:id, a track's id, with Play beneath
         contents.tsx   the picture, and the gate or the player over it
         use-audio.ts   the audio, driven by the URL; returns the controls
         play/          /play: an outlet, matched by the track
@@ -62,7 +62,7 @@ music-visualiser/
 
 ### How the pieces fit
 
-- **use-audio.ts.** Two effects follow the URL. `:track` makes an `<audio>`
+- **use-audio.ts.** Two effects follow the URL. `:id` makes an `<audio>`
   element for the file at `/assets/static/music/open-lofi/<id>.mp3`, so it
   starts loading on the gate. `/play` builds the graph on first use
   (element, then a gain per track, the analyzer, the master volume), lets

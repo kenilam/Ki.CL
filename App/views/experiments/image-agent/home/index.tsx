@@ -1,16 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Partials
-import { Page } from './page';
-import { Provider } from './context';
+// Routes
+import { Route } from 'design/router';
 
-/** `/experiments/image-agent`: a framed hero, then the article. */
-const Start: React.FunctionComponent = () => {
-  return (
-    <Provider>
-      <Page />
-    </Provider>
-  );
-};
+// Components
+import { Spinner } from 'design/components';
 
-export { Start };
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
+
+  return { default: Contents };
+});
+
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
+
+export { Home };

@@ -1,6 +1,6 @@
 # Daylight
 
-`/experiments/daylight/:place`. The Earth as an ink drawing in two colors, lit by
+`/experiments/daylight/:context`. The Earth as an ink drawing in two colors, lit by
 where the sun is right now. Paper is day and black is night. The rays round
 the globe are red-orange toward the sun and blue away from it. A sun stands
 on the side the real one is on and a moon across from it, and both go round
