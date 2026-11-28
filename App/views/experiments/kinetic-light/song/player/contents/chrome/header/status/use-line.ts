@@ -2,16 +2,10 @@
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
-import {
-  useArrangerContext,
-  useTransportContext,
-} from '@/views/experiments/kinetic-light/song/player/context';
+import { usePlayerContext } from '@/views/experiments/kinetic-light/song/player/context';
 
 const useLine = (): string => {
-  const { piece } = useSongContext();
-  const arranger = useArrangerContext();
-  const transport = useTransportContext();
+  const { arranging, error, piece, playbackState, voice } = usePlayerContext();
   const translations = {
     common: useTranslation(),
     kineticLight: useTranslation('kinetic-light'),
@@ -19,23 +13,23 @@ const useLine = (): string => {
 
   let line = translations.kineticLight.t('source', { context: piece.source });
 
-  if (transport.voice === 'wurlitzer') {
+  if (voice === 'wurlitzer') {
     line = translations.kineticLight.t('credit', { context: 'wurlitzer' });
   }
 
-  if (transport.status === 'loading') {
+  if (playbackState === 'loading') {
     line = translations.kineticLight.t('status', { context: 'loading' });
   }
 
-  if (arranger.arranging) {
+  if (arranging) {
     line = translations.common.t('arranging');
   }
 
-  if (arranger.error) {
-    line = arranger.error.message;
+  if (error) {
+    line = error.message;
   }
 
-  if (transport.error) {
+  if (playbackState === 'failed') {
     line = translations.kineticLight.t('error', { context: 'playback' });
   }
 

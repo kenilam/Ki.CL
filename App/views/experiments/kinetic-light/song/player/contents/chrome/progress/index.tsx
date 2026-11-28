@@ -7,11 +7,15 @@ import { SeekInput } from 'design/components';
 import { useProgress } from './use-progress';
 
 const Progress: React.FunctionComponent = () => {
-  const { elapsed, length, move, status } = useProgress();
+  const { elapsed, length, move, playbackState } = useProgress();
 
   return (
     <SeekInput
-      disabled={status === 'idle' || status === 'loading'}
+      disabled={
+        playbackState === 'idle' ||
+        playbackState === 'loading' ||
+        playbackState === 'failed'
+      }
       duration={length}
       elapsed={elapsed}
       onSeek={move}

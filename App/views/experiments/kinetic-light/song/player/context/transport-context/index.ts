@@ -13,7 +13,7 @@ import type { Note, Style } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { LEAD_SECONDS } from '@/views/experiments/kinetic-light/song/clock';
-import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
+import type { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Constants
 import {
@@ -35,7 +35,8 @@ import {
   type Instrument,
 } from './sounds';
 
-type Status = 'ended' | 'idle' | 'loading' | 'paused' | 'playing';
+type PlaybackState =
+  'ended' | 'failed' | 'idle' | 'loading' | 'paused' | 'playing';
 
 type Voice = keyof typeof VOICES;
 
@@ -56,11 +57,10 @@ type Sound = {
 
 type Transport = {
   beat: Beat;
-  error: boolean;
   pause: () => void;
   play: () => Promise<void>;
   seek: (seconds: number) => void;
-  status: Status;
+  playbackState: PlaybackState;
   voice: Voice;
 };
 
@@ -97,13 +97,14 @@ const parts = ({ drums, instruments, sustain }: Sound) => [
   sustain,
 ];
 
-function useTransport(): Transport {
-  const { piece } = useSongContext();
-  const arrangement = useSongContext().song?.arrangement;
+function useTransportContext({
+  piece,
+  song,
+}: Pick<ReturnType<typeof useSongContext>, 'piece' | 'song'>): Transport {
+  const arrangement = song?.arrangement;
   const sound = useRef<Sound | null>(null);
   const replaying = useRef(false);
-  const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState(false);
+  const [playbackState, setPlaybackState] = useState<PlaybackState>('idle');
   const voice = ARRANGED.voice[arrangement?.voice ?? 'GRAND'];
   const voiced = useRef<Voice>(voice);
   const beat = ARRANGED.beat[arrangement?.beat ?? 'KIT'];
@@ -112,8 +113,7 @@ function useTransport(): Transport {
 
   if (source !== piece) {
     setSource(piece);
-    setStatus('idle');
-    setError(false);
+    setPlaybackState('idle');
   }
 
   const length = useMemo(() => lengthOf(piece), [piece]);
@@ -280,7 +280,7 @@ function useTransport(): Transport {
     transport.loopEnd = LEAD_SECONDS + length + END_HOLD_SECONDS;
     transport.schedule(
       (time) => {
-        Tone.getDraw().schedule(() => setStatus('ended'), time);
+        Tone.getDraw().schedule(() => setPlaybackState('ended'), time);
       },
       LEAD_SECONDS + length + ASK_AFTER_SECONDS
     );
@@ -298,13 +298,11 @@ function useTransport(): Transport {
   }, [hits, keysOf, kitOf, length, piece]);
 
   const play = useCallback(async () => {
-    setError(false);
-
     try {
       await Tone.start();
 
       if (!sound.current) {
-        setStatus('loading');
+        setPlaybackState('loading');
         await load();
       }
 
@@ -316,10 +314,9 @@ function useTransport(): Transport {
         transport.start();
       }
 
-      setStatus('playing');
+      setPlaybackState('playing');
     } catch {
-      setError(true);
-      setStatus('idle');
+      setPlaybackState('failed');
     }
   }, [length, load]);
 
@@ -330,7 +327,7 @@ function useTransport(): Transport {
       parts(sound.current).forEach((part) => part?.releaseAll());
     }
 
-    setStatus('paused');
+    setPlaybackState('paused');
   }, []);
 
   const seek = useCallback((seconds: number) => {
@@ -342,7 +339,7 @@ function useTransport(): Transport {
       parts(sound.current).forEach((part) => part?.releaseAll());
     }
 
-    setStatus(transport.state === 'started' ? 'playing' : 'paused');
+    setPlaybackState(transport.state === 'started' ? 'playing' : 'paused');
   }, []);
 
   useEffect(() => {
@@ -391,8 +388,14 @@ function useTransport(): Transport {
   );
 
   return useMemo(() => {
-    return { beat, error, pause, play, seek, status, voice };
-  }, [beat, error, pause, play, seek, status, voice]);
+    return { beat, pause, play, playbackState, seek, voice };
+  }, [beat, pause, play, playbackState, seek, voice]);
 }
 
-export { useTransport, type Beat, type Status, type Transport, type Voice };
+export {
+  useTransportContext,
+  type Beat,
+  type PlaybackState,
+  type Transport,
+  type Voice,
+};

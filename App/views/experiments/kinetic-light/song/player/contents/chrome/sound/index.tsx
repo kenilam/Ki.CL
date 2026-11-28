@@ -19,7 +19,7 @@ import type { KineticLightVoice } from 'api/client';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTransportContext } from '@/views/experiments/kinetic-light/song/player/context';
+import { usePlayerContext } from '@/views/experiments/kinetic-light/song/player/context';
 
 // Hooks
 import { useSave } from '@/views/experiments/kinetic-light/song/player/use-save';
@@ -32,7 +32,7 @@ import { VOICES } from '@/views/experiments/kinetic-light/constants';
 
 const Sound: React.FunctionComponent = () => {
   const save = useSave();
-  const transport = useTransportContext();
+  const player = usePlayerContext();
   const { t } = useTranslation('kinetic-light');
 
   return (
@@ -43,7 +43,7 @@ const Sound: React.FunctionComponent = () => {
         onValueChange={(value) =>
           save('voice', value.toUpperCase() as KineticLightVoice)
         }
-        value={transport.voice}
+        value={player.voice}
       >
         <SelectTrigger>
           <Tb.TbMusic aria-hidden />
