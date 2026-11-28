@@ -25,39 +25,46 @@ const useConductorContext = ({
   ReturnType<typeof useStageContext>,
   'boxes' | 'busy' | 'known' | 'obstacles'
 >) => {
-  const [planners] = useState(() => ({ arm: later(), background: later() }));
-  const [conductor] = useState(() =>
-    conduct({
+  const [planners] = useState(() => {
+    return { arm: later(), background: later() };
+  });
+  const [conductor] = useState(() => {
+    return conduct({
       // It knows the obstacles the overhead camera sees; the sensors find the rest.
       world: world(
         boxes,
-        obstacles.current.filter(({ id }) => known.current.has(id))
+        obstacles.current.filter(({ id }) => {
+          return known.current.has(id);
+        })
       ),
       planners,
       // Turned a quarter as it rests when its width lies along z, as it's drawn.
       resting: (own) => {
-        const made = boxes.find(({ id }) => id === own.id);
+        const made = boxes.find(({ id }) => {
+          return id === own.id;
+        });
 
         return made && Math.abs(own.size[0] - made.size[0]) > 1e-6
           ? Math.PI / 2
           : 0;
       },
-    })
-  );
+    });
+  });
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    return () => {
       planners.arm.stop();
       planners.background.stop();
-    },
-    [planners]
-  );
+    };
+  }, [planners]);
 
   // The panel asks before starting over while the arm works.
   useEffect(() => {
     busy(conductor.busy);
 
-    return () => busy(null);
+    return () => {
+      return busy(null);
+    };
   }, [busy, conductor]);
 
   return { conductor };

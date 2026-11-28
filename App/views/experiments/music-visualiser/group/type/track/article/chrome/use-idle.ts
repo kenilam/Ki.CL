@@ -24,15 +24,21 @@ export function useIdle(active: boolean): boolean {
     const arm = () => {
       setIdle(false);
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => setIdle(true), IDLE_SECONDS * 1000);
+      timer = window.setTimeout(() => {
+        return setIdle(true);
+      }, IDLE_SECONDS * 1000);
     };
 
-    EVENTS.forEach((event) => window.addEventListener(event, arm));
+    EVENTS.forEach((event) => {
+      return window.addEventListener(event, arm);
+    });
     arm();
 
     return () => {
       window.clearTimeout(timer);
-      EVENTS.forEach((event) => window.removeEventListener(event, arm));
+      EVENTS.forEach((event) => {
+        return window.removeEventListener(event, arm);
+      });
     };
   }, [active]);
 

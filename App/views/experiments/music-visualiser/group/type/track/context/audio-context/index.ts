@@ -61,15 +61,16 @@ export function useAudioContext(): Audio {
 
   const type = trackMatch?.params[PARAMS.type];
   const id = trackMatch?.params[PARAMS.id];
-  const track = useMemo(() => (type && id ? find(type, id) : null), [id, type]);
+  const track = useMemo(() => {
+    return type && id ? find(type, id) : null;
+  }, [id, type]);
   const key = track ? keyOf(track) : null;
 
   const history = useRef<string[]>([]);
   // Drawn in advance, so skip can be a link.
-  const next = useMemo(
-    () => (key ? draw({ played: [...history.current, key] }) : null),
-    [key]
-  );
+  const next = useMemo(() => {
+    return key ? draw({ played: [...history.current, key] }) : null;
+  }, [key]);
 
   const graph = useRef<Graph | null>(null);
   /* The track the URL names, and the one being heard. They differ mid-skip. */
@@ -83,9 +84,9 @@ export function useAudioContext(): Audio {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [value, setValueState] = useState(() =>
-    clamp(storage.getItem(VOLUME_STORAGE_KEY) ?? DEFAULT_VOLUME)
-  );
+  const [value, setValueState] = useState(() => {
+    return clamp(storage.getItem(VOLUME_STORAGE_KEY) ?? DEFAULT_VOLUME);
+  });
   const valueRef = useRef(value);
 
   valueRef.current = value;
@@ -222,7 +223,9 @@ export function useAudioContext(): Audio {
     element.crossOrigin = 'anonymous';
     element.preload = 'auto';
     element.src = track.url;
-    element.addEventListener('playing', () => cross(slot));
+    element.addEventListener('playing', () => {
+      return cross(slot);
+    });
     element.addEventListener('durationchange', () => {
       if (current.current === slot) {
         setDuration(Number.isFinite(element.duration) ? element.duration : 0);
@@ -315,8 +318,12 @@ export function useAudioContext(): Audio {
      * then, so it refused the first track. The gain is at zero until `cross`.
      */
     const started = slot.element.play().then(
-      () => null,
-      (caught: DOMException) => caught
+      () => {
+        return null;
+      },
+      (caught: DOMException) => {
+        return caught;
+      }
     );
 
     void (async () => {
@@ -349,20 +356,19 @@ export function useAudioContext(): Audio {
   }, [isPlay, key, navigate, track]);
 
   /* Leaving the track route: silence everything and close the graph. */
-  useEffect(
-    () => () => {
-      [current.current, audible.current, ...fading.current].forEach(
-        (slot) => slot && drop(slot)
-      );
+  useEffect(() => {
+    return () => {
+      [current.current, audible.current, ...fading.current].forEach((slot) => {
+        return slot && drop(slot);
+      });
       fading.current.clear();
       current.current = null;
       audible.current = null;
       void graph.current?.context.close();
       graph.current = null;
       setAnalyser(null);
-    },
-    []
-  );
+    };
+  }, []);
 
   return {
     analyser,

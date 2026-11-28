@@ -7,10 +7,12 @@ const Dialog = React.lazy(async () => {
 });
 
 /** The contact dialog, in its own chunk: most visits never open it. */
-const Contact: React.FunctionComponent = () => (
-  <Suspense fallback={null}>
-    <Dialog />
-  </Suspense>
-);
+const Contact: React.FunctionComponent = () => {
+  return (
+    <Suspense fallback={null}>
+      <Dialog />
+    </Suspense>
+  );
+};
 
 export { Contact };

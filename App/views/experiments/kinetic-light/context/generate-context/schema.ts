@@ -9,17 +9,25 @@ import {
   MAX_FILE_SIZE,
 } from '@/views/experiments/kinetic-light/constants';
 
-const startSchema = (t: TFunction<'kinetic-light'>) =>
-  v.object({
+const startSchema = (t: TFunction<'kinetic-light'>) => {
+  return v.object({
     file: v.pipe(
       v.instance(File, t('error', { context: 'empty' })),
-      v.check((file) => file.size > 0, t('error', { context: 'empty' })),
       v.check(
-        (file) => file.size <= MAX_FILE_BYTES,
+        (file) => {
+          return file.size > 0;
+        },
+        t('error', { context: 'empty' })
+      ),
+      v.check(
+        (file) => {
+          return file.size <= MAX_FILE_BYTES;
+        },
         t('error', { context: 'too_large', size: MAX_FILE_SIZE })
       )
     ),
   });
+};
 
 type StartValues = v.InferOutput<ReturnType<typeof startSchema>>;
 

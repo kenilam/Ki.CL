@@ -45,9 +45,10 @@ const LAYER_ORDER = `@layer ${LAYERS.join(', ')};`;
  * remote (Ki.CL-design-system), whose `Design/scripts/get-style-layer.ts` must
  * keep `LAYERS` identical to the list above.
  */
-const getStyleLayer = (filename: string): Layer | null =>
-  nodePath.basename(filename.replace(/\\/g, '/')).startsWith('_')
+const getStyleLayer = (filename: string): Layer | null => {
+  return nodePath.basename(filename.replace(/\\/g, '/')).startsWith('_')
     ? null
     : 'views';
+};
 
 export { LAYER_ORDER, LAYERS, getStyleLayer, type Layer };

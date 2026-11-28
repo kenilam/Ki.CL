@@ -117,7 +117,11 @@ export function useOrb({ canvas, height, width }: Props): {
     target.current = centre;
   }, [centre]);
 
-  useEffect(() => () => window.clearTimeout(settling.current), []);
+  useEffect(() => {
+    return () => {
+      return window.clearTimeout(settling.current);
+    };
+  }, []);
 
   /*
    * The size is kept in a ref so the renderer, made once per canvas, can be

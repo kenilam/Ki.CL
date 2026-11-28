@@ -23,7 +23,10 @@ const ROOT_NODE_ID = `ott${ROOT_OTT_ID}`;
  * The URL is the single source of truth for what is focused, so every
  * navigation - click, search, or scroll - resolves through here.
  */
-const toPath = (nodeId?: string | null): string =>
-  nodeId ? `/${EXPERIMENTS}/${PATH}/${nodeId}` : `/${EXPERIMENTS}/${PATH}`;
+const toPath = (nodeId?: string | null): string => {
+  return nodeId
+    ? `/${EXPERIMENTS}/${PATH}/${nodeId}`
+    : `/${EXPERIMENTS}/${PATH}`;
+};
 
 export { NODE_PATTERN, PARAM, PATH, ROOT_NODE_ID, toPath };

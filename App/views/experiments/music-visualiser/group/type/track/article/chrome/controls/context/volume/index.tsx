@@ -12,7 +12,9 @@ const Volume: React.FunctionComponent = () => {
   return (
     <ListItem>
       <VolumeButton
-        onChange={(event) => control.setValue(Number(event.target.value))}
+        onChange={(event) => {
+          return control.setValue(Number(event.target.value));
+        }}
         size='small'
         value={control.value}
         variant='secondary'

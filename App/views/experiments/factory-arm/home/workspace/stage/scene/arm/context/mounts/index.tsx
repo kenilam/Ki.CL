@@ -13,9 +13,11 @@ type Props = Pick<Sensor, 'link'>;
 const Mounts: React.FunctionComponent<Props> = ({ link }) => {
   return (
     <>
-      {SENSORS.filter((sensor) => sensor.link === link).map(({ id }) => (
-        <Mount id={id} key={id} />
-      ))}
+      {SENSORS.filter((sensor) => {
+        return sensor.link === link;
+      }).map(({ id }) => {
+        return <Mount id={id} key={id} />;
+      })}
     </>
   );
 };

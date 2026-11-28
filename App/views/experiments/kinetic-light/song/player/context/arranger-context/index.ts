@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 
-// Hooks
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
-
 // Song
-import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
+import type { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 type Arranger = { arranging: boolean; error: Error | null };
 
-const useArrangement = (): Arranger => {
-  const { song } = useSongContext();
-  const { piece } = useSongContext();
-  const { arrange } = useKineticLightContext();
+const useArrangerContext = ({
+  arrange,
+  piece,
+  song,
+}: Pick<
+  ReturnType<typeof useSongContext>,
+  'arrange' | 'piece' | 'song'
+>): Arranger => {
   const [error, setError] = useState<Error | null>(null);
   const [source, setSource] = useState(song);
 
@@ -27,7 +28,9 @@ const useArrangement = (): Arranger => {
       return;
     }
 
-    arrange(song, piece).catch((caught: Error) => setError(caught));
+    arrange(song, piece).catch((caught: Error) => {
+      return setError(caught);
+    });
   }, [arrange, due, piece, song]);
 
   return useMemo(() => {
@@ -35,4 +38,4 @@ const useArrangement = (): Arranger => {
   }, [due, error]);
 };
 
-export { useArrangement, type Arranger };
+export { useArrangerContext, type Arranger };

@@ -16,18 +16,25 @@ const FIT = 0.9;
 const STEPS = [2, 3, 4];
 
 const fits = (beats: number[], steps: number): boolean => {
-  const near = beats.filter(
-    (beat) =>
+  const near = beats.filter((beat) => {
+    return (
       Math.abs(beat * steps - Math.round(beat * steps)) < TOLERANCE * steps
-  );
+    );
+  });
 
   return near.length >= beats.length * FIT;
 };
 
 const stepsOf = (piece: Piece): number => {
-  const beats = piece.notes.map(({ time }) => (time * piece.tempo) / 60);
+  const beats = piece.notes.map(({ time }) => {
+    return (time * piece.tempo) / 60;
+  });
 
-  return STEPS.find((candidate) => fits(beats, candidate)) ?? STEPS[0];
+  return (
+    STEPS.find((candidate) => {
+      return fits(beats, candidate);
+    }) ?? STEPS[0]
+  );
 };
 
 const toBeat = (piece: Piece, length: number, style: Style): Note[] => {
@@ -39,12 +46,17 @@ const toBeat = (piece: Piece, length: number, style: Style): Note[] => {
   const steps = stepsOf(piece);
   const step = seconds / steps;
   const loudness =
-    piece.notes.reduce((sum, { velocity }) => sum + velocity, 0) /
-    piece.notes.length;
+    piece.notes.reduce((sum, { velocity }) => {
+      return sum + velocity;
+    }, 0) / piece.notes.length;
   const bass = new Set(
     piece.notes
-      .filter(({ duration, pitch }) => pitch < BASS && duration >= seconds)
-      .map(({ time }) => Math.round(time / step))
+      .filter(({ duration, pitch }) => {
+        return pitch < BASS && duration >= seconds;
+      })
+      .map(({ time }) => {
+        return Math.round(time / step);
+      })
   );
 
   return Array.from({ length: Math.round(length / step) }, (_, index) => {
@@ -82,13 +94,17 @@ const toBeat = (piece: Piece, length: number, style: Style): Note[] => {
     }[style];
 
     return hits
-      .filter((hit) => hit !== null)
-      .map(({ accent, pitch }) => ({
-        duration: step,
-        pitch,
-        time: index * step,
-        velocity: accent * loudness,
-      }));
+      .filter((hit) => {
+        return hit !== null;
+      })
+      .map(({ accent, pitch }) => {
+        return {
+          duration: step,
+          pitch,
+          time: index * step,
+          velocity: accent * loudness,
+        };
+      });
   }).flat();
 };
 

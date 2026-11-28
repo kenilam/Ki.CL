@@ -12,21 +12,29 @@ import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/
 // Spec
 import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
-const centre = ({ min, max }: Solid) => ({
-  x: (min.x + max.x) / 2,
-  y: (min.y + max.y) / 2,
-  z: (min.z + max.z) / 2,
-});
+const centre = ({ min, max }: Solid) => {
+  return {
+    x: (min.x + max.x) / 2,
+    y: (min.y + max.y) / 2,
+    z: (min.z + max.z) / 2,
+  };
+};
 
 const useFollow = (id: string) => {
   const { obstacles } = useStageContext();
   const body = useRef<RapierRigidBody>(null);
-  const [{ x, y, z }] = useState(() =>
-    centre(obstacles.current.find((solid) => solid.id === id)!)
-  );
+  const [{ x, y, z }] = useState(() => {
+    return centre(
+      obstacles.current.find((solid) => {
+        return solid.id === id;
+      })!
+    );
+  });
 
   Fiber.useFrame(() => {
-    const solid = obstacles.current.find((each) => each.id === id);
+    const solid = obstacles.current.find((each) => {
+      return each.id === id;
+    });
 
     if (solid) {
       body.current?.setNextKinematicTranslation(centre(solid));

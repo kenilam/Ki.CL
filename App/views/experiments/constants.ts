@@ -11,7 +11,8 @@ const PATH = 'experiments';
  * Absolute path for the index, or for one experiment's panel on it. The
  * panel's id is the experiment's own route segment.
  */
-const toPath = (experiment?: string | null): string =>
-  experiment ? `/${PATH}#${experiment}` : `/${PATH}`;
+const toPath = (experiment?: string | null): string => {
+  return experiment ? `/${PATH}#${experiment}` : `/${PATH}`;
+};
 
 export { PATH, toPath };

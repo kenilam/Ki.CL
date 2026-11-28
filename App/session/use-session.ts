@@ -29,9 +29,9 @@ function useSession() {
   const { env, loading } = useEnvContext();
   const siteKey = env?.TURNSTILE_SITE_KEY || undefined;
 
-  const [stage, setStage] = useState<Stage>(() =>
-    hasSession() ? 'ready' : 'challenge'
-  );
+  const [stage, setStage] = useState<Stage>(() => {
+    return hasSession() ? 'ready' : 'challenge';
+  });
   const [rejections, setRejections] = useState(0);
   const [resuming, setResuming] = useState(false);
   const waiting = useRef<((ready: boolean) => void)[]>([]);
@@ -40,31 +40,29 @@ function useSession() {
   const turnstile = useTurnstile(stage === 'challenge' ? siteKey : undefined);
   const { token, reset } = turnstile;
 
-  const challenge = useCallback(
-    () =>
-      new Promise<boolean>((resolve) => {
-        waiting.current.push(resolve);
-        setResuming(true);
-        setRejections(0);
-        setStage((current) => (current === 'ready' ? 'challenge' : current));
-      }),
-    []
-  );
+  const challenge = useCallback(() => {
+    return new Promise<boolean>((resolve) => {
+      waiting.current.push(resolve);
+      setResuming(true);
+      setRejections(0);
+      setStage((current) => {
+        return current === 'ready' ? 'challenge' : current;
+      });
+    });
+  }, []);
 
   /*
    * Starts a new session over the page. Signing out clears the cookies, so
    * the visitor needs a new anonymous session.
    */
-  const restart = useCallback(
-    () =>
-      new Promise<boolean>((resolve) => {
-        waiting.current.push(resolve);
-        setResuming(true);
-        setRejections(0);
-        setStage('challenge');
-      }),
-    []
-  );
+  const restart = useCallback(() => {
+    return new Promise<boolean>((resolve) => {
+      waiting.current.push(resolve);
+      setResuming(true);
+      setRejections(0);
+      setStage('challenge');
+    });
+  }, []);
 
   useEffect(() => {
     if (stage === 'challenge') {

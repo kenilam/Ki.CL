@@ -14,7 +14,9 @@ import { picture } from './diagrams/picture';
 
 const Picture: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const spec = useMemo(() => picture(t), [t]);
+  const spec = useMemo(() => {
+    return picture(t);
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.picture.title')}>

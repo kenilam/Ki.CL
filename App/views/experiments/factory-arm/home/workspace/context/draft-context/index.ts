@@ -15,7 +15,9 @@ const useDraftContext = ({
     stacks: applied.stacks,
   });
 
-  return useMemo(() => ({ draft, setDraft }), [draft]);
+  return useMemo(() => {
+    return { draft, setDraft };
+  }, [draft]);
 };
 
 export { useDraftContext };

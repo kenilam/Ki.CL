@@ -6,8 +6,8 @@ import type { TFunction } from 'design/hooks';
 /** The same bound the API enforces, so the message arrives before the round trip. */
 const MAX_LENGTH = 150;
 
-const composerSchema = (t: TFunction<'image-agent'>) =>
-  v.object({
+const composerSchema = (t: TFunction<'image-agent'>) => {
+  return v.object({
     text: v.pipe(
       v.string(),
       v.trim(),
@@ -18,6 +18,7 @@ const composerSchema = (t: TFunction<'image-agent'>) =>
       )
     ),
   });
+};
 
 type ComposerValues = v.InferOutput<ReturnType<typeof composerSchema>>;
 

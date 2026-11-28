@@ -14,7 +14,11 @@ const log = {
       const kept = JSON.parse(localStorage.getItem(KEY) ?? '[]');
 
       // Steps kept before the log read its lines from the copy hold a sentence, not a line to look up.
-      return Array.isArray(kept) ? kept.filter((entry) => entry?.note) : [];
+      return Array.isArray(kept)
+        ? kept.filter((entry) => {
+            return entry?.note;
+          })
+        : [];
     } catch {
       return [];
     }

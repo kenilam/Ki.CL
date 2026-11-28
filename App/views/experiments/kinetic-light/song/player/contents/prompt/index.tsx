@@ -16,7 +16,7 @@ import './styles.scss';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTransportContext } from '@/views/experiments/kinetic-light/song/player/context';
+import { usePlayerContext } from '@/views/experiments/kinetic-light/song/player/context';
 
 // Constants
 import { CLASS_NAME as VIEW } from '@/views/experiments/kinetic-light/constants';
@@ -24,11 +24,11 @@ import { CLASS_NAME as VIEW } from '@/views/experiments/kinetic-light/constants'
 const CLASS_NAME = `${VIEW}__player__prompt`;
 
 const Prompt: React.FunctionComponent = () => {
-  const { status } = useTransportContext();
+  const { playbackState } = usePlayerContext();
   const { t } = useTranslation('kinetic-light');
   const label = useId();
 
-  if (status === 'playing' || status === 'paused') {
+  if (playbackState === 'playing' || playbackState === 'paused') {
     return null;
   }
 
@@ -50,7 +50,9 @@ const Prompt: React.FunctionComponent = () => {
           )}
         >
           <Heading id={label} is='h2' lookLike='h3'>
-            {t('prompt', { context: status === 'ended' ? 'replay' : 'start' })}
+            {t('prompt', {
+              context: playbackState === 'ended' ? 'replay' : 'start',
+            })}
           </Heading>
           <Play aria-labelledby={label} />
         </div>

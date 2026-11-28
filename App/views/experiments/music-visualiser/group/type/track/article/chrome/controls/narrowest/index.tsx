@@ -22,19 +22,21 @@ import { CLASS_NAME as VIEW } from '@/views/experiments/music-visualiser/constan
 const CLASS_NAME = `${VIEW}__chrome__controls__narrowest`;
 
 /** One root, so the controls' row has one item to fold. */
-const Narrowest: React.FunctionComponent = () => (
-  <Layout autoFlow='row' gap='narrow'>
-    <div className={CLASS_NAME}>
-      <Progress />
-      <List alignItems='center' display='flex' gap='narrow' wrap>
-        <Pause />
-        <Next />
-        <Volume />
-        <Share />
-        <Clip />
-      </List>
-    </div>
-  </Layout>
-);
+const Narrowest: React.FunctionComponent = () => {
+  return (
+    <Layout autoFlow='row' gap='narrow'>
+      <div className={CLASS_NAME}>
+        <Progress />
+        <List alignItems='center' display='flex' gap='narrow' wrap>
+          <Pause />
+          <Next />
+          <Volume />
+          <Share />
+          <Clip />
+        </List>
+      </div>
+    </Layout>
+  );
+};
 
 export { Narrowest };

@@ -23,8 +23,9 @@ const HEADROOM = 0.02;
 const TURNED = 0.4;
 
 /** The pad's heading `share` of the way along a move from `facing[0]` to `facing[1]`. */
-const turning = (facing: [number, number], share: number) =>
-  facing[0] + (facing[1] - facing[0]) * Math.min(1, share / TURNED);
+const turning = (facing: [number, number], share: number) => {
+  return facing[0] + (facing[1] - facing[0]) * Math.min(1, share / TURNED);
+};
 
 /** Steps between the travel heights tried, in metres. */
 const RISE = 0.1;
@@ -85,7 +86,9 @@ const along = (from: Point, to: Point, distance: number): Point => {
 type Surroundings = { obstacles: Solid[]; cases: Solid[] };
 
 /** The arm's heading round its base for a pad position. */
-const around = ({ x, z }: Pick<Point, 'x' | 'z'>) => Math.atan2(x, z);
+const around = ({ x, z }: Pick<Point, 'x' | 'z'>) => {
+  return Math.atan2(x, z);
+};
 
 /** Whether the pad can reach `point` facing `facing`, to within a centimetre. */
 const reaches = (point: Point, facing: number) => {
@@ -108,8 +111,12 @@ const arc = (from: Point, to: Point, y: number, way: 1 | -1): Point[] => {
   let sweep = around(to) - start;
 
   // The short way or the long way round, as asked.
-  while (way > 0 ? sweep < 0 : sweep > 0) sweep += way * Math.PI * 2;
-  while (Math.abs(sweep) > Math.PI * 2) sweep -= way * Math.PI * 2;
+  while (way > 0 ? sweep < 0 : sweep > 0) {
+    sweep += way * Math.PI * 2;
+  }
+  while (Math.abs(sweep) > Math.PI * 2) {
+    sweep -= way * Math.PI * 2;
+  }
 
   const length =
     Math.abs(sweep) * Math.max(...radius) + Math.abs(radius[1] - radius[0]);
@@ -191,8 +198,8 @@ const follows = (
   carried: Carried | undefined,
   { cases, obstacles }: Surroundings,
   contact: boolean
-) =>
-  points.every((point, index) => {
+) => {
+  return points.every((point, index) => {
     const share = points.length > 1 ? index / (points.length - 1) : 1;
     const heading = turning(facing, share);
     const joints = solve(point, carried ? 1 : 0, heading);
@@ -205,6 +212,7 @@ const follows = (
       ? !collides(joints, carried, obstacles) && !grazes(joints, cases).length
       : !collides(joints, carried, [...obstacles, ...cases]);
   });
+};
 
 /**
  * The obstacles the arm meets following `points` as `follows` does, added to
@@ -236,7 +244,9 @@ const trace = (
       return null;
     }
 
-    hitting(joints, carried, obstacles).forEach(({ id }) => found.add(id));
+    hitting(joints, carried, obstacles).forEach(({ id }) => {
+      return found.add(id);
+    });
 
     if (found.size > 1) {
       return found;
@@ -256,7 +266,9 @@ const heights = (from: Point, to: Point, highest: number, hanging: number) => {
     found.push(y);
   }
 
-  return [...found, top].filter((y) => y >= Math.max(from.y, to.y) - 1e-6);
+  return [...found, top].filter((y) => {
+    return y >= Math.max(from.y, to.y) - 1e-6;
+  });
 };
 
 /**
@@ -279,8 +291,12 @@ const transfer = (
   const shortWay = ((): 1 | -1 => {
     let sweep = around(to) - around(from);
 
-    while (sweep > Math.PI) sweep -= Math.PI * 2;
-    while (sweep < -Math.PI) sweep += Math.PI * 2;
+    while (sweep > Math.PI) {
+      sweep -= Math.PI * 2;
+    }
+    while (sweep < -Math.PI) {
+      sweep += Math.PI * 2;
+    }
 
     return sweep >= 0 ? 1 : -1;
   })();
@@ -381,15 +397,21 @@ const transfer = (
           );
 
           if (swept?.size === 1) {
-            swept.forEach((id) => blamed.add(id));
+            swept.forEach((id) => {
+              return blamed.add(id);
+            });
           }
         }
       }
     }
 
     return surroundings.obstacles
-      .filter(({ id }) => blamed.has(id))
-      .map(({ id }) => id);
+      .filter(({ id }) => {
+        return blamed.has(id);
+      })
+      .map(({ id }) => {
+        return id;
+      });
   };
 
   const found = attempt(surroundings);
@@ -401,26 +423,26 @@ const transfer = (
 
   const { up, over, way, tuck } = found;
   // The swing's own points, thinned: every tenth keeps its shape round the base.
-  const bends = swing(up, over, up.y, way, tuck).filter(
-    (_, index, all) =>
-      index > 0 && (index % 10 === 0 || index === all.length - 1)
-  );
+  const bends = swing(up, over, up.y, way, tuck).filter((_, index, all) => {
+    return index > 0 && (index % 10 === 0 || index === all.length - 1);
+  });
 
   return {
     waypoints: [
       { target: up, facing: facing[0], ease: 'leave' },
-      ...bends.map((target, index): Waypoint => ({
-        target,
-        facing: turning(facing, (index + 1) / bends.length),
-        ease: 'swing',
-      })),
+      ...bends.map((target, index): Waypoint => {
+        return {
+          target,
+          facing: turning(facing, (index + 1) / bends.length),
+          ease: 'swing',
+        };
+      }),
       { target: to, facing: facing[1], ease: 'arrive' },
     ],
   };
 };
 
 export {
-  CLEARANCE,
   along,
   arc,
   follows,

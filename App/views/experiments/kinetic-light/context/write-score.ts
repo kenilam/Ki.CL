@@ -29,15 +29,17 @@ const STEPS = ['C', 'C', 'D', 'D', 'E', 'F', 'F', 'G', 'G', 'A', 'A', 'B'];
 const SHARPS = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
 const CLEF_LINES = { F: 4, G: 2 };
 
-const escape = (value: string): string =>
-  value
+const escape = (value: string): string => {
+  return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+};
 
-const toDivisions = (quarters: number): number =>
-  Math.round(quarters * DIVISIONS);
+const toDivisions = (quarters: number): number => {
+  return Math.round(quarters * DIVISIONS);
+};
 
 const toVoices = (notes: readonly Written[]): Chord[][] => {
   const chords = new Map<string, Chord>();
@@ -58,7 +60,9 @@ const toVoices = (notes: readonly Written[]): Chord[][] => {
   const voices: Chord[][] = [];
 
   [...chords.values()]
-    .sort((a, b) => a.start - b.start || b.length - a.length)
+    .sort((a, b) => {
+      return a.start - b.start || b.length - a.length;
+    })
     .forEach((chord) => {
       const free = voices.find((voice) => {
         const last = voice[voice.length - 1];
@@ -76,13 +80,13 @@ const toVoices = (notes: readonly Written[]): Chord[][] => {
         return;
       }
 
-      const voice = voices.reduce((earliest, next) =>
-        next[next.length - 1].start + next[next.length - 1].length <
-        earliest[earliest.length - 1].start +
-          earliest[earliest.length - 1].length
+      const voice = voices.reduce((earliest, next) => {
+        return next[next.length - 1].start + next[next.length - 1].length <
+          earliest[earliest.length - 1].start +
+            earliest[earliest.length - 1].length
           ? next
-          : earliest
-      );
+          : earliest;
+      });
       const last = voice[voice.length - 1];
 
       if (last.start === chord.start) {
@@ -103,7 +107,10 @@ const toValues = (length: number): (typeof VALUES)[number][] => {
   let left = length;
 
   while (left > 0) {
-    const value = VALUES.find(([size]) => size <= left) ?? VALUES[0];
+    const value =
+      VALUES.find(([size]) => {
+        return size <= left;
+      }) ?? VALUES[0];
 
     values.push(value);
     left -= value[0];
@@ -135,10 +142,9 @@ const writeRest = (
   }
 
   return toValues(length)
-    .map(
-      ([size, type, dotted]) =>
-        `<note><rest/><duration>${size}</duration><voice>${voice}</voice><type>${type}</type>${dotted ? '<dot/>' : ''}<staff>${staff}</staff></note>`
-    )
+    .map(([size, type, dotted]) => {
+      return `<note><rest/><duration>${size}</duration><voice>${voice}</voice><type>${type}</type>${dotted ? '<dot/>' : ''}<staff>${staff}</staff></note>`;
+    })
     .join('');
 };
 
@@ -160,18 +166,20 @@ const writeChord = (
       const tied = `${stop ? '<tied type="stop"/>' : ''}${start ? '<tied type="start"/>' : ''}`;
 
       return [...pitches]
-        .sort((a, b) => a - b)
-        .map(
-          (pitch, chordIndex) =>
-            `<note>${chordIndex ? '<chord/>' : ''}${writePitch(pitch)}<duration>${size}</duration>${ties}<voice>${voice}</voice><type>${type}</type>${dotted ? '<dot/>' : ''}<staff>${staff}</staff>${tied ? `<notations>${tied}</notations>` : ''}</note>`
-        )
+        .sort((a, b) => {
+          return a - b;
+        })
+        .map((pitch, chordIndex) => {
+          return `<note>${chordIndex ? '<chord/>' : ''}${writePitch(pitch)}<duration>${size}</duration>${ties}<voice>${voice}</voice><type>${type}</type>${dotted ? '<dot/>' : ''}<staff>${staff}</staff>${tied ? `<notations>${tied}</notations>` : ''}</note>`;
+        })
         .join('');
     })
     .join('');
 };
 
-const writeWords = (text: string, staff: number): string =>
-  `<direction placement="above"><direction-type><words>${escape(text)}</words></direction-type><staff>${staff}</staff></direction>`;
+const writeWords = (text: string, staff: number): string => {
+  return `<direction placement="above"><direction-type><words>${escape(text)}</words></direction-type><staff>${staff}</staff></direction>`;
+};
 
 const writeVoice = (
   chords: readonly Chord[],
@@ -182,9 +190,9 @@ const writeVoice = (
   words: ReadonlyMap<number, string>
 ): string => {
   const visible = voice % VOICES_PER_STAFF === 1;
-  const inside = chords.filter(
-    ({ length, start }) => start < to && start + length > from
-  );
+  const inside = chords.filter(({ length, start }) => {
+    return start < to && start + length > from;
+  });
 
   if (!inside.length) {
     return writeRest(to - from, voice, staff, visible, true);
@@ -222,13 +230,13 @@ const writeVoice = (
   return written;
 };
 
-const writeAttributes = (meter: Meter, staves: readonly Staff[]): string =>
-  `<attributes><divisions>${DIVISIONS}</divisions><key><fifths>0</fifths></key><time><beats>${meter.beats}</beats><beat-type>${meter.beatType}</beat-type></time>${staves.length > 1 ? `<staves>${staves.length}</staves>` : ''}${staves
-    .map(
-      ({ clef }, index) =>
-        `<clef number="${index + 1}"><sign>${clef}</sign><line>${CLEF_LINES[clef]}</line></clef>`
-    )
+const writeAttributes = (meter: Meter, staves: readonly Staff[]): string => {
+  return `<attributes><divisions>${DIVISIONS}</divisions><key><fifths>0</fifths></key><time><beats>${meter.beats}</beats><beat-type>${meter.beatType}</beat-type></time>${staves.length > 1 ? `<staves>${staves.length}</staves>` : ''}${staves
+    .map(({ clef }, index) => {
+      return `<clef number="${index + 1}"><sign>${clef}</sign><line>${CLEF_LINES[clef]}</line></clef>`;
+    })
     .join('')}</attributes>`;
+};
 
 const writePart = (
   id: string,
@@ -236,27 +244,33 @@ const writePart = (
   meter: Meter,
   bars: readonly number[]
 ): string => {
-  const voices = part.staves.map(({ notes }) => toVoices(notes));
+  const voices = part.staves.map(({ notes }) => {
+    return toVoices(notes);
+  });
   const words = new Map(
-    (part.words ?? []).map(({ start, text }) => [toDivisions(start), text])
+    (part.words ?? []).map(({ start, text }) => {
+      return [toDivisions(start), text];
+    })
   );
   const bounds = bars.map(toDivisions);
 
   const measures = bounds.slice(0, -1).map((from, index) => {
     const to = bounds[index + 1];
     const body = voices
-      .flatMap((staffVoices, staffIndex) =>
-        (staffVoices.length ? staffVoices : [[]]).map((chords, voiceIndex) =>
-          writeVoice(
-            chords,
-            from,
-            to,
-            staffIndex * VOICES_PER_STAFF + voiceIndex + 1,
-            staffIndex + 1,
-            staffIndex === 0 && voiceIndex === 0 ? words : new Map()
-          )
-        )
-      )
+      .flatMap((staffVoices, staffIndex) => {
+        return (staffVoices.length ? staffVoices : [[]]).map(
+          (chords, voiceIndex) => {
+            return writeVoice(
+              chords,
+              from,
+              to,
+              staffIndex * VOICES_PER_STAFF + voiceIndex + 1,
+              staffIndex + 1,
+              staffIndex === 0 && voiceIndex === 0 ? words : new Map()
+            );
+          }
+        );
+      })
       .join(`<backup><duration>${to - from}</duration></backup>`);
 
     return `<measure number="${index + 1}">${index === 0 ? writeAttributes(meter, part.staves) : ''}${body}</measure>`;
@@ -265,8 +279,9 @@ const writePart = (
   return `<part id="${id}">${measures.join('')}</part>`;
 };
 
-const writeScorePart = (id: string, { name }: Part): string =>
-  `<score-part id="${id}"><part-name>${escape(name)}</part-name></score-part>`;
+const writeScorePart = (id: string, { name }: Part): string => {
+  return `<score-part id="${id}"><part-name>${escape(name)}</part-name></score-part>`;
+};
 
 const writeScore = (
   title: string,
@@ -274,12 +289,18 @@ const writeScore = (
   meter: Meter,
   bars: readonly number[]
 ): string => {
-  const ids = parts.map((_, index) => `P${index + 1}`);
+  const ids = parts.map((_, index) => {
+    return `P${index + 1}`;
+  });
 
   return `<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><work><work-title>${escape(title)}</work-title></work><part-list>${parts
-    .map((part, index) => writeScorePart(ids[index], part))
+    .map((part, index) => {
+      return writeScorePart(ids[index], part);
+    })
     .join('')}</part-list>${parts
-    .map((part, index) => writePart(ids[index], part, meter, bars))
+    .map((part, index) => {
+      return writePart(ids[index], part, meter, bars);
+    })
     .join('')}</score-partwise>`;
 };
 

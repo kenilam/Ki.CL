@@ -11,7 +11,9 @@ const useCellContext = () => {
     cell.current = next;
   }, []);
 
-  return useMemo(() => ({ attach, cell }), [attach]);
+  return useMemo(() => {
+    return { attach, cell };
+  }, [attach]);
 };
 
 export { useCellContext };

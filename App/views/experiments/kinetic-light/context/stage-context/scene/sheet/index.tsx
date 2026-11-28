@@ -2,13 +2,13 @@ import React from 'react';
 
 // Partials
 import { Copies } from './copies';
-import { Provider } from './context';
+import { SheetProvider } from './context';
 
 const Sheet: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <SheetProvider>
       <Copies />
-    </Provider>
+    </SheetProvider>
   );
 };
 

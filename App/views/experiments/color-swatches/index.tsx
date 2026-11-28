@@ -9,6 +9,9 @@ import { Spinner } from 'design/components';
 // Status
 import { ErrorElement } from 'design/status';
 
+// Partials
+import { Back } from './back';
+
 // Constants
 import { PATH } from './constants';
 
@@ -19,10 +22,16 @@ const Contents = React.lazy(async () => {
   return { default: ColorSwatches };
 });
 
-// The unit routes beneath this path itself, relative to wherever it is placed.
+// The unit routes beneath this path itself, relative to wherever it is placed, and shows the back link its
+// handle gives, the way React Router builds breadcrumbs.
 const ColorSwatches = (
   <Route
     path={`${PATH}/*`}
+    handle={{
+      back: ({ className }: React.ComponentProps<typeof Back>) => {
+        return <Back className={className} />;
+      },
+    }}
     errorElement={<ErrorElement />}
     element={
       <Suspense fallback={<Spinner position='inline' />}>

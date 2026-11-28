@@ -40,27 +40,37 @@ const readMidi = (bytes: ArrayBuffer, title: string): Piece => {
   return toPiece({
     beatsPerBar: Math.max(1, Math.round((numerator * 4) / denominator)),
     drums: midi.tracks
-      .filter(({ channel }) => channel === PERCUSSION_CHANNEL)
-      .flatMap(({ notes }) =>
-        notes
-          .filter(({ midi: pitch }) => pitch in DRUM_KIT)
-          .map(({ duration, midi: pitch, time, velocity }) => ({
+      .filter(({ channel }) => {
+        return channel === PERCUSSION_CHANNEL;
+      })
+      .flatMap(({ notes }) => {
+        return notes
+          .filter(({ midi: pitch }) => {
+            return pitch in DRUM_KIT;
+          })
+          .map(({ duration, midi: pitch, time, velocity }) => {
+            return {
+              duration,
+              pitch: DRUM_KIT[pitch],
+              time,
+              velocity,
+            };
+          });
+      }),
+    notes: midi.tracks
+      .filter(({ channel }) => {
+        return channel !== PERCUSSION_CHANNEL;
+      })
+      .flatMap(({ notes }) => {
+        return notes.map(({ duration, midi: pitch, time, velocity }) => {
+          return {
             duration,
-            pitch: DRUM_KIT[pitch],
+            pitch,
             time,
             velocity,
-          }))
-      ),
-    notes: midi.tracks
-      .filter(({ channel }) => channel !== PERCUSSION_CHANNEL)
-      .flatMap(({ notes }) =>
-        notes.map(({ duration, midi: pitch, time, velocity }) => ({
-          duration,
-          pitch,
-          time,
-          velocity,
-        }))
-      ),
+          };
+        });
+      }),
     source: 'notes',
     tempo: Math.round(midi.header.tempos[0]?.bpm ?? DEFAULT_TEMPO),
     title: midi.name.trim() || title,

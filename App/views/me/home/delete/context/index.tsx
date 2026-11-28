@@ -3,24 +3,24 @@ import React, { PropsWithChildren, createContext, useContext } from 'react';
 // Hooks
 import { useDelete } from '@/views/me/home/delete/use-delete';
 
-const DeleteContext = createContext<ReturnType<typeof useDelete> | null>(null);
+const Context = createContext<ReturnType<typeof useDelete> | null>(null);
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const DeleteProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const deletion = useDelete();
 
-  return (
-    <DeleteContext.Provider value={deletion}>{children}</DeleteContext.Provider>
-  );
+  return <Context.Provider value={deletion}>{children}</Context.Provider>;
 };
 
 function useDeleteContext() {
-  const value = useContext(DeleteContext);
+  const value = useContext(Context);
 
   if (!value) {
-    throw new Error('useDeleteContext needs a DeleteContext above it');
+    throw new Error('useDeleteContext needs the DeleteProvider around it.');
   }
 
   return value;
 }
 
-export { Provider, useDeleteContext };
+export { DeleteProvider, useDeleteContext };

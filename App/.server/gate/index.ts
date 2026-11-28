@@ -24,7 +24,9 @@ export function createGate(texts: ServerTexts): RequestHandler {
   const password = process.env.KICL_GATE_PASSWORD;
 
   if (!password) {
-    return (_request, _response, next) => next();
+    return (_request, _response, next) => {
+      return next();
+    };
   }
 
   const expected = Buffer.from(password);

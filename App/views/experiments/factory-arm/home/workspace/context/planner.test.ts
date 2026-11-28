@@ -16,25 +16,32 @@ import { clears, order, plan } from './planner';
 import { stable } from './stability';
 import { extent, place, remove, world } from './world';
 
-const standard = (obstacles: Solid[] = OBSTACLES) =>
-  world(stack({ layers: 4, seed: 7 }), obstacles);
+const standard = (obstacles: Solid[] = OBSTACLES) => {
+  return world(stack({ layers: 4, seed: 7 }), obstacles);
+};
 
 const rest = forward(HOME);
 
 /** The top case at the front of the stack. */
-const front = (state: ReturnType<typeof standard>) =>
-  Object.values(state.cases).reduce((a, b) =>
-    b.at.y > a.at.y + 0.01 ||
-    (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
+const front = (state: ReturnType<typeof standard>) => {
+  return Object.values(state.cases).reduce((a, b) => {
+    return b.at.y > a.at.y + 0.01 ||
+      (Math.abs(b.at.y - a.at.y) < 0.01 && b.at.z > a.at.z)
       ? b
-      : a
-  );
+      : a;
+  });
+};
 
 /** A case in the bottom layer, at the front. */
-const buried = (state: ReturnType<typeof standard>) =>
-  Object.values(state.cases)
-    .filter(({ id }) => id.startsWith('0-'))
-    .reduce((a, b) => (b.at.z > a.at.z ? b : a));
+const buried = (state: ReturnType<typeof standard>) => {
+  return Object.values(state.cases)
+    .filter(({ id }) => {
+      return id.startsWith('0-');
+    })
+    .reduce((a, b) => {
+      return b.at.z > a.at.z ? b : a;
+    });
+};
 
 describe('planner', () => {
   test('a free case on top goes straight to the belt', () => {
@@ -54,7 +61,11 @@ describe('planner', () => {
 
     assert.ok('moves' in result, JSON.stringify(result));
     assert.ok(result.moves.length > 1);
-    assert.ok(result.moves.slice(0, -1).every(({ to }) => to === 'buffer'));
+    assert.ok(
+      result.moves.slice(0, -1).every(({ to }) => {
+        return to === 'buffer';
+      })
+    );
     assert.equal(result.moves.at(-1)?.to, 'belt');
 
     result.moves.slice(0, -1).forEach(({ id }) => {
@@ -70,9 +81,9 @@ describe('planner', () => {
 
     assert.ok('moves' in result);
     result.moves.forEach(({ waypoints }) => {
-      const actions = waypoints.flatMap(({ action }) =>
-        action ? [action] : []
-      );
+      const actions = waypoints.flatMap(({ action }) => {
+        return action ? [action] : [];
+      });
 
       assert.deepEqual(actions, ['pick', 'place']);
       assert.equal(waypoints.at(-1)?.action, 'place');
@@ -100,9 +111,9 @@ describe('planner', () => {
     let pad = rest;
 
     for (let round = 0; round < 9; round++) {
-      const target = Object.keys(state.cases).sort(
-        (a, b) => state.cases[a].at.y - state.cases[b].at.y
-      )[round];
+      const target = Object.keys(state.cases).sort((a, b) => {
+        return state.cases[a].at.y - state.cases[b].at.y;
+      })[round];
       const result = plan(state, target, pad);
 
       if ('refused' in result) {
@@ -148,7 +159,12 @@ describe('planner', () => {
     const result = plan(state, target.id, rest, { reserved: [above.id] });
 
     assert.ok('moves' in result, JSON.stringify(result));
-    assert.equal(result.moves.find(({ id }) => id === above.id)?.to, 'belt');
+    assert.equal(
+      result.moves.find(({ id }) => {
+        return id === above.id;
+      })?.to,
+      'belt'
+    );
   });
   test('a job clears the obstacles it was planned for, and not one moved onto its way', () => {
     const state = standard();
@@ -157,8 +173,8 @@ describe('planner', () => {
 
     assert.ok('moves' in result);
 
-    const check = (obstacles: Solid[]) =>
-      clears(
+    const check = (obstacles: Solid[]) => {
+      return clears(
         result.moves,
         { move: 0, step: 0 },
         rest,
@@ -166,6 +182,7 @@ describe('planner', () => {
         state.cases,
         obstacles
       );
+    };
     const box = extent(target);
     const onIt: Solid = {
       id: 'moved',

@@ -13,13 +13,28 @@ const LIMIT = 1000;
 const useLogContext = () => {
   // Earlier visits' runs come back from this browser; this visit's carry on from them.
   const [log, setLog] = useState<Entry[]>(kept.read);
-  const counted = useRef(Math.max(0, ...log.map(({ id }) => id)));
+  const counted = useRef(
+    Math.max(
+      0,
+      ...log.map(({ id }) => {
+        return id;
+      })
+    )
+  );
   // The run a step belongs to, read as it's logged rather than when `note` was made.
   const current = useRef(
-    log.length ? Math.max(...log.map(({ run }) => run)) + 1 : 0
+    log.length
+      ? Math.max(
+          ...log.map(({ run }) => {
+            return run;
+          })
+        ) + 1
+      : 0
   );
 
-  useEffect(() => kept.write(log), [log]);
+  useEffect(() => {
+    return kept.write(log);
+  }, [log]);
 
   /** Logs a step; `start` marks the one that started its run. */
   const note = useCallback(
@@ -35,7 +50,9 @@ const useLogContext = () => {
         start,
       };
 
-      setLog((current) => [entry, ...current].slice(0, LIMIT));
+      setLog((current) => {
+        return [entry, ...current].slice(0, LIMIT);
+      });
     },
     []
   );
@@ -53,10 +70,9 @@ const useLogContext = () => {
     setLog([]);
   }, []);
 
-  return useMemo(
-    () => ({ begin, clearLog, log, note }),
-    [begin, clearLog, log, note]
-  );
+  return useMemo(() => {
+    return { begin, clearLog, log, note };
+  }, [begin, clearLog, log, note]);
 };
 
 export { useLogContext };

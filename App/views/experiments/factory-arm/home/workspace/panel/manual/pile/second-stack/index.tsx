@@ -27,9 +27,9 @@ const SecondStack: React.FunctionComponent = () => {
       <Switch
         aria-labelledby={id}
         checked={draft.stacks === 2}
-        onCheckedChange={(checked) =>
-          setDraft({ ...draft, stacks: checked ? 2 : 1 })
-        }
+        onCheckedChange={(checked) => {
+          return setDraft({ ...draft, stacks: checked ? 2 : 1 });
+        }}
       />
     </ListItem>
   );

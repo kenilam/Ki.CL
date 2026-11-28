@@ -6,8 +6,9 @@ import { writePart } from './write-score';
 const METER = { beatType: 4, beats: 4 };
 const BARS = [0, 4, 8];
 
-const notesOf = (part: string, bar: number): string[] =>
-  part.split('<measure ')[bar].match(/<note>.*?<\/note>/g) ?? [];
+const notesOf = (part: string, bar: number): string[] => {
+  return part.split('<measure ')[bar].match(/<note>.*?<\/note>/g) ?? [];
+};
 
 describe('writePart', () => {
   test('ties a note that runs over the barline', () => {

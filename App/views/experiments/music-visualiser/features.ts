@@ -72,7 +72,7 @@ function emptyFeatures(): Features {
  * The state one extractor carries between frames: the previous spectrum for
  * flux, the smoothers, and the onset gate.
  */
-export type Extractor = {
+type Extractor = {
   /** The latest raw frame. */
   raw: Features;
   smoothed: Smoothed;

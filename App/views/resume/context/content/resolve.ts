@@ -11,18 +11,22 @@ const resolve = (
   name: (organisation: Organisation) => string
 ): Resolved => {
   const context = version.slug.replace('-', '_') as Context;
-  const text = (key: Key) => line(key, context);
+  const text = (key: Key) => {
+    return line(key, context);
+  };
 
   return {
     earlier: version.earlier.map(text),
     education: version.education.map(text),
-    experience: version.experience.map((role) => ({
-      dates: text(role.dates),
-      id: role.id,
-      organisation: name(role.organisation),
-      points: role.points.map(text),
-      title: text(role.title),
-    })),
+    experience: version.experience.map((role) => {
+      return {
+        dates: text(role.dates),
+        id: role.id,
+        organisation: name(role.organisation),
+        points: role.points.map(text),
+        title: text(role.title),
+      };
+    }),
     headline: text(version.headline),
     languages: text(version.languages),
     mentoring: text(version.mentoring),

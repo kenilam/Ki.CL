@@ -18,7 +18,9 @@ import { signInSchema, type SignInValues } from './schema';
 
 const useSignIn = () => {
   const { t } = useTranslation('portfolio');
-  const schema = useMemo(() => signInSchema(t), [t]);
+  const schema = useMemo(() => {
+    return signInSchema(t);
+  }, [t]);
 
   const form = useForm<SignInValues>({
     defaultValues: { email: '', password: '' },

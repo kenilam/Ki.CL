@@ -44,7 +44,9 @@ function useStickToBottom<Node extends HTMLElement>(
     });
     observer.observe(node);
 
-    return () => observer.disconnect();
+    return () => {
+      return observer.disconnect();
+    };
   }, [node, pinned]);
 
   useEffect(() => {

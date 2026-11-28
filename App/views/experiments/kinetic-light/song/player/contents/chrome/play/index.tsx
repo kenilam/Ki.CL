@@ -20,8 +20,8 @@ const CLASS_NAME = `${VIEW}__player__chrome__play`;
 
 const Play: React.FunctionComponent = () => {
   const { t } = useTranslation();
-  const { arranging, button, pause, play, status } = usePlay();
-  const playing = status === 'playing';
+  const { arranging, button, pause, play, playbackState } = usePlay();
+  const playing = playbackState === 'playing';
 
   let icon = <Tb.TbPlayerPlayFilled aria-hidden />;
 
@@ -34,8 +34,10 @@ const Play: React.FunctionComponent = () => {
       <Button
         aria-keyshortcuts='Space'
         aria-label={t('action', { context: playing ? 'pause' : 'play' })}
-        busy={status === 'loading' || arranging}
-        onClick={() => (playing ? pause() : void play())}
+        busy={playbackState === 'loading' || arranging}
+        onClick={() => {
+          return playing ? pause() : void play();
+        }}
         ref={button}
         size='small'
         variant='secondary'

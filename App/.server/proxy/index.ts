@@ -11,15 +11,30 @@ type ProxyRequest = Parameters<
   NonNullable<NonNullable<Options['on']>['proxyReq']>
 >[0];
 
-const authorize =
-  ({ target }: (typeof ROUTES)[number]) =>
-  (proxyRequest: ProxyRequest) => {
+type ProxyResponse = Parameters<
+  NonNullable<NonNullable<Options['on']>['proxyRes']>
+>[0];
+
+const authorize = ({ target }: (typeof ROUTES)[number]) => {
+  return (proxyRequest: ProxyRequest) => {
     const token = idToken.current(target);
 
     if (token) {
       proxyRequest.setHeader('Authorization', `Bearer ${token}`);
     }
   };
+};
+
+// A service redirects within its own root, so its address on the site goes back in front.
+const restore = ({ address }: (typeof ROUTES)[number]) => {
+  return (proxyResponse: ProxyResponse) => {
+    const { location } = proxyResponse.headers;
+
+    if (address && location?.startsWith('/')) {
+      proxyResponse.headers.location = `${address}${location}`;
+    }
+  };
+};
 
 export async function warm(): Promise<void> {
   await idToken.warm(AUDIENCES);
@@ -35,7 +50,7 @@ export function apply(app: Express): void {
   );
 
   ROUTES.forEach((route) => {
-    const { path, rewrite, target, ws } = route;
+    const { address, path, target, ws } = route;
 
     // `pathFilter`, not a mount path: mounting strips the prefix before a rewrite can see it.
     const middleware = createProxyMiddleware({
@@ -43,8 +58,12 @@ export function apply(app: Express): void {
       target,
       changeOrigin: true,
       ws: ws ?? false,
-      ...(rewrite ? { pathRewrite: rewrite } : {}),
-      on: { proxyReq: authorize(route), proxyReqWs: authorize(route) },
+      ...(address ? { pathRewrite: { [`^${address}`]: '' } } : {}),
+      on: {
+        proxyReq: authorize(route),
+        proxyReqWs: authorize(route),
+        proxyRes: restore(route),
+      },
     });
 
     if (ws) {

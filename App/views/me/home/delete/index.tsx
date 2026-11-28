@@ -3,14 +3,14 @@ import React from 'react';
 // Partials
 import { Dialog } from './dialog';
 import { Open } from './open';
-import { Provider } from './context';
+import { DeleteProvider } from './context';
 
 const Delete: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <DeleteProvider>
       <Open />
       <Dialog />
-    </Provider>
+    </DeleteProvider>
   );
 };
 

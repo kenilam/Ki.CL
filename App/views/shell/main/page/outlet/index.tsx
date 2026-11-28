@@ -7,6 +7,9 @@ import { Outlet as Origin } from 'design/router';
 import { Contact } from '@/views/shell/context';
 import { SignOut } from '@/views/context';
 
+// Routes
+import { resolve } from './resolve';
+
 // The bell is its own remote, Ki.CL-notifications, kept out of the first load.
 const Notification = React.lazy(async () => {
   const { Notification } = await import('notification');
@@ -22,7 +25,7 @@ const Outlet: React.FunctionComponent = () => {
       <SignOut />
       <Contact />
       <Suspense fallback={null}>
-        <Notification />
+        <Notification resolve={resolve} />
       </Suspense>
     </>
   );

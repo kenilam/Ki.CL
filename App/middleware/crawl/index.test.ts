@@ -33,10 +33,16 @@ describe('crawl', () => {
     const { body } = crawl('/sitemap.xml', false);
     const public_ = [
       PAGES.resume,
-      ...EXPERIMENTS.map(({ to }) => to),
-      ...TOPICS.map(({ to }) => to),
+      ...EXPERIMENTS.map(({ to }) => {
+        return to;
+      }),
+      ...TOPICS.map(({ to }) => {
+        return to;
+      }),
       PAGES.blog,
-      ...POSTS.map(({ to }) => to),
+      ...POSTS.map(({ to }) => {
+        return to;
+      }),
     ];
 
     public_.forEach((path) => {

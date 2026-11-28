@@ -17,7 +17,9 @@ import { sound } from './diagrams/sound';
 
 const Sound: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const specs = useMemo(() => ({ beat: beat(t), sound: sound(t) }), [t]);
+  const specs = useMemo(() => {
+    return { beat: beat(t), sound: sound(t) };
+  }, [t]);
 
   return (
     <Details heading='h3' summary={t('article.sound.title')}>

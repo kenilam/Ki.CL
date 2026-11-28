@@ -33,7 +33,7 @@ const useSongContext = () => {
   const context = useContext(Context);
 
   if (!context) {
-    throw new Error('useSongContext needs the song route around it.');
+    throw new Error('useSongContext needs the SongProvider around it.');
   }
 
   return context;

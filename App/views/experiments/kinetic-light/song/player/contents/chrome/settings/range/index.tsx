@@ -41,7 +41,9 @@ const Range: React.FunctionComponent<Props> = ({ name }) => {
           defaultValue={values[name]}
           max={RANGES[name].max}
           min={RANGES[name].min}
-          onChange={(event) => save(name, Number(event.target.value))}
+          onChange={(event) => {
+            return save(name, Number(event.target.value));
+          }}
           step={RANGES[name].step}
         />
       </label>

@@ -25,8 +25,9 @@ const OVERHANG = 0.04;
 type Pile = { layers: number; seed: number };
 
 /** How many fit along a side of the given length. */
-const fit = (side: number, length: number) =>
-  Math.floor((side + OVERHANG + GAP) / (length + GAP));
+const fit = (side: number, length: number) => {
+  return Math.floor((side + OVERHANG + GAP) / (length + GAP));
+};
 
 /**
  * One mixed pallet as it would arrive: each layer is one case type in a grid,
@@ -82,13 +83,14 @@ const one = (
  * The incoming stacks, `stacks` of them, each from its own seed so no two
  * are alike.
  */
-const stack = (pile: Pile, stacks = 1): Box[] =>
-  INCOMING.slice(0, stacks).flatMap((position, index) =>
-    one(
+const stack = (pile: Pile, stacks = 1): Box[] => {
+  return INCOMING.slice(0, stacks).flatMap((position, index) => {
+    return one(
       { ...pile, seed: pile.seed + index * 101 },
       position,
       index ? `${index}-` : ''
-    )
-  );
+    );
+  });
+};
 
 export { stack, type Pile };

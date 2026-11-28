@@ -81,4 +81,4 @@ const useEnvContext = () => {
   return Contexts;
 };
 
-export { type Value, Names, PATH, EnvProvider, getEnv, useEnvContext };
+export { type Value, Names, PATH, EnvProvider, useEnvContext };

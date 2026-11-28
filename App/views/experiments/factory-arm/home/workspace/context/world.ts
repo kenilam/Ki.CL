@@ -26,31 +26,47 @@ const fromBox = ({ id, mass, position, size, yaw }: Box): Case => {
 };
 
 /** The world a run starts from: its cases and its obstacles. */
-const world = (boxes: Box[], obstacles: Solid[]): World => ({
-  cases: Object.fromEntries(boxes.map((box) => [box.id, fromBox(box)])),
-  obstacles,
-});
+const world = (boxes: Box[], obstacles: Solid[]): World => {
+  return {
+    cases: Object.fromEntries(
+      boxes.map((box) => {
+        return [box.id, fromBox(box)];
+      })
+    ),
+    obstacles,
+  };
+};
 
-const extent = ({ at, size: [w, h, d] }: Case): Extent => ({
-  min: { x: at.x - w / 2, y: at.y - h / 2, z: at.z - d / 2 },
-  max: { x: at.x + w / 2, y: at.y + h / 2, z: at.z + d / 2 },
-});
+const extent = ({ at, size: [w, h, d] }: Case): Extent => {
+  return {
+    min: { x: at.x - w / 2, y: at.y - h / 2, z: at.z - d / 2 },
+    max: { x: at.x + w / 2, y: at.y + h / 2, z: at.z + d / 2 },
+  };
+};
 
 /** How much two boxes overlap from above, in square metres. */
-const shared = (a: Extent, b: Extent) =>
-  Math.max(0, Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x)) *
-  Math.max(0, Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z));
+const shared = (a: Extent, b: Extent) => {
+  return (
+    Math.max(0, Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x)) *
+    Math.max(0, Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z))
+  );
+};
 
 /** Whether two boxes overlap as solids, touching faces aside. */
-const intersects = (a: Extent, b: Extent, slack = LEVEL) =>
-  a.min.x < b.max.x - slack &&
-  a.max.x > b.min.x + slack &&
-  a.min.y < b.max.y - slack &&
-  a.max.y > b.min.y + slack &&
-  a.min.z < b.max.z - slack &&
-  a.max.z > b.min.z + slack;
+const intersects = (a: Extent, b: Extent, slack = LEVEL) => {
+  return (
+    a.min.x < b.max.x - slack &&
+    a.max.x > b.min.x + slack &&
+    a.min.y < b.max.y - slack &&
+    a.max.y > b.min.y + slack &&
+    a.min.z < b.max.z - slack &&
+    a.max.z > b.min.z + slack
+  );
+};
 
-const cases = (state: World) => Object.values(state.cases);
+const cases = (state: World) => {
+  return Object.values(state.cases);
+};
 
 /**
  * The cases in the way of lifting `id` straight up: every case over any part
@@ -66,13 +82,16 @@ const over = (state: World, id: string) => {
   const box = extent(own);
 
   return cases(state)
-    .filter(
-      (other) =>
+    .filter((other) => {
+      return (
         other.id !== id &&
         shared(extent(other), box) > GRAZE &&
         extent(other).min.y > box.max.y - LEVEL
-    )
-    .sort((a, b) => b.at.y - a.at.y);
+      );
+    })
+    .sort((a, b) => {
+      return b.at.y - a.at.y;
+    });
 };
 
 /** The cases `id` rests on: under it, their tops at its underside. */
@@ -85,19 +104,22 @@ const under = (state: World, id: string) => {
 
   const box = extent(own);
 
-  return cases(state).filter(
-    (other) =>
+  return cases(state).filter((other) => {
+    return (
       other.id !== id &&
       shared(extent(other), box) > GRAZE &&
       Math.abs(extent(other).max.y - box.min.y) < LEVEL
-  );
+    );
+  });
 };
 
 /** The cell with `id` moved so its centre is at `at`. Nothing else changes. */
-const move = (state: World, id: string, at: Point): World => ({
-  ...state,
-  cases: { ...state.cases, [id]: { ...state.cases[id], at } },
-});
+const move = (state: World, id: string, at: Point): World => {
+  return {
+    ...state,
+    cases: { ...state.cases, [id]: { ...state.cases[id], at } },
+  };
+};
 
 /** The cell with `id` set down with its centre at `at`, turned a quarter if `turned`. */
 const place = (state: World, id: string, at: Point, turned: boolean): World => {
@@ -114,12 +136,16 @@ const place = (state: World, id: string, at: Point, turned: boolean): World => {
 };
 
 /** The cell with `id` gone, as a case set on the belt leaves it. */
-const remove = (state: World, id: string): World => ({
-  ...state,
-  cases: Object.fromEntries(
-    Object.entries(state.cases).filter(([key]) => key !== id)
-  ),
-});
+const remove = (state: World, id: string): World => {
+  return {
+    ...state,
+    cases: Object.fromEntries(
+      Object.entries(state.cases).filter(([key]) => {
+        return key !== id;
+      })
+    ),
+  };
+};
 
 export {
   GRAZE,

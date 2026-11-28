@@ -27,7 +27,9 @@ const rest = () => {
 
 const Drive: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   const { prefersReducedMotion: still } = useResponsive();
-  const invalidate = Fiber.useThree(({ invalidate }) => invalidate);
+  const invalidate = Fiber.useThree(({ invalidate }) => {
+    return invalidate;
+  });
   const { read } = useStageContext();
   const scrolled = useRef(-HOLD);
   const shown = useRef<Glyph>(GLYPHS[OPENING]);

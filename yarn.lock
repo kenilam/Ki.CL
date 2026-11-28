@@ -3892,7 +3892,6 @@ __metadata:
     react-icons: "npm:5.7.0"
     react-router-dom: "npm:7.18.2"
     react-test-renderer: "npm:19.3.0"
-    react-use-gesture: "npm:9.1.3"
     satori: "npm:0.63.2"
     three: "npm:0.185.1"
     tone: "npm:15.1.22"
@@ -10509,15 +10508,6 @@ __metadata:
   peerDependencies:
     react: ^19.3.0
   checksum: 10c0/40b64160bbc42d72e9ab60327cc3646865656f314a28a31a7496460d19a1a1af89c0785573010fe758f2deeca362185cec6304b15e22c4770fde3736f56716fe
-  languageName: node
-  linkType: hard
-
-"react-use-gesture@npm:9.1.3":
-  version: 9.1.3
-  resolution: "react-use-gesture@npm:9.1.3"
-  peerDependencies:
-    react: ">= 16.8.0"
-  checksum: 10c0/36e8991811c9bf97018cda24b84d9010143fbb8c43eec1089580ef69450f4004a60969b662b489f5416a5c45c516a5d718f20ae46b3fbf0c49f7e34320021246
   languageName: node
   linkType: hard
 

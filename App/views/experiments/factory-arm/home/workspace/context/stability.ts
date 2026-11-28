@@ -26,20 +26,24 @@ const SLENDER = 2.5;
 const TOUCH = 0.02;
 
 /** Every pallet's edges from above: the incoming ones and the buffer. */
-const PALLETS = [...INCOMING, BUFFER.position].map(([x, , z]) => ({
-  x: [x - PALLET.size[0] / 2, x + PALLET.size[0] / 2] as const,
-  z: [z - PALLET.size[2] / 2, z + PALLET.size[2] / 2] as const,
-}));
+const PALLETS = [...INCOMING, BUFFER.position].map(([x, , z]) => {
+  return {
+    x: [x - PALLET.size[0] / 2, x + PALLET.size[0] / 2] as const,
+    z: [z - PALLET.size[2] / 2, z + PALLET.size[2] / 2] as const,
+  };
+});
 
 /** Whether a box stands within a pallet's edges, give or take the overhang. */
-const within = (box: Extent) =>
-  PALLETS.some(
-    ({ x, z }) =>
+const within = (box: Extent) => {
+  return PALLETS.some(({ x, z }) => {
+    return (
       box.min.x > x[0] - OVERHANG &&
       box.max.x < x[1] + OVERHANG &&
       box.min.z > z[0] - OVERHANG &&
       box.max.z < z[1] + OVERHANG
-  );
+    );
+  });
+};
 
 /**
  * Whether a case with box `box` would stand safely, the case `except` aside:
@@ -47,13 +51,16 @@ const within = (box: Extent) =>
  * centre over them; no higher than the limit; and not a tower, for how
  * narrow the block of cases it stands in is.
  */
-const stable = (state: World, box: Extent, except?: string) =>
-  standing(
+const stable = (state: World, box: Extent, except?: string) => {
+  return standing(
     box,
     cases(state)
-      .filter(({ id }) => id !== except)
+      .filter(({ id }) => {
+        return id !== except;
+      })
       .map(extent)
   );
+};
 
 /** `stable`, given the boxes of the other cases, for a caller testing many places at once. */
 const standing = (box: Extent, others: Extent[]) => {
@@ -62,23 +69,27 @@ const standing = (box: Extent, others: Extent[]) => {
   }
 
   if (Math.abs(box.min.y - DECK) >= LEVEL) {
-    const rests = others.filter(
-      (other) =>
+    const rests = others.filter((other) => {
+      return (
         Math.abs(other.max.y - box.min.y) < LEVEL && shared(other, box) > GRAZE
-    );
+      );
+    });
     const footprint = (box.max.x - box.min.x) * (box.max.z - box.min.z);
-    const held = rests.reduce((sum, other) => sum + shared(other, box), 0);
+    const held = rests.reduce((sum, other) => {
+      return sum + shared(other, box);
+    }, 0);
     const centre = {
       x: (box.min.x + box.max.x) / 2,
       z: (box.min.z + box.max.z) / 2,
     };
-    const over = rests.some(
-      (other) =>
+    const over = rests.some((other) => {
+      return (
         centre.x >= other.min.x &&
         centre.x <= other.max.x &&
         centre.z >= other.min.z &&
         centre.z <= other.max.z
-    );
+      );
+    });
 
     if (held / footprint < SUPPORT || !over) {
       return false;
@@ -104,13 +115,29 @@ const standing = (box: Extent, others: Extent[]) => {
   }
 
   const span = Math.min(
-    Math.max(...block.map(({ max }) => max.x)) -
-      Math.min(...block.map(({ min }) => min.x)),
-    Math.max(...block.map(({ max }) => max.z)) -
-      Math.min(...block.map(({ min }) => min.z))
+    Math.max(
+      ...block.map(({ max }) => {
+        return max.x;
+      })
+    ) -
+      Math.min(
+        ...block.map(({ min }) => {
+          return min.x;
+        })
+      ),
+    Math.max(
+      ...block.map(({ max }) => {
+        return max.z;
+      })
+    ) -
+      Math.min(
+        ...block.map(({ min }) => {
+          return min.z;
+        })
+      )
   );
 
   return (box.max.y - DECK) / span <= SLENDER + 1e-9;
 };
 
-export { DECK, PALLETS, stable, standing, within };
+export { DECK, stable, standing, within };

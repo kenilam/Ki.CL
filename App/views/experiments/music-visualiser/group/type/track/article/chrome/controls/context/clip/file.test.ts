@@ -6,21 +6,27 @@ import { pickType, toFileName } from './file';
 describe('pickType', () => {
   test('takes mp4 where the browser records it', () => {
     assert.equal(
-      pickType(() => true),
+      pickType(() => {
+        return true;
+      }),
       'video/mp4'
     );
   });
 
   test('falls back to webm', () => {
     assert.equal(
-      pickType((type) => type.startsWith('video/webm')),
+      pickType((type) => {
+        return type.startsWith('video/webm');
+      }),
       'video/webm;codecs=vp9,opus'
     );
   });
 
   test('is null when nothing can be recorded', () => {
     assert.equal(
-      pickType(() => false),
+      pickType(() => {
+        return false;
+      }),
       null
     );
   });

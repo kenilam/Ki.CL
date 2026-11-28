@@ -40,7 +40,7 @@ const ONSET_PATIENCE_SECONDS = 2.5;
 /** How many of the last scenes a draw avoids, so the same few do not cycle. */
 const RECENT_LENGTH = 4;
 
-export type DirectorState = {
+type DirectorState = {
   /** From `0` (all `sceneA`) to `1` (all `sceneB`). */
   mix: number;
   ringStrengths: Float32Array;
@@ -49,7 +49,7 @@ export type DirectorState = {
   sceneB: SceneName;
 };
 
-export type Director = {
+type Director = {
   /** A new track: cut to a scene drawn at random. */
   cut(): void;
   readonly state: DirectorState;
@@ -59,7 +59,9 @@ export type Director = {
 
 /** Any scene not seen lately, at random. */
 function choose(recent: SceneName[]): SceneName {
-  const fresh = SCENES.filter((scene) => !recent.includes(scene));
+  const fresh = SCENES.filter((scene) => {
+    return !recent.includes(scene);
+  });
 
   return fresh[Math.floor(Math.random() * fresh.length)];
 }

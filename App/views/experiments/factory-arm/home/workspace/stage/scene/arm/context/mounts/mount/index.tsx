@@ -23,7 +23,9 @@ type Props = Pick<Sensor, 'id'>;
  * something it lights red and shows its reach as a faint half sphere.
  */
 const Mount: React.FunctionComponent<Props> = ({ id }) => {
-  const { direction, position } = SENSORS.find((sensor) => sensor.id === id)!;
+  const { direction, position } = SENSORS.find((sensor) => {
+    return sensor.id === id;
+  })!;
   const { puck, view } = useSight(id);
 
   return (

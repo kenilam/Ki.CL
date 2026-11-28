@@ -24,13 +24,14 @@ const useNoticesContext = () => {
   const skip = useCallback((id: string) => {
     setSkipped(id);
     clearTimeout(clear.current);
-    clear.current = setTimeout(() => setSkipped(null), NOTICE);
+    clear.current = setTimeout(() => {
+      return setSkipped(null);
+    }, NOTICE);
   }, []);
 
-  return useMemo(
-    () => ({ alarm, calm, skip, skipped, stopped }),
-    [alarm, calm, skip, skipped, stopped]
-  );
+  return useMemo(() => {
+    return { alarm, calm, skip, skipped, stopped };
+  }, [alarm, calm, skip, skipped, stopped]);
 };
 
 export { useNoticesContext };

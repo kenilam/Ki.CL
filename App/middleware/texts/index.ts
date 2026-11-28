@@ -36,17 +36,26 @@ const HTML: Record<string, string> = {
 };
 
 /** For text and for attribute values in double quotes. */
-const escapeHtml = (text: string) =>
-  text.replace(/[&<>"]/g, (character) => HTML[character]);
+const escapeHtml = (text: string) => {
+  return text.replace(/[&<>"]/g, (character) => {
+    return HTML[character];
+  });
+};
 
 /** For a value between the quotes of a JSON string. */
-const escapeJson = (text: string) => JSON.stringify(text).slice(1, -1);
+const escapeJson = (text: string) => {
+  return JSON.stringify(text).slice(1, -1);
+};
 
 /**
  * @param token This server's identity for the API, where the API asks for
  * one. Vite's dev server has none and needs none.
  */
-const createTexts = (token: () => string | null = () => null) => {
+const createTexts = (
+  token: () => string | null = () => {
+    return null;
+  }
+) => {
   let texts = seeded;
   let loadedAt = 0;
   let loading = false;
@@ -80,7 +89,9 @@ const createTexts = (token: () => string | null = () => null) => {
         texts = {
           ...seeded,
           ...Object.fromEntries(
-            data.i18nTranslations.map(({ field, value }) => [field, value])
+            data.i18nTranslations.map(({ field, value }) => {
+              return [field, value];
+            })
           ),
         };
       }
@@ -104,8 +115,14 @@ const createTexts = (token: () => string | null = () => null) => {
   };
 
   /** A page with each `{{key}}` replaced by its words, escaped for where they go. */
-  const fill = (page: string, escape: (text: string) => string = escapeHtml) =>
-    page.replace(/\{\{(\w+)\}\}/g, (_, key: string) => escape(text(key)));
+  const fill = (
+    page: string,
+    escape: (text: string) => string = escapeHtml
+  ) => {
+    return page.replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
+      return escape(text(key));
+    });
+  };
 
   return { fill, load, text };
 };

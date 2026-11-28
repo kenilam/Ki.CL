@@ -9,12 +9,14 @@ const settingsOf = (
   arrangement:
     | NonNullable<ReturnType<typeof useSongContext>['song']>['arrangement']
     | undefined
-): Settings => ({
-  ...DEFAULT_SETTINGS,
-  ...arrangement,
-  glow: arrangement?.glow ?? DEFAULT_SETTINGS.glow,
-  hue: arrangement?.hue ?? DEFAULT_SETTINGS.hue,
-  zoom: arrangement?.zoom ?? DEFAULT_SETTINGS.zoom,
-});
+): Settings => {
+  return {
+    ...DEFAULT_SETTINGS,
+    ...arrangement,
+    glow: arrangement?.glow ?? DEFAULT_SETTINGS.glow,
+    hue: arrangement?.hue ?? DEFAULT_SETTINGS.hue,
+    zoom: arrangement?.zoom ?? DEFAULT_SETTINGS.zoom,
+  };
+};
 
 export { settingsOf };

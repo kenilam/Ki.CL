@@ -9,14 +9,16 @@ import {
 
 import { positionAt, toTracks } from './path';
 
-const head = (time: number, x: number, y: number) => ({
-  pitch: 60,
-  sounded: true,
-  staff: 0,
-  time,
-  x,
-  y,
-});
+const head = (time: number, x: number, y: number) => {
+  return {
+    pitch: 60,
+    sounded: true,
+    staff: 0,
+    time,
+    x,
+    y,
+  };
+};
 
 const TIMING = { descent: 0.8, hold: 5, length: 8 };
 const END = TIMING.length + TIMING.hold;

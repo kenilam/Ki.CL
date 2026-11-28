@@ -53,10 +53,9 @@ function useGenerateContext() {
   const spent = allowance?.remaining === 0;
   const seconds = useCooldown(allowance?.nextAllowedAt);
   const cooling = seconds > 0;
-  const schema = useMemo(
-    () => startSchema(translations.kineticLight.t),
-    [translations.kineticLight.t]
-  );
+  const schema = useMemo(() => {
+    return startSchema(translations.kineticLight.t);
+  }, [translations.kineticLight.t]);
   const form = useForm<StartValues>({ resolver: valibotResolver(schema) });
 
   useEffect(() => {

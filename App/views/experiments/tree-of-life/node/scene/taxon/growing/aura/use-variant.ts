@@ -16,4 +16,4 @@ const useVariant = (): Variant | null => {
   return isRoot ? 'origin' : null;
 };
 
-export { type Variant, useVariant };
+export { useVariant };

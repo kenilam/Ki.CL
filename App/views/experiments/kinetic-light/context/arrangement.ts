@@ -48,22 +48,25 @@ const toArrangedBeat = (
   const bar = barOf(piece);
   const step = bar / (arrangement.steps * piece.beatsPerBar);
   const loudness =
-    piece.notes.reduce((sum, { velocity }) => sum + velocity, 0) /
-    piece.notes.length;
+    piece.notes.reduce((sum, { velocity }) => {
+      return sum + velocity;
+    }, 0) / piece.notes.length;
   const bars = Math.round(length / bar);
-  const hit = (pitch: number, time: number, accent: number): Note => ({
-    duration: step,
-    pitch,
-    time,
-    velocity: accent * loudness,
-  });
+  const hit = (pitch: number, time: number, accent: number): Note => {
+    return {
+      duration: step,
+      pitch,
+      time,
+      velocity: accent * loudness,
+    };
+  };
 
   return Array.from({ length: bars }, (_, index) => {
     const number = index + 1;
     const start = index * bar;
-    const section = arrangement.sections.find(
-      ({ from, to }) => number >= from && number <= to
-    );
+    const section = arrangement.sections.find(({ from, to }) => {
+      return number >= from && number <= to;
+    });
 
     if (!section) {
       return [];
@@ -81,12 +84,13 @@ const toArrangedBeat = (
     }
 
     const drums = (Object.keys(DRUMS) as (keyof typeof DRUMS)[]).flatMap(
-      (drum) =>
-        [...pattern[drum]].flatMap((mark, position) =>
-          mark === 'X' || mark === 'x'
+      (drum) => {
+        return [...pattern[drum]].flatMap((mark, position) => {
+          return mark === 'X' || mark === 'x'
             ? [hit(soundOf(drum, style), start + position * step, ACCENT[mark])]
-            : []
-        )
+            : [];
+        });
+      }
     );
 
     return [...crash, ...drums];

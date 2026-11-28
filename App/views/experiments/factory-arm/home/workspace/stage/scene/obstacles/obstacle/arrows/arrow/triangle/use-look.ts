@@ -27,17 +27,15 @@ const useLook = (id: string, axis: (typeof WAYS)[number]['axis']) => {
     return each.axis === axis;
   })!;
 
-  const material = useMemo(
-    () =>
-      new THREE.MeshBasicMaterial({
-        ...IDLE,
-        color: IDLE.color.clone(),
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        transparent: true,
-      }),
-    []
-  );
+  const material = useMemo(() => {
+    return new THREE.MeshBasicMaterial({
+      ...IDLE,
+      color: IDLE.color.clone(),
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      transparent: true,
+    });
+  }, []);
 
   Fiber.useFrame(() => {
     const last = moving.current;

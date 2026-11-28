@@ -7,8 +7,12 @@ import { Fiber, THREE } from '@/three';
 import { anchors, elements } from './store';
 
 const Overlays: React.FunctionComponent = () => {
-  const camera = Fiber.useThree((state) => state.camera);
-  const size = Fiber.useThree((state) => state.size);
+  const camera = Fiber.useThree((state) => {
+    return state.camera;
+  });
+  const size = Fiber.useThree((state) => {
+    return state.size;
+  });
   const point = useRef(new THREE.Vector3());
 
   Fiber.useFrame(() => {

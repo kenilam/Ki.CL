@@ -32,7 +32,7 @@ const useKineticLightContext = () => {
 
   if (!context) {
     throw new Error(
-      'useKineticLightContext needs the kinetic light route around it.'
+      'useKineticLightContext needs the KineticLightProvider around it.'
     );
   }
 

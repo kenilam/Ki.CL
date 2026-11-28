@@ -64,9 +64,9 @@ const engrave = async (
   }
 
   const measures = osmd.GraphicSheet.MeasureList;
-  const order = system.StaffLines.map(
-    ({ ParentStaff }) => ParentStaff.idInMusicSheet
-  );
+  const order = system.StaffLines.map(({ ParentStaff }) => {
+    return ParentStaff.idInMusicSheet;
+  });
   const staves = system.StaffLines.map(
     ({ PositionAndShape, StaffHeight }): Staff => {
       const top = PositionAndShape.AbsolutePosition.y * UNIT;
@@ -75,7 +75,9 @@ const engrave = async (
     }
   );
 
-  const sources = measures.map((row) => row.find(Boolean)?.parentSourceMeasure);
+  const sources = measures.map((row) => {
+    return row.find(Boolean)?.parentSourceMeasure;
+  });
 
   const heads: Head[] = [];
 
@@ -89,13 +91,14 @@ const engrave = async (
     const bar = Math.min(index, bars.length - 2);
     const start = source.AbsoluteTimestamp.RealValue;
     const beats = quarters[bar + 1] - quarters[bar] || 1;
-    const toSeconds = (wholes: number) =>
-      ((wholes * WHOLE) / beats) * (bars[bar + 1] - bars[bar]);
+    const toSeconds = (wholes: number) => {
+      return ((wholes * WHOLE) / beats) * (bars[bar + 1] - bars[bar]);
+    };
 
-    row.forEach((measure) =>
-      measure?.staffEntries.forEach(({ graphicalVoiceEntries }) =>
-        graphicalVoiceEntries.forEach(({ notes, parentVoiceEntry }) =>
-          notes.forEach(({ PositionAndShape, sourceNote }) => {
+    row.forEach((measure) => {
+      return measure?.staffEntries.forEach(({ graphicalVoiceEntries }) => {
+        return graphicalVoiceEntries.forEach(({ notes, parentVoiceEntry }) => {
+          return notes.forEach(({ PositionAndShape, sourceNote }) => {
             const staff = order.indexOf(sourceNote.ParentStaff.idInMusicSheet);
             const time =
               bars[bar] +
@@ -109,31 +112,36 @@ const engrave = async (
 
             heads.push({
               pitch,
-              sounded: played.some(
-                (note) =>
+              sounded: played.some((note) => {
+                return (
                   note.pitch === pitch &&
                   Math.abs(note.time - time) < SAME_ONSET
-              ),
+                );
+              }),
               staff,
               time,
               x: PositionAndShape.AbsolutePosition.x * UNIT,
               y: PositionAndShape.AbsolutePosition.y * UNIT,
             });
-          })
-        )
-      )
-    );
+          });
+        });
+      });
+    });
   });
 
   const last = measures[measures.length - 1]?.find(Boolean)?.PositionAndShape;
 
   return {
     end: last ? (last.AbsolutePosition.x + last.Size.width) * UNIT : 0,
-    bars: measures.map((row, index) => ({
-      time: bars[Math.min(index, bars.length - 1)],
-      x: (row.find(Boolean)?.PositionAndShape.AbsolutePosition.x ?? 0) * UNIT,
-    })),
-    heads: heads.sort((a, b) => a.time - b.time || a.staff - b.staff),
+    bars: measures.map((row, index) => {
+      return {
+        time: bars[Math.min(index, bars.length - 1)],
+        x: (row.find(Boolean)?.PositionAndShape.AbsolutePosition.x ?? 0) * UNIT,
+      };
+    }),
+    heads: heads.sort((a, b) => {
+      return a.time - b.time || a.staff - b.staff;
+    }),
     height: Number(svg.getAttribute('height')) || 0,
     staves,
     svg: new XMLSerializer().serializeToString(svg),

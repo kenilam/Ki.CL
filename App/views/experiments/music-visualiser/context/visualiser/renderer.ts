@@ -134,7 +134,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
 
   const silence = new Uint8Array(SPECTRUM_BANDS);
 
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
+  const uniform = (name: string) => {
+    return gl.getUniformLocation(program, name);
+  };
 
   const uniforms = {
     audio: uniform('u_audio'),

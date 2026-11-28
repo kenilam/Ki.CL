@@ -39,9 +39,9 @@ export function useArrows(onArrow: (place: Place) => void) {
        * key is pressed. The page can be a moment behind, and a second press
        * would start from the place before.
        */
-      const from = PLACES.find((place) =>
-        window.location.pathname.endsWith(`/${toSlug(place)}`)
-      );
+      const from = PLACES.find((place) => {
+        return window.location.pathname.endsWith(`/${toSlug(place)}`);
+      });
       const place = from && toNearestToward(from, event.key);
 
       if (place) {
@@ -53,6 +53,8 @@ export function useArrows(onArrow: (place: Place) => void) {
 
     window.addEventListener('keydown', listen);
 
-    return () => window.removeEventListener('keydown', listen);
+    return () => {
+      return window.removeEventListener('keydown', listen);
+    };
   }, [onArrow]);
 }

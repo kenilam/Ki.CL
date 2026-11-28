@@ -17,7 +17,9 @@ const usePicture = () => {
   useEffect(() => {
     onCanvas?.(node.current);
 
-    return () => onCanvas?.(null);
+    return () => {
+      return onCanvas?.(null);
+    };
   }, [node, onCanvas]);
 
   useStage({

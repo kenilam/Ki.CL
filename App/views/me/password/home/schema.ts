@@ -7,8 +7,8 @@ const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 128;
 
 /** The limits match the API's `PasswordChange` validation, which checks all of this again. */
-export const passwordSchema = (t: TFunction<'me'>) =>
-  v.pipe(
+export const passwordSchema = (t: TFunction<'me'>) => {
+  return v.pipe(
     v.object({
       currentPassword: v.pipe(
         v.string(),
@@ -29,11 +29,14 @@ export const passwordSchema = (t: TFunction<'me'>) =>
     v.forward(
       v.partialCheck(
         [['currentPassword'], ['password']],
-        ({ currentPassword, password }) => currentPassword !== password,
+        ({ currentPassword, password }) => {
+          return currentPassword !== password;
+        },
         t('error', { context: 'same_password' })
       ),
       ['password']
     )
   );
+};
 
 export type PasswordValues = v.InferOutput<ReturnType<typeof passwordSchema>>;

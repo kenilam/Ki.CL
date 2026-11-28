@@ -25,13 +25,17 @@ const useKnowledgeContext = ({
   const obstructing = useRef(new Map<string, number>());
   const seeing = useRef(new Set<string>());
 
-  const write = useMemo(
-    () => ({
+  const write = useMemo(() => {
+    return {
       /** Adds obstacles to what's known; `found` goes up once if any are new. */
       learn: (ids: string[]) => {
-        const fresh = ids.filter((id) => !known.current.has(id));
+        const fresh = ids.filter((id) => {
+          return !known.current.has(id);
+        });
 
-        fresh.forEach((id) => known.current.add(id));
+        fresh.forEach((id) => {
+          return known.current.add(id);
+        });
 
         if (fresh.length) {
           found.current += 1;
@@ -46,7 +50,9 @@ const useKnowledgeContext = ({
       },
       /** Marks obstacles as in the way of a move, as of now. */
       obstruct: (ids: string[]) => {
-        ids.forEach((id) => obstructing.current.set(id, performance.now()));
+        ids.forEach((id) => {
+          return obstructing.current.set(id, performance.now());
+        });
       },
       setSeeing: (next: Set<string>) => {
         seeing.current = next;
@@ -61,14 +67,12 @@ const useKnowledgeContext = ({
         known.current.delete(id);
         found.current += 1;
       },
-    }),
-    []
-  );
+    };
+  }, []);
 
-  return useMemo(
-    () => ({ found, known, obstructing, parked, seeing, ...write }),
-    [write]
-  );
+  return useMemo(() => {
+    return { found, known, obstructing, parked, seeing, ...write };
+  }, [write]);
 };
 
 export { useKnowledgeContext };

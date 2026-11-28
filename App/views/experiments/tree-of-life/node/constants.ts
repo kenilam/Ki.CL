@@ -39,7 +39,7 @@ export const ROOT_COLOR = tokenColor('green-600');
  * proportion the moment that changes.
  */
 export const TRUNK_SIZE = 3.6;
-export const WIDTH_TO_SIZE = 0.161;
+const WIDTH_TO_SIZE = 0.161;
 export const TRUNK_WIDTH = TRUNK_SIZE * WIDTH_TO_SIZE;
 
 /** Each generation's branch is thinner, and its body smaller, than its parent's. */

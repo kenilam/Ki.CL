@@ -20,7 +20,9 @@ import { useTranslation } from 'design/hooks';
  */
 const useDelete = () => {
   const { t } = useTranslation('me');
-  const schema = useMemo(() => deleteSchema(t), [t]);
+  const schema = useMemo(() => {
+    return deleteSchema(t);
+  }, [t]);
 
   const ended = useEnded();
 

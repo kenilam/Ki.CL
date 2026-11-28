@@ -23,22 +23,20 @@ const LIT = 2500;
 const useGlow = (id: string) => {
   const { obstructing, parked } = useStageContext();
 
-  const material = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: GREY,
-        emissive: DARK,
-        roughness: 0.6,
-      }),
-    []
-  );
+  const material = useMemo(() => {
+    return new THREE.MeshStandardMaterial({
+      color: GREY,
+      emissive: DARK,
+      roughness: 0.6,
+    });
+  }, []);
 
   Fiber.useFrame(() => {
     const since = performance.now() - (obstructing.current.get(id) ?? -LIT);
     // Lit while a case waits on it, so what's in the way stays plain.
-    const waited = [...parked.current.values()].some((across) =>
-      across.includes(id)
-    );
+    const waited = [...parked.current.values()].some((across) => {
+      return across.includes(id);
+    });
 
     material.emissive.copy(since < LIT || waited ? GLOW : DARK);
   });

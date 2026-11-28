@@ -8,11 +8,13 @@ const useSelectionContext = ({
   applied,
 }: Pick<ReturnType<typeof useWorkspaceContext>, 'applied'>) => {
   // One obstacle starts selected, so its arrows show that obstacles can be picked and moved.
-  const [selected, select] = useState<string | null>(
-    () => applied.obstacles[0]?.id ?? null
-  );
+  const [selected, select] = useState<string | null>(() => {
+    return applied.obstacles[0]?.id ?? null;
+  });
 
-  return useMemo(() => ({ select, selected }), [selected]);
+  return useMemo(() => {
+    return { select, selected };
+  }, [selected]);
 };
 
 export { useSelectionContext };

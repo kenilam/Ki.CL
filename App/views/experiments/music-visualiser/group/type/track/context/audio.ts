@@ -82,7 +82,9 @@ function clamp(value: unknown): number {
 }
 
 /* Read through a call: the state after an await is not what it was before. */
-const running = (context: AudioContext) => context.state === 'running';
+const running = (context: AudioContext) => {
+  return context.state === 'running';
+};
 
 /** Whether the context agreed to run. */
 async function agreed(context: AudioContext): Promise<boolean> {
@@ -107,9 +109,11 @@ async function resume(context: AudioContext): Promise<boolean> {
       : RESUME_COLD_MS;
   const resumed = await Promise.race([
     agreed(context),
-    new Promise<boolean>((resolve) =>
-      window.setTimeout(() => resolve(false), wait)
-    ),
+    new Promise<boolean>((resolve) => {
+      return window.setTimeout(() => {
+        return resolve(false);
+      }, wait);
+    }),
   ]);
 
   return resumed && running(context);

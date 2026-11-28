@@ -11,7 +11,7 @@ const SHOWN = new Set(['document', 'embed', 'frame', 'iframe', 'object']);
 
 /**
  * Answers a browser that opens a script or a style on its own, such as
- * `/design/remoteEntry.js` typed into the address bar, with a 403 and the
+ * `/design/client/remoteEntry.js` typed into the address bar, with a 403 and the
  * gate's page.
  *
  * This keeps people off those files. It does not protect them: the site needs

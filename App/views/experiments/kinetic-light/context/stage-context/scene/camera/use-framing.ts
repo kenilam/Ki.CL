@@ -11,8 +11,16 @@ const BARS_PER_SHOT = 8;
 const useFraming = () => {
   const { sections, sheet } = useSceneContext();
   const staves = useMemo(() => {
-    const top = Math.min(...sheet.staves.map(({ top }) => top));
-    const bottom = Math.max(...sheet.staves.map(({ bottom }) => bottom));
+    const top = Math.min(
+      ...sheet.staves.map(({ top }) => {
+        return top;
+      })
+    );
+    const bottom = Math.max(
+      ...sheet.staves.map(({ bottom }) => {
+        return bottom;
+      })
+    );
 
     return {
       center: ((top + bottom) / 2) * SCALE,
@@ -23,13 +31,23 @@ const useFraming = () => {
     const firsts = sections.length
       ? sections
       : sheet.bars
-          .map((_, index) => index + 1)
-          .filter((bar) => (bar - 1) % BARS_PER_SHOT === 0);
+          .map((_, index) => {
+            return index + 1;
+          })
+          .filter((bar) => {
+            return (bar - 1) % BARS_PER_SHOT === 0;
+          });
 
     return firsts
-      .map((bar) => sheet.bars[bar - 1]?.time)
-      .filter((time) => time !== undefined)
-      .sort((a, b) => a - b);
+      .map((bar) => {
+        return sheet.bars[bar - 1]?.time;
+      })
+      .filter((time) => {
+        return time !== undefined;
+      })
+      .sort((a, b) => {
+        return a - b;
+      });
   }, [sections, sheet]);
 
   return { cuts, staves };

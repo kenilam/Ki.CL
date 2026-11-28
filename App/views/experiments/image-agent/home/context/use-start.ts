@@ -1,10 +1,7 @@
 import { useCallback } from 'react';
 
 // API
-import {
-  Kicl_ImageAgentSendDocument,
-  useMutation,
-} from 'api/client';
+import { Kicl_ImageAgentSendDocument, useMutation } from 'api/client';
 
 // Routes
 import { useNavigate } from 'design/router';
@@ -28,9 +25,9 @@ function useStart() {
   const send = useCallback(
     async (text: string) => {
       try {
-        const { data } = await challenged(() =>
-          mutate({ variables: { text, threadId: null } })
-        );
+        const { data } = await challenged(() => {
+          return mutate({ variables: { text, threadId: null } });
+        });
         const thread = data?.imageAgentSend;
         if (!thread) {
           return false;

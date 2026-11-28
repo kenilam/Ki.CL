@@ -29,13 +29,18 @@ function toPlaceAt({ places, view, x, y, ...page }: Pointer): number {
   }
 
   const seen = [across, up, Math.sqrt(depth)];
-  const point = [0, 1, 2].map(
-    (row) =>
+  const point = [0, 1, 2].map((row) => {
+    return (
       view[row] * seen[0] + view[3 + row] * seen[1] + view[6 + row] * seen[2]
-  );
-  const away = places.map((place) =>
-    Math.hypot(place[0] - point[0], place[1] - point[1], place[2] - point[2])
-  );
+    );
+  });
+  const away = places.map((place) => {
+    return Math.hypot(
+      place[0] - point[0],
+      place[1] - point[1],
+      place[2] - point[2]
+    );
+  });
   const nearest = away.indexOf(Math.min(...away));
 
   return away[nearest] < REACH ? nearest : -1;

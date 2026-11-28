@@ -24,7 +24,9 @@ const Lens: React.FunctionComponent = () => {
       lens.clearViewOffset();
     }
 
-    return () => lens.clearViewOffset();
+    return () => {
+      return lens.clearViewOffset();
+    };
   }, [camera, size.height, size.width]);
 
   return null;

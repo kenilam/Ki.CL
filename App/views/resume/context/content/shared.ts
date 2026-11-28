@@ -26,12 +26,14 @@ const EMPLOYERS: Record<RoleId, Organisation> = {
 };
 
 /** A role's title, employer and dates, which no version changes. */
-const role = (id: RoleId): Omit<Role, 'points'> => ({
-  dates: `experience.${id}.dates`,
-  id,
-  organisation: EMPLOYERS[id],
-  title: `experience.${id}.title`,
-});
+const role = (id: RoleId): Omit<Role, 'points'> => {
+  return {
+    dates: `experience.${id}.dates`,
+    id,
+    organisation: EMPLOYERS[id],
+    title: `experience.${id}.title`,
+  };
+};
 
 const EARLIER: readonly Key[] = [
   'earlier.apple_contract',

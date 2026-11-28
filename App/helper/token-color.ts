@@ -32,7 +32,9 @@ const tokenColor = (name: string, alpha?: number) => {
   }
 
   return `#${[red, green, blue]
-    .map((channel) => Math.round(channel).toString(16).padStart(2, '0'))
+    .map((channel) => {
+      return Math.round(channel).toString(16).padStart(2, '0');
+    })
     .join('')}`;
 };
 

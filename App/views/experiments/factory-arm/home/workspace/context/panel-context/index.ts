@@ -17,10 +17,9 @@ const usePanelContext = () => {
     setOpen(!isNarrow);
   }, [isNarrow]);
 
-  return useMemo(
-    () => ({ fold, open, setOpen, setTab, tab }),
-    [fold, open, tab]
-  );
+  return useMemo(() => {
+    return { fold, open, setOpen, setTab, tab };
+  }, [fold, open, tab]);
 };
 
 export { usePanelContext };

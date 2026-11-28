@@ -17,29 +17,31 @@ import {
 import { CLASS_NAME as BANNER } from '@/views/experiments/tree-of-life/home/banner/constants';
 
 /** As on the experiments list: the picture centred with no wash, the words at the bottom. */
-const Normal: React.FunctionComponent = () => (
-  <Layout
-    alignContent='end'
-    alignItems='start'
-    autoFlow='row'
-    gap='narrow'
-    justifyItems='start'
-    justifyContent='stretch'
-  >
-    <Frame grow>
-      <header
-        className={classNames(
-          BANNER,
-          'kicl-padding-block-frame',
-          'kicl-position-relative'
-        )}
-      >
-        <Plate />
-        <Intro />
-        <More />
-      </header>
-    </Frame>
-  </Layout>
-);
+const Normal: React.FunctionComponent = () => {
+  return (
+    <Layout
+      alignContent='end'
+      alignItems='start'
+      autoFlow='row'
+      gap='narrow'
+      justifyItems='start'
+      justifyContent='stretch'
+    >
+      <Frame grow>
+        <header
+          className={classNames(
+            BANNER,
+            'kicl-padding-block-frame',
+            'kicl-position-relative'
+          )}
+        >
+          <Plate />
+          <Intro />
+          <More />
+        </header>
+      </Frame>
+    </Layout>
+  );
+};
 
 export { Normal };

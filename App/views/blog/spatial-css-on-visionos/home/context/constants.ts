@@ -29,4 +29,4 @@ const TERMS: Partial<Record<Section, string>> = {
   trying: 'CSS Portals',
 };
 
-export { SECTIONS, TERMS, type Section };
+export { TERMS, type Section };

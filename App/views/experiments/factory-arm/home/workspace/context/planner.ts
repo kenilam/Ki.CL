@@ -45,23 +45,36 @@ type Refusal = {
 type Plan = { moves: Move[]; world: World } | { refused: Refusal };
 
 /** What the arm keeps clear of, the case `except` aside: the obstacles and every other case. */
-const surroundings = (state: World, except: string): Surroundings => ({
-  cases: cases(state)
-    .filter(({ id }) => id !== except)
-    .map((one) => ({ id: one.id, ...extent(one) })),
-  obstacles: state.obstacles,
-});
+const surroundings = (state: World, except: string): Surroundings => {
+  return {
+    cases: cases(state)
+      .filter(({ id }) => {
+        return id !== except;
+      })
+      .map((one) => {
+        return { id: one.id, ...extent(one) };
+      }),
+    obstacles: state.obstacles,
+  };
+};
 
-const highest = (state: World, except: string) =>
-  Math.max(
+const highest = (state: World, except: string) => {
+  return Math.max(
     0,
     ...cases(state)
-      .filter(({ id }) => id !== except)
-      .map((one) => extent(one).max.y)
+      .filter(({ id }) => {
+        return id !== except;
+      })
+      .map((one) => {
+        return extent(one).max.y;
+      })
   );
+};
 
 /** The middle of a case's top face, where the pad takes it. */
-const top = (one: Case): Point => ({ ...one.at, y: extent(one).max.y });
+const top = (one: Case): Point => {
+  return { ...one.at, y: extent(one).max.y };
+};
 
 /** The cases the arm's links would reach through, coming down onto `id`. */
 const overreached = (state: World, id: string) => {
@@ -70,11 +83,14 @@ const overreached = (state: World, id: string) => {
 
   return [
     ...new Set(
-      REACH.flatMap((up) =>
-        grazes(solve({ ...top(own), y: top(own).y + up }, 0, 0), others).map(
-          ({ id: other }) => other
-        )
-      )
+      REACH.flatMap((up) => {
+        return grazes(
+          solve({ ...top(own), y: top(own).y + up }, 0, 0),
+          others
+        ).map(({ id: other }) => {
+          return other;
+        });
+      })
     ),
   ];
 };
@@ -97,10 +113,14 @@ const order = (state: World, id: string): string[] => {
 
     const inWay = [
       ...new Set([
-        ...over(state, current).map(({ id: other }) => other),
+        ...over(state, current).map(({ id: other }) => {
+          return other;
+        }),
         ...overreached(state, current),
       ]),
-    ].sort((a, b) => state.cases[b].at.y - state.cases[a].at.y);
+    ].sort((a, b) => {
+      return state.cases[b].at.y - state.cases[a].at.y;
+    });
 
     inWay.forEach(visit);
     chain.push(current);
@@ -112,13 +132,16 @@ const order = (state: World, id: string): string[] => {
 };
 
 /** Places on the belt, each with the case's long side along it. */
-const drops = (one: Case) =>
-  CONVEYOR.drops.map((z) => ({
-    at: { x: CONVEYOR.x, y: CONVEYOR.height + one.size[1] / 2, z },
-    buries: [] as string[],
-    // The belt runs along z: a case longer across x turns to lie along it.
-    turned: one.size[0] > one.size[2],
-  }));
+const drops = (one: Case) => {
+  return CONVEYOR.drops.map((z) => {
+    return {
+      at: { x: CONVEYOR.x, y: CONVEYOR.height + one.size[1] / 2, z },
+      buries: [] as string[],
+      // The belt runs along z: a case longer across x turns to lie along it.
+      turned: one.size[0] > one.size[2],
+    };
+  });
+};
 
 /**
  * Where a case on the pad goes from `from`, facing `facing`: the belt, or
@@ -145,13 +168,20 @@ const carry = (
   };
   const lifted = remove(cell, own.id);
   const back = { ...cell, cases: { ...cell.cases, [own.id]: own } };
-  const clear = (spot: { at: Point; turned: boolean }) =>
-    !order(place(back, own.id, spot.at, spot.turned), target).includes(own.id);
+  const clear = (spot: { at: Point; turned: boolean }) => {
+    return !order(place(back, own.id, spot.at, spot.turned), target).includes(
+      own.id
+    );
+  };
   const places: { at: Point; turned: boolean }[] = [];
 
   for (const spot of to === 'belt' ? drops(own) : spots(back, own.id, later)) {
-    if (places.length === TRIES) break;
-    if (to === 'belt' || clear(spot)) places.push(spot);
+    if (places.length === TRIES) {
+      break;
+    }
+    if (to === 'belt' || clear(spot)) {
+      places.push(spot);
+    }
   }
 
   const blocked: (() => string[])[] = [];
@@ -179,16 +209,23 @@ const carry = (
     refused: {
       id: own.id,
       reason: to === 'buffer' && !places.length ? 'room' : 'way',
-      across: [...new Set(blocked.flatMap((find) => find()))],
+      across: [
+        ...new Set(
+          blocked.flatMap((find) => {
+            return find();
+          })
+        ),
+      ],
     },
   };
 };
 
 /** Marks the last of `waypoints` with `action`. */
-const ending = (waypoints: Waypoint[], action: Waypoint['action']) =>
-  waypoints.map((waypoint, step) =>
-    step === waypoints.length - 1 ? { ...waypoint, action } : waypoint
-  );
+const ending = (waypoints: Waypoint[], action: Waypoint['action']) => {
+  return waypoints.map((waypoint, step) => {
+    return step === waypoints.length - 1 ? { ...waypoint, action } : waypoint;
+  });
+};
 
 /**
  * The whole job for a click on `target`, played forward on a copy of the
@@ -264,8 +301,9 @@ const plan = (
     return null;
   };
 
-  const bound = (id: string): Move['to'] =>
-    id === target || reserved.includes(id) ? 'belt' : 'buffer';
+  const bound = (id: string): Move['to'] => {
+    return id === target || reserved.includes(id) ? 'belt' : 'buffer';
+  };
 
   // A case already on the pad goes first: the belt if it's asked for.
   if (holding) {
@@ -337,22 +375,21 @@ const clears = (
   let from = pad;
   let own = holding;
 
-  return moves.slice(move).every((next, index) =>
-    next.waypoints.slice(index ? 0 : step).every((waypoint) => {
+  return moves.slice(move).every((next, index) => {
+    return next.waypoints.slice(index ? 0 : step).every((waypoint) => {
       const carried: Carried | undefined = own && {
         size: own.size,
         yaw: 0,
         offset: { x: 0, y: -own.size[1] / 2, z: 0 },
       };
       // The poses the arm takes as it's driven, turned to the waypoint's heading.
-      const ok = line(from, waypoint.target).every(
-        (point) =>
-          !collides(
-            solve(point, own ? 1 : 0, waypoint.facing),
-            carried,
-            obstacles
-          )
-      );
+      const ok = line(from, waypoint.target).every((point) => {
+        return !collides(
+          solve(point, own ? 1 : 0, waypoint.facing),
+          carried,
+          obstacles
+        );
+      });
 
       from = waypoint.target;
       own =
@@ -363,8 +400,8 @@ const clears = (
             : own;
 
       return ok;
-    })
-  );
+    });
+  });
 };
 
 export { clears, order, plan, type Move, type Plan, type Refusal };

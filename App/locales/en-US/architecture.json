@@ -142,7 +142,7 @@
       "line_browser": "One origin, ki-cl.com",
       "line_host_page": "The page and the host's code",
       "line_host_forward": "Forwards the remotes' paths",
-      "line_design": "/design/remoteEntry.js",
+      "line_design": "/design/client/remoteEntry.js",
       "line_api_entry": "/api/client/remoteEntry.js",
       "line_api_graphql": "GraphQL at /api",
       "edge_request": "every request",

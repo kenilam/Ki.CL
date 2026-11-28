@@ -8,9 +8,9 @@ const useConversation = () => {
   const { error, loading, thread } = useThreadHomeContext();
 
   // The person's latest message. It changes when they send.
-  const sent = [...(thread?.messages ?? [])]
-    .reverse()
-    .find((message) => message.role === 'USER')?.id;
+  const sent = [...(thread?.messages ?? [])].reverse().find((message) => {
+    return message.role === 'USER';
+  })?.id;
   const list = useStickToBottom<HTMLElement>(sent);
 
   return { error, list, loading, thread };

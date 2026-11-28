@@ -55,9 +55,9 @@ type Chrome = {
 };
 
 const findChrome = (): string => {
-  const path = [process.env.CHROME_PATH, ...CANDIDATES].find(
-    (candidate) => candidate && existsSync(candidate)
-  );
+  const path = [process.env.CHROME_PATH, ...CANDIDATES].find((candidate) => {
+    return candidate && existsSync(candidate);
+  });
 
   if (!path) {
     throw new Error(
@@ -117,17 +117,28 @@ const start = (path: string, profile: string) => {
   return { address, child };
 };
 
-const connect = (url: string) =>
-  new Promise<WebSocket>((resolve, reject) => {
+const connect = (url: string) => {
+  return new Promise<WebSocket>((resolve, reject) => {
     const socket = new WebSocket(url);
 
-    socket.addEventListener('open', () => resolve(socket), { once: true });
+    socket.addEventListener(
+      'open',
+      () => {
+        return resolve(socket);
+      },
+      { once: true }
+    );
     socket.addEventListener(
       'error',
-      () => reject(new Error('Could not reach Chrome on its DevTools socket.')),
+      () => {
+        return reject(
+          new Error('Could not reach Chrome on its DevTools socket.')
+        );
+      },
       { once: true }
     );
   });
+};
 
 const launch = async (): Promise<Chrome> => {
   // A fresh profile each run: no sign-ins, no extensions, no stored theme.
@@ -142,7 +153,9 @@ const launch = async (): Promise<Chrome> => {
    */
   const close = async () => {
     const exited = new Promise<void>((resolve) => {
-      child.once('exit', () => resolve());
+      child.once('exit', () => {
+        return resolve();
+      });
       setTimeout(resolve, EXIT_MS);
     });
 
@@ -198,8 +211,8 @@ const launch = async (): Promise<Chrome> => {
     waiting.resolve(result as never);
   });
 
-  const send = <Result>(method: string, params: Params, sessionId?: string) =>
-    new Promise<Result>((resolve, reject) => {
+  const send = <Result>(method: string, params: Params, sessionId?: string) => {
+    return new Promise<Result>((resolve, reject) => {
       const id = (lastId += 1);
 
       const timer = setTimeout(() => {
@@ -210,6 +223,7 @@ const launch = async (): Promise<Chrome> => {
       pending.set(id, { reject, resolve, timer });
       socket.send(JSON.stringify({ id, method, params, sessionId }));
     });
+  };
 
   const open = async (): Promise<Tab> => {
     const { targetId } = await send<{ targetId: string }>(
@@ -226,7 +240,9 @@ const launch = async (): Promise<Chrome> => {
       close: async () => {
         await send('Target.closeTarget', { targetId });
       },
-      send: (method, params = {}) => send(method, params, sessionId),
+      send: (method, params = {}) => {
+        return send(method, params, sessionId);
+      },
     };
   };
 

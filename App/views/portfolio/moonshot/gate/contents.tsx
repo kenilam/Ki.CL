@@ -4,13 +4,13 @@ import React from 'react';
 import { Entrance } from './entrance';
 
 // Context
-import { Provider } from './context';
+import { AccessProvider } from './context';
 
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <AccessProvider>
       <Entrance />
-    </Provider>
+    </AccessProvider>
   );
 };
 

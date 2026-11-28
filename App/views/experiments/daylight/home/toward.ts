@@ -14,7 +14,9 @@ export type Arrow = keyof typeof DIRECTIONS;
 /** A place further off the arrow's line than this is not that way. About 70 degrees. */
 const MIN_ALONG = 0.34;
 
-export const isArrow = (key: string): key is Arrow => key in DIRECTIONS;
+export const isArrow = (key: string): key is Arrow => {
+  return key in DIRECTIONS;
+};
 
 /**
  * The next place the way an arrow points, as the globe is seen when it faces

@@ -25,10 +25,9 @@ function precompressed(root: string): RequestHandler {
     const accepted = request.acceptsEncodings();
     const file = nodePath.join(root, request.path);
 
-    const encoding = ENCODINGS.find(
-      ({ name, extension }) =>
-        accepted.includes(name) && fs.existsSync(`${file}${extension}`)
-    );
+    const encoding = ENCODINGS.find(({ name, extension }) => {
+      return accepted.includes(name) && fs.existsSync(`${file}${extension}`);
+    });
 
     // `join` has resolved any `..`, so a path that left the folder shows here.
     if (!encoding || !file.startsWith(root)) {

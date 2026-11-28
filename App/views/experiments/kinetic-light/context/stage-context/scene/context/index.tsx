@@ -47,7 +47,7 @@ const useSceneContext = () => {
   const context = useContext(Context);
 
   if (!context) {
-    throw new Error('useSceneContext needs the scene around it.');
+    throw new Error('useSceneContext needs the SceneProvider around it.');
   }
 
   return context;

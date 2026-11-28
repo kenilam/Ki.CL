@@ -17,7 +17,8 @@ const html = fs
 const HREF = { 401: '', 403: '/' } as const;
 
 /** The page under the status it is sent with, which it shows as its heading. */
-export const page = (status: 401 | 403) =>
-  html
+export const page = (status: 401 | 403) => {
+  return html
     .replaceAll('{{status}}', String(status))
     .replace('{{href}}', HREF[status]);
+};

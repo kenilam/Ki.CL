@@ -26,7 +26,7 @@ const useMarkContext = () => {
   const mark = useContext(Context);
 
   if (!mark) {
-    throw new Error('useMark needs a ContextValue provider around it.');
+    throw new Error('useMarkContext needs the MarkProvider around it.');
   }
 
   return mark;

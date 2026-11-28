@@ -12,11 +12,11 @@ import { usePlay } from './use-play';
 type Props = Pick<React.ComponentProps<typeof Button>, 'aria-labelledby'>;
 
 const Play: React.FunctionComponent<Props> = (props) => {
-  const { busy, button, play, status } = usePlay();
+  const { busy, button, play, playbackState } = usePlay();
 
   let icon = <Tb.TbPlayerPlayFilled aria-hidden />;
 
-  if (status === 'ended') {
+  if (playbackState === 'ended') {
     icon = <Tb.TbRefresh aria-hidden />;
   }
 
@@ -24,7 +24,9 @@ const Play: React.FunctionComponent<Props> = (props) => {
     <Button
       {...props}
       busy={busy}
-      onClick={() => void play()}
+      onClick={() => {
+        return void play();
+      }}
       ref={button}
       size='large'
       variant='secondary'

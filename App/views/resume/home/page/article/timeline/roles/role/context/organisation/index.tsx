@@ -3,6 +3,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 import { Animated, Animation, Layout } from 'design/components';
+import { Company } from 'design/icons';
 
 import { useSeen } from '@/views/use-seen';
 
@@ -10,8 +11,6 @@ import { EMPLOYERS } from '@/views/resume/context';
 import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import type { Props } from '@/views/resume/home/page/article/timeline/roles/role';
-
-import { LOGOS } from './constants';
 
 const Organisation: React.FunctionComponent<Props> = ({ id }) => {
   const { ref, seen } = useSeen<HTMLDivElement>();
@@ -23,8 +22,6 @@ const Organisation: React.FunctionComponent<Props> = ({ id }) => {
     return null;
   }
 
-  const Logo = LOGOS[EMPLOYERS[id]];
-
   return (
     <Layout alignItems='center' display='flex' gap='narrow'>
       <div className='kicl-scroll-shift-narrow' ref={ref}>
@@ -35,9 +32,10 @@ const Organisation: React.FunctionComponent<Props> = ({ id }) => {
           in={seen}
           property='slide-from-left'
         >
-          <Logo
+          <Company
             aria-hidden
             className={classNames('kicl-font-size-medium', 'kicl-print-hidden')}
+            src={EMPLOYERS[id]}
           />
         </Animation>
         <Animated.Heading

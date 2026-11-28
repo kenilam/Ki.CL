@@ -9,7 +9,9 @@ const HTML: Record<string, string> = {
 };
 
 const escapeHtml = (text: string) => {
-  return text.replace(/[&<>"]/g, (character) => HTML[character]);
+  return text.replace(/[&<>"]/g, (character) => {
+    return HTML[character];
+  });
 };
 
 const head = (html: string, path: string) => {

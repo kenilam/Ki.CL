@@ -19,7 +19,7 @@ import type { KineticLightBeat } from 'api/client';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useTransportContext } from '@/views/experiments/kinetic-light/song/player/context';
+import { usePlayerContext } from '@/views/experiments/kinetic-light/song/player/context';
 
 // Hooks
 import { useSave } from '@/views/experiments/kinetic-light/song/player/use-save';
@@ -32,7 +32,7 @@ import { BEATS } from '@/views/experiments/kinetic-light/constants';
 
 const Beat: React.FunctionComponent = () => {
   const save = useSave();
-  const transport = useTransportContext();
+  const player = usePlayerContext();
   const { t } = useTranslation('kinetic-light');
 
   return (
@@ -40,10 +40,10 @@ const Beat: React.FunctionComponent = () => {
       <Select
         aria-label={t('label', { context: 'beat' })}
         inline
-        onValueChange={(value) =>
-          save('beat', value.toUpperCase() as KineticLightBeat)
-        }
-        value={transport.beat}
+        onValueChange={(value) => {
+          return save('beat', value.toUpperCase() as KineticLightBeat);
+        }}
+        value={player.beat}
       >
         <SelectTrigger>
           <Tb.TbWaveSine aria-hidden />

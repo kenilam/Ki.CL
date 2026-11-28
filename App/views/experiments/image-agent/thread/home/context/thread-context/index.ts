@@ -20,7 +20,7 @@ import type { Thread } from '@/views/experiments/image-agent/thread/home/spec';
 // Constants
 import { PARAM } from '@/views/experiments/image-agent/constants';
 
-export type ThreadState = {
+type ThreadState = {
   /** Accepts a thread from elsewhere, such as the reply to a send. */
   accept: (thread: Thread) => void;
   error: Error | undefined;
@@ -65,14 +65,18 @@ function useThreadContext(): ThreadState {
   useEffect(() => {
     const next = live?.imageAgentThreadUpdated;
     if (next && next.id === id) {
-      setPushed((current) => newest(current, next));
+      setPushed((current) => {
+        return newest(current, next);
+      });
     }
   }, [id, live]);
 
   useCatchUp(refetch);
 
   const accept = useCallback((thread: Thread) => {
-    setPushed((current) => newest(current, thread));
+    setPushed((current) => {
+      return newest(current, thread);
+    });
   }, []);
 
   const queried = data?.imageAgentThread;

@@ -94,7 +94,9 @@ export function createRenderer(
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-  const at = (name: string) => gl.getUniformLocation(program, name);
+  const at = (name: string) => {
+    return gl.getUniformLocation(program, name);
+  };
   const uniforms = {
     active: at('uPlaceActive'),
     column: at('uColumn'),
@@ -120,9 +122,9 @@ export function createRenderer(
       gl.deleteProgram(program);
     },
     draw: (scene) => {
-      scene.places
-        .slice(0, MAX_PLACES)
-        .forEach((place, index) => places.set(place, index * 3));
+      scene.places.slice(0, MAX_PLACES).forEach((place, index) => {
+        return places.set(place, index * 3);
+      });
 
       gl.uniform2f(uniforms.size, canvas.width, canvas.height);
       gl.uniform1f(uniforms.column, scene.column);

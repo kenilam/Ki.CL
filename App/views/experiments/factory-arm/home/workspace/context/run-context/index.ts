@@ -45,14 +45,18 @@ const useRunContext = ({
       // A setup made by hand carries no id; a preset does.
       apply(setup, 'id' in setup ? setup.id : null);
       setDraft({ pile: setup.pile, stacks: setup.stacks });
-      setRun((count) => count + 1);
+      setRun((count) => {
+        return count + 1;
+      });
       begin(started(setup));
       fold();
     },
     [apply, begin, fold, setDraft]
   );
 
-  return useMemo(() => ({ proceed, run }), [proceed, run]);
+  return useMemo(() => {
+    return { proceed, run };
+  }, [proceed, run]);
 };
 
 export { useRunContext };

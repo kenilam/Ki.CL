@@ -33,17 +33,23 @@ const ZIP = 'PK';
 const PICTURES = ['%PDF', '\u0089PNG', 'ÿØÿ', 'GIF8', 'RIFF'];
 const SVG_SCALE = 3;
 
-const toBase64 = (file: File) =>
-  new Promise<string>((resolve, reject) => {
+const toBase64 = (file: File) => {
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
 
-    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
-    reader.onerror = () => reject(reader.error);
+    reader.onload = () => {
+      return resolve(String(reader.result).split(',')[1] ?? '');
+    };
+    reader.onerror = () => {
+      return reject(reader.error);
+    };
     reader.readAsDataURL(file);
   });
+};
 
-const signatureOf = (bytes: Uint8Array): string =>
-  String.fromCharCode(...bytes.subarray(0, 4));
+const signatureOf = (bytes: Uint8Array): string => {
+  return String.fromCharCode(...bytes.subarray(0, 4));
+};
 
 const toPng = async (file: File): Promise<File> => {
   const url = URL.createObjectURL(file);
@@ -70,9 +76,9 @@ const toPng = async (file: File): Promise<File> => {
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/png')
-    );
+    const blob = await new Promise<Blob | null>((resolve) => {
+      return canvas.toBlob(resolve, 'image/png');
+    });
 
     if (!blob) {
       throw new Error('No image');
@@ -116,7 +122,9 @@ function useRead() {
   const save = useCallback(
     async (song: KineticLightSongInput): Promise<string | null> => {
       try {
-        const result = await challenged(() => keep({ variables: { song } }));
+        const result = await challenged(() => {
+          return keep({ variables: { song } });
+        });
 
         return result.data?.kineticLightSave.id ?? null;
       } catch (caught) {
@@ -132,13 +140,13 @@ function useRead() {
     async (file: File) => {
       try {
         const data = await toBase64(file);
-        const result = await challenged(() =>
-          mutate({
+        const result = await challenged(() => {
+          return mutate({
             variables: {
               file: { data, name: file.name as KineticLightFile['name'] },
             },
-          })
-        );
+          });
+        });
 
         return result.data?.kineticLightRead.id ?? null;
       } catch (caught) {
@@ -158,7 +166,11 @@ function useRead() {
       const signature = signatureOf(bytes);
       const title = stem(file.name) || file.name;
 
-      if (PICTURES.some((picture) => signature.startsWith(picture))) {
+      if (
+        PICTURES.some((picture) => {
+          return signature.startsWith(picture);
+        })
+      ) {
         const id = await readPicture(file);
 
         return id ? { id, ready: false, title } : null;

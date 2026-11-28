@@ -20,7 +20,13 @@ const Remove: React.FunctionComponent<Props> = ({ id }) => {
   const { discard } = useWorkspaceContext();
 
   return (
-    <Button onClick={() => discard(id)} size='small' variant='ghost'>
+    <Button
+      onClick={() => {
+        return discard(id);
+      }}
+      size='small'
+      variant='ghost'
+    >
       {t('action', { context: 'remove' })}
     </Button>
   );

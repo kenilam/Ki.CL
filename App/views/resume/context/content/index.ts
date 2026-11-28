@@ -16,8 +16,11 @@ const VERSIONS: readonly Version[] = [
 ];
 
 /** The version a URL segment names, the master when there is none. */
-const findVersion = (slug: string = MASTER.slug): Version | undefined =>
-  VERSIONS.find((version) => version.slug === slug);
+const findVersion = (slug: string = MASTER.slug): Version | undefined => {
+  return VERSIONS.find((version) => {
+    return version.slug === slug;
+  });
+};
 
 export type {
   Context,

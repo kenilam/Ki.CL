@@ -54,10 +54,9 @@ const usePresetsContext = ({
     [apply, keep, next, note]
   );
 
-  return useMemo(
-    () => ({ discard, next, presets: [...PRESETS, ...saved], save }),
-    [discard, next, saved, save]
-  );
+  return useMemo(() => {
+    return { discard, next, presets: [...PRESETS, ...saved], save };
+  }, [discard, next, saved, save]);
 };
 
 export { usePresetsContext };

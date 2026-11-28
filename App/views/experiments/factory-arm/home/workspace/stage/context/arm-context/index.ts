@@ -25,8 +25,8 @@ const useArmContext = () => {
   const joints = useRef<Joints>(HOME);
   const working = useRef<(() => boolean) | null>(null);
 
-  const write = useMemo(
-    () => ({
+  const write = useMemo(() => {
+    return {
       setCommand: (next: Command) => {
         command.current = next;
       },
@@ -37,11 +37,12 @@ const useArmContext = () => {
       busy: (check: (() => boolean) | null) => {
         working.current = check;
       },
-    }),
-    []
-  );
+    };
+  }, []);
 
-  return useMemo(() => ({ command, joints, working, ...write }), [write]);
+  return useMemo(() => {
+    return { command, joints, working, ...write };
+  }, [write]);
 };
 
 export { useArmContext };

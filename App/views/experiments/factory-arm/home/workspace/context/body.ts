@@ -74,19 +74,25 @@ const meets = (
   high: number,
   solid: Solid,
   margin: number
-) =>
-  high > solid.min.y - margin &&
-  low < solid.max.y + margin &&
-  overlap(
-    outline,
-    {
-      x: (solid.min.x + solid.max.x) / 2,
-      z: (solid.min.z + solid.max.z) / 2,
-      half: [(solid.max.x - solid.min.x) / 2, (solid.max.z - solid.min.z) / 2],
-      yaw: 0,
-    },
-    -margin
+) => {
+  return (
+    high > solid.min.y - margin &&
+    low < solid.max.y + margin &&
+    overlap(
+      outline,
+      {
+        x: (solid.min.x + solid.max.x) / 2,
+        z: (solid.min.z + solid.max.z) / 2,
+        half: [
+          (solid.max.x - solid.min.x) / 2,
+          (solid.max.z - solid.min.z) / 2,
+        ],
+        yaw: 0,
+      },
+      -margin
+    )
   );
+};
 
 /** The upper arm, the elbow housing and the forearm, as capsules at `joints`. */
 const links = (joints: Joints): Capsule[] => {
@@ -111,9 +117,11 @@ const links = (joints: Joints): Capsule[] => {
 const grazes = (joints: Joints, solids: Solid[], margin = MARGIN) => {
   const capsules = links(joints);
 
-  return solids.filter((solid) =>
-    capsules.some((capsule) => touches(capsule, solid, margin))
-  );
+  return solids.filter((solid) => {
+    return capsules.some((capsule) => {
+      return touches(capsule, solid, margin);
+    });
+  });
 };
 
 /** The solids near the arm at `joints`, and a test of whether it meets one. */
@@ -146,44 +154,66 @@ const posed = (
 
   // A box round the whole arm and its load first: most solids, the cases
   // on the pallets among them, are nowhere near and skip the finer tests.
-  const reach = (rect: Rect) => Math.hypot(rect.half[0], rect.half[1]);
+  const reach = (rect: Rect) => {
+    return Math.hypot(rect.half[0], rect.half[1]);
+  };
   const spans = [
-    ...capsules.flatMap(({ from, to, radius }) => [
-      { point: from, radius },
-      { point: to, radius },
-    ]),
+    ...capsules.flatMap(({ from, to, radius }) => {
+      return [
+        { point: from, radius },
+        { point: to, radius },
+      ];
+    }),
     { point: pad, radius: reach(gripper) },
     { point: { ...pad, y: top }, radius: reach(gripper) },
     ...(load && carried
       ? [{ point: { ...pad, y: pad.y - carried.size[1] }, radius: reach(load) }]
       : []),
   ];
-  const low = (axis: 'x' | 'y' | 'z') =>
-    Math.min(...spans.map(({ point, radius }) => point[axis] - radius)) -
-    margin;
-  const high = (axis: 'x' | 'y' | 'z') =>
-    Math.max(...spans.map(({ point, radius }) => point[axis] + radius)) +
-    margin;
+  const low = (axis: 'x' | 'y' | 'z') => {
+    return (
+      Math.min(
+        ...spans.map(({ point, radius }) => {
+          return point[axis] - radius;
+        })
+      ) - margin
+    );
+  };
+  const high = (axis: 'x' | 'y' | 'z') => {
+    return (
+      Math.max(
+        ...spans.map(({ point, radius }) => {
+          return point[axis] + radius;
+        })
+      ) + margin
+    );
+  };
   const bounds = {
     min: { x: low('x'), y: low('y'), z: low('z') },
     max: { x: high('x'), y: high('y'), z: high('z') },
   };
-  const near = solids.filter(
-    ({ min, max }) =>
+  const near = solids.filter(({ min, max }) => {
+    return (
       min.x < bounds.max.x &&
       max.x > bounds.min.x &&
       min.y < bounds.max.y &&
       max.y > bounds.min.y &&
       min.z < bounds.max.z &&
       max.z > bounds.min.z
-  );
+    );
+  });
 
-  const meet = (solid: Solid) =>
-    capsules.some((capsule) => touches(capsule, solid, margin)) ||
-    meets(gripper, pad.y, top, solid, margin) ||
-    (!!load &&
-      !!carried &&
-      meets(load, pad.y - carried.size[1], pad.y, solid, margin));
+  const meet = (solid: Solid) => {
+    return (
+      capsules.some((capsule) => {
+        return touches(capsule, solid, margin);
+      }) ||
+      meets(gripper, pad.y, top, solid, margin) ||
+      (!!load &&
+        !!carried &&
+        meets(load, pad.y - carried.size[1], pad.y, solid, margin))
+    );
+  };
 
   return { meet, near };
 };

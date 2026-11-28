@@ -24,7 +24,9 @@ type Options = {
  */
 function useComposer({ error, send }: Options) {
   const { t } = useTranslation('image-agent');
-  const schema = useMemo(() => composerSchema(t), [t]);
+  const schema = useMemo(() => {
+    return composerSchema(t);
+  }, [t]);
 
   const form = useForm<ComposerValues>({
     defaultValues: { text: '' },

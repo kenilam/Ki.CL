@@ -16,10 +16,9 @@ const ALERT = new THREE.Color(tokenColor('red-600'));
 const useSight = (id: string) => {
   const { seeing } = useStageContext();
 
-  const puck = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: IDLE, emissive: IDLE }),
-    []
-  );
+  const puck = useMemo(() => {
+    return new THREE.MeshStandardMaterial({ color: IDLE, emissive: IDLE });
+  }, []);
   const view = useRef<THREE.Mesh>(null);
 
   Fiber.useFrame(() => {

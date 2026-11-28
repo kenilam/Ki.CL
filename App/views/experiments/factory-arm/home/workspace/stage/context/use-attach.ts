@@ -17,11 +17,15 @@ const useAttach = ({
   useEffect(() => {
     attach({
       ask,
-      busy: () => working.current?.() ?? false,
+      busy: () => {
+        return working.current?.() ?? false;
+      },
       obstacles,
     });
 
-    return () => attach(null);
+    return () => {
+      return attach(null);
+    };
   }, [ask, attach, obstacles, working]);
 };
 

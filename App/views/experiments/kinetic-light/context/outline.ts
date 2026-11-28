@@ -9,7 +9,9 @@ const toOutline = (piece: Piece) => {
   const perBar = steps * piece.beatsPerBar;
   const step = barOf(piece) / perBar;
   const bars = Math.min(MAX_BARS, Math.round(lengthOf(piece) / barOf(piece)));
-  const marks = Array.from({ length: bars * perBar }, () => '.');
+  const marks = Array.from({ length: bars * perBar }, () => {
+    return '.';
+  });
 
   piece.notes.forEach(({ pitch, time }) => {
     const index = Math.round(time / step);
@@ -22,9 +24,9 @@ const toOutline = (piece: Piece) => {
   });
 
   return {
-    bars: Array.from({ length: bars }, (_, bar) =>
-      marks.slice(bar * perBar, (bar + 1) * perBar).join('')
-    ),
+    bars: Array.from({ length: bars }, (_, bar) => {
+      return marks.slice(bar * perBar, (bar + 1) * perBar).join('');
+    }),
     beatsPerBar: piece.beatsPerBar,
     steps,
     tempo: piece.tempo,

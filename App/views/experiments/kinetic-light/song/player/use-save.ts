@@ -39,11 +39,13 @@ const useSave = (): Save => {
 
       client.cache.modify({
         fields: {
-          arrangement: (existing: object | null) => ({
-            ...START,
-            ...existing,
-            [key]: value,
-          }),
+          arrangement: (existing: object | null) => {
+            return {
+              ...START,
+              ...existing,
+              [key]: value,
+            };
+          },
         },
         id: client.cache.identify(song),
       });

@@ -10,12 +10,14 @@ const [{ Compose }, { Introduction }, { Review }] = await Promise.all([
 ]);
 
 /** The remote's routes, relative to `/portfolio/moonshot`. */
-const Contents: React.FunctionComponent = () => (
-  <Routes>
-    {Introduction}
-    {Compose}
-    {Review}
-  </Routes>
-);
+const Contents: React.FunctionComponent = () => {
+  return (
+    <Routes>
+      {Introduction}
+      {Compose}
+      {Review}
+    </Routes>
+  );
+};
 
 export { Contents };

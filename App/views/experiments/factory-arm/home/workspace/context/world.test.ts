@@ -9,29 +9,31 @@ import { spots } from './placement';
 import { DECK, stable } from './stability';
 import { extent, move, over, remove, under, world } from './world';
 
-const standard = () => world(stack({ layers: 4, seed: 7 }), []);
+const standard = () => {
+  return world(stack({ layers: 4, seed: 7 }), []);
+};
 
 describe('world', () => {
   test('a buried case has the cases above it in the way, highest first', () => {
     const state = standard();
-    const bottom = Object.values(state.cases).find(({ id }) =>
-      id.startsWith('0-')
-    )!;
+    const bottom = Object.values(state.cases).find(({ id }) => {
+      return id.startsWith('0-');
+    })!;
     const above = over(state, bottom.id);
 
     assert.ok(above.length > 0);
     assert.ok(
-      above.every(
-        (one, index) => index === 0 || one.at.y <= above[index - 1].at.y
-      )
+      above.every((one, index) => {
+        return index === 0 || one.at.y <= above[index - 1].at.y;
+      })
     );
   });
 
   test('a case on top has nothing in the way', () => {
     const state = standard();
-    const highest = Object.values(state.cases).reduce((a, b) =>
-      a.at.y > b.at.y ? a : b
-    );
+    const highest = Object.values(state.cases).reduce((a, b) => {
+      return a.at.y > b.at.y ? a : b;
+    });
 
     assert.deepEqual(over(state, highest.id), []);
   });
@@ -64,10 +66,12 @@ describe('stability', () => {
   test('a case in mid-air is not stable; one on the buffer boards is', () => {
     const state = standard();
     const size = 0.3;
-    const at = (y: number) => ({
-      min: { x: 0.1 - size / 2, y, z: 1.55 - size / 2 },
-      max: { x: 0.1 + size / 2, y: y + size, z: 1.55 + size / 2 },
-    });
+    const at = (y: number) => {
+      return {
+        min: { x: 0.1 - size / 2, y, z: 1.55 - size / 2 },
+        max: { x: 0.1 + size / 2, y: y + size, z: 1.55 + size / 2 },
+      };
+    };
 
     assert.equal(stable(state, at(0.6)), false);
     assert.equal(stable(state, at(DECK)), true);
@@ -98,9 +102,9 @@ describe('placement', () => {
 
   test('the next case packs against the first, with no gap to speak of', () => {
     let state = standard();
-    const [a, b] = Object.values(state.cases).filter(
-      ({ size }) => size[1] === 0.3
-    );
+    const [a, b] = Object.values(state.cases).filter(({ size }) => {
+      return size[1] === 0.3;
+    });
 
     state = move(state, a.id, spots(state, a.id)[0].at);
 
@@ -127,10 +131,15 @@ describe('placement', () => {
     state = move(state, a.id, spots(state, a.id)[0].at);
 
     const found = spots(state, b.id, [a.id]);
-    const first = found.findIndex(({ buries }) => buries.length);
+    const first = found.findIndex(({ buries }) => {
+      return buries.length;
+    });
 
     assert.ok(
-      first === -1 || found.slice(first).every(({ buries }) => buries.length)
+      first === -1 ||
+        found.slice(first).every(({ buries }) => {
+          return buries.length;
+        })
     );
   });
 });

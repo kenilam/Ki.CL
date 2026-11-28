@@ -88,13 +88,15 @@ const PLACES: readonly Place[] = [
 ];
 
 /** A place's segment of the address: `hong_kong` is `/hong-kong`. */
-const toSlug = ({ context }: Pick<Place, 'context'>): string =>
-  context.replaceAll('_', '-');
+const toSlug = ({ context }: Pick<Place, 'context'>): string => {
+  return context.replaceAll('_', '-');
+};
 
 /** The view, or the view facing a place. The view alone goes to the nearest place. */
-const toPath = (place?: Pick<Place, 'context'>): string =>
-  place
+const toPath = (place?: Pick<Place, 'context'>): string => {
+  return place
     ? `/${EXPERIMENTS}/${PATH}/${toSlug(place)}`
     : `/${EXPERIMENTS}/${PATH}`;
+};
 
 export { CLASS_NAME, PARAM, PATH, PLACES, TICK_MS, toPath, toSlug };
