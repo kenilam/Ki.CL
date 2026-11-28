@@ -4,12 +4,12 @@ import { Provider as Active } from '@/views/active/context';
 import { Provider as Anchor } from '@/views/anchor/context';
 import { Provider as Ready } from '@/views/ready/context';
 
-import { Provider } from './context';
+import { ResumeHomeProvider } from './context';
 import { Page } from './page';
 
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <ResumeHomeProvider>
       <Active>
         <Anchor>
           <Ready>
@@ -17,7 +17,7 @@ const Contents: React.FunctionComponent = () => {
           </Ready>
         </Anchor>
       </Active>
-    </Provider>
+    </ResumeHomeProvider>
   );
 };
 

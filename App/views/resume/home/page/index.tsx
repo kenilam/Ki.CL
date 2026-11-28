@@ -5,14 +5,14 @@ import { Stage } from '@/views/stage';
 import { Footer } from '@/views/footer';
 import { Top } from '@/views/top';
 
-import { MASTER } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import { MASTER } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 import { usePrintTitle } from '@/views/resume/home/use-print-title';
 
 import { Article } from './article';
 
 const Page: React.FunctionComponent = () => {
-  const version = useVersion();
+  const version = useResumeHomeContext();
 
   usePrintTitle();
 

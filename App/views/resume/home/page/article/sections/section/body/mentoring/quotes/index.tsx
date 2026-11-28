@@ -4,7 +4,7 @@ import { Kicl_MentorshipDocument, useQuery } from 'api/client';
 
 import { List } from 'design/components';
 
-import { Provider } from './context';
+import { QuotesProvider } from './context';
 import { Quote } from './quote';
 
 import { MINIMUM, MOST } from './constants';
@@ -19,13 +19,13 @@ const Quotes: React.FunctionComponent = () => {
     .slice(0, MOST);
 
   return (
-    <Provider>
+    <QuotesProvider>
       <List autoFlow='row' className='kicl-print-hidden' gap='wide'>
         {quotes.map(({ writtenAt }) => {
           return <Quote key={writtenAt} writtenAt={writtenAt} />;
         })}
       </List>
-    </Provider>
+    </QuotesProvider>
   );
 };
 

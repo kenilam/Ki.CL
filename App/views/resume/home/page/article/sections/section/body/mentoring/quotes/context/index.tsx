@@ -1,39 +1,34 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
-type Value = {
-  opened: string | null;
-  setOpened: (writtenAt: string | null) => void;
-};
+// Hooks
+import { useOpenedContext } from './opened-context';
 
-const QuotesContext = createContext<Value | null>(null);
+type ContextValue = ReturnType<typeof useOpenedContext>;
 
-const Provider: React.FunctionComponent<React.PropsWithChildren> = ({
+const Context = createContext<ContextValue | null>(null);
+
+const QuotesProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const [opened, setOpened] = useState<Value['opened']>(null);
+  const opened = useOpenedContext();
 
-  return (
-    <QuotesContext.Provider value={{ opened, setOpened }}>
-      {children}
-    </QuotesContext.Provider>
-  );
+  const value = { ...opened };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-const useOpen = (writtenAt: string) => {
-  const quotes = useContext(QuotesContext);
+const useQuotesContext = () => {
+  const context = useContext(Context);
 
-  if (!quotes) {
-    throw new Error('useOpen needs the Quotes provider around it.');
+  if (!context) {
+    throw new Error('useQuotesContext needs the QuotesProvider around it.');
   }
 
-  const open = quotes.opened === writtenAt;
-
-  return {
-    open,
-    toggle: () => {
-      quotes.setOpened(open ? null : writtenAt);
-    },
-  };
+  return context;
 };
 
-export { Provider, useOpen };
+export { QuotesProvider, useQuotesContext };

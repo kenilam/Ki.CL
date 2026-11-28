@@ -4,12 +4,12 @@ import { Animated } from 'design/components';
 
 import { useSeen } from '@/views/use-seen';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 const Intro: React.FunctionComponent = () => {
   const {
     projects: { intro },
-  } = useVersion();
+  } = useResumeHomeContext();
   const { ref, seen } = useSeen<HTMLElement>();
 
   if (!intro) {

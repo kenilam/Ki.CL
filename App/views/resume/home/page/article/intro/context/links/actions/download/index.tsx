@@ -3,15 +3,15 @@ import React from 'react';
 import { HyperLink, ListItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
-import { MASTER } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import { MASTER } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 import { useDownload } from '@/views/resume/use-download';
 
 import { FILE } from '@/views/resume/constants';
 
 const Download: React.FunctionComponent = () => {
   const { t } = useTranslation('resume');
-  const { slug } = useVersion();
+  const { slug } = useResumeHomeContext();
   const context = useDownload();
 
   if (slug !== MASTER.slug || !context) {

@@ -2,7 +2,7 @@ import * as Si from 'react-icons/si';
 
 import type { IconType } from 'design/icons';
 
-import type { Organisation } from '@/views/resume/content';
+import type { Organisation } from '@/views/resume/context';
 
 const LOGOS: Record<Organisation, IconType> = {
   apple: Si.SiApple,

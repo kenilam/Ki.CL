@@ -8,7 +8,7 @@ import { useResponsive } from 'design/hooks';
 import { useMoment } from '@/views/use-moment';
 import { useSnap } from '@/views/use-snap';
 
-import type { Resolved } from '@/views/resume/content';
+import type { Resolved } from '@/views/resume/context';
 
 import { MOMENTS } from '@/views/resume/constants';
 

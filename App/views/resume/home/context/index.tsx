@@ -1,46 +1,44 @@
-import React, { PropsWithChildren, useContext } from 'react';
-
-// Routes
-import { useParams } from 'design/router';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
 // Status
 import { Status404 } from 'design/status';
 
-// Content
-import type { Resolved } from '@/views/resume/content';
-
 // Hooks
-import { useResolvedVersion } from '@/views/resume/use-resolved-version';
+import { useVersionContext } from './version-context';
 
-// Constants
-import { PARAM } from '@/views/resume/constants';
+type ContextValue = NonNullable<ReturnType<typeof useVersionContext>>;
 
 /** The version on the page. Every section reads its own part from here. */
-const VersionContext = React.createContext<Resolved | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const { [PARAM]: slug } = useParams();
-  const version = useResolvedVersion(slug);
+const ResumeHomeProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const version = useVersionContext();
 
   if (!version) {
     return <Status404 />;
   }
 
-  return (
-    <VersionContext.Provider value={version}>
-      {children}
-    </VersionContext.Provider>
-  );
+  const value = { ...version };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-const useVersion = () => {
-  const version = useContext(VersionContext);
+const useResumeHomeContext = () => {
+  const context = useContext(Context);
 
-  if (!version) {
-    throw new Error('useVersion needs a VersionContext around it.');
+  if (!context) {
+    throw new Error(
+      'useResumeHomeContext needs the ResumeHomeProvider around it.'
+    );
   }
 
-  return version;
+  return context;
 };
 
-export { Provider, useVersion };
+export { ResumeHomeProvider, useResumeHomeContext };

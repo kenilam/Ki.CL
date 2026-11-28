@@ -6,8 +6,8 @@ import { Animation, Button, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 import { useSeen } from '@/views/use-seen';
+import { useOpen } from './use-open';
 
-import { useOpen } from '@/views/resume/home/page/article/sections/section/body/mentoring/quotes/context';
 import {
   useQuote,
   type Quote,
@@ -18,7 +18,7 @@ type Props = Pick<Quote, 'writtenAt'>;
 const Body: React.FunctionComponent<Props> = ({ writtenAt }) => {
   const { t } = useTranslation('resume');
   const quote = useQuote(writtenAt);
-  const { open, toggle } = useOpen(writtenAt);
+  const { open, toggle } = useOpen({ writtenAt });
   const { ref, seen } = useSeen<HTMLElement>();
 
   return (

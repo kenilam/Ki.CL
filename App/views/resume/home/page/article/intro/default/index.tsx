@@ -4,10 +4,12 @@ import classNames from 'classnames';
 
 import { Layout } from 'design/components';
 
-import { Links } from '@/views/resume/home/page/article/intro/links';
-import { Location } from '@/views/resume/home/page/article/intro/location';
-import { Summary } from '@/views/resume/home/page/article/intro/summary';
-import { Title } from '@/views/resume/home/page/article/intro/title';
+import {
+  Links,
+  Location,
+  Summary,
+  Title,
+} from '@/views/resume/home/page/article/intro/context';
 
 import './styles.scss';
 

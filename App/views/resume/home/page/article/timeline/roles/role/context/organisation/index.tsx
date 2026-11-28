@@ -6,8 +6,8 @@ import { Animated, Animation, Layout } from 'design/components';
 
 import { useSeen } from '@/views/use-seen';
 
-import { EMPLOYERS } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import { EMPLOYERS } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import type { Props } from '@/views/resume/home/page/article/timeline/roles/role';
 
@@ -15,7 +15,7 @@ import { LOGOS } from './constants';
 
 const Organisation: React.FunctionComponent<Props> = ({ id }) => {
   const { ref, seen } = useSeen<HTMLDivElement>();
-  const role = useVersion().experience.find((each) => {
+  const role = useResumeHomeContext().experience.find((each) => {
     return each.id === id;
   });
 

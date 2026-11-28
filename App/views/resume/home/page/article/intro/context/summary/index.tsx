@@ -7,11 +7,11 @@ import { useTranslation } from 'design/hooks';
 
 import { useShown } from '@/views/resume/home/page/article/intro/use-shown';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 const Summary: React.FunctionComponent = () => {
   const { t } = useTranslation('resume');
-  const { summary } = useVersion();
+  const { summary } = useResumeHomeContext();
   const shown = useShown();
 
   return (

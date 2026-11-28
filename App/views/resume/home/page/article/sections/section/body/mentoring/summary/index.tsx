@@ -2,10 +2,10 @@ import React from 'react';
 
 import { Markdown, Text } from 'design/components';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 const Summary: React.FunctionComponent = () => {
-  const { mentoring } = useVersion();
+  const { mentoring } = useResumeHomeContext();
 
   return (
     <Text className='kicl-print-only' dense>

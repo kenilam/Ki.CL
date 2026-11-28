@@ -2,14 +2,14 @@ import React from 'react';
 
 import { List } from 'design/components';
 
-import { Line } from '@/views/resume/home/page/article/timeline/line';
+import { Line } from '@/views/resume/home/page/article/timeline/context';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import type { Props } from '@/views/resume/home/page/article/timeline/roles/role';
 
 const Points: React.FunctionComponent<Props> = ({ id }) => {
-  const role = useVersion().experience.find((each) => {
+  const role = useResumeHomeContext().experience.find((each) => {
     return each.id === id;
   });
 

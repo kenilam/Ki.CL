@@ -4,12 +4,12 @@ import classNames from 'classnames';
 
 import { Text } from 'design/components';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import type { Props } from '@/views/resume/home/page/article/timeline/roles/role';
 
 const Dates: React.FunctionComponent<Props> = ({ id }) => {
-  const role = useVersion().experience.find((each) => {
+  const role = useResumeHomeContext().experience.find((each) => {
     return each.id === id;
   });
 

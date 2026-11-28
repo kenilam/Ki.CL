@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 import { Layout } from 'design/components';
 
-import type { SectionId } from '@/views/resume/content';
+import type { SectionId } from '@/views/resume/context';
 
 import { useInverse } from '@/views/use-inverse';
 

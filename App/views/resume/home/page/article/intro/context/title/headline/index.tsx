@@ -2,11 +2,11 @@ import React from 'react';
 
 import { Animated } from 'design/components';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 import { useShown } from '@/views/resume/home/page/article/intro/use-shown';
 
 const Headline: React.FunctionComponent = () => {
-  const { headline } = useVersion();
+  const { headline } = useResumeHomeContext();
   const shown = useShown();
 
   return (

@@ -7,7 +7,7 @@ import { useTranslation } from 'design/hooks';
 
 import { useInverse } from '@/views/use-inverse';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import { useCurrent } from './use-current';
 
@@ -19,7 +19,7 @@ import { useCurrent } from './use-current';
  */
 const Pages: React.FunctionComponent = () => {
   const { t } = useTranslation('resume');
-  const { order } = useVersion();
+  const { order } = useResumeHomeContext();
 
   const sections = useMemo(() => {
     return ['experience', ...order] as const;

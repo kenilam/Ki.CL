@@ -1,11 +1,11 @@
 import React from 'react';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import { Section } from './section';
 
 const Sections: React.FunctionComponent = () => {
-  const { order } = useVersion();
+  const { order } = useResumeHomeContext();
 
   return order.map((id) => {
     return <Section id={id} key={id} />;

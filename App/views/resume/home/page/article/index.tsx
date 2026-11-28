@@ -2,8 +2,8 @@ import React from 'react';
 
 import classNames from 'classnames';
 
-import { fingerprint } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import { fingerprint } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 import { useHashScroll } from '@/views/use-hash-scroll';
 
 import { Intro } from './intro';
@@ -17,7 +17,7 @@ import './styles.scss';
 import { CLASS_NAME } from '@/views/resume/constants';
 
 const Article: React.FunctionComponent = () => {
-  const version = useVersion();
+  const version = useResumeHomeContext();
 
   useHashScroll();
 

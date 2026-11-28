@@ -7,7 +7,7 @@ import { useTranslation } from 'design/hooks';
 
 import { useSeen } from '@/views/use-seen';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import { Language } from './language';
 
@@ -17,7 +17,7 @@ import { LANGUAGES } from './constants';
 
 const Languages: React.FunctionComponent = () => {
   const { t } = useTranslation('resume');
-  const { languages } = useVersion();
+  const { languages } = useResumeHomeContext();
   const { ref, seen } = useSeen<HTMLElement>();
 
   return (

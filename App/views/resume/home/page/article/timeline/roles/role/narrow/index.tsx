@@ -2,10 +2,12 @@ import React from 'react';
 
 import { Layout } from 'design/components';
 
-import { Dates } from '@/views/resume/home/page/article/timeline/roles/role/dates';
-import { Organisation } from '@/views/resume/home/page/article/timeline/roles/role/organisation';
-import { Points } from '@/views/resume/home/page/article/timeline/roles/role/points';
-import { Title } from '@/views/resume/home/page/article/timeline/roles/role/title';
+import {
+  Dates,
+  Organisation,
+  Points,
+  Title,
+} from '@/views/resume/home/page/article/timeline/roles/role/context';
 
 import type { Props } from '@/views/resume/home/page/article/timeline/roles/role';
 

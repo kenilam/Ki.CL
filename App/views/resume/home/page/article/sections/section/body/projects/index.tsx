@@ -4,17 +4,19 @@ import classNames from 'classnames';
 
 import { Layout, List } from 'design/components';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
-import { Line } from '@/views/resume/home/page/article/sections/section/body/line';
-import { Row } from '@/views/resume/home/page/article/sections/section/body/row';
+import {
+  Line,
+  Row,
+} from '@/views/resume/home/page/article/sections/section/body/context';
 
 import { Intro } from './intro';
 
 const Projects: React.FunctionComponent = () => {
   const {
     projects: { items = [] },
-  } = useVersion();
+  } = useResumeHomeContext();
 
   return (
     <Layout autoFlow='row' gap='wide'>

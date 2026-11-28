@@ -3,7 +3,7 @@ import React from 'react';
 import { HyperLink, ListItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
-import { PROFILES } from '@/views/resume/home/page/article/intro/links/contact/profiles/constants';
+import { PROFILES } from '@/views/resume/home/page/article/intro/context/links/contact/profiles/constants';
 
 type Props = { context: (typeof PROFILES)[number] };
 

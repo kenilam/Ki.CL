@@ -4,12 +4,12 @@ import classNames from 'classnames';
 
 import { List } from 'design/components';
 
-import { useVersion } from '@/views/resume/home/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
-import { Line } from '@/views/resume/home/page/article/timeline/line';
+import { Line } from '@/views/resume/home/page/article/timeline/context';
 
 const Lines: React.FunctionComponent = () => {
-  const { earlier } = useVersion();
+  const { earlier } = useResumeHomeContext();
 
   return (
     <List

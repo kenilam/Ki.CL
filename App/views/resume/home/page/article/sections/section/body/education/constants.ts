@@ -1,4 +1,4 @@
-import type { Key } from '@/views/resume/content';
+import type { Key } from '@/views/resume/context';
 
 const UAL =
   'https://upload.wikimedia.org/wikipedia/commons/a/ab/University_of_the_Arts_London_Logo.svg';

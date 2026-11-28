@@ -4,17 +4,17 @@ import classNames from 'classnames';
 
 import { Layout, List } from 'design/components';
 
-import { findVersion } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import { findVersion } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
-import { Line } from '@/views/resume/home/page/article/sections/section/body/line';
+import { Line } from '@/views/resume/home/page/article/sections/section/body/context';
 
 import { Degree } from './degree';
 
 import './styles.scss';
 
 const Education: React.FunctionComponent = () => {
-  const { education, slug } = useVersion();
+  const { education, slug } = useResumeHomeContext();
   const keys = findVersion(slug)?.education ?? [];
 
   return (

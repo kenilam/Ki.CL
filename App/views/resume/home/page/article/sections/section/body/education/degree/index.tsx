@@ -7,8 +7,8 @@ import { useTranslation } from 'design/hooks';
 
 import { useSeen } from '@/views/use-seen';
 
-import type { Key } from '@/views/resume/content';
-import { useVersion } from '@/views/resume/home/context';
+import type { Key } from '@/views/resume/context';
+import { useResumeHomeContext } from '@/views/resume/home/context';
 
 import { CLASS_NAME as SECTION } from '@/views/resume/home/page/article/sections/section/constants';
 import { LOGOS } from '@/views/resume/home/page/article/sections/section/body/education/constants';
@@ -22,7 +22,7 @@ const COURSE = /^(\[[^\]]+\]\([^)]+\)),\s*(.*)$/s;
 
 const Degree: React.FunctionComponent<Props> = ({ id }) => {
   const { t } = useTranslation('resume');
-  const { slug } = useVersion();
+  const { slug } = useResumeHomeContext();
   const { ref, seen } = useSeen<HTMLLIElement>();
   const [degree, year] = t(id, {
     context: slug.replace('-', '_'),

@@ -1,4 +1,4 @@
-import { MASTER, fingerprint } from './content';
+import { MASTER, fingerprint } from '@/views/resume/context';
 import EXPORTED from './exported.json';
 import { useResolvedVersion } from './use-resolved-version';
 
