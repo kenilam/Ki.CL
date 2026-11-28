@@ -7,13 +7,15 @@ import classNames from 'classnames';
 import { Layout } from 'design/components';
 
 // Views
-import { Published } from '@/views/blog/published';
+import { Published } from '@/views/blog/context';
 
 // Partials
-import { Lead } from '@/views/blog/spatial-css-on-visionos/home/intro/lead';
-import { Support } from '@/views/blog/spatial-css-on-visionos/home/intro/support';
-import { Slot } from '@/views/blog/spatial-css-on-visionos/home/article/slot';
-import { Title } from '@/views/blog/spatial-css-on-visionos/home/intro/title';
+import { Slot } from '@/views/blog/spatial-css-on-visionos/home/context';
+import {
+  Lead,
+  Support,
+  Title,
+} from '@/views/blog/spatial-css-on-visionos/home/intro/context';
 
 // Constants
 import { TO } from '@/views/blog/spatial-css-on-visionos/constants';

@@ -5,9 +5,11 @@ import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/
 import { useSpin } from './use-spin';
 
 // Partials
-import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/ball';
-import { Pane } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/pane';
-import { Sheet } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/sheet';
+import {
+  Ball,
+  Pane,
+  Sheet,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Orbit: React.FunctionComponent = () => {
   const node = useSlide('orbit');

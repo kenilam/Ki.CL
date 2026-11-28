@@ -4,9 +4,11 @@ import React from 'react';
 import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-slide';
 
 // Partials
-import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/ball';
-import { Pane } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/pane';
-import { Sheet } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/sheet';
+import {
+  Ball,
+  Pane,
+  Sheet,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Exploded: React.FunctionComponent = () => {
   const node = useSlide('exploded');

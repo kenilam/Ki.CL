@@ -1,48 +1,40 @@
 import React, {
   createContext,
-  PropsWithChildren,
   useContext,
-  useMemo,
-  useRef,
+  type PropsWithChildren,
 } from 'react';
 
-// Constants
-import type { Shot } from '@/views/blog/spatial-css-on-visionos/home/stage/shots';
+// Hooks
+import { useShotContext } from './shot-context';
 
-type Scene = {
-  mark: (shot: Shot) => void;
-  read: () => Shot;
+type ContextValue = ReturnType<typeof useShotContext>;
+
+const Context = createContext<ContextValue | null>(null);
+
+const SpatialCssOnVisionosHomeProvider: React.FunctionComponent<
+  PropsWithChildren
+> = ({ children }) => {
+  const shot = useShotContext();
+
+  const value = { ...shot };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-const SceneContext = createContext<Scene | null>(null);
+const useSpatialCssOnVisionosHomeContext = () => {
+  const context = useContext(Context);
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const shot = useRef<Shot>('intro');
-
-  const scene = useMemo(() => {
-    return {
-      mark: (next: Shot) => {
-        shot.current = next;
-      },
-      read: () => {
-        return shot.current;
-      },
-    };
-  }, []);
-
-  return (
-    <SceneContext.Provider value={scene}>{children}</SceneContext.Provider>
-  );
-};
-
-const useScene = () => {
-  const scene = useContext(SceneContext);
-
-  if (!scene) {
-    throw new Error('useScene needs the post’s Provider around it.');
+  if (!context) {
+    throw new Error(
+      'useSpatialCssOnVisionosHomeContext needs the SpatialCssOnVisionosHomeProvider around it.'
+    );
   }
 
-  return scene;
+  return context;
 };
 
-export { Provider, useScene };
+export { SpatialCssOnVisionosHomeProvider, useSpatialCssOnVisionosHomeContext };
+
+export { TERMS, type Section } from './constants';
+export { LOOKS, ORDER, type Look, type Shot } from './shots';
+export { Slot } from './slot';

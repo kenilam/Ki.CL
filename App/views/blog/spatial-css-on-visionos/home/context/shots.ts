@@ -1,4 +1,4 @@
-import type { Section } from '@/views/blog/spatial-css-on-visionos/home/article/constants';
+import type { Section } from './constants';
 
 type Shot = Section | 'intro';
 

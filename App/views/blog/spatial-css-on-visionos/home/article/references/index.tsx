@@ -10,7 +10,7 @@ import { Layout } from 'design/components';
 import { useSection } from '@/views/blog/spatial-css-on-visionos/home/use-section';
 
 // Partials
-import { Title } from '@/views/blog/spatial-css-on-visionos/home/article/title';
+import { Title } from '@/views/blog/spatial-css-on-visionos/home/article/context';
 import { Links } from './links';
 
 const References: React.FunctionComponent = () => {

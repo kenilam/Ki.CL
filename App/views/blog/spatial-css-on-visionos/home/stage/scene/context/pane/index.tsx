@@ -6,7 +6,7 @@ import { THREE } from '@/three';
 // Hooks
 import { useColours } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-colours';
 import { useRim } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-rim';
-import { usePlate } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/shapes/use-plate';
+import { usePlate } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context/use-plate';
 
 type Props = { kind: 'glass' | 'paper' };
 

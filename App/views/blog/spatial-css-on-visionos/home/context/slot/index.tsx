@@ -8,10 +8,8 @@ import { useResponsive } from 'design/hooks';
 
 // Constants
 import { SLOT } from '@/views/blog/spatial-css-on-visionos/constants';
-import {
-  LOOKS,
-  type Shot,
-} from '@/views/blog/spatial-css-on-visionos/home/stage/shots';
+import { LOOKS } from '@/views/blog/spatial-css-on-visionos/home/context';
+import type { Shot } from '@/views/blog/spatial-css-on-visionos/home/context';
 
 // Styles
 import './styles.scss';

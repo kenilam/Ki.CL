@@ -5,8 +5,10 @@ import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/
 import { useGlide } from './use-glide';
 
 // Partials
-import { Desk } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/desk';
-import { Mug } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/mug';
+import {
+  Desk,
+  Mug,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Transition: React.FunctionComponent = () => {
   const node = useSlide('transition');

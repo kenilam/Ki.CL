@@ -11,8 +11,10 @@ import { useTranslation } from 'design/hooks';
 import { useSection } from '@/views/blog/spatial-css-on-visionos/home/use-section';
 
 // Partials
-import { Term } from '@/views/blog/spatial-css-on-visionos/home/article/term';
-import { Title } from '@/views/blog/spatial-css-on-visionos/home/article/title';
+import {
+  Term,
+  Title,
+} from '@/views/blog/spatial-css-on-visionos/home/article/context';
 import { Steps } from './steps';
 
 const Trying: React.FunctionComponent = () => {

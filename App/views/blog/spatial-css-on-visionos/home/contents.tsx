@@ -7,6 +7,9 @@ import classNames from 'classnames';
 import { Footer } from '@/views/footer';
 import { Menu } from '@/views/menu';
 
+// Context
+import { SpatialCssOnVisionosHomeProvider } from './context';
+
 // Partials
 import { Anchor } from './article/anchor';
 import { Css } from './article/css';
@@ -21,7 +24,6 @@ import { References } from './article/references';
 import { Room } from './article/room';
 import { Trying } from './article/trying';
 import { Why } from './article/why';
-import { Provider } from './context';
 import { Intro } from './intro';
 import { Stage } from './stage';
 
@@ -36,7 +38,7 @@ import './styles.scss';
 
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <SpatialCssOnVisionosHomeProvider>
       <Stage />
       <article
         aria-labelledby={TITLE_ID}
@@ -65,7 +67,7 @@ const Contents: React.FunctionComponent = () => {
       <Footer>
         <Menu />
       </Footer>
-    </Provider>
+    </SpatialCssOnVisionosHomeProvider>
   );
 };
 

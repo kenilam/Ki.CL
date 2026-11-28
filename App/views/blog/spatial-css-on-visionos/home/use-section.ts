@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 
 // Hooks
 import { useInView } from 'design/hooks';
-import { useScene } from './context';
+import { useSpatialCssOnVisionosHomeContext } from './context';
 
 // Constants
-import type { Shot } from './stage/shots';
+import type { Shot } from '@/views/blog/spatial-css-on-visionos/home/context';
 
 const useSection = <Element extends HTMLElement>(shot: Shot) => {
-  const { mark } = useScene();
+  const { mark } = useSpatialCssOnVisionosHomeContext();
   const { inView, ref } = useInView<Element>({
     rootMargin: '-50% 0px -50% 0px',
   });

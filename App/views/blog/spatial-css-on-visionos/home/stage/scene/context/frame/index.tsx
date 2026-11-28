@@ -6,20 +6,26 @@ import { GLOSS } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/mat
 // Hooks
 import { useColours } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-colours';
 import { useRim } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-rim';
-import { usePlate } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/shapes/use-plate';
+import { usePlate } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context/use-plate';
 
-const SIZE = { depth: 0.16, height: 3, radius: 0.36, width: 4.4 };
+const SIZE = {
+  depth: 0.06,
+  height: 1.9,
+  hole: { height: 1.76, radius: 0.24, width: 2.56 },
+  radius: 0.3,
+  width: 2.7,
+};
 
-const Sheet: React.FunctionComponent = () => {
+const Frame: React.FunctionComponent = () => {
   const geometry = usePlate(SIZE);
-  const { paper } = useColours();
+  const { stone } = useColours();
   const rim = useRim();
 
   return (
     <mesh castShadow geometry={geometry} receiveShadow>
-      <meshPhysicalMaterial onBeforeCompile={rim} {...GLOSS} color={paper} />
+      <meshPhysicalMaterial onBeforeCompile={rim} {...GLOSS} color={stone} />
     </mesh>
   );
 };
 
-export { Sheet };
+export { Frame };

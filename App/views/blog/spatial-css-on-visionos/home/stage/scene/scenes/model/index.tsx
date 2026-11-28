@@ -4,8 +4,10 @@ import React from 'react';
 import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-slide';
 
 // Partials
-import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/ball';
-import { Pane } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/pane';
+import {
+  Ball,
+  Pane,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Model: React.FunctionComponent = () => {
   const node = useSlide('model');

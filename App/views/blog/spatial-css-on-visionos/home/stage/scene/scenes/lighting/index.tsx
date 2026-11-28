@@ -5,7 +5,7 @@ import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/
 import { useCircle } from './use-circle';
 
 // Partials
-import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/ball';
+import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 import { Bulb } from './bulb';
 
 const Lighting: React.FunctionComponent = () => {

@@ -2,18 +2,18 @@ import { useRef } from 'react';
 
 // Hooks
 import { useResponsive, useTranslation } from 'design/hooks';
-import { useScene } from '@/views/blog/spatial-css-on-visionos/home/context';
+import {
+  LOOKS,
+  ORDER,
+  useSpatialCssOnVisionosHomeContext,
+} from '@/views/blog/spatial-css-on-visionos/home/context';
 
 // Three
 import { Fiber, THREE } from '@/three';
 
 // Constants
 import { SIDES, TILT, YAW } from './rig/constants';
-import {
-  LOOKS,
-  ORDER,
-  type Look,
-} from '@/views/blog/spatial-css-on-visionos/home/stage/shots';
+import type { Look } from '@/views/blog/spatial-css-on-visionos/home/context';
 
 const MARGIN = 3;
 const RATE = { enter: 3.2, exit: 6 };
@@ -47,7 +47,7 @@ const useSlide = (look: Look) => {
   const shown = useRef(false);
   const exit = useRef(1);
   const since = useRef(0);
-  const { read } = useScene();
+  const { read } = useSpatialCssOnVisionosHomeContext();
   const { isWider, prefersReducedMotion: still } = useResponsive();
   const { i18n } = useTranslation();
   const side = SIDES[i18n.dir()];

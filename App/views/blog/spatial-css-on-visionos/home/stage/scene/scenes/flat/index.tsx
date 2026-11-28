@@ -4,9 +4,11 @@ import React from 'react';
 import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/use-slide';
 
 // Partials
-import { Ball } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/ball';
-import { Print } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/print';
-import { Sheet } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/sheet';
+import {
+  Ball,
+  Print,
+  Sheet,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const LIE = 0.55;
 

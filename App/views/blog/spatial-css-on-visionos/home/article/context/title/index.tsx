@@ -11,7 +11,7 @@ import { useTranslation } from 'design/hooks';
 import { useSeen } from '@/views/use-seen';
 
 // Constants
-import type { Section } from '@/views/blog/spatial-css-on-visionos/home/article/constants';
+import type { Section } from '@/views/blog/spatial-css-on-visionos/home/context';
 import { LIFT } from '@/views/blog/spatial-css-on-visionos/constants';
 
 type Props = { id: Section };

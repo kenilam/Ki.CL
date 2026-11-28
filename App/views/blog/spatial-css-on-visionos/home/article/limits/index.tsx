@@ -10,7 +10,7 @@ import { Layout, List } from 'design/components';
 import { useSection } from '@/views/blog/spatial-css-on-visionos/home/use-section';
 
 // Partials
-import { Title } from '@/views/blog/spatial-css-on-visionos/home/article/title';
+import { Title } from '@/views/blog/spatial-css-on-visionos/home/article/context';
 import { Limit } from './limit';
 
 // Constants

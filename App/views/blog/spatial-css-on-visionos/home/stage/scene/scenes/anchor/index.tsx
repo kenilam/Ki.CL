@@ -5,10 +5,12 @@ import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/
 import { useSway } from './use-sway';
 
 // Partials
-import { Desk } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/desk';
-import { Lamp } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/lamp';
-import { Mug } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/mug';
-import { Spot } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/spot';
+import {
+  Desk,
+  Lamp,
+  Mug,
+  Spot,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Anchor: React.FunctionComponent = () => {
   const node = useSlide('anchor');

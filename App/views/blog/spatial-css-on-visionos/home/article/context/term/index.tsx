@@ -7,10 +7,8 @@ import classNames from 'classnames';
 import { Text } from 'design/components';
 
 // Constants
-import {
-  TERMS,
-  type Section,
-} from '@/views/blog/spatial-css-on-visionos/home/article/constants';
+import { TERMS } from '@/views/blog/spatial-css-on-visionos/home/context';
+import type { Section } from '@/views/blog/spatial-css-on-visionos/home/context';
 
 type Props = { id: Section };
 

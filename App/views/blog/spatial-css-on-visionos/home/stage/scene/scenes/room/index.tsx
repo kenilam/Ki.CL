@@ -5,10 +5,12 @@ import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/
 import { useNear } from './use-near';
 
 // Partials
-import { Desk } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/desk';
-import { Frame } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/frame';
-import { Lamp } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/lamp';
-import { Mug } from '@/views/blog/spatial-css-on-visionos/home/stage/scene/parts/mug';
+import {
+  Desk,
+  Frame,
+  Lamp,
+  Mug,
+} from '@/views/blog/spatial-css-on-visionos/home/stage/scene/context';
 
 const Room: React.FunctionComponent = () => {
   const node = useSlide('room');
