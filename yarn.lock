@@ -2310,6 +2310,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-three/postprocessing@patch:@react-three/postprocessing@npm%3A3.2.0#~/.yarn/patches/@react-three-postprocessing-npm-3.2.0-45e2a3273c.patch":
+  version: 3.2.0
+  resolution: "@react-three/postprocessing@patch:@react-three/postprocessing@npm%3A3.2.0#~/.yarn/patches/@react-three-postprocessing-npm-3.2.0-45e2a3273c.patch::version=3.2.0&hash=027f22"
+  dependencies:
+    maath: "npm:^0.10.8"
+    n8ao: "npm:^2.0.0"
+  peerDependencies:
+    "@react-three/fiber": ">=9.7.0"
+    postprocessing: ^6.36.0
+    react: ^19.0.0
+    three: ">= 0.156.0"
+  checksum: 10c0/a7889240da276155132f1b86a4c4b717e6e855d87e544b287cdb88a2a3c1205287f068e7659312e54896b48178acb1e870fcec9a61a131ef8870e7f98574671f
+  languageName: node
+  linkType: hard
+
 "@react-three/rapier@npm:2.2.0":
   version: 2.2.0
   resolution: "@react-three/rapier@npm:2.2.0"
@@ -3854,7 +3869,7 @@ __metadata:
     "@react-spring/three": "npm:10.1.2"
     "@react-three/drei": "npm:10.7.7"
     "@react-three/fiber": "npm:9.8.2"
-    "@react-three/postprocessing": "npm:3.2.0"
+    "@react-three/postprocessing": "patch:@react-three/postprocessing@npm%3A3.2.0#~/.yarn/patches/@react-three-postprocessing-npm-3.2.0-45e2a3273c.patch"
     "@react-three/rapier": "npm:2.2.0"
     "@resvg/resvg-js": "npm:2.6.2"
     "@tonejs/midi": "npm:2.0.28"

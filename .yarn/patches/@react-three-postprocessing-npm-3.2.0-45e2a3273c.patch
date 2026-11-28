@@ -1,0 +1,12 @@
+diff --git a/dist/index.js b/dist/index.js
+index d4f4d820229f2de429e51a584222d2b499688cda..49822f5f66d97e5b9ecf0336a7f754d8a1cf77b0 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -394,6 +394,7 @@ var EffectComposer = /* @__PURE__ */ memo(function EffectComposer({ children, ca
+ 				effectComposer.addPass(downSamplingPass);
+ 			}
+ 		}
++		gl.getSize(glSize);
+ 		effectComposer.setSize(glSize.width, glSize.height);
+ 		setComposerState({
+ 			composer: effectComposer,
