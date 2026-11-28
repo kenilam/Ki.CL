@@ -420,7 +420,6 @@ const transfer = (
 };
 
 export {
-  CLEARANCE,
   along,
   arc,
   follows,

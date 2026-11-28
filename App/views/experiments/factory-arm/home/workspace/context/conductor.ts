@@ -652,17 +652,13 @@ const conduct = ({
   return { ask, busy, flush, frame, sense, state };
 };
 
-type Conductor = ReturnType<typeof conduct>;
-
 export {
   conduct,
   type Command,
-  type Conductor,
   type Event,
   type Frame,
   type Holding,
   type Job,
   type Planner,
   type Request,
-  type Rider,
 };

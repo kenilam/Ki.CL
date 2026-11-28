@@ -167,4 +167,4 @@ const spots = (state: World, id: string, reserved: string[] = []): Spot[] => {
     .map(({ at, buries, turned }) => ({ at, buries, turned }));
 };
 
-export { EDGES, onBuffer, spots, type Spot };
+export { EDGES, spots, type Spot };

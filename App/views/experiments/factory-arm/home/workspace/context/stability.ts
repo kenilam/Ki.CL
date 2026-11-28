@@ -113,4 +113,4 @@ const standing = (box: Extent, others: Extent[]) => {
   return (box.max.y - DECK) / span <= SLENDER + 1e-9;
 };
 
-export { DECK, PALLETS, stable, standing, within };
+export { DECK, stable, standing, within };

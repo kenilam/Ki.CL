@@ -20,7 +20,7 @@ import type { Thread } from '@/views/experiments/image-agent/thread/home/spec';
 // Constants
 import { PARAM } from '@/views/experiments/image-agent/constants';
 
-export type ThreadState = {
+type ThreadState = {
   /** Accepts a thread from elsewhere, such as the reply to a send. */
   accept: (thread: Thread) => void;
   error: Error | undefined;

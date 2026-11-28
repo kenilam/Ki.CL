@@ -20,7 +20,7 @@ const BOW = 0.17;
  * growth rather than a ruled line. Which way it bows is seeded, so a branch
  * always curves the same way.
  */
-export function branchCurve(
+function branchCurve(
   start: THREE.Vector3,
   tip: THREE.Vector3,
   nodeId: string

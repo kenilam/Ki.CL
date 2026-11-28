@@ -63,7 +63,7 @@ export function toSubsolar(date: Date): Coordinates {
 }
 
 /** How high the sun stands over a place, in degrees; negative is below the horizon. */
-export function toAltitude(place: Coordinates, subsolar: Coordinates): number {
+function toAltitude(place: Coordinates, subsolar: Coordinates): number {
   const [x, y, z] = toVector(place);
   const [sx, sy, sz] = toVector(subsolar);
 

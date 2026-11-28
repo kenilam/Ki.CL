@@ -201,5 +201,4 @@ export {
   unwrap,
   widthOf,
   type Playhead,
-  type Timing,
 };
