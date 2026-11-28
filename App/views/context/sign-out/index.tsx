@@ -4,7 +4,7 @@ import React, { Suspense } from 'react';
 import { useViewsContext } from '@/views/context';
 
 // Context
-import { Provider } from './context';
+import { SignOutProvider } from './context';
 
 const Dialog = React.lazy(async () => {
   const { Dialog } = await import('./dialog');
@@ -22,9 +22,9 @@ const SignOut: React.FunctionComponent = () => {
 
   return (
     <Suspense fallback={null}>
-      <Provider>
+      <SignOutProvider>
         <Dialog />
-      </Provider>
+      </SignOutProvider>
     </Suspense>
   );
 };

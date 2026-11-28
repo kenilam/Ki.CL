@@ -1,4 +1,9 @@
-import React, { createContext, useCallback, useContext, useEffect } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+} from 'react';
 
 import { onUnauthenticated } from 'api/client';
 
@@ -6,9 +11,7 @@ import { onUnauthenticated } from 'api/client';
 import { isChallenge } from '@/session/is-challenge';
 import { useSession } from '@/session/use-session';
 
-const SessionContext = createContext<ReturnType<typeof useSession> | null>(
-  null
-);
+const Context = createContext<ReturnType<typeof useSession> | null>(null);
 
 /**
  * Starts an anonymous session, after a Turnstile check when the API asks for
@@ -23,18 +26,14 @@ const SessionProvider: React.FunctionComponent<React.PropsWithChildren> = ({
 
   useEffect(() => onUnauthenticated(restart), [restart]);
 
-  return (
-    <SessionContext.Provider value={session}>
-      {children}
-    </SessionContext.Provider>
-  );
+  return <Context.Provider value={session}>{children}</Context.Provider>;
 };
 
 function useSessionContext() {
-  const session = useContext(SessionContext);
+  const session = useContext(Context);
 
   if (!session) {
-    throw new Error('useSessionContext needs a SessionProvider above it');
+    throw new Error('useSessionContext needs the SessionProvider around it.');
   }
 
   return session;
@@ -46,7 +45,7 @@ function useSessionContext() {
  */
 function useChallenged() {
   // Outside a SessionProvider there is no check to run, so the request just fails.
-  const challenge = useContext(SessionContext)?.challenge;
+  const challenge = useContext(Context)?.challenge;
 
   return useCallback(
     async <T,>(request: () => Promise<T>): Promise<T> => {

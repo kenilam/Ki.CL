@@ -58,7 +58,7 @@ const useSongHomeContext = () => {
   const context = useContext(Context);
 
   if (!context) {
-    throw new Error('useSongHomeContext needs the song page around it.');
+    throw new Error('useSongHomeContext needs the SongHomeProvider around it.');
   }
 
   return context;

@@ -2,14 +2,14 @@ import React from 'react';
 
 // Partials
 import { Card } from './card';
-import { Provider } from './context';
+import { ConfirmProvider } from './context';
 
 /** Where the emailed link lands. */
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <ConfirmProvider>
       <Card />
-    </Provider>
+    </ConfirmProvider>
   );
 };
 

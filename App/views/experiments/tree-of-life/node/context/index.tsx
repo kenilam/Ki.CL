@@ -32,7 +32,7 @@ const useNodeContext = () => {
   const context = useContext(Context);
 
   if (!context) {
-    throw new Error('useNodeContext needs the tree of life node around it.');
+    throw new Error('useNodeContext needs the NodeProvider around it.');
   }
 
   return context;

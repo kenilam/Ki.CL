@@ -6,11 +6,11 @@ import { Spinner } from 'design/components';
 // Hooks
 import { useAccess } from './use-access';
 
-type Access = Omit<ReturnType<typeof useAccess>, 'loading'>;
+type ContextValue = Omit<ReturnType<typeof useAccess>, 'loading'>;
 
-const AccessContext = createContext<Access | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<React.PropsWithChildren> = ({
+const AccessProvider: React.FunctionComponent<React.PropsWithChildren> = ({
   children,
 }) => {
   const { allowed, loading, signedIn } = useAccess();
@@ -20,20 +20,20 @@ const Provider: React.FunctionComponent<React.PropsWithChildren> = ({
   }
 
   return (
-    <AccessContext.Provider value={{ allowed, signedIn }}>
+    <Context.Provider value={{ allowed, signedIn }}>
       {children}
-    </AccessContext.Provider>
+    </Context.Provider>
   );
 };
 
 const useAccessContext = () => {
-  const access = useContext(AccessContext);
+  const access = useContext(Context);
 
   if (!access) {
-    throw new Error('useAccessContext needs an AccessContext above it');
+    throw new Error('useAccessContext needs the AccessProvider around it.');
   }
 
   return access;
 };
 
-export { Provider, useAccessContext };
+export { AccessProvider, useAccessContext };

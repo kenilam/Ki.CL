@@ -18,14 +18,16 @@ import { readPalette } from '@/views/experiments/kinetic-light/context/stage-con
 // Geometry
 import { toGeometry } from '@/views/experiments/kinetic-light/context/stage-context/scene/sheet/geometry';
 
-type Value = {
+type ContextValue = {
   geometry: THREE.BufferGeometry;
   palette: ReturnType<typeof readPalette>;
 };
 
-const SheetContext = createContext<Value | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const SheetProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const { sheet } = useSceneContext();
   const { gl } = Fiber.useThree();
   const palette = useMemo(() => readPalette(gl.domElement), [gl]);
@@ -38,20 +40,20 @@ const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   }
 
   return (
-    <SheetContext.Provider value={{ geometry, palette }}>
+    <Context.Provider value={{ geometry, palette }}>
       {children}
-    </SheetContext.Provider>
+    </Context.Provider>
   );
 };
 
 const useSheetContext = () => {
-  const value = useContext(SheetContext);
+  const value = useContext(Context);
 
   if (!value) {
-    throw new Error('useSheetContext needs a Sheet context above it.');
+    throw new Error('useSheetContext needs the SheetProvider around it.');
   }
 
   return value;
 };
 
-export { Provider, useSheetContext };
+export { SheetProvider, useSheetContext };

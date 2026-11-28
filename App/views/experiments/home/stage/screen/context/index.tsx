@@ -4,7 +4,7 @@ import React, { PropsWithChildren, createContext, useContext } from 'react';
 import { EXPERIMENTS, type Experiment } from '@/views/routes';
 import { SCREENS } from '@/views/experiments/home/stage/screens';
 
-type Value = {
+type ContextValue = {
   experiment: Experiment;
   /** Position in the stage, from the top. Sets the scroll ranges. */
   index: number;
@@ -15,13 +15,16 @@ type Props = PropsWithChildren<
   Pick<(typeof SCREENS)[number]['experiment'], 'plate'>
 >;
 
-const ScreenContext = createContext<Value>({
+const Context = createContext<ContextValue>({
   experiment: EXPERIMENTS[0],
   index: 0,
   number: 0,
 });
 
-const Provider: React.FunctionComponent<Props> = ({ children, plate }) => {
+const ScreenProvider: React.FunctionComponent<Props> = ({
+  children,
+  plate,
+}) => {
   const index = SCREENS.findIndex((screen) => {
     return screen.experiment.plate === plate;
   });
@@ -33,14 +36,14 @@ const Provider: React.FunctionComponent<Props> = ({ children, plate }) => {
   const { experiment, number } = SCREENS[index];
 
   return (
-    <ScreenContext.Provider value={{ experiment, index, number }}>
+    <Context.Provider value={{ experiment, index, number }}>
       {children}
-    </ScreenContext.Provider>
+    </Context.Provider>
   );
 };
 
 const useScreenContext = () => {
-  return useContext(ScreenContext);
+  return useContext(Context);
 };
 
-export { Provider, useScreenContext };
+export { ScreenProvider, useScreenContext };
