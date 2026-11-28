@@ -15,10 +15,8 @@ import {
   VERSIONS,
   fingerprint,
   resolve as withText,
-  type Context,
-  type Key,
-  type Version,
-} from '@/views/resume/content';
+} from '@/views/resume/context';
+import type { Context, Key, Version } from '@/views/resume/context';
 
 import { launch, type Tab } from './chrome';
 

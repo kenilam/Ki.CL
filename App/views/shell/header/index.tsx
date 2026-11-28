@@ -2,8 +2,8 @@ import React from 'react';
 
 import { GlobalHeader } from 'design/widgets';
 
-import { Language } from '@/views/language';
-import { Navigation } from '@/views/navigation';
+import { Navigation } from '@/views/shell/context';
+import { Language } from '@/views/context';
 
 const Header: React.FunctionComponent = () => {
   return (

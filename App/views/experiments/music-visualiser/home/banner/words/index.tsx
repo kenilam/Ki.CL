@@ -10,7 +10,7 @@ import * as Tb from 'react-icons/tb';
 import { BackLink, Heading, HyperLink, Layout, Text } from 'design/components';
 
 // Catalog
-import { TOTAL, draw } from '@/views/experiments/music-visualiser/catalog';
+import { TOTAL, draw } from '@/views/experiments/music-visualiser/context';
 import { SCENES } from '@/views/experiments/music-visualiser/spec';
 
 // Hooks

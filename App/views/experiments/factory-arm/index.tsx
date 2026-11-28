@@ -1,27 +1,19 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
-// Components
-import { Spinner } from 'design/components';
+// Views
+import { Home } from './home';
 
 // Constants
 import { PATH } from './constants';
 
-const Contents = React.lazy(async () => {
-  const { FactoryArm } = await import('./contents');
-
-  return { default: FactoryArm };
-});
-
-const Lazy: React.FunctionComponent = () => (
-  <Suspense fallback={<Spinner position='inline' />}>
-    <Contents />
-  </Suspense>
+const FactoryArm = (
+  <Route path={PATH}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
 );
-
-/** `/experiments/factory-arm`: one page, the arm on its table. */
-const FactoryArm = <Route path={PATH} element={<Lazy />} />;
 
 export { PATH, FactoryArm };

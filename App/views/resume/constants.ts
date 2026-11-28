@@ -9,8 +9,6 @@ const PATH = 'resume';
 /** Root of every class and custom property in this view. */
 const CLASS_NAME = 'kicl--views--resume';
 
-const ENTRY_ID = 'kicl-resume-entry';
-
 /** The exported master PDF's name in the static bucket, kept for good. */
 const OBJECT = `${PATH}/keni-lam-resume.pdf`;
 
@@ -39,4 +37,7 @@ const MOMENTS = {
   tesla: 'tesla',
 } as const;
 
-export { CLASS_NAME, ENTRY_ID, FILE, MOMENTS, OBJECT, PATH, PHONE_KEY };
+// A tailored version's segment, matched against its `slug`.
+const PARAM = 'slug';
+
+export { CLASS_NAME, FILE, MOMENTS, OBJECT, PARAM, PATH, PHONE_KEY };

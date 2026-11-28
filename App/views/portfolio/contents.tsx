@@ -14,7 +14,7 @@ import { CONTENT_DELAY } from '@/views/constants';
 
 const CLASS_NAME = 'kicl--views--portfolio';
 
-const Portfolio: React.FunctionComponent = () => {
+const Contents: React.FunctionComponent = () => {
   return (
     <Animation delay={CONTENT_DELAY}>
       <Layout
@@ -32,4 +32,4 @@ const Portfolio: React.FunctionComponent = () => {
   );
 };
 
-export { Portfolio };
+export { Contents };

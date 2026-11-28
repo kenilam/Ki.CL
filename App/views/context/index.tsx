@@ -1,35 +1,48 @@
-import React, { createContext, useContext } from 'react';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
 // Hooks
-import { usePasswordChange } from './use-password-change';
+import { useAccountContext } from './account-context';
+import { usePasswordChangeContext } from './password-change-context';
 
-const PasswordChangeContext = createContext<ReturnType<
-  typeof usePasswordChange
-> | null>(null);
+type ContextValue = ReturnType<typeof useAccountContext> &
+  ReturnType<typeof usePasswordChangeContext>;
+
+const Context = createContext<ContextValue | null>(null);
 
 /** At the root, so the wait for the emailed link carries on after the page is left. */
-const PasswordChangeProvider: React.FunctionComponent<
-  React.PropsWithChildren
-> = ({ children }) => {
-  const passwordChange = usePasswordChange();
+const ViewsProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const account = useAccountContext();
+  const passwordChange = usePasswordChangeContext();
 
-  return (
-    <PasswordChangeContext.Provider value={passwordChange}>
-      {children}
-    </PasswordChangeContext.Provider>
-  );
+  const value = { ...account, ...passwordChange };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-function usePasswordChangeContext() {
-  const passwordChange = useContext(PasswordChangeContext);
+const useViewsContext = () => {
+  const context = useContext(Context);
 
-  if (!passwordChange) {
-    throw new Error(
-      'usePasswordChangeContext needs a PasswordChangeProvider above it'
-    );
+  if (!context) {
+    throw new Error('useViewsContext needs the ViewsProvider around it.');
   }
 
-  return passwordChange;
-}
+  return context;
+};
 
-export { PasswordChangeProvider, usePasswordChangeContext };
+export { ViewsProvider, useViewsContext };
+
+export { Footer } from './footer';
+export { Language } from './language';
+export { Effects, Pause, Studio, Voxels, useInk } from './mark';
+export { Menu } from './menu';
+export { SignOut } from './sign-out';
+export { Stage } from './stage';
+export { Top } from './top';
+export { MarkProvider, type Glyph } from './mark/context';
+export { StageProvider, useStageContext } from './stage/context';

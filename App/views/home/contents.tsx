@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { Footer } from '@/views/footer';
+import { Footer } from '@/views/context';
 
 import { About } from './about';
 import { Hero } from './hero';
 import { Top } from './top';
 import { Workshop } from './workshop';
 
-const Home: React.FunctionComponent = () => {
+const Contents: React.FunctionComponent = () => {
   return (
     <>
       <Hero />
@@ -20,4 +20,4 @@ const Home: React.FunctionComponent = () => {
   );
 };
 
-export { Home };
+export { Contents };

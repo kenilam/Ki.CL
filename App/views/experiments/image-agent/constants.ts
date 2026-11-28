@@ -3,8 +3,8 @@ import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 /** Route segment for this view. */
 const PATH = 'image-agent';
 
-/** Route param for the open conversation, `/:threadId`. */
-const PARAM = 'threadId';
+/** Route param for the open conversation, its thread's `id`. */
+const PARAM = 'id';
 
 /** Child route pattern, relative to `PATH`. */
 const THREAD_PATTERN = `:${PARAM}`;

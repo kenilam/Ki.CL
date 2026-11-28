@@ -4,22 +4,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as Tone from 'tone';
 
 // Readers
-import { toArrangedBeat } from '@/views/experiments/kinetic-light/read/arrangement';
-import {
-  toBeat,
-  type Style,
-} from '@/views/experiments/kinetic-light/read/beat';
 import {
   lengthOf,
-  type Note,
-} from '@/views/experiments/kinetic-light/read/piece';
+  toArrangedBeat,
+  toBeat,
+} from '@/views/experiments/kinetic-light/context';
+import type { Note, Style } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { LEAD_SECONDS } from '@/views/experiments/kinetic-light/song/clock';
-import {
-  usePieceContext,
-  useSongContext,
-} from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Constants
 import {
@@ -104,7 +98,7 @@ const parts = ({ drums, instruments, sustain }: Sound) => [
 ];
 
 function useTransport(): Transport {
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const arrangement = useSongContext().song?.arrangement;
   const sound = useRef<Sound | null>(null);
   const replaying = useRef(false);

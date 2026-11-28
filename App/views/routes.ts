@@ -9,7 +9,7 @@ import type { ButtonProps } from 'design/components';
 // Paths
 import { PATH as ABOUT_PATH } from '@/views/about/constants';
 import { PATH as BLOG_PATH } from '@/views/blog/constants';
-import { TO as SPATIAL_CSS } from '@/views/blog/spatial-css/constants';
+import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { toPath as toDaylightPath } from '@/views/experiments/daylight/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';

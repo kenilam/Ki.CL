@@ -4,5 +4,9 @@
   "type": "module",
   "workspaces": [
     "experiments"
+  ],
+  "sideEffects": [
+    "*.css",
+    "*.scss"
   ]
 }

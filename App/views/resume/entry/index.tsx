@@ -6,7 +6,7 @@ const Dialog = React.lazy(async () => {
   return { default: Dialog };
 });
 
-const Entry: React.FunctionComponent = () => {
+const ResumeEntry: React.FunctionComponent = () => {
   return (
     <Suspense fallback={null}>
       <Dialog />
@@ -14,4 +14,4 @@ const Entry: React.FunctionComponent = () => {
   );
 };
 
-export { Entry };
+export { ResumeEntry };

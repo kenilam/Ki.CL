@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 // Content
-import { findVersion, resolve } from './content';
+import { findVersion, resolve } from '@/views/resume/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

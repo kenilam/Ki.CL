@@ -4,6 +4,6 @@ import React from 'react';
 import { Outlet } from 'design/router';
 
 /** Renders the child routes. Each page sets its own width. */
-const ImageAgent: React.FunctionComponent = () => <Outlet />;
+const Contents: React.FunctionComponent = () => <Outlet />;
 
-export { ImageAgent };
+export { Contents };

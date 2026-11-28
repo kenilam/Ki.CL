@@ -1,53 +1,36 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
-// Groups
-import { Groups } from './groups';
+// Views
+import { Home } from './home';
+import { Group } from './group';
 
 // Constants
 import { PATH } from './constants';
 
 const Contents = React.lazy(async () => {
-  const { MusicVisualiser } = await import('./contents');
+  const { Contents } = await import('./contents');
 
-  return { default: MusicVisualiser };
-});
-const Home = React.lazy(async () => {
-  const { Home } = await import('./home');
-
-  return { default: Home };
+  return { default: Contents };
 });
 
-const Lazy: React.FunctionComponent = () => {
-  return (
-    <Suspense fallback={<Spinner position='inline' />}>
-      <Contents />
-    </Suspense>
-  );
-};
-
-/**
- * `/experiments/music-visualiser`, then `/:group/:type/:track/play` beneath
- * it, each level in its own folder. The index is Home; a group's and a
- * type's index redirect down to a track; the track owns the music and the
- * picture, and `/play` beneath it is what makes them sound.
- */
 const MusicVisualiser = (
-  <Route path={PATH} element={<Lazy />}>
-    <Route
-      index
-      element={
-        <Suspense fallback={<Spinner position='inline' />}>
-          <Home />
-        </Suspense>
-      }
-    />
-    {Groups}
+  <Route
+    path={PATH}
+    element={
+      <Suspense fallback={<Spinner position='inline' />}>
+        <Contents />
+      </Suspense>
+    }
+  >
+    {Home}
+    {Group}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

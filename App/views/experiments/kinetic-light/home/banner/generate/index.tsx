@@ -13,13 +13,14 @@ import { Status } from './status';
 import { Submit } from './submit';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { toPath } from '@/views/experiments/kinetic-light/constants';
 
 const Generate: React.FunctionComponent = () => {
-  const { busy, clear, cooling, form, generated, spent, submit } = useGenerateContext();
+  const { busy, clear, cooling, form, generated, spent, submit } =
+    useKineticLightContext();
   const navigate = useNavigate();
 
   useEffect(() => {

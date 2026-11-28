@@ -1,22 +1,25 @@
 import type { Express, NextFunction, Request, Response } from 'express';
 import { createProxyMiddleware, type Options } from 'http-proxy-middleware';
 
-import * as experiments from '@/.server/proxy/experiments';
 import * as idToken from '@/.server/proxy/id-token';
 import { AUDIENCES, ROUTES } from '@/.server/proxy/targets';
 import * as upgrade from '@/.server/proxy/upgrade';
 
 // The services are private on Cloud Run, so the browser reaches them through here, with this server's identity token.
 
-type ProxyRequest = Parameters<NonNullable<NonNullable<Options['on']>['proxyReq']>>[0];
+type ProxyRequest = Parameters<
+  NonNullable<NonNullable<Options['on']>['proxyReq']>
+>[0];
 
-const authorize = ({ target }: (typeof ROUTES)[number]) => (proxyRequest: ProxyRequest) => {
-  const token = idToken.current(target);
+const authorize =
+  ({ target }: (typeof ROUTES)[number]) =>
+  (proxyRequest: ProxyRequest) => {
+    const token = idToken.current(target);
 
-  if (token) {
-    proxyRequest.setHeader('Authorization', `Bearer ${token}`);
-  }
-};
+    if (token) {
+      proxyRequest.setHeader('Authorization', `Bearer ${token}`);
+    }
+  };
 
 export async function warm(): Promise<void> {
   await idToken.warm(AUDIENCES);
@@ -24,12 +27,12 @@ export async function warm(): Promise<void> {
 
 export function apply(app: Express): void {
   // Fetched before the proxy, whose hooks can't await.
-  app.use(async (_request: Request, _response: Response, next: NextFunction) => {
-    await Promise.all(AUDIENCES.map(idToken.get));
-    next();
-  });
-
-  app.use(experiments.proxy());
+  app.use(
+    async (_request: Request, _response: Response, next: NextFunction) => {
+      await Promise.all(AUDIENCES.map(idToken.get));
+      next();
+    }
+  );
 
   ROUTES.forEach((route) => {
     const { path, rewrite, target, ws } = route;

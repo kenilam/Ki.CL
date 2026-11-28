@@ -6,7 +6,7 @@ import { ScrollRestoration } from 'design/router';
 // Partials
 import { Header } from './header';
 import { Main } from './main';
-import { SkipLink } from '@/views/skip-link';
+import { SkipLink } from './skip-link';
 
 const Shell: React.FunctionComponent = () => {
   return (

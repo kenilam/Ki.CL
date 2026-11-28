@@ -3,8 +3,8 @@ import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 /** Route segment for this view. */
 const PATH = 'daylight';
 
-/** The route parameter that names the place the globe faces. */
-const PARAM = 'place';
+/** The place the globe faces, matched against its `context` as a slug. */
+const PARAM = 'context';
 
 /** Root of every class this view owns. */
 const CLASS_NAME = 'kicl--views--experiments--daylight';

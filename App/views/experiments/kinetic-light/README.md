@@ -38,24 +38,25 @@ along, on an acoustic kit or a drum machine, or not at all.
 
 ## How the pieces fit
 
-- **`read/`** turns each kind of file into one `Piece`: notes with a pitch,
-  a start and a length in seconds, and a velocity. `use-read.ts` picks the
-  reader from the file's first bytes.
-- **`read/musicxml.ts`** walks the score with `DOMParser`. A bar is as long
+- **The readers in `context/`** turn each kind of file into one `Piece`:
+  notes with a pitch, a start and a length in seconds, and a velocity.
+  `context/generate-context/use-read.ts` picks the reader from the file's
+  first bytes.
+- **`context/musicxml.ts`** walks the score with `DOMParser`. A bar is as long
   as its time signature. It's longer only when a note starts after the time
   signature's end, and then it runs to the end of its notes. A note that runs
   past the bar is cut at the barline. Ties are joined, and so is a slur
   between two notes of the same pitch, which is how homr writes ties. It also
   returns when each bar starts, in seconds and in beats.
-- **`read/repair.ts`** fixes one misread of homr's before the song is read
+- **`context/repair.ts`** fixes one misread of homr's before the song is read
   or engraved: when a voice holds more than its bar and its longest note is
   exactly twice what fits, that note was read one value too long, so it's
   halved. Aerith's Theme had a dotted whole note in bar 16 where the sheet
   has a dotted half, which pushed the next two notes out of the bar.
-- **`read/sheet.ts`** puts a sheet's two readings together. The model's
+- **`context/sheet.ts`** puts a sheet's two readings together. The model's
   tempo and title replace homr's, which has no tempo and took a chord symbol
   for the title. The chords go on homr's bars at half the loudness.
-- **`read/beat.ts`** writes a drum part for a piece that has neither drums
+- **`context/beat.ts`** writes a drum part for a piece that has neither drums
   of its own nor an arranged one, with a pattern for each drum sound. They
   all play the hi-hat on eighth notes, or on triplets or sixteenths when
   nine in ten notes start on those, are as loud as the piece's notes on
@@ -69,7 +70,7 @@ along, on an acoustic kit or a drum machine, or not at all.
   - Hand percussion plays the kit's pattern on congas and a shaker, with a
     high bongo off the beat.
   - A MIDI file's own drum part plays instead, on any drum sound and even
-    after the song is arranged: `read/midi.ts` keeps it and plays each
+    after the song is arranged: `context/midi.ts` keeps it and plays each
     General MIDI drum on the closest sample.
 - **The model's arrangement.** Generate arranges a song before it's
   ready: a MIDI or MusicXML file right after it's saved, and a sheet once its
@@ -77,25 +78,25 @@ along, on an acoustic kit or a drum machine, or not at all.
   The home page moves to the song when it's done. In the player's title menu
   the file input stays on screen but disabled, its hint gives way to each
   step as it streams in, and when the song is ready the form is replaced by
-  a link to it, so the song playing isn't interrupted. `use-generate.ts`
-  holds the new song as `generated` and each page decides what to do with
+  a link to it, so the song playing isn't interrupted. The generate slice,
+  `context/generate-context/`, holds the new song as `generated` and each page decides what to do with
   it. A sheet whose read finished
   after the visitor left, or a song made before arrangements, gets one the
-  first time its owner opens it, and Play waits until it comes. `use-arrange.ts` asks once for each song, whichever of these
-  gets there first. `read/outline.ts` turns the piece into an outline: the
+  first time its owner opens it, and Play waits until it comes. `context/generate-context/use-arrange.ts` asks once for each song, whichever of these
+  gets there first. `context/outline.ts` turns the piece into an outline: the
   title, tempo, beats per bar, and for each bar where notes start on the
   beat's grid, with `b` for a bass note. `use-arrange.ts` sends it with
   `kineticLightArrange`, and the API asks a text model to choose the piano,
   the drums, zoom, colour and glow, and to write the drums in sections, each
   with a one-bar pattern, a fill on its last bar and a crash. The song keeps
   it, so a song is arranged once, and anyone with the link gets it.
-  `read/arrangement.ts` plays the sections instead of the fixed beat, in
+  `context/arrangement.ts` plays the sections instead of the fixed beat, in
   any drum style. When an older song's arrangement
   arrives, the player starts again from it. Changing a setting afterwards
   only changes the page that's open.
-- **`use-readings.ts`** asks the API for the visitor's sheets still being
+- **`context/generate-context/use-readings.ts`** asks the API for the visitor's sheets still being
   read, and subscribes to `kineticLightReadingUpdated` while one is. The home
-  form shows its progress through `progress/`: the notes, then the bar and
+  form shows its progress through `status/`: the notes, then the bar and
   note counts, then the chords as the model writes them. The API tells the
   site's notification bell (the `notification` remote) about the same steps.
 - **`home/`** is the index route and **`song/`** is the `:id` route. Each
@@ -104,22 +105,22 @@ along, on an acoustic kit or a drum machine, or not at all.
   player renders the stage as its index route.
 - **`home/`** is a banner one screen tall, with the words, the form and the
   Songs sheet over the backdrop, then the article on how it was made.
-- **`backdrop/`** is behind the home page and the experiment's card on
+- **`context/stage-context/backdrop/`** is behind the home page and the experiment's card on
   `/experiments`. It's the player's scene playing Interstellar's main theme
   with no sound, from 2:15.9, then round the whole song on a loop.
-  - `interstellar.ts` holds the song's notes, copied from the song when its
+  - `context/stage-context/interstellar.ts` holds the song's notes, copied from the song when its
     link only lasted 30 days. It's an example now, kept for good. Its
     MusicXML is 316 KB, too big to bundle, so the backdrop writes a score from
-    the notes with `read/score.ts`.
+    the notes with `context/score.ts`.
   - The clock is the page's own time, not Tone's, so it plays without the
     click a browser needs before it allows audio.
-  - `lens.tsx` shifts the picture a fifth of the width to the right on a wide
+  - `lens/` shifts the picture a fifth of the width to the right on a wide
     canvas, so the balls play beside the words rather than behind them.
   - With reduced motion it stays on 2:15.9 and only redraws when the canvas
     changes size.
-- **`song/use-song.ts`** loads a song by the id in the route and turns it into a `Piece`
-  with `read/song.ts`: MIDI and MusicXML files as they were, a read sheet
-  through `read/sheet.ts`.
+- **`song/context/`** loads a song by the id in the route (`reading-context`) and turns it into a `Piece`
+  (`piece-context`) with `context/song.ts`: MIDI and MusicXML files as they were, a read sheet
+  through `context/sheet.ts`.
 - **`song/player/context/transport/use-transport.ts`** schedules every note on Tone's `Transport`
   with a two-second lead-in, so the first notes can be seen coming. A
   `Tone.Sampler` plays them, through a high shelf, a delay and a reverb that
@@ -136,10 +137,10 @@ along, on an acoustic kit or a drum machine, or not at all.
   `song/clock.ts` is the Transport's position at the moment the audio is
   heard, which is what the scene draws from, so a note reaches the hit line as
   it sounds.
-- **`read/score.ts`** gives each song the MusicXML its sheet is engraved
+- **`context/score.ts`** gives each song the MusicXML its sheet is engraved
   from, with the time each bar starts. A MusicXML file and a read sheet use
   their own score. A sheet with chords gets one more staff, written by
-  `read/write-score.ts`, with the bass and chord tones that play underneath
+  `context/write-score.ts`, with the bass and chord tones that play underneath
   and the chord symbols above them. A MIDI file has no score, so one is
   written from its ticks as a piano part, rounded to sixteenth notes. Every
   pitched track goes into one grand staff, treble from middle C up and bass
@@ -148,13 +149,14 @@ along, on an acoustic kit or a drum machine, or not at all.
   stay off the sheet, though they still play. A band arrangement used to get
   a staff for every track: 22 tracks made a sheet two dozen staves tall, with
   a ball on each and the camera pulled far back to fit them.
-- **`song/stage/`** is the scene. Its parts read a clock, the engraved sheet,
-  the arrangement's sections and the zoom, colour and glow from
-  `StageContext`. `Stage` builds that from the song itself: the score and its
-  settings from `song/use-song.ts`, the clock from `song/clock.ts`. The start
-  page's backdrop provides its own. The player passes the stage nothing, and
+- **`context/stage-context/scene/`** is the scene. Its parts read a clock, the
+  engraved sheet, the arrangement's sections and the zoom, colour and glow from
+  the scene's context, which extends kinetic light's. A page puts a song on the
+  stage with `setStage`: the song page passes the score from `song/context/`,
+  its settings from `song/settings.ts` and the clock from `song/clock.ts`. The
+  start page's backdrop sets its own. The player passes the stage nothing, and
   the settings panel writes the song's cached arrangement as a slider moves.
-  - `stage/engrave.ts` lays the score out with OpenSheetMusicDisplay on one
+  - `context/stage-context/engrave.ts` lays the score out with OpenSheetMusicDisplay on one
     line, in a `div` that never joins the page. OpenSheetMusicDisplay starts a
     new line past 32,767 pixels, a canvas limit the SVG it draws doesn't have,
     so `SheetMaximumWidth` is lifted. A seven-minute song used to wrap onto
@@ -164,7 +166,7 @@ along, on an acoustic kit or a drum machine, or not at all.
     plays. The engraver's bar length can't be used for this: a bar that
     holds more than its time signature, which homr writes now and then, is
     longer in the engraving, and the first version squeezed its notes early,
-    so balls landed on notes before they sounded. `stage/use-sheet.ts`
+    so balls landed on notes before they sounded. `context/stage-context/use-sheet.ts`
     engraves a score once.
   - `sheet/` turns the engraved SVG into one mesh on the floor with three's
     `SVGLoader`, so the lines stay sharp from any angle.
@@ -186,7 +188,7 @@ along, on an acoustic kit or a drum machine, or not at all.
     beneath it for the reflection.
   - The loop has no seam on screen. The next copy of the score lies a few bars'
     width of empty floor after this one's last barline (`widthOf`). A round in
-    `stage/playhead.ts` is the 1.2 second lead, the song and the five-second
+    `context/stage-context/playhead.ts` is the 1.2 second lead, the song and the five-second
     hold. During the hold each ball rises off its last note toward a point in
     the air halfway across the gap, short of the next round's first note, and
     the camera moves forward with it. While "Play again?" is up the Transport is
@@ -210,13 +212,13 @@ along, on an acoustic kit or a drum machine, or not at all.
     with no balls. As the song starts, each ball falls from high above onto
     its first note, the same way a ball comes in after a whole-bar rest. The camera follows the music along the sheet and eases from
     one shot to the next. With reduced motion it stays above the staves.
-- **`song/player/chrome/progress/`** shows the time played, a slider and the
+- **`song/player/contents/chrome/progress/`** shows the time played, a slider and the
   song's length above the player's buttons, as the music visualiser does. It
   reads the clock four times a second while the music plays. Moving the
   slider seeks the Transport and releases any held notes, and the scene jumps
   with it. `unwrap` counts a new round only when the clock falls back by
   nearly a whole round, so a seek backward isn't mistaken for the loop.
-- **`song/player/prompt/`** blurs and darkens the scene and asks a question
+- **`song/player/contents/prompt/`** blurs and darkens the scene and asks a question
   over it with one round button, which the question names: "Start playing?"
   before the song has started and "Play again?" a second after the music has
   ended, while the balls are still rising. Once the music starts or pauses,
@@ -379,7 +381,7 @@ along, on an acoustic kit or a drum machine, or not at all.
   wrong bars were on one line each time, and different lines in the two
   reads. Before the line counts, only the first nine bars were right.
 - The same sheet as a PDF gave the same notes from homr.
-- `read/chords.test.ts` passes with
+- `context/chords.test.ts` passes with
   `npx tsx --tsconfig App/tsconfig.json --test <file>`.
 - Links: a MIDI file opened from the page moved to its link and played, and
   the link played again on a fresh load. A read sheet's Play in the drawer
@@ -476,8 +478,8 @@ along, on an acoustic kit or a drum machine, or not at all.
   note, and Interstellar's bass ball, after four whole-bar rests, waits at
   the start and arcs to its first note in bar 5.
   Interstellar's 88 bars on two staves ran at 60 frames a second in Chrome on
-  macOS at 1458 × 1007. `stage/balls/path.test.ts` and
-  `read/write-score.test.ts` pass.
+  macOS at 1458 × 1007. `context/stage-context/scene/balls/path.test.ts` and
+  `context/write-score.test.ts` pass.
 - Not checked: a MIDI file through the new score writer, phone width for the
   sheet, the sheet reader's Docker image, a PDF of more than one page,
   iOS, phone width, a long piece for frame rate, how the 16′ piano sounds

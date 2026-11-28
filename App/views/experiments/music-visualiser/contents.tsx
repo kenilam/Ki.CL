@@ -4,6 +4,6 @@ import React from 'react';
 import { Outlet } from 'design/router';
 
 /** Renders the routes beneath. Each one sets its own width. */
-const MusicVisualiser: React.FunctionComponent = () => <Outlet />;
+const Contents: React.FunctionComponent = () => <Outlet />;
 
-export { MusicVisualiser };
+export { Contents };

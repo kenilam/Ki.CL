@@ -7,7 +7,7 @@ import { BackLink, Heading, Layout, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Partials
-import { Allowance } from '@/views/experiments/kinetic-light/allowance';
+import { Allowance } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { toPath as toExperimentsPath } from '@/views/experiments/constants';

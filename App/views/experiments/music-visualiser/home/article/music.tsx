@@ -7,7 +7,7 @@ import { Details, Markdown, Text } from 'design/components';
 import {
   ATTRIBUTION,
   TOTAL,
-} from '@/views/experiments/music-visualiser/catalog';
+} from '@/views/experiments/music-visualiser/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

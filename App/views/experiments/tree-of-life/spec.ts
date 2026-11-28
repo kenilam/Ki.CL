@@ -1,18 +1,3 @@
-import type React from 'react';
-
-import type { Kicl_TreeOfLifeSubtreeQuery } from 'api/client';
-import type { useQuery } from '@apollo/client/react';
-
-/**
- * The subtree query's result, as Apollo types it.
- *
- * Indexed off `useQuery.Result` rather than restated: Apollo Client 4 infers
- * everything from the `TypedDocumentNode` handed to the hook, and it removed
- * `ApolloError` outright, so naming the error type here would be inventing a
- * name the library no longer has.
- */
-type SubtreeResult = useQuery.Result<Kicl_TreeOfLifeSubtreeQuery>;
-
 /** Route params for the node route - mirrors `PARAM` in `./constants`. */
 export type Params = {
   nodeId: string;
@@ -39,57 +24,4 @@ export type TaxonNode = {
   visualStatus?: string | null;
   ancestor?: TaxonNode | null;
   descendants?: readonly (TaxonNode | null)[] | null;
-};
-
-/**
- * Value the provider supplies: the subtree query for whichever node the route
- * names, and the lineage walked from it.
- */
-export type Context = {
-  loading: SubtreeResult['loading'];
-  /**
-   * Look a node up by id in whatever subtree is currently loaded. Consumers
-   * hold ids rather than node objects, so nothing can render from a copy that
-   * has fallen behind the cache.
-   */
-  find: (nodeId: string) => TaxonNode | null;
-  /**
-   * The focused node's lineage, rootward:
-   * `[nodeId, ancestor, …, root]`. Empty until a subtree has loaded.
-   *
-   * Held at the last lineage that actually reached the root. Navigating to a
-   * taxon outside the cached clade takes several round trips to climb, and the
-   * walk reports only what the cache can currently reach - so following it live
-   * would empty the canvas for the whole climb. Staying on the previous lineage
-   * keeps the tree on screen until the new one can replace it whole.
-   */
-  chains: string[];
-  /**
-   * The taxon the rendered lineage belongs to - `chains[0]`.
-   *
-   * Not the same as `params.nodeId` while a new lineage is being climbed: the
-   * route has already moved, but what is on screen has not. Anything that marks
-   * or frames the current taxon wants this, or it will point at a node that is
-   * not drawn yet.
-   */
-  focus: string | undefined;
-  /**
-   * Whether `chains` actually reaches the origin of life.
-   *
-   * The lineage is climbed over several fetches, so until this is true the
-   * last entry is only as far as the cache got - not the root. Anything that
-   * anchors on the root has to wait for it, or it will anchor on whichever
-   * ancestor happened to be the end of the chain at the time and have to
-   * start over when the next hop lands.
-   */
-  rooted: boolean;
-  /**
-   * Whether transitions play out or land immediately.
-   *
-   * Held centrally rather than passed down: the lineage unfurls through
-   * dozens of independently-sprung taxa, and they have to agree - a tree half
-   * of which is animating and half of which has jumped is worse than either.
-   */
-  animate: boolean;
-  setAnimate: React.Dispatch<React.SetStateAction<boolean>>;
 };

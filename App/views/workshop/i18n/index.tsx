@@ -1,29 +1,19 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
-// Components
-import { Spinner } from 'design/components';
+// Views
+import { Home } from './home';
 
 // Constants
 import { PATH } from './constants';
 
-const Contents = React.lazy(async () => {
-  const { Contents } = await import('./contents');
-
-  return { default: Contents };
-});
-
 const I18n = (
-  <Route
-    path={PATH}
-    element={
-      <Suspense fallback={<Spinner />}>
-        <Contents />
-      </Suspense>
-    }
-  />
+  <Route path={PATH}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
 );
 
 export { PATH, I18n };

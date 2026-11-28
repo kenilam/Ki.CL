@@ -1,36 +1,14 @@
 // Readers
-import type { Style } from '@/views/experiments/kinetic-light/read/beat';
+import type { Style } from '@/views/experiments/kinetic-light/context';
 
 // Samples
-import {
-  DRUM_MACHINE,
-  DRUM_MACHINE_URL,
-} from './samples/drum-machine';
-import {
-  DRUMS,
-  DRUMS_URL,
-  LOFI_URL,
-} from './samples/drums';
-import {
-  LINNDRUM,
-  LINNDRUM_URL,
-} from './samples/linndrum';
-import {
-  PERCUSSION,
-  PERCUSSION_URL,
-} from './samples/percussion';
-import {
-  PIANO,
-  PIANO_URL,
-} from './samples/piano';
-import {
-  UPRIGHT,
-  UPRIGHT_URL,
-} from './samples/upright';
-import {
-  WURLITZER,
-  WURLITZER_URL,
-} from './samples/wurlitzer';
+import { DRUM_MACHINE, DRUM_MACHINE_URL } from './samples/drum-machine';
+import { DRUMS, DRUMS_URL, LOFI_URL } from './samples/drums';
+import { LINNDRUM, LINNDRUM_URL } from './samples/linndrum';
+import { PERCUSSION, PERCUSSION_URL } from './samples/percussion';
+import { PIANO, PIANO_URL } from './samples/piano';
+import { UPRIGHT, UPRIGHT_URL } from './samples/upright';
+import { WURLITZER, WURLITZER_URL } from './samples/wurlitzer';
 
 type Instrument = keyof typeof INSTRUMENTS | 'synth';
 

@@ -12,7 +12,8 @@ import { View } from './view';
 
 import './styles.scss';
 
-import { CLASS_NAME, ENTRY_ID } from '@/views/resume/constants';
+import { CLASS_NAME } from '@/views/resume/constants';
+import { RESUME_ENTRY_ID } from '@/views/constants';
 
 const Dialog: React.FunctionComponent = () => {
   const node = useDialog();
@@ -21,7 +22,7 @@ const Dialog: React.FunctionComponent = () => {
     <Origin
       className={classNames(`${CLASS_NAME}__entry`, 'kicl-print-hidden')}
       header={<Title />}
-      id={ENTRY_ID}
+      id={RESUME_ENTRY_ID}
       ref={node}
       size={4}
     >

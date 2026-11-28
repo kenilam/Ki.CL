@@ -1,29 +1,20 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
-// Components
-import { Spinner } from 'design/components';
+// Views
+import { ResumeEntry } from './entry';
+import { Home } from './home';
 
 // Constants
 import { PATH } from './constants';
 
-const Contents = React.lazy(async () => {
-  const { Resume } = await import('./contents');
+const Resume = (
+  <Route path={PATH}>
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
+  </Route>
+);
 
-  return { default: Resume };
-});
-
-const Lazy: React.FunctionComponent = () => {
-  return (
-    <Suspense fallback={<Spinner />}>
-      <Contents />
-    </Suspense>
-  );
-};
-
-/** The master at the path itself, a tailored version at its own segment. */
-const Resume = <Route path={`${PATH}/:version?`} element={<Lazy />} />;
-
-export { PATH, Resume };
+export { PATH, Resume, ResumeEntry };

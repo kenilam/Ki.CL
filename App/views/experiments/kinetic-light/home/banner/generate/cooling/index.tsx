@@ -7,11 +7,11 @@ import { Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 const Cooling: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const { cooling, running, seconds } = useGenerateContext();
+  const { cooling, running, seconds } = useKineticLightContext();
 
   if (!cooling || running) {
     return null;

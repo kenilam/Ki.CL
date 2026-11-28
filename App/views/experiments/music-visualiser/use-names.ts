@@ -1,4 +1,4 @@
-import type { Track } from './catalog';
+import type { Track } from '@/views/experiments/music-visualiser/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

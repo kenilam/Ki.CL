@@ -16,7 +16,7 @@ import {
 import { useTranslation } from 'design/hooks';
 
 // Views
-import { Published } from '@/views/blog/published';
+import { Published } from '@/views/blog/context';
 
 // Constants
 import { POSTS, type Post as Data } from '@/views/routes';

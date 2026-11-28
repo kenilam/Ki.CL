@@ -4,13 +4,13 @@ import React from 'react';
 import { Outlet } from 'design/router';
 
 // Context
-import { Provider } from './context';
+import { KineticLightProvider } from './context';
 
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <KineticLightProvider>
       <Outlet />
-    </Provider>
+    </KineticLightProvider>
   );
 };
 

@@ -1,0 +1,31 @@
+import React from 'react';
+
+// Components
+import { BackLink, Heading, Layout } from 'design/components';
+
+// Catalog
+import { useNames } from '@/views/experiments/music-visualiser/use-names';
+
+// Context
+import { useTrackContext } from '@/views/experiments/music-visualiser/group/type/track/context';
+
+// Constants
+import { toPath } from '@/views/experiments/music-visualiser/constants';
+
+const Header: React.FunctionComponent = () => {
+  const { track } = useTrackContext();
+  const { title } = useNames(track);
+
+  return (
+    <Layout autoFlow='row' gap='none' justifyItems='center'>
+      <header>
+        <BackLink className='kicl-margin-block-end' to={toPath()} />
+        <Heading dense is='h1' lookLike='display'>
+          {title}
+        </Heading>
+      </header>
+    </Layout>
+  );
+};
+
+export { Header };

@@ -9,12 +9,12 @@ import { useScreenContext } from '@/views/experiments/home/stage/screen/context'
 // Partials
 import {
   DaylightPlate,
-  FederatedPreview,
+  ColorSwatchesPreview,
   ImageAgentBackdrop,
-  KineticLightBackdrop,
+  KineticLightPreview,
   MusicVisualiser,
   TreeOfLifePlate,
-} from '@/views/experiments/previews';
+} from '@/views/previews';
 
 // Styles
 import './styles.scss';
@@ -25,9 +25,9 @@ import { CLASS_NAME } from './constants';
 const BACKDROPS = {
   daylight: <DaylightPlate />,
   'image-agent': <ImageAgentBackdrop />,
-  'kinetic-light': <KineticLightBackdrop />,
+  'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiser />,
-  'color-swatches': <FederatedPreview name='color-swatches' />,
+  'color-swatches': <ColorSwatchesPreview />,
   'tree-of-life': <TreeOfLifePlate />,
 };
 

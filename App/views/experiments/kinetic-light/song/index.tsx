@@ -1,26 +1,21 @@
 import React, { Suspense } from 'react';
 
 // Routes
-import { Outlet, Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
 // Components
 import { Spinner } from 'design/components';
 
+// Views
+import { Home } from './home';
+
 // Constants
 import { PARAM } from '@/views/experiments/kinetic-light/constants';
 
-const Player = React.lazy(async () => {
-  const { Player } =
-    await import('@/views/experiments/kinetic-light/song/player');
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-  return { default: Player };
-});
-
-const Stage = React.lazy(async () => {
-  const { Stage } =
-    await import('@/views/experiments/kinetic-light/song/stage');
-
-  return { default: Stage };
+  return { default: Contents };
 });
 
 const Song = (
@@ -28,13 +23,12 @@ const Song = (
     path={`:${PARAM}`}
     element={
       <Suspense fallback={<Spinner position='inline' />}>
-        <Player>
-          <Outlet />
-        </Player>
+        <Contents />
       </Suspense>
     }
   >
-    <Route index element={<Stage />} />
+    {Home}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

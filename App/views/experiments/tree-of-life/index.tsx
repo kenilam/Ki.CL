@@ -1,51 +1,20 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
 // Routes
-import { Route } from 'design/router';
+import { Navigate, Route } from 'design/router';
 
-// Components
-import { Spinner } from 'design/components';
-
-// Versions
-import { Details } from './explorer/details';
-import { VersionsRedirect } from './redirect';
+// Views
+import { Home } from './home';
+import { Node } from './node';
 
 // Constants
-import { NODE_PATTERN, PATH } from './constants';
-
-const Contents = React.lazy(async () => {
-  const { TreeOfLife } = await import('./contents');
-
-  return { default: TreeOfLife };
-});
-
-const Lazy: React.FunctionComponent = () => {
-  return (
-    <Suspense fallback={<Spinner position='inline' />}>
-      <Contents />
-    </Suspense>
-  );
-};
+import { PATH } from './constants';
 
 const TreeOfLife = (
-  <Route path={PATH} element={<Lazy />}>
-    <Route
-      index
-      lazy={async () => {
-        const { Home: Component } = await import('./home');
-
-        return { Component };
-      }}
-    />
-    <Route
-      path={NODE_PATTERN}
-      lazy={async () => ({
-        Component: (await import('./explorer')).Canvas,
-      })}
-    >
-      {Details}
-    </Route>
-    {VersionsRedirect}
+  <Route path={PATH}>
+    {Home}
+    {Node}
+    <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
 

@@ -19,7 +19,7 @@ import { CONTENT_DELAY } from '@/views/constants';
  * Every page here is one card in the middle of the frame, over the home
  * page's light.
  */
-const Me: React.FunctionComponent = () => {
+const Contents: React.FunctionComponent = () => {
   return (
     <Layout
       alignContent='center'
@@ -47,4 +47,4 @@ const Me: React.FunctionComponent = () => {
   );
 };
 
-export { Me };
+export { Contents };
