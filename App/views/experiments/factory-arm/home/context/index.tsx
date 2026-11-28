@@ -65,3 +65,11 @@ const useFactoryArmContext = () => {
 };
 
 export { FactoryArmProvider, useFactoryArmContext };
+
+// For the slices that read another slice.
+export type { useAppliedContext } from './applied-context';
+export type { useCellContext } from './cell-context';
+export type { useDraftContext } from './draft-context';
+export type { useLogContext } from './log-context';
+export type { usePanelContext } from './panel-context';
+export type { useRunContext } from './run-context';

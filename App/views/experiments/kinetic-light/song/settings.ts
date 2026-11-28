@@ -1,12 +1,14 @@
-// Song
-import type { Song } from '@/views/experiments/kinetic-light/song/use-song';
+// Context
+import type { useSongContext } from './context';
 
 // Stage
 import { DEFAULT_SETTINGS } from '@/views/experiments/kinetic-light/context';
 import type { Settings } from '@/views/experiments/kinetic-light/context';
 
 const settingsOf = (
-  arrangement: Song['arrangement'] | undefined
+  arrangement:
+    | NonNullable<ReturnType<typeof useSongContext>['song']>['arrangement']
+    | undefined
 ): Settings => ({
   ...DEFAULT_SETTINGS,
   ...arrangement,

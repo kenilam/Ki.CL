@@ -39,3 +39,6 @@ const useNodeContext = () => {
 };
 
 export { NodeProvider, useNodeContext };
+
+// For the slices that read another slice.
+export type { useSubtreeContext } from './subtree-context';

@@ -4,11 +4,13 @@ import React, { useState } from 'react';
 import { Heading, Sheet } from 'design/components';
 
 // Context
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
+import {
+  Songs,
+  useKineticLightContext,
+} from '@/views/experiments/kinetic-light/context';
 
 // Partials
 import { Open } from './open';
-import { Songs } from '@/views/experiments/kinetic-light/songs';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

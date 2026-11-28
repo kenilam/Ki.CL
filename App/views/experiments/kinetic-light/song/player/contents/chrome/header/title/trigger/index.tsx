@@ -8,10 +8,10 @@ import { Button, Heading, PopoverTrigger, Spinner } from 'design/components';
 
 // Context
 import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
-import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 const Trigger: React.FunctionComponent = () => {
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const generate = useKineticLightContext();
 
   return (

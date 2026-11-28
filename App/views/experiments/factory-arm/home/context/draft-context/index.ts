@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 // Context
-import type { useAppliedContext } from '@/views/experiments/factory-arm/home/context/applied-context';
+import type { useAppliedContext } from '@/views/experiments/factory-arm/home/context';
 
 // Spec
 import type { Draft } from '@/views/experiments/factory-arm/home/spec';

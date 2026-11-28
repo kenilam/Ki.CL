@@ -5,13 +5,14 @@ import { useApolloClient } from 'api/client';
 
 // Song
 import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
-import type { Song } from '@/views/experiments/kinetic-light/song/use-song';
 
 // Stage
 import { DEFAULT_SETTINGS } from '@/views/experiments/kinetic-light/context';
 
 type Choice = Pick<
-  NonNullable<Song['arrangement']>,
+  NonNullable<
+    NonNullable<ReturnType<typeof useSongContext>['song']>['arrangement']
+  >,
   'beat' | 'glow' | 'hue' | 'voice' | 'zoom'
 >;
 

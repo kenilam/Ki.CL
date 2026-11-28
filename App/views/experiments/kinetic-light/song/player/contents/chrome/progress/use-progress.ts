@@ -5,7 +5,7 @@ import { lengthOf } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { clock } from '@/views/experiments/kinetic-light/song/clock';
-import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Context
 import { useTransportContext } from '@/views/experiments/kinetic-light/song/player/context';
@@ -13,7 +13,7 @@ import { useTransportContext } from '@/views/experiments/kinetic-light/song/play
 const TICK_MS = 250;
 
 const useProgress = () => {
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const { seek, status } = useTransportContext();
   const length = useMemo(() => Math.floor(lengthOf(piece)), [piece]);
   const [elapsed, setElapsed] = useState(0);

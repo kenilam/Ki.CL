@@ -7,12 +7,14 @@ import { Layout, Popover, PopoverContent, Separator } from 'design/components';
 import { useParams } from 'design/router';
 
 // Context
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
+import {
+  Songs,
+  useKineticLightContext,
+} from '@/views/experiments/kinetic-light/context';
 
 // Partials
 import { Generate } from './generate';
 import { Trigger } from './trigger';
-import { Songs } from '@/views/experiments/kinetic-light/songs';
 
 // Constants
 import type { PARAM } from '@/views/experiments/kinetic-light/constants';

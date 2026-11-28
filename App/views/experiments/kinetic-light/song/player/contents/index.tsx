@@ -7,15 +7,12 @@ import classNames from 'classnames';
 import { Frame, Layout, Spinner } from 'design/components';
 
 // Context
-import {
-  usePieceContext,
-  useSongContext,
-} from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Partials
-import { Chrome } from '@/views/experiments/kinetic-light/song/player/chrome';
-import { Fallback } from '@/views/experiments/kinetic-light/song/player/fallback';
-import { Prompt } from '@/views/experiments/kinetic-light/song/player/prompt';
+import { Chrome } from './chrome';
+import { Fallback } from './fallback';
+import { Prompt } from './prompt';
 
 // Styles
 import './styles.scss';
@@ -27,7 +24,7 @@ const CLASS_NAME = `${VIEW}__player`;
 
 const Contents: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   const { loading } = useSongContext();
-  const { playable } = usePieceContext();
+  const { playable } = useSongContext();
 
   if (!loading && !playable) {
     return <Fallback />;

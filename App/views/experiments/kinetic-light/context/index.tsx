@@ -47,7 +47,13 @@ export { lengthOf, type Note, type Piece } from './piece';
 export { repairMusicXml } from './repair';
 export { readScore, type Score } from './score';
 export { readSong } from './song';
+export { Allowance } from './generate-context/allowance';
 export { Backdrop } from './stage-context/backdrop';
 export { LENGTH, PIECE } from './stage-context/interstellar';
 export { Scene } from './stage-context/scene';
+export { Songs } from './songs-context/songs';
+export { Item } from './songs-context/songs/item';
 export { DEFAULT_SETTINGS, type Settings } from './stage-context/settings';
+
+// For the slices that read another slice.
+export type { useGenerateContext } from './generate-context';

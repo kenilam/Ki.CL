@@ -2,14 +2,14 @@
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 import {
   useArrangerContext,
   useTransportContext,
 } from '@/views/experiments/kinetic-light/song/player/context';
 
 const useLine = (): string => {
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const arranger = useArrangerContext();
   const transport = useTransportContext();
   const translations = {

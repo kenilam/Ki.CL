@@ -10,7 +10,7 @@ import { Canvas } from '@/three';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 import { Scene } from '@/views/experiments/kinetic-light/context';
 import { useSongHomeContext } from '@/views/experiments/kinetic-light/song/home/context';
@@ -22,7 +22,7 @@ const CLASS_NAME = `${VIEW}__stage`;
 
 const Picture: React.FunctionComponent = () => {
   const { ready } = useSongHomeContext();
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const { t } = useTranslation('kinetic-light');
 
   if (!ready) {

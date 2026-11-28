@@ -4,8 +4,10 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import type { useAppliedContext } from '@/views/experiments/factory-arm/home/context/applied-context';
-import type { useLogContext } from '@/views/experiments/factory-arm/home/context/log-context';
+import type {
+  useAppliedContext,
+  useLogContext,
+} from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { PRESETS } from '@/views/experiments/factory-arm/home/presets';

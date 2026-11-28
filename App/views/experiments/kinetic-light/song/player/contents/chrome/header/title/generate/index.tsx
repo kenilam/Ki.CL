@@ -13,7 +13,6 @@ import {
 } from 'design/components';
 
 // Partials
-import { Allowance } from '@/views/experiments/kinetic-light/allowance';
 import { Generated } from './generated';
 import { Status } from './status';
 import { Submit } from './submit';
@@ -22,7 +21,10 @@ import { Submit } from './submit';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
+import {
+  Allowance,
+  useKineticLightContext,
+} from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { ACCEPT } from '@/views/experiments/kinetic-light/constants';

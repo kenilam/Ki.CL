@@ -4,13 +4,15 @@ import React from 'react';
 import { Details, List } from 'design/components';
 
 // Partials
-import { Item } from '@/views/experiments/kinetic-light/songs/item';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
+import {
+  Item,
+  useKineticLightContext,
+} from '@/views/experiments/kinetic-light/context';
 
 const Examples: React.FunctionComponent = () => {
   const { examples, songs } = useKineticLightContext();

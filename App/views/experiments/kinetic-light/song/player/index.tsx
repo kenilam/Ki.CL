@@ -1,19 +1,16 @@
 import React, { PropsWithChildren } from 'react';
 
 // Context
-import { Provider as Song } from '@/views/experiments/kinetic-light/song/context';
+import { Provider } from './context';
 
 // Partials
 import { Contents } from './contents';
-import { Provider } from './context';
 
 const Player: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   return (
-    <Song>
-      <Provider>
-        <Contents>{children}</Contents>
-      </Provider>
-    </Song>
+    <Provider>
+      <Contents>{children}</Contents>
+    </Provider>
   );
 };
 

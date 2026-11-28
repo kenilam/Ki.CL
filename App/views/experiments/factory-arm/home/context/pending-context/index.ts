@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 
 // Context
-import type { useCellContext } from '@/views/experiments/factory-arm/home/context/cell-context';
-import type { useRunContext } from '@/views/experiments/factory-arm/home/context/run-context';
+import type {
+  useCellContext,
+  useRunContext,
+} from '@/views/experiments/factory-arm/home/context';
 
 // Spec
 import type { Preset, Setup } from '@/views/experiments/factory-arm/home/spec';

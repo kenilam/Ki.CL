@@ -9,14 +9,13 @@ import {
 import type { Piece } from '@/views/experiments/kinetic-light/context';
 
 // Song
-import { useSongContext } from '@/views/experiments/kinetic-light/song/context/song';
-import type { Song } from '@/views/experiments/kinetic-light/song/use-song';
+import type { useReadingContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Hooks
 import { useTitle } from './use-title';
 
 const EMPTY: Pick<
-  Song,
+  NonNullable<ReturnType<typeof useReadingContext>['song']>,
   | 'beatsPerBar'
   | 'chords'
   | 'midi'
@@ -44,8 +43,9 @@ const SILENCE: Piece = {
   title: '',
 };
 
-function usePiece() {
-  const { song } = useSongContext();
+function usePieceContext({
+  song,
+}: Pick<ReturnType<typeof useReadingContext>, 'song'>) {
   const { beatsPerBar, chords, midi, musicxml, source, status, tempo, title } =
     song ?? EMPTY;
   const { piece, score } = useMemo(() => {
@@ -73,4 +73,4 @@ function usePiece() {
   }, [piece, score]);
 }
 
-export { usePiece };
+export { usePieceContext };

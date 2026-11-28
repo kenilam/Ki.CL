@@ -13,10 +13,7 @@ import type { Note, Style } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { LEAD_SECONDS } from '@/views/experiments/kinetic-light/song/clock';
-import {
-  usePieceContext,
-  useSongContext,
-} from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 
 // Constants
 import {
@@ -101,7 +98,7 @@ const parts = ({ drums, instruments, sustain }: Sound) => [
 ];
 
 function useTransport(): Transport {
-  const { piece } = usePieceContext();
+  const { piece } = useSongContext();
   const arrangement = useSongContext().song?.arrangement;
   const sound = useRef<Sound | null>(null);
   const replaying = useRef(false);

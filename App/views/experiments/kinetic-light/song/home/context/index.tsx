@@ -6,18 +6,12 @@ import React, {
   type PropsWithChildren,
 } from 'react';
 
-// Context
-import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
-
 // Song
 import { clock, playing } from '@/views/experiments/kinetic-light/song/clock';
-import {
-  usePieceContext,
-  useSongContext,
-} from '@/views/experiments/kinetic-light/song/context';
+import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 import { settingsOf } from '@/views/experiments/kinetic-light/song/settings';
 
-type ContextValue = ReturnType<typeof useKineticLightContext> & {
+type ContextValue = ReturnType<typeof useSongContext> & {
   ready: boolean;
 };
 
@@ -27,10 +21,9 @@ const Context = createContext<ContextValue | null>(null);
 const SongHomeProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const parent = useKineticLightContext();
-  const { setStage, stage } = parent;
-  const { piece, score } = usePieceContext();
-  const arrangement = useSongContext().song?.arrangement;
+  const parent = useSongContext();
+  const { piece, score, setStage, stage } = parent;
+  const arrangement = parent.song?.arrangement;
 
   const settings = useMemo(() => {
     return settingsOf(arrangement);

@@ -1,11 +1,7 @@
 import { useMemo } from 'react';
 
 // API
-import {
-  Kicl_KineticLightReadingDocument,
-  useQuery,
-  type Kicl_KineticLightReadingQuery,
-} from 'api/client';
+import { Kicl_KineticLightReadingDocument, useQuery } from 'api/client';
 
 // Routes
 import { useParams } from 'design/router';
@@ -13,9 +9,7 @@ import { useParams } from 'design/router';
 // Constants
 import type { PARAM } from '@/views/experiments/kinetic-light/constants';
 
-type Song = NonNullable<Kicl_KineticLightReadingQuery['kineticLightReading']>;
-
-function useSong() {
+function useReadingContext() {
   const { id = '' } = useParams<typeof PARAM>();
   const { data, loading, previousData } = useQuery(
     Kicl_KineticLightReadingDocument,
@@ -28,4 +22,4 @@ function useSong() {
   }, [loading, song]);
 }
 
-export { useSong, type Song };
+export { useReadingContext };

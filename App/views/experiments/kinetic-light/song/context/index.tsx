@@ -1,15 +1,45 @@
-import React, { PropsWithChildren } from 'react';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
-// Partials
-import { Provider as Piece, usePieceContext } from './piece';
-import { Provider as Song, useSongContext } from './song';
+// Context
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  return (
-    <Song>
-      <Piece>{children}</Piece>
-    </Song>
-  );
+// Hooks
+import { usePieceContext } from './piece-context';
+import { useReadingContext } from './reading-context';
+
+type ContextValue = ReturnType<typeof useKineticLightContext> &
+  ReturnType<typeof usePieceContext> &
+  ReturnType<typeof useReadingContext>;
+
+const Context = createContext<ContextValue | null>(null);
+
+const SongProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const parent = useKineticLightContext();
+  const reading = useReadingContext();
+  const piece = usePieceContext(reading);
+
+  const value = { ...parent, ...reading, ...piece };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-export { Provider, usePieceContext, useSongContext };
+const useSongContext = () => {
+  const context = useContext(Context);
+
+  if (!context) {
+    throw new Error('useSongContext needs the song route around it.');
+  }
+
+  return context;
+};
+
+export { SongProvider, useSongContext };
+
+// For the slices that read another slice.
+export type { useReadingContext } from './reading-context';

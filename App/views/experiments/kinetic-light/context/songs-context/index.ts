@@ -8,7 +8,7 @@ import {
 } from 'api/client';
 
 // Context
-import type { useGenerateContext } from '@/views/experiments/kinetic-light/context/generate-context';
+import type { useGenerateContext } from '@/views/experiments/kinetic-light/context';
 
 function useSongsContext({
   busy,
