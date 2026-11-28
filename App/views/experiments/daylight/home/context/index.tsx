@@ -25,20 +25,22 @@ import {
   toSlug,
 } from '@/views/experiments/daylight/constants';
 
-type Value = {
+type ContextValue = {
   /** Index of the place the address names. */
   active: number;
   article: React.RefObject<HTMLElement | null>;
   now: Date;
 };
 
-const DaylightContext = createContext<Value | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
 /**
  * The address names the place the globe faces. With no place, or one it
  * does not know, it goes to the place nearest the visitor.
  */
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const DaylightHomeProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const time = useNow(TICK_MS);
   const now = useMemo(() => {
     return new Date(time);
@@ -60,20 +62,22 @@ const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   }
 
   return (
-    <DaylightContext.Provider value={{ active, article, now }}>
+    <Context.Provider value={{ active, article, now }}>
       {children}
-    </DaylightContext.Provider>
+    </Context.Provider>
   );
 };
 
-const useDaylightContext = (): Value => {
-  const value = useContext(DaylightContext);
+const useDaylightHomeContext = (): ContextValue => {
+  const value = useContext(Context);
 
   if (!value) {
-    throw new Error('useDaylightContext needs a DaylightContext above it.');
+    throw new Error(
+      'useDaylightHomeContext needs the DaylightHomeProvider around it.'
+    );
   }
 
   return value;
 };
 
-export { Provider, useDaylightContext };
+export { DaylightHomeProvider, useDaylightHomeContext };

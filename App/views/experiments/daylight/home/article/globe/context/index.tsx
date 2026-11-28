@@ -4,10 +4,10 @@ import React, { PropsWithChildren } from 'react';
 import { useNavigate } from 'design/router';
 
 // Context
-import { useDaylightContext } from '@/views/experiments/daylight/home/context';
+import { useDaylightHomeContext } from '@/views/experiments/daylight/home/context';
 
 // Partials
-import { Provider as Orb } from '@/views/experiments/daylight/orb';
+import { OrbProvider } from '@/views/experiments/daylight/context';
 
 // Utilities
 import { toNearestTo } from '@/views/experiments/daylight/nearest';
@@ -16,12 +16,14 @@ import { setGradient } from '@/views/experiments/daylight/home/article/globe/gra
 // Constants
 import { PLACES, toPath } from '@/views/experiments/daylight/constants';
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const { active, article, now } = useDaylightContext();
+const GlobeProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const { active, article, now } = useDaylightHomeContext();
   const navigate = useNavigate();
 
   return (
-    <Orb
+    <OrbProvider
       active={active}
       centre={PLACES[active]}
       date={now}
@@ -41,8 +43,8 @@ const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
       places={PLACES}
     >
       {children}
-    </Orb>
+    </OrbProvider>
   );
 };
 
-export { Provider };
+export { GlobeProvider };

@@ -10,14 +10,14 @@ import { Button, PopoverTrigger } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useDaylightContext } from '@/views/experiments/daylight/home/context';
+import { useDaylightHomeContext } from '@/views/experiments/daylight/home/context';
 
 // Constants
 import { PLACES } from '@/views/experiments/daylight/constants';
 
 /** Names the place the globe faces. */
 const Trigger: React.FunctionComponent = () => {
-  const { active } = useDaylightContext();
+  const { active } = useDaylightHomeContext();
   const { t } = useTranslation('daylight');
 
   return (

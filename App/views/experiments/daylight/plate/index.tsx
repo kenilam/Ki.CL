@@ -1,15 +1,15 @@
 import React from 'react';
 
 // Partials
-import { Orb } from '@/views/experiments/daylight/orb';
-import { Provider } from './context';
+import { Orb } from '@/views/experiments/daylight/context';
+import { PlateProvider } from './context';
 
 /** The drawing with no places marked, for the experiments home. */
 const Plate: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <PlateProvider>
       <Orb />
-    </Provider>
+    </PlateProvider>
   );
 };
 

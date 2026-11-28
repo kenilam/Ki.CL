@@ -1,7 +1,7 @@
 import React, { PropsWithChildren, useState } from 'react';
 
 // Partials
-import { Provider as Orb } from '@/views/experiments/daylight/orb';
+import { OrbProvider } from '@/views/experiments/daylight/context';
 
 // Utilities
 import { toNearestHere } from '@/views/experiments/daylight/nearest';
@@ -11,15 +11,23 @@ const DROP = -0.125;
 
 const NO_PLACES = [] as const;
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const PlateProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const [date] = useState(() => new Date());
   const [centre] = useState(() => toNearestHere(date));
 
   return (
-    <Orb active={-1} centre={centre} date={date} drop={DROP} places={NO_PLACES}>
+    <OrbProvider
+      active={-1}
+      centre={centre}
+      date={date}
+      drop={DROP}
+      places={NO_PLACES}
+    >
       {children}
-    </Orb>
+    </OrbProvider>
   );
 };
 
-export { Provider };
+export { PlateProvider };

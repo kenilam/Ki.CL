@@ -8,7 +8,7 @@ import { useResizeObserver } from 'design/hooks';
 import { useOrb } from './use-orb';
 
 // Context
-import { Provider } from './context';
+import { OrbProvider } from './context';
 
 // Constants
 import { CLASS_NAME as VIEW } from '@/views/experiments/daylight/constants';
@@ -46,4 +46,4 @@ const Orb: React.FunctionComponent = () => {
   );
 };
 
-export { Orb, Provider };
+export { Orb, OrbProvider };

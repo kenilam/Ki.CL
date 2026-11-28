@@ -7,7 +7,7 @@ import { HyperLink } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useDaylightContext } from '@/views/experiments/daylight/home/context';
+import { useDaylightHomeContext } from '@/views/experiments/daylight/home/context';
 
 // Constants
 import { PLACES, toPath } from '@/views/experiments/daylight/constants';
@@ -15,7 +15,7 @@ import { PLACES, toPath } from '@/views/experiments/daylight/constants';
 type Props = Pick<(typeof PLACES)[number], 'context'>;
 
 const Link: React.FunctionComponent<Props> = ({ context }) => {
-  const { active } = useDaylightContext();
+  const { active } = useDaylightHomeContext();
   const { t } = useTranslation('daylight');
   const place = PLACES.find((each) => {
     return each.context === context;

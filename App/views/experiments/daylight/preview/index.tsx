@@ -1,14 +1,14 @@
 import React from 'react';
 
-import { Orb } from '@/views/experiments/daylight/orb';
+import { Orb } from '@/views/experiments/daylight/context';
 
-import { Provider } from './context';
+import { PreviewProvider } from './context';
 
 const Preview: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <PreviewProvider>
       <Orb />
-    </Provider>
+    </PreviewProvider>
   );
 };
 

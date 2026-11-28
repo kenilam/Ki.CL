@@ -1,14 +1,14 @@
 import React from 'react';
 
 // Partials
-import { Orb } from '@/views/experiments/daylight/orb';
-import { Provider } from './context';
+import { Orb } from '@/views/experiments/daylight/context';
+import { GlobeProvider } from './context';
 
 const Globe: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <GlobeProvider>
       <Orb />
-    </Provider>
+    </GlobeProvider>
   );
 };
 

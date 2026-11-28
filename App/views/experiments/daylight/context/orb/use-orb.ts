@@ -63,11 +63,10 @@ type Handlers = Pick<
  * Draws the picture into `canvas` and turns the globe: eased toward `centre`
  * when that changes, and by hand while the pointer drags it.
  */
-export function useOrb({
-  canvas,
-  height,
-  width,
-}: Props): { handlers: Handlers; over: boolean } {
+export function useOrb({ canvas, height, width }: Props): {
+  handlers: Handlers;
+  over: boolean;
+} {
   const {
     active,
     centre,

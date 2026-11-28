@@ -3,7 +3,7 @@ import React, { PropsWithChildren, createContext, useContext } from 'react';
 // Utilities
 import type { Coordinates } from '@/views/experiments/daylight/sun';
 
-type Value = {
+type ContextValue = {
   /** Index into `places` of the one picked, or -1. */
   active: number;
   /** Where the globe is asked to face. A new object turns it there. */
@@ -20,9 +20,9 @@ type Value = {
   places: readonly Coordinates[];
 };
 
-const OrbContext = createContext<Value | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<PropsWithChildren<Value>> = ({
+const OrbProvider: React.FunctionComponent<PropsWithChildren<ContextValue>> = ({
   active,
   centre,
   children,
@@ -34,22 +34,22 @@ const Provider: React.FunctionComponent<PropsWithChildren<Value>> = ({
   places,
 }) => {
   return (
-    <OrbContext.Provider
+    <Context.Provider
       value={{ active, centre, date, drop, onDrop, onFace, onPick, places }}
     >
       {children}
-    </OrbContext.Provider>
+    </Context.Provider>
   );
 };
 
 const useOrbContext = () => {
-  const value = useContext(OrbContext);
+  const value = useContext(Context);
 
   if (!value) {
-    throw new Error('useOrbContext needs an Orb context above it.');
+    throw new Error('useOrbContext needs the OrbProvider around it.');
   }
 
   return value;
 };
 
-export { Provider, useOrbContext };
+export { OrbProvider, useOrbContext };

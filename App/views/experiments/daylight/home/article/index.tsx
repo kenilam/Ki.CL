@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Frame, Layout } from 'design/components';
 
 // Context
-import { useDaylightContext } from '@/views/experiments/daylight/home/context';
+import { useDaylightHomeContext } from '@/views/experiments/daylight/home/context';
 
 // Partials
 import { Globe } from './globe';
@@ -18,7 +18,7 @@ import { Words } from './words';
 import { CLASS_NAME } from '@/views/experiments/daylight/constants';
 
 const Article: React.FunctionComponent = () => {
-  const { article } = useDaylightContext();
+  const { article } = useDaylightHomeContext();
 
   return (
     <Layout autoFlow='row' gap='none'>
