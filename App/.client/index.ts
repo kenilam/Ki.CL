@@ -98,6 +98,37 @@ const getConfig = ({
     console.log(`Running in ${env.mode} mode`);
 
     const backendProxy: Proxy = {
+      /*
+       * First, since Vite takes the first match: files kept in the buckets come from dev, ahead of the units' own routes.
+       *
+       * Narrowed to the individual segments rather than all of `/assets`,
+       * because a production build emits the site's own bundles there too.
+       * Forwarding the whole prefix sent the application's JavaScript to an
+       * API that has never heard of it, so `vite preview` served a blank page
+       * and 404'd its own bootstrap - the same trap `App/.server/proxy`
+       * already sprang.
+       *
+       * The prefix itself cannot move: image URLs are stored in the database
+       * as `/assets/taxon-visual/*`. The trailing slash matters: Vite matches
+       * by prefix, and the site's own `taxon-visual-*.js` chunk starts the same.
+       */
+      ...Object.fromEntries(
+        ASSET_SEGMENTS.map((segment) => {
+          return [
+            `/assets/${segment}/`,
+            {
+              target: DEV_URL,
+              changeOrigin: true,
+              secure: true,
+            },
+          ];
+        })
+      ),
+      [`${UNITS['color-swatches'].address}/files/`]: {
+        target: DEV_URL,
+        changeOrigin: true,
+        secure: true,
+      },
       ...Object.fromEntries(
         Object.values(UNITS).flatMap(({ address, env, local, paths }) => {
           return paths.map((path) => {
@@ -131,35 +162,6 @@ const getConfig = ({
         changeOrigin: true,
         secure: false,
         ws: true,
-      },
-      /*
-       * Narrowed to the individual segments rather than all of `/assets`,
-       * because a production build emits the site's own bundles there too.
-       * Forwarding the whole prefix sent the application's JavaScript to an
-       * API that has never heard of it, so `vite preview` served a blank page
-       * and 404'd its own bootstrap - the same trap `App/.server/proxy`
-       * already sprang.
-       *
-       * The prefix itself cannot move: image URLs are stored in the database
-       * as `/assets/taxon-visual/*`. The trailing slash matters: Vite matches
-       * by prefix, and the site's own `taxon-visual-*.js` chunk starts the same.
-       */
-      ...Object.fromEntries(
-        ASSET_SEGMENTS.map((segment) => {
-          return [
-            `/assets/${segment}/`,
-            {
-              target: DEV_URL,
-              changeOrigin: true,
-              secure: true,
-            },
-          ];
-        })
-      ),
-      [`${UNITS['color-swatches'].address}/files/`]: {
-        target: DEV_URL,
-        changeOrigin: true,
-        secure: true,
       },
     };
 
