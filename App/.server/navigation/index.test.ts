@@ -43,7 +43,7 @@ describe('navigation', () => {
   });
 
   test('a script opened as a page is refused with the gate page', async () => {
-    const response = await ask('/design/remoteEntry.js', 'document');
+    const response = await ask('/design/client/remoteEntry.js', 'document');
 
     assert.equal(response.status, 403);
     assert.match(await response.text(), /<h1>403<\/h1>/);
@@ -51,7 +51,7 @@ describe('navigation', () => {
   });
 
   test('a script loaded by a page is sent, and varies by how it was asked for', async () => {
-    const response = await ask('/design/remoteEntry.js', 'script');
+    const response = await ask('/design/client/remoteEntry.js', 'script');
 
     assert.equal(response.status, 200);
     assert.equal(

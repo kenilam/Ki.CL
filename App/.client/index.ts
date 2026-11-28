@@ -31,51 +31,15 @@ import {
 import { createTexts, escapeJson } from '../middleware/texts';
 
 import configJSON from '../app.config.json';
+import { UNITS } from '../units';
 import tsconfigJSON from '../tsconfig.json';
 
 dotenv.config({ path: `${appRoot.path}/.env` });
 
 const OPEN = `https://${configJSON.host}.${configJSON.domain}:${process.env.PORT}`;
 
-const BACKEND_URL = process.env.KICL_BACKEND_URL || 'http://localhost:3100';
-
 // Files kept in the buckets come from dev, so the site runs locally without Google Cloud credentials.
 const DEV_URL = 'https://dev.ki-cl.com';
-// Same-origin via Vite proxy - avoids mixed-content (HTTPS host → HTTP remote)
-// and CORS on ES module loads. Override with absolute URL in production if needed.
-const API_REMOTE_ENTRY =
-  process.env.KICL_API_REMOTE_ENTRY || '/client/remoteEntry.js';
-
-// The design system remote, proxied the same way.
-const DESIGN_URL = process.env.KICL_DESIGN_URL || 'http://localhost:3200';
-const DESIGN_REMOTE_ENTRY =
-  process.env.KICL_DESIGN_REMOTE_ENTRY || '/design/remoteEntry.js';
-
-// The moonshot exercise under /portfolio, its remote and API both at /moonshot.
-const MOONSHOT_URL = process.env.KICL_MOONSHOT_URL || 'http://localhost:3301';
-// Its Vite dev server, for hot updates. The API stays on MOONSHOT_URL.
-const MOONSHOT_DEV_URL = process.env.KICL_MOONSHOT_DEV_URL;
-const MOONSHOT_REMOTE_ENTRY =
-  process.env.KICL_MOONSHOT_REMOTE_ENTRY || '/moonshot/remoteEntry.js';
-
-// Color swatches, from Ki.CL-color-swatches, at /experiments/color-swatches. Its service answers at its own
-// root, so the proxy strips that prefix.
-const COLOR_SWATCHES_URL =
-  process.env.KICL_COLOR_SWATCHES_URL || 'http://localhost:3601';
-const COLOR_SWATCHES_REMOTE_ENTRY =
-  process.env.KICL_COLOR_SWATCHES_REMOTE_ENTRY ||
-  '/experiments/color-swatches/client/remoteEntry.js';
-
-// The language switcher and i18next backend, from Ki.CL-i18n, at /i18n.
-const I18N_URL = process.env.KICL_I18N_URL || 'http://localhost:3501';
-const I18N_REMOTE_ENTRY =
-  process.env.KICL_I18N_REMOTE_ENTRY || '/i18n/remoteEntry.js';
-
-// The notification bell, from Ki.CL-notifications, at /notification.
-const NOTIFICATION_URL =
-  process.env.KICL_NOTIFICATION_URL || 'http://localhost:3401';
-const NOTIFICATION_REMOTE_ENTRY =
-  process.env.KICL_NOTIFICATION_REMOTE_ENTRY || '/notification/remoteEntry.js';
 
 /*
  * Kept in step with `App/.server/proxy` - the two run the same site and have
@@ -134,58 +98,36 @@ const getConfig = ({
     console.log(`Running in ${env.mode} mode`);
 
     const backendProxy: Proxy = {
+      ...Object.fromEntries(
+        Object.values(UNITS).flatMap(({ address, env, local, paths }) => {
+          return paths.map((path) => {
+            return [
+              `${address}${path}`,
+              {
+                target: process.env[env] || local,
+                changeOrigin: true,
+                secure: false,
+                rewrite: (request: string) => {
+                  return request.slice(address.length);
+                },
+                // A service redirects within its own root, so its address on the site goes back in front.
+                configure: (proxy) => {
+                  proxy.on('proxyRes', (response) => {
+                    const { location } = response.headers;
+
+                    if (address && location?.startsWith('/')) {
+                      response.headers.location = `${address}${location}`;
+                    }
+                  });
+                },
+              },
+            ];
+          });
+        })
+      ),
+      // The graph, after the API's client, which shares its prefix.
       '/api': {
-        target: BACKEND_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-      '/graphql': {
-        target: BACKEND_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-      '/client': {
-        target: BACKEND_URL,
-        changeOrigin: true,
-        secure: false,
-      },
-      // A pattern, so it matches the segment and not a page such as /design-system.
-      '^/design/': {
-        target: DESIGN_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-      // First match wins, so the API has to come before the remote.
-      '/moonshot/api': {
-        target: MOONSHOT_URL,
-        changeOrigin: true,
-        secure: false,
-      },
-      '/moonshot': {
-        target: MOONSHOT_DEV_URL || MOONSHOT_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-      '/experiments/color-swatches/client': {
-        target: COLOR_SWATCHES_URL,
-        changeOrigin: true,
-        secure: false,
-        rewrite: (path) => {
-          return path.replace(/^\/experiments\/color-swatches/, '');
-        },
-      },
-      '/notification': {
-        target: NOTIFICATION_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-      '/i18n': {
-        target: I18N_URL,
+        target: process.env[UNITS.api.env] || UNITS.api.local,
         changeOrigin: true,
         secure: false,
         ws: true,
@@ -214,7 +156,7 @@ const getConfig = ({
           ];
         })
       ),
-      '/experiments/color-swatches/files/': {
+      [`${UNITS['color-swatches'].address}/files/`]: {
         target: DEV_URL,
         changeOrigin: true,
         secure: true,
@@ -230,38 +172,19 @@ const getConfig = ({
         // Client SPA host - avoid pulling Node SSR entry loaders into the browser graph.
         target: 'web',
         moduleParseIdleTimeout: 60,
-        remotes: {
-          api: {
-            type: 'module',
-            name: 'api',
-            entry: API_REMOTE_ENTRY,
-          },
-          design: {
-            type: 'module',
-            name: 'design',
-            entry: DESIGN_REMOTE_ENTRY,
-          },
-          moonshot: {
-            type: 'module',
-            name: 'moonshot',
-            entry: MOONSHOT_REMOTE_ENTRY,
-          },
-          notification: {
-            type: 'module',
-            name: 'notification',
-            entry: NOTIFICATION_REMOTE_ENTRY,
-          },
-          i18n: {
-            type: 'module',
-            name: 'i18n',
-            entry: I18N_REMOTE_ENTRY,
-          },
-          'color-swatches': {
-            type: 'module',
-            name: 'color-swatches',
-            entry: COLOR_SWATCHES_REMOTE_ENTRY,
-          },
-        },
+        runtimePlugins: [nodePath.join(appRoot.path, 'App/remotes.ts')],
+        remotes: Object.fromEntries(
+          Object.entries(UNITS).map(([name, { address }]) => {
+            return [
+              name,
+              {
+                type: 'module',
+                name,
+                entry: `${address}/client/remoteEntry.js`,
+              },
+            ];
+          })
+        ),
         shared: {
           react: { singleton: true, eager: true, requiredVersion: '^19.0.0' },
           'react-dom': {
@@ -320,49 +243,30 @@ const getConfig = ({
              * own config sets `typesFolder: 'types'`, so it emits `types.zip`
              * and `types.d.ts` rather than `@mf-types.zip` and `apis.d.ts`.
              */
-            remoteTypeUrls: {
-              api: {
-                alias: 'api',
-                api: `${BACKEND_URL}/client/types.d.ts`,
-                zip: `${BACKEND_URL}/client/types.zip`,
-              },
-              design: {
-                alias: 'design',
-                api: `${DESIGN_URL}/design/types.d.ts`,
-                zip: `${DESIGN_URL}/design/types.zip`,
-              },
-              // Built with the plugin's default type file names.
-              moonshot: {
-                alias: 'moonshot',
-                api: `${MOONSHOT_URL}/moonshot/@mf-types.d.ts`,
-                zip: `${MOONSHOT_URL}/moonshot/@mf-types.zip`,
-              },
-              notification: {
-                alias: 'notification',
-                api: `${NOTIFICATION_URL}/notification/@mf-types.d.ts`,
-                zip: `${NOTIFICATION_URL}/notification/@mf-types.zip`,
-              },
-              i18n: {
-                alias: 'i18n',
-                api: `${I18N_URL}/i18n/@mf-types.d.ts`,
-                zip: `${I18N_URL}/i18n/@mf-types.zip`,
-              },
-              'color-swatches': {
-                alias: 'color-swatches',
-                api: `${COLOR_SWATCHES_URL}/client/@mf-types.d.ts`,
-                zip: `${COLOR_SWATCHES_URL}/client/@mf-types.zip`,
-              },
-            },
+            remoteTypeUrls: Object.fromEntries(
+              Object.entries(UNITS).map(([name, { env, local, types }]) => {
+                const root = `${process.env[env] || local}/client/${types}`;
+
+                return [
+                  name,
+                  { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
+                ];
+              })
+            ),
           },
         },
       }),
       {
         name: 'kicl-remote-entries',
         transformIndexHtml: () => {
-          return [API_REMOTE_ENTRY, DESIGN_REMOTE_ENTRY].map((href) => {
+          return [UNITS.api, UNITS.design].map(({ address }) => {
             return {
               tag: 'link',
-              attrs: { rel: 'modulepreload', crossorigin: true, href },
+              attrs: {
+                rel: 'modulepreload',
+                crossorigin: true,
+                href: `${address}/client/remoteEntry.js`,
+              },
               injectTo: 'head',
             };
           });
@@ -373,25 +277,6 @@ const getConfig = ({
       // A .gz and a .br beside each built file, which the server sends as they are.
       compression({ algorithms: ['gzip', 'brotliCompress'] }),
       react(),
-      /*
-       * A remote served by its own Vite dev server imports its own refresh
-       * runtime, which React never registered with, so its hot updates run
-       * but never re-render. Hand it the host's runtime instead.
-       */
-      {
-        name: 'kicl-remote-react-refresh',
-        apply: 'serve',
-        configureServer(server) {
-          server.middlewares.use((request, response, next) => {
-            if (!/^\/[^/]+\/@react-refresh$/.test(request.url ?? '')) {
-              return next();
-            }
-
-            response.setHeader('Content-Type', 'text/javascript');
-            response.end(`export * from '/@react-refresh';`);
-          });
-        },
-      },
       /*
        * The shell and the manifest ask for their words by `{{key}}`. The
        * server fills them in on each request, and this does the same while
