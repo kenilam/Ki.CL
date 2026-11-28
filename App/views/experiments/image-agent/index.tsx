@@ -15,12 +15,12 @@ const Contents = React.lazy(async () => {
   return { default: ImageAgent };
 });
 const Start = React.lazy(async () => {
-  const { Start } = await import('./start');
+  const { Start } = await import('./home');
 
   return { default: Start };
 });
 const Chat = React.lazy(async () => {
-  const { Chat } = await import('./chat');
+  const { Chat } = await import('./thread');
 
   return { default: Chat };
 });

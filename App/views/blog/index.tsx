@@ -5,7 +5,7 @@ import { Route } from 'design/router';
 
 // Views
 import { Home } from './home';
-import { SpatialCss } from './spatial-css';
+import { SpatialCss } from './spatial-css-on-visionos';
 
 // Constants
 import { PATH } from './constants';

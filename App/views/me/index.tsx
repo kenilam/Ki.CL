@@ -19,7 +19,7 @@ const Contents = React.lazy(async () => {
   return { default: Me };
 });
 const Profile = React.lazy(async () => {
-  const { Profile } = await import('./profile');
+  const { Profile } = await import('./home');
 
   return { default: Profile };
 });

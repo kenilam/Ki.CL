@@ -7,7 +7,7 @@ import { Route } from 'design/router';
 import { Spinner } from 'design/components';
 
 // Versions
-import { Details } from './explorer/details';
+import { Details } from './node/details';
 import { VersionsRedirect } from './redirect';
 
 // Constants
@@ -40,7 +40,7 @@ const TreeOfLife = (
     <Route
       path={NODE_PATTERN}
       lazy={async () => ({
-        Component: (await import('./explorer')).Canvas,
+        Component: (await import('./node')).Canvas,
       })}
     >
       {Details}

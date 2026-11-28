@@ -7,7 +7,7 @@ import { Route } from 'design/router';
 import { Spinner } from 'design/components';
 
 // Groups
-import { Groups } from './groups';
+import { Groups } from './group';
 
 // Constants
 import { PATH } from './constants';

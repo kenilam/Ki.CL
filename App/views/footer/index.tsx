@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 import { Layout } from 'design/components';
 
-import { Explore } from '@/views/explore';
+import { Explore } from './explore';
 import { useInverse } from '@/views/use-inverse';
 
 const Footer: React.FunctionComponent<React.PropsWithChildren> = ({

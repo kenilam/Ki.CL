@@ -18,7 +18,7 @@ const Player = React.lazy(async () => {
 
 const Stage = React.lazy(async () => {
   const { Stage } =
-    await import('@/views/experiments/kinetic-light/song/stage');
+    await import('./home');
 
   return { default: Stage };
 });

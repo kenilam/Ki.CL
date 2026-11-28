@@ -5,7 +5,7 @@ import { Outlet as Origin } from 'design/router';
 
 // Partials
 import { SignOut } from '@/views/account/sign-out';
-import { Contact } from '@/views/contact';
+import { Contact } from '@/views/shell/contact';
 import { Entry as Resume } from '@/views/resume/entry';
 
 // The bell is its own remote, Ki.CL-notifications, kept out of the first load.
