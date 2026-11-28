@@ -58,7 +58,8 @@ const MOONSHOT_DEV_URL = process.env.KICL_MOONSHOT_DEV_URL;
 const MOONSHOT_REMOTE_ENTRY =
   process.env.KICL_MOONSHOT_REMOTE_ENTRY || '/moonshot/remoteEntry.js';
 
-// Color swatches, from Ki.CL-color-swatches, at /experiments/color-swatches.
+// Color swatches, from Ki.CL-color-swatches, at /experiments/color-swatches. Its service answers at its own
+// root, so the proxy strips that prefix.
 const COLOR_SWATCHES_URL =
   process.env.KICL_COLOR_SWATCHES_URL || 'http://localhost:3601';
 const COLOR_SWATCHES_REMOTE_ENTRY =
@@ -173,6 +174,7 @@ const getConfig = ({
         target: COLOR_SWATCHES_URL,
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path.replace(/^\/experiments\/color-swatches/, ''),
       },
       '/notification': {
         target: NOTIFICATION_URL,
@@ -343,8 +345,8 @@ const getConfig = ({
               },
               'color-swatches': {
                 alias: 'color-swatches',
-                api: `${COLOR_SWATCHES_URL}/experiments/color-swatches/client/@mf-types.d.ts`,
-                zip: `${COLOR_SWATCHES_URL}/experiments/color-swatches/client/@mf-types.zip`,
+                api: `${COLOR_SWATCHES_URL}/client/@mf-types.d.ts`,
+                zip: `${COLOR_SWATCHES_URL}/client/@mf-types.zip`,
               },
             },
           },

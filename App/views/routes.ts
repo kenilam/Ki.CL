@@ -11,6 +11,7 @@ import { PATH as ABOUT_PATH } from '@/views/about/constants';
 import { PATH as BLOG_PATH } from '@/views/blog/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
+import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
 import { toPath as toDaylightPath } from '@/views/experiments/daylight/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
 import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
@@ -98,7 +99,7 @@ const EXPERIMENTS: readonly Experiment[] = [
   {
     context: 'color_swatches',
     plate: 'color-swatches',
-    to: `/${EXPERIMENTS_PATH}/color-swatches`,
+    to: `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`,
   },
 ];
 
@@ -149,8 +150,18 @@ const POSTS: readonly Post[] = [
   },
 ];
 
+// Where each sender's notices link: the page a notice's path, relative to its sender, sits under.
+const NOTICES = new Map([
+  ['color_swatches', `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`],
+  ['image_agent_threads', toImageAgentPath()],
+  ['kinetic_light_readings', toKineticLightPath()],
+  ['password_changes', PAGES.password],
+  ['tree_of_life', `/${EXPERIMENTS_PATH}/${TREE_OF_LIFE}`],
+]);
+
 export {
   EXPERIMENTS,
+  NOTICES,
   PAGES,
   POSTS,
   ROUTES,

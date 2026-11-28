@@ -40,8 +40,17 @@ const ROUTES: Array<{
   { path: '/moonshot', target: MOONSHOT_URL },
   { path: '/notification', target: NOTIFICATION_URL },
   { path: '/i18n', target: I18N_URL },
-  { path: '/experiments/color-swatches/client', target: COLOR_SWATCHES_URL },
-  { path: '/experiments/color-swatches/files', target: COLOR_SWATCHES_URL },
+  // The unit's service answers at its own root.
+  {
+    path: '/experiments/color-swatches/client',
+    rewrite: { '^/experiments/color-swatches': '' },
+    target: COLOR_SWATCHES_URL,
+  },
+  {
+    path: '/experiments/color-swatches/files',
+    rewrite: { '^/experiments/color-swatches': '' },
+    target: COLOR_SWATCHES_URL,
+  },
 ];
 
 export { AUDIENCES, BACKEND_URL, ROUTES };
