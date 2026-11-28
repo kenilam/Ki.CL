@@ -7,7 +7,8 @@ import { Form } from 'design/components';
 import { Field } from './field';
 
 // Context
-import { Provider, useComposerContext } from './context';
+import { Allowance } from './allowance';
+import { ComposerProvider, useComposerContext } from './context';
 
 /** The message field. */
 const Composer: React.FunctionComponent = () => {
@@ -20,4 +21,4 @@ const Composer: React.FunctionComponent = () => {
   );
 };
 
-export { Composer, Provider, useComposerContext };
+export { Allowance, Composer, ComposerProvider, useComposerContext };

@@ -10,7 +10,6 @@ import { Dialog, Heading, Image } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
 import { useMessageContext } from '@/views/experiments/image-agent/thread/home/page/conversation/message/context';
 
 // Styles
@@ -25,8 +24,7 @@ import {
 
 const Full: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const { thread } = useThreadContext();
-  const { message } = useMessageContext();
+  const { message, thread } = useMessageContext();
 
   return (
     <Dialog

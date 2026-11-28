@@ -7,7 +7,10 @@ import classNames from 'classnames';
 import { Frame, Layout } from 'design/components';
 
 // Partials
-import { Backdrop } from '@/views/experiments/image-agent/backdrop';
+import {
+  Backdrop,
+  useComposerContext,
+} from '@/views/experiments/image-agent/context';
 import { Ask } from './ask';
 import { Header } from './header';
 import { More } from './more';
@@ -15,7 +18,6 @@ import { Past } from './past';
 import { Running } from './running';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer';
 
 /**
  * The title, how it works, the field and past conversations filtered by

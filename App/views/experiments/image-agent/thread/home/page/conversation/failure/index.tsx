@@ -7,7 +7,7 @@ import { Status } from 'design/components';
 import { GetErrorCode } from '@/helper';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useThreadHomeContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -15,7 +15,7 @@ import { useTranslation } from 'design/hooks';
 /** The conversation could not be loaded. */
 const Failure: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const { error } = useThreadContext();
+  const { error } = useThreadHomeContext();
   const limited = GetErrorCode(error) === 'TOO_MANY_REQUESTS';
   const context = limited ? 'limited' : 'unreachable';
 

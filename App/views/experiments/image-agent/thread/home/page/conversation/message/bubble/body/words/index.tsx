@@ -4,16 +4,14 @@ import React from 'react';
 import { Animated, BubbleContent, Layout } from 'design/components';
 
 // Partials
-import { Working } from '@/views/experiments/image-agent/thread/home/page/conversation/working';
+import { Working } from '@/views/experiments/image-agent/thread/home/page/conversation/context';
 
 // Context
-import { useFreshContext } from '@/views/experiments/image-agent/thread/home/context';
 import { useMessageContext } from '@/views/experiments/image-agent/thread/home/page/conversation/message/context';
 
 /** The text of a turn, animated in word by word when it arrived while the page was open. */
 const Words: React.FunctionComponent = () => {
-  const fresh = useFreshContext();
-  const { message } = useMessageContext();
+  const { fresh, message } = useMessageContext();
   const reveal = fresh(message.id) && message.role !== 'USER';
 
   return (

@@ -7,8 +7,7 @@ import classNames from 'classnames';
 import { Layout } from 'design/components';
 
 // Partials
-import { Allowance } from '@/views/experiments/image-agent/allowance';
-import { Composer } from '@/views/experiments/image-agent/composer';
+import { Allowance, Composer } from '@/views/experiments/image-agent/context';
 
 // Constants
 import { CLASS_NAME as CHAT } from '@/views/experiments/image-agent/thread/constants';

@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Text } from 'design/components';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useThreadHomeContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -18,7 +18,7 @@ const SHOW_ELAPSED_AFTER = 3;
 
 const Elapsed: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const { thread } = useThreadContext();
+  const { thread } = useThreadHomeContext();
   const last = thread?.messages.at(-1);
   const seconds = useElapsed(last?.role === 'USER' ? last.at : undefined);
 

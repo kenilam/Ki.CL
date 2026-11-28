@@ -45,7 +45,7 @@ function newest(a: Thread | null | undefined, b: Thread | null | undefined) {
  * send hands its reply in through `accept`, and the route state carries the
  * reply that started it. Whichever copy is newest is the one shown.
  */
-function useThread(): ThreadState {
+function useThreadContext(): ThreadState {
   const { [PARAM]: id = '' } = useParams();
   const seed = (useLocation().state as { thread?: Thread } | null)?.thread;
   const [pushed, setPushed] = useState<Thread | null>(seed ?? null);
@@ -85,4 +85,4 @@ function useThread(): ThreadState {
   }, [accept, error, thread, waiting]);
 }
 
-export { useThread };
+export { useThreadContext };

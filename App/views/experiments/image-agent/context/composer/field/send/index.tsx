@@ -10,7 +10,7 @@ import { InputGroupButton } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer/context';
+import { useComposerContext } from '@/views/experiments/image-agent/context/composer/context';
 
 const Send: React.FunctionComponent = () => {
   const { t } = useTranslation();

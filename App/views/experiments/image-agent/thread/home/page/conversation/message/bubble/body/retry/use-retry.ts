@@ -1,9 +1,4 @@
 // Context
-import {
-  useChoosingContext,
-  useSenderContext,
-  useThreadContext,
-} from '@/views/experiments/image-agent/thread/home/context';
 import { useMessageContext } from '@/views/experiments/image-agent/thread/home/page/conversation/message/context';
 
 /**
@@ -11,10 +6,7 @@ import { useMessageContext } from '@/views/experiments/image-agent/thread/home/p
  * are two of them. Asks that message again.
  */
 const useRetry = () => {
-  const choosing = useChoosingContext();
-  const { retry } = useSenderContext();
-  const { thread } = useThreadContext();
-  const { message } = useMessageContext();
+  const { choosing, message, retry, thread } = useMessageContext();
 
   // Rewinding needs at least two messages from the person.
   const rewindable =

@@ -1,6 +1,6 @@
 export { Plate as DaylightPlate } from '@/views/experiments/daylight/plate';
 export { Preview as DaylightPreview } from '@/views/experiments/daylight/preview';
-export { Backdrop as ImageAgentBackdrop } from '@/views/experiments/image-agent/backdrop';
+export { Backdrop as ImageAgentBackdrop } from '@/views/experiments/image-agent/context';
 export { Preview as KineticLightPreview } from '@/views/experiments/kinetic-light/preview';
 export { SCENES as MUSIC_VISUALISER_SCENES } from '@/views/experiments/music-visualiser/spec';
 export { Visualiser as MusicVisualiser } from '@/views/experiments/music-visualiser/context';

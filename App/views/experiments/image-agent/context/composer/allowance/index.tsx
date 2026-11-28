@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer';
+import { useComposerContext } from '@/views/experiments/image-agent/context/composer/context';
 
 /** Images left today, shown under the field. The count updates when a turn finishes. */
 const Allowance: React.FunctionComponent = () => {

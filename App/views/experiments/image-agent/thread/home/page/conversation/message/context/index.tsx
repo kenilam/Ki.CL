@@ -1,21 +1,27 @@
-import React, { PropsWithChildren, createContext, useContext } from 'react';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useThreadHomeContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Spec
 import type { Message } from '@/views/experiments/image-agent/thread/home/spec';
 
-type Value = { message: Message };
+type ContextValue = ReturnType<typeof useThreadHomeContext> & {
+  message: Message;
+};
 
 /** One turn, for the parts of its bubble. */
-const MessageContext = createContext<Value | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<
+const MessageProvider: React.FunctionComponent<
   PropsWithChildren<Pick<Message, 'id'>>
 > = ({ children, id }) => {
-  const { thread } = useThreadContext();
-  const message = thread?.messages.find((each) => {
+  const parent = useThreadHomeContext();
+  const message = parent.thread?.messages.find((each) => {
     return each.id === id;
   });
 
@@ -23,21 +29,19 @@ const Provider: React.FunctionComponent<
     return null;
   }
 
-  return (
-    <MessageContext.Provider value={{ message }}>
-      {children}
-    </MessageContext.Provider>
-  );
+  const value = { ...parent, message };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-const useMessageContext = (): Value => {
-  const value = useContext(MessageContext);
+const useMessageContext = () => {
+  const context = useContext(Context);
 
-  if (!value) {
-    throw new Error('useMessageContext needs a MessageContext above it.');
+  if (!context) {
+    throw new Error('useMessageContext needs the MessageProvider around it.');
   }
 
-  return value;
+  return context;
 };
 
-export { Provider, useMessageContext };
+export { MessageProvider, useMessageContext };

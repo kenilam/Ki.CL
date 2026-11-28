@@ -5,10 +5,10 @@ import { Kicl_ImageAgentAllowanceDocument, useQuery } from 'api/client';
 import { useFormContext } from 'design/components';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer/context';
+import { useComposerContext } from '@/views/experiments/image-agent/context/composer/context';
 
 // Schema
-import type { ComposerValues } from '@/views/experiments/image-agent/composer/schema';
+import type { ComposerValues } from '@/views/experiments/image-agent/context/composer/schema';
 
 const useField = () => {
   const { control } = useFormContext<ComposerValues>();

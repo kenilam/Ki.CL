@@ -14,7 +14,7 @@ import { useParams } from 'design/router';
 import { isChallenge, useChallenged } from '@/session';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context/thread';
+import type { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Constants
 import { PARAM } from '@/views/experiments/image-agent/constants';
@@ -25,8 +25,9 @@ import { PARAM } from '@/views/experiments/image-agent/constants';
  * show the same error and wait on the same request. Each resolves to
  * whether the agent accepted it.
  */
-function useChat() {
-  const { accept: onSent } = useThreadContext();
+function useSenderContext({
+  accept,
+}: Pick<ReturnType<typeof useThreadContext>, 'accept'>) {
   const { [PARAM]: threadId = '' } = useParams();
   const [mutate, sent] = useMutation(Kicl_ImageAgentSendDocument);
   const [again, retried] = useMutation(Kicl_ImageAgentRetryDocument);
@@ -41,14 +42,14 @@ function useChat() {
         if (!data?.imageAgentSend) {
           return false;
         }
-        onSent(data.imageAgentSend);
+        accept(data.imageAgentSend);
         return true;
       } catch {
         // Surfaced through `error`.
         return false;
       }
     },
-    [challenged, mutate, onSent, threadId]
+    [accept, challenged, mutate, threadId]
   );
 
   /** Go back to one of the person's messages and ask it again. */
@@ -61,14 +62,14 @@ function useChat() {
         if (!data?.imageAgentRetry) {
           return false;
         }
-        onSent(data.imageAgentRetry);
+        accept(data.imageAgentRetry);
         return true;
       } catch {
         // Surfaced through `error`.
         return false;
       }
     },
-    [again, challenged, onSent, threadId]
+    [accept, again, challenged, threadId]
   );
 
   // A check the session gate is running is not an error to show.
@@ -82,4 +83,4 @@ function useChat() {
   }, [loading, retry, send, shown]);
 }
 
-export { useChat };
+export { useSenderContext };

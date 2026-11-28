@@ -7,11 +7,13 @@ import { Kicl_ImageAgentAllowanceDocument, useQuery } from 'api/client';
 import { Layout } from 'design/components';
 
 // Partials
-import { Allowance } from '@/views/experiments/image-agent/allowance';
-import { Composer } from '@/views/experiments/image-agent/composer';
+import {
+  Allowance,
+  Composer,
+  useComposerContext,
+} from '@/views/experiments/image-agent/context';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer';
 
 const Ask: React.FunctionComponent = () => {
   const { busy } = useComposerContext();

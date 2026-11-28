@@ -5,7 +5,7 @@ import { Kicl_ImageAgentThreadsDocument, useQuery } from 'api/client';
 import { useWatch } from 'design/components';
 
 // Context
-import { useComposerContext } from '@/views/experiments/image-agent/composer';
+import { useComposerContext } from '@/views/experiments/image-agent/context';
 
 // Constants
 import { VARIABLES } from './constants';

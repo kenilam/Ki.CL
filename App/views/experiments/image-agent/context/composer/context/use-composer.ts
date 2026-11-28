@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo } from 'react';
 
 // Schema
-import { composerSchema, type ComposerValues } from '@/views/experiments/image-agent/composer/schema';
+import {
+  composerSchema,
+  type ComposerValues,
+} from '@/views/experiments/image-agent/context/composer/schema';
 
 // Components
 import { valibotResolver, useForm } from 'design/components';

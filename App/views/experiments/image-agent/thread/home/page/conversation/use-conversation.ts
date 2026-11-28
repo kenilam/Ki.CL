@@ -1,11 +1,11 @@
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useThreadHomeContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Hooks
 import { useStickToBottom } from './use-stick-to-bottom';
 
 const useConversation = () => {
-  const { error, loading, thread } = useThreadContext();
+  const { error, loading, thread } = useThreadHomeContext();
 
   // The person's latest message. It changes when they send.
   const sent = [...(thread?.messages ?? [])]

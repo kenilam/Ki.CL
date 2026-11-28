@@ -4,10 +4,10 @@ import React from 'react';
 import { Animated, BubbleContent, Layout } from 'design/components';
 
 // Partials
-import { Working } from '@/views/experiments/image-agent/thread/home/page/conversation/working';
+import { Working } from '@/views/experiments/image-agent/thread/home/page/conversation/context';
 
 // Context
-import { useThreadContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useThreadHomeContext } from '@/views/experiments/image-agent/thread/home/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -15,7 +15,7 @@ import { useTranslation } from 'design/hooks';
 /** The step the agent is on. Until it first reports one, the reading step. */
 const Activity: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
-  const { thread } = useThreadContext();
+  const { thread } = useThreadHomeContext();
   const text = thread?.activity ?? t('status', { context: 'reading' });
 
   return (

@@ -7,7 +7,7 @@ import * as Tb from 'react-icons/tb';
 import { Button, ListItem } from 'design/components';
 
 // Context
-import { useSenderContext } from '@/views/experiments/image-agent/thread/home/context';
+import { useMessageContext } from '@/views/experiments/image-agent/thread/home/page/conversation/message/context';
 
 type Props = {
   /** The answer, as the agent offered it. */
@@ -15,7 +15,7 @@ type Props = {
 };
 
 const Choice: React.FunctionComponent<Props> = ({ choice }) => {
-  const { send } = useSenderContext();
+  const { send } = useMessageContext();
 
   return (
     <ListItem>

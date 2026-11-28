@@ -11,12 +11,13 @@ type Props = PropsWithChildren<
   }
 >;
 
-type Value = ReturnType<typeof useComposer> & Pick<Props, 'busy' | 'loading'>;
+type ContextValue = ReturnType<typeof useComposer> &
+  Pick<Props, 'busy' | 'loading'>;
 
-const ComposerContext = createContext<Value | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
 /** The message field's form and the send of the page using it: the start page or a chat. */
-const Provider: React.FunctionComponent<Props> = ({
+const ComposerProvider: React.FunctionComponent<Props> = ({
   busy,
   children,
   error,
@@ -26,20 +27,20 @@ const Provider: React.FunctionComponent<Props> = ({
   const { form, submit } = useComposer({ error, send });
 
   return (
-    <ComposerContext.Provider value={{ busy, form, loading, submit }}>
+    <Context.Provider value={{ busy, form, loading, submit }}>
       {children}
-    </ComposerContext.Provider>
+    </Context.Provider>
   );
 };
 
-const useComposerContext = (): Value => {
-  const value = useContext(ComposerContext);
+const useComposerContext = () => {
+  const value = useContext(Context);
 
   if (!value) {
-    throw new Error('useComposerContext needs a Composer context above it.');
+    throw new Error('useComposerContext needs the ComposerProvider around it.');
   }
 
   return value;
 };
 
-export { Provider, useComposerContext };
+export { ComposerProvider, useComposerContext };

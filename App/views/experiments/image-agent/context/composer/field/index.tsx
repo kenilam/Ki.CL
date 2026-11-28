@@ -18,7 +18,7 @@ import { useTranslation } from 'design/hooks';
 import { useField } from './use-field';
 
 // Schema
-import { MAX_LENGTH } from '@/views/experiments/image-agent/composer/schema';
+import { MAX_LENGTH } from '@/views/experiments/image-agent/context/composer/schema';
 
 // Constants
 import { CLASS_NAME as VIEW } from '@/views/experiments/image-agent/constants';
