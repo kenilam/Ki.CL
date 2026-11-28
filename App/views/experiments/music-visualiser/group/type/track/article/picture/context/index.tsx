@@ -1,26 +1,30 @@
 import React, { PropsWithChildren } from 'react';
 
 // Catalog
-import { keyOf } from '@/views/experiments/music-visualiser/catalog';
+import {
+  VisualiserProvider,
+  keyOf,
+} from '@/views/experiments/music-visualiser/context';
 
 // Context
 import { useTrackContext } from '@/views/experiments/music-visualiser/group/type/track/context';
-import { Provider as Visualiser } from '@/views/experiments/music-visualiser/visualiser';
 
 /** The picture answers to the track playing and hands its canvas to the clip. */
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+const PictureProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
   const { analyser, control, setStage, track } = useTrackContext();
 
   return (
-    <Visualiser
+    <VisualiserProvider
       analyser={analyser}
       onCanvas={setStage}
       playing={control.playing}
       track={keyOf(track)}
     >
       {children}
-    </Visualiser>
+    </VisualiserProvider>
   );
 };
 
-export { Provider };
+export { PictureProvider };

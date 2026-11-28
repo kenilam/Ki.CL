@@ -4,7 +4,7 @@ import React from 'react';
 import { HyperLink } from 'design/components';
 
 // Catalog
-import { ATTRIBUTION } from '@/views/experiments/music-visualiser/catalog';
+import { ATTRIBUTION } from '@/views/experiments/music-visualiser/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

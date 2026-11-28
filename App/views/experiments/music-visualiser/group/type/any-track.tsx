@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Navigate, useParams } from 'design/router';
 
 // Catalog
-import { draw } from '@/views/experiments/music-visualiser/catalog';
+import { draw } from '@/views/experiments/music-visualiser/context';
 
 // Constants
 import {

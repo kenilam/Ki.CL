@@ -6,9 +6,9 @@ import React, {
 } from 'react';
 
 // Constants
-import { CLASS_NAME } from '@/views/experiments/music-visualiser/visualiser/constants';
+import { CLASS_NAME } from '@/views/experiments/music-visualiser/context/visualiser/constants';
 
-type Value = {
+type ContextValue = {
   analyser: AnalyserNode | null;
   /** Told the canvas, for whoever records it. */
   onCanvas?(canvas: HTMLCanvasElement | null): void;
@@ -17,35 +17,27 @@ type Value = {
   track: string | null;
 };
 
-const IDLE: Value = {
+const IDLE: ContextValue = {
   analyser: null,
   playing: false,
   track: CLASS_NAME,
 };
 
 /** What the picture answers to. With no provider it draws its idle scene. */
-const VisualiserContext = createContext<Value>(IDLE);
+const Context = createContext<ContextValue>(IDLE);
 
-const Provider: React.FunctionComponent<PropsWithChildren<Value>> = ({
-  analyser,
-  children,
-  onCanvas,
-  playing,
-  track,
-}) => {
+const VisualiserProvider: React.FunctionComponent<
+  PropsWithChildren<ContextValue>
+> = ({ analyser, children, onCanvas, playing, track }) => {
   const value = useMemo(() => {
     return { analyser, onCanvas, playing, track };
   }, [analyser, onCanvas, playing, track]);
 
-  return (
-    <VisualiserContext.Provider value={value}>
-      {children}
-    </VisualiserContext.Provider>
-  );
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
 const useVisualiserContext = () => {
-  return useContext(VisualiserContext);
+  return useContext(Context);
 };
 
-export { Provider, useVisualiserContext };
+export { VisualiserProvider, useVisualiserContext };

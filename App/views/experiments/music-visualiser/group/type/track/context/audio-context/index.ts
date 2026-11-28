@@ -11,7 +11,7 @@ import {
   draw,
   find,
   keyOf,
-} from '@/views/experiments/music-visualiser/catalog';
+} from '@/views/experiments/music-visualiser/context';
 
 // Audio
 import {
@@ -27,7 +27,7 @@ import {
   type Audio,
   type Graph,
   type Slot,
-} from './audio';
+} from '@/views/experiments/music-visualiser/group/type/track/context/audio';
 
 // Constants
 import {
@@ -53,7 +53,7 @@ import {
  * plays on until the new one actually sounds, and then the two cross.
  */
 
-export function useAudio(): Audio {
+export function useAudioContext(): Audio {
   const navigate = useNavigate();
   const storage = useLocalStorageContext();
   const trackMatch = useMatch({ end: false, path: TRACK_ROUTE });
@@ -65,6 +65,7 @@ export function useAudio(): Audio {
   const key = track ? keyOf(track) : null;
 
   const history = useRef<string[]>([]);
+  // Drawn in advance, so skip can be a link.
   const next = useMemo(
     () => (key ? draw({ played: [...history.current, key] }) : null),
     [key]

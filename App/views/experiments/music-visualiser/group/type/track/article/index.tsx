@@ -10,8 +10,8 @@ import { Outlet, useMatch } from 'design/router';
 import { Frame, Layout } from 'design/components';
 
 // Partials
-import { Chrome } from '@/views/experiments/music-visualiser/group/type/track/chrome';
-import { Gate } from '@/views/experiments/music-visualiser/group/type/track/gate';
+import { Chrome } from './chrome';
+import { Gate } from './gate';
 import { Picture } from './picture';
 
 // Constants

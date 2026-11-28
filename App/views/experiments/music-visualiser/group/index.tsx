@@ -10,7 +10,7 @@ import { Spinner } from 'design/components';
 import { Type } from './type';
 
 // Catalog
-import { GROUP, TYPES } from '@/views/experiments/music-visualiser/catalog';
+import { GROUP, TYPES } from '@/views/experiments/music-visualiser/context';
 
 // Constants
 import { PARAMS, toPath } from '@/views/experiments/music-visualiser/constants';

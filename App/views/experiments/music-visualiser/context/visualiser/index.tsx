@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { usePicture } from './use-picture';
 
 // Context
-import { Provider } from './context';
+import { VisualiserProvider } from './context';
 
 // Styles
 import './styles.scss';
@@ -35,4 +35,4 @@ const Visualiser: React.FunctionComponent = () => {
   );
 };
 
-export { Provider, Visualiser };
+export { Visualiser, VisualiserProvider };

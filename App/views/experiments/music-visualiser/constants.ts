@@ -1,6 +1,6 @@
 import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 
-import type { Track } from './catalog';
+import type { Track } from '@/views/experiments/music-visualiser/context';
 
 /** Route segment for this view. */
 const PATH = 'music-visualiser';

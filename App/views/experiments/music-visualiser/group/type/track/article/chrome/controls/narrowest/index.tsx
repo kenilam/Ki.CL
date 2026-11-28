@@ -4,12 +4,14 @@ import React from 'react';
 import { Layout, List } from 'design/components';
 
 // Partials
-import { Clip } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/clip';
-import { Next } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/next';
-import { Pause } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/pause';
-import { Progress } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/progress';
-import { Share } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/share';
-import { Volume } from '@/views/experiments/music-visualiser/group/type/track/chrome/controls/volume';
+import {
+  Clip,
+  Next,
+  Pause,
+  Progress,
+  Share,
+  Volume,
+} from '@/views/experiments/music-visualiser/group/type/track/article/chrome/controls/context';
 
 // Styles
 import './styles.scss';

@@ -1,5 +1,5 @@
 // Catalog
-import type { Track } from '@/views/experiments/music-visualiser/catalog';
+import type { Track } from '@/views/experiments/music-visualiser/context';
 
 /** Tried in order. Safari records mp4, and the others webm. */
 const TYPES = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];

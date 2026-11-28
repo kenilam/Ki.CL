@@ -4,7 +4,7 @@ import React from 'react';
 import { Navigate, Outlet, useParams } from 'design/router';
 
 // Catalog
-import { GROUP, TYPES } from '@/views/experiments/music-visualiser/catalog';
+import { GROUP, TYPES } from '@/views/experiments/music-visualiser/context';
 
 // Constants
 import { PARAMS, toPath } from '@/views/experiments/music-visualiser/constants';

@@ -1,5 +1,5 @@
 // Catalog
-import type { Track } from '@/views/experiments/music-visualiser/catalog';
+import type { Track } from '@/views/experiments/music-visualiser/context';
 
 /** Seconds the old track takes to give way to the new one. */
 const CROSSFADE_SECONDS = 3;

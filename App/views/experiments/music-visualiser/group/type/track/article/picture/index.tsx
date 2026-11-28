@@ -1,14 +1,14 @@
 import React from 'react';
 
 // Partials
-import { Visualiser } from '@/views/experiments/music-visualiser/visualiser';
-import { Provider } from './context';
+import { Visualiser } from '@/views/experiments/music-visualiser/context';
+import { PictureProvider } from './context';
 
 const Picture: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <PictureProvider>
       <Visualiser />
-    </Provider>
+    </PictureProvider>
   );
 };
 
