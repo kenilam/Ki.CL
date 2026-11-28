@@ -1,38 +1,26 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Libraries
-import classNames from 'classnames';
+// Routes
+import { Route } from 'design/router';
 
 // Components
-import { Animation, Layout } from 'design/components';
+import { Spinner } from 'design/components';
 
-// Partials
-import { Posts } from './posts';
-import { Title } from './title';
+const Contents = React.lazy(async () => {
+  const { Contents } = await import('./contents');
 
-// Constants
-import { CONTENT_DELAY } from '@/views/constants';
-import { CLASS_NAME, TITLE_ID } from './constants';
+  return { default: Contents };
+});
 
-const Home: React.FunctionComponent = () => {
-  return (
-    <Animation delay={CONTENT_DELAY}>
-      <Layout autoFlow='row' gap='normal'>
-        <section
-          aria-labelledby={TITLE_ID}
-          className={classNames(
-            CLASS_NAME,
-            'kicl-inline-size-full',
-            'kicl-padding-block-extreme',
-            'kicl-padding-inline-frame-columns-12'
-          )}
-        >
-          <Title />
-          <Posts />
-        </section>
-      </Layout>
-    </Animation>
-  );
-};
+const Home = (
+  <Route
+    index
+    element={
+      <Suspense fallback={<Spinner />}>
+        <Contents />
+      </Suspense>
+    }
+  />
+);
 
 export { Home };
