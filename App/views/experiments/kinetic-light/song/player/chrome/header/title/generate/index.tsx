@@ -22,7 +22,7 @@ import { Submit } from './submit';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { ACCEPT } from '@/views/experiments/kinetic-light/constants';
@@ -30,7 +30,7 @@ import { ACCEPT } from '@/views/experiments/kinetic-light/constants';
 const Generate: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
   const { busy, cooling, form, generated, spent, submit } =
-    useGenerateContext();
+    useKineticLightContext();
 
   if (generated) {
     return <Generated />;

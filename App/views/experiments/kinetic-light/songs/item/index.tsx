@@ -13,19 +13,19 @@ import { useParams } from 'design/router';
 import { HyperLink, ListItem } from 'design/components';
 
 // Context
-import { useSongsContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { PARAM, toPath } from '@/views/experiments/kinetic-light/constants';
 
 type Props = Pick<
-  ReturnType<typeof useSongsContext>['songs'][number],
+  ReturnType<typeof useKineticLightContext>['songs'][number],
   'id'
 >;
 
 const Item: React.FunctionComponent<Props> = ({ id: songId }) => {
   const { id } = useParams<typeof PARAM>();
-  const { examples, songs } = useSongsContext();
+  const { examples, songs } = useKineticLightContext();
   const song = [...songs, ...examples].find((each) => {
     return each.id === songId;
   });

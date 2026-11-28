@@ -15,7 +15,7 @@ import {
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import {
@@ -25,7 +25,7 @@ import {
 
 const Field: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const { form } = useGenerateContext();
+  const { form } = useKineticLightContext();
 
   return (
     <FormField

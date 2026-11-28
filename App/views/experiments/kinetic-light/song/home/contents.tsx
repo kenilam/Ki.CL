@@ -2,13 +2,13 @@ import React from 'react';
 
 // Partials
 import { Picture } from './picture';
-import { Provider } from './context';
+import { SongHomeProvider } from './context';
 
 const Contents: React.FunctionComponent = () => {
   return (
-    <Provider>
+    <SongHomeProvider>
       <Picture />
-    </Provider>
+    </SongHomeProvider>
   );
 };
 

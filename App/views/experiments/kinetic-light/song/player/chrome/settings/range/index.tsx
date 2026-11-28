@@ -9,7 +9,7 @@ import { useTranslation } from 'design/hooks';
 // Context
 import { useSongContext } from '@/views/experiments/kinetic-light/song/context';
 import { settingsOf } from '@/views/experiments/kinetic-light/song/settings';
-import type { Settings } from '@/views/experiments/kinetic-light/stage/settings';
+import type { Settings } from '@/views/experiments/kinetic-light/context';
 
 // Hooks
 import { useSave } from '@/views/experiments/kinetic-light/song/player/use-save';

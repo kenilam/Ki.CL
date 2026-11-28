@@ -4,10 +4,10 @@ import React from 'react';
 import { Animated, Text } from 'design/components';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 const Status: React.FunctionComponent = () => {
-  const { status } = useGenerateContext();
+  const { status } = useKineticLightContext();
 
   if (!status) {
     return null;

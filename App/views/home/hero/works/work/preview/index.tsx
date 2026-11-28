@@ -7,7 +7,7 @@ import { DARK_THEME_CLASS_NAME } from 'design/hooks';
 import {
   DaylightPreview,
   ColorSwatchesPreview,
-  KineticLightBackdrop,
+  KineticLightPreview,
   MusicVisualiser,
 } from '@/views/experiments/previews';
 
@@ -19,7 +19,7 @@ const CLASS_NAME = `${WORK}__preview`;
 
 const PREVIEWS: Record<Props['plate'], React.ReactNode> = {
   daylight: <DaylightPreview />,
-  'kinetic-light': <KineticLightBackdrop />,
+  'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiser />,
   'color-swatches': <ColorSwatchesPreview />,
 };

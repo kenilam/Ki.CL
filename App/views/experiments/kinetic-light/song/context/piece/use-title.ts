@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 // Readers
-import type { Piece } from '@/views/experiments/kinetic-light/read/piece';
+import type { Piece } from '@/views/experiments/kinetic-light/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

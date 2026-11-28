@@ -1,7 +1,13 @@
-import React, { PropsWithChildren, useMemo } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  type PropsWithChildren,
+} from 'react';
 
-// Readers
-import { lengthOf } from '@/views/experiments/kinetic-light/read/piece';
+// Context
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { clock, playing } from '@/views/experiments/kinetic-light/song/clock';
@@ -11,23 +17,25 @@ import {
 } from '@/views/experiments/kinetic-light/song/context';
 import { settingsOf } from '@/views/experiments/kinetic-light/song/settings';
 
-// Stage
-import { StageProvider } from '@/views/experiments/kinetic-light/stage/context';
-import { ease, unwrap } from '@/views/experiments/kinetic-light/stage/playhead';
-import { useSheet } from '@/views/experiments/kinetic-light/stage/use-sheet';
+type ContextValue = ReturnType<typeof useKineticLightContext> & {
+  ready: boolean;
+};
 
-// Constants
-import {
-  END_HOLD_SECONDS,
-  REPLAY_LEAD_SECONDS,
-} from '@/views/experiments/kinetic-light/constants';
+const Context = createContext<ContextValue | null>(null);
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+// Puts this song on kinetic light's stage while the page is open.
+const SongHomeProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const parent = useKineticLightContext();
+  const { setStage, stage } = parent;
   const { piece, score } = usePieceContext();
   const arrangement = useSongContext().song?.arrangement;
+
   const settings = useMemo(() => {
     return settingsOf(arrangement);
   }, [arrangement]);
+
   const sections = useMemo(() => {
     return (
       arrangement?.sections.map(({ from }) => {
@@ -35,33 +43,32 @@ const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
       }) ?? []
     );
   }, [arrangement]);
-  const sheet = useSheet(score, piece);
-  const timing = useMemo(() => {
-    return {
-      descent: REPLAY_LEAD_SECONDS,
-      hold: END_HOLD_SECONDS,
-      length: lengthOf(piece),
+
+  useEffect(() => {
+    if (!score) {
+      return;
+    }
+
+    setStage({ clock, piece, playing, score, sections, settings });
+
+    return () => {
+      setStage(null);
     };
-  }, [piece]);
-  const looped = useMemo(() => {
-    return ease(unwrap(clock, timing), playing);
-  }, [timing]);
+  }, [piece, score, sections, setStage, settings]);
 
-  if (!sheet) {
-    return null;
-  }
+  const value = { ...parent, ready: stage?.piece === piece };
 
-  return (
-    <StageProvider
-      clock={looped}
-      sections={sections}
-      settings={settings}
-      sheet={sheet}
-      timing={timing}
-    >
-      {children}
-    </StageProvider>
-  );
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
-export { Provider };
+const useSongHomeContext = () => {
+  const context = useContext(Context);
+
+  if (!context) {
+    throw new Error('useSongHomeContext needs the song page around it.');
+  }
+
+  return context;
+};
+
+export { SongHomeProvider, useSongHomeContext };

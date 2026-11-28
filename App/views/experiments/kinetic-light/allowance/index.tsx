@@ -13,14 +13,14 @@ import {
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 const Allowance: React.FunctionComponent = () => {
   const translations = {
     common: useTranslation(),
     kineticLight: useTranslation('kinetic-light'),
   };
-  const { allowance } = useGenerateContext();
+  const { allowance } = useKineticLightContext();
 
   if (!allowance) {
     return <Skeleton className='kicl-inline-size-md' />;

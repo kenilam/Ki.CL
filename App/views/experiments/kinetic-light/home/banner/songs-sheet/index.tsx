@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Heading, Sheet } from 'design/components';
 
 // Context
-import { useSongsContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Partials
 import { Open } from './open';
@@ -19,7 +19,7 @@ import { SHEET_ID } from './constants';
 
 const SongsSheet: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const { examples, songs } = useSongsContext();
+  const { examples, songs } = useKineticLightContext();
   const [sheet, setSheet] = useState<HTMLElement | null>(null);
 
   useCloseOnCover(sheet);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 // Readers
-import { lengthOf } from '@/views/experiments/kinetic-light/read/piece';
+import { lengthOf } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { clock } from '@/views/experiments/kinetic-light/song/clock';

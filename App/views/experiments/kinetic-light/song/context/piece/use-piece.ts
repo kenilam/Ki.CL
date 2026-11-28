@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 
 // Readers
-import type { Piece } from '@/views/experiments/kinetic-light/read/piece';
-import { repairMusicXml } from '@/views/experiments/kinetic-light/read/repair';
-import { readScore } from '@/views/experiments/kinetic-light/read/score';
-import { readSong } from '@/views/experiments/kinetic-light/read/song';
+import {
+  readScore,
+  readSong,
+  repairMusicXml,
+} from '@/views/experiments/kinetic-light/context';
+import type { Piece } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { useSongContext } from '@/views/experiments/kinetic-light/song/context/song';

@@ -4,15 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as Tone from 'tone';
 
 // Readers
-import { toArrangedBeat } from '@/views/experiments/kinetic-light/read/arrangement';
-import {
-  toBeat,
-  type Style,
-} from '@/views/experiments/kinetic-light/read/beat';
 import {
   lengthOf,
-  type Note,
-} from '@/views/experiments/kinetic-light/read/piece';
+  toArrangedBeat,
+  toBeat,
+} from '@/views/experiments/kinetic-light/context';
+import type { Note, Style } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import { LEAD_SECONDS } from '@/views/experiments/kinetic-light/song/clock';

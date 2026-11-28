@@ -10,11 +10,11 @@ import { InputGroupButton, useWatch } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 const Submit: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const { busy, cooling, form, spent } = useGenerateContext();
+  const { busy, cooling, form, spent } = useKineticLightContext();
   const button = useRef<HTMLButtonElement>(null);
   const file = useWatch({ control: form.control, name: 'file' });
 

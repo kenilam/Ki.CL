@@ -12,11 +12,8 @@ import { useTranslation } from 'design/hooks';
 // Context
 import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
 
-// Stage
-import { Scene } from '@/views/experiments/kinetic-light/stage/scene';
-
-// Styles
-import '@/views/experiments/kinetic-light/stage/styles.scss';
+import { Scene } from '@/views/experiments/kinetic-light/context';
+import { useSongHomeContext } from '@/views/experiments/kinetic-light/song/home/context';
 
 // Constants
 import { CLASS_NAME as VIEW } from '@/views/experiments/kinetic-light/constants';
@@ -24,8 +21,13 @@ import { CLASS_NAME as VIEW } from '@/views/experiments/kinetic-light/constants'
 const CLASS_NAME = `${VIEW}__stage`;
 
 const Picture: React.FunctionComponent = () => {
+  const { ready } = useSongHomeContext();
   const { piece } = usePieceContext();
   const { t } = useTranslation('kinetic-light');
+
+  if (!ready) {
+    return null;
+  }
 
   return (
     <Canvas

@@ -10,10 +10,10 @@ import { Item } from '@/views/experiments/kinetic-light/songs/item';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useSongsContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 const Yours: React.FunctionComponent = () => {
-  const { songs } = useSongsContext();
+  const { songs } = useKineticLightContext();
   const { t } = useTranslation('kinetic-light');
 
   if (!songs.length) {

@@ -7,14 +7,14 @@ import { Animated } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { MAX_FILE_SIZE } from '@/views/experiments/kinetic-light/constants';
 
 const Status: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
-  const { busy, cooling, seconds, spent, status } = useGenerateContext();
+  const { busy, cooling, seconds, spent, status } = useKineticLightContext();
 
   let message = t('hint', { context: 'file', size: MAX_FILE_SIZE });
   let key = 'hint';

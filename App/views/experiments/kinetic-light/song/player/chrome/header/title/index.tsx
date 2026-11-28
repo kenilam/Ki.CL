@@ -7,7 +7,7 @@ import { Layout, Popover, PopoverContent, Separator } from 'design/components';
 import { useParams } from 'design/router';
 
 // Context
-import { useSongsContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Partials
 import { Generate } from './generate';
@@ -18,7 +18,7 @@ import { Songs } from '@/views/experiments/kinetic-light/songs';
 import type { PARAM } from '@/views/experiments/kinetic-light/constants';
 
 const Title: React.FunctionComponent = () => {
-  const { examples, songs } = useSongsContext();
+  const { examples, songs } = useKineticLightContext();
   const { id } = useParams<typeof PARAM>();
   const [openFor, setOpenFor] = useState<string>();
 

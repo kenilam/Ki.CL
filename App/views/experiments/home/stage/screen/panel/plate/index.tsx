@@ -11,7 +11,7 @@ import {
   DaylightPlate,
   ColorSwatchesPreview,
   ImageAgentBackdrop,
-  KineticLightBackdrop,
+  KineticLightPreview,
   MusicVisualiser,
   TreeOfLifePlate,
 } from '@/views/experiments/previews';
@@ -25,7 +25,7 @@ import { CLASS_NAME } from './constants';
 const BACKDROPS = {
   daylight: <DaylightPlate />,
   'image-agent': <ImageAgentBackdrop />,
-  'kinetic-light': <KineticLightBackdrop />,
+  'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiser />,
   'color-swatches': <ColorSwatchesPreview />,
   'tree-of-life': <TreeOfLifePlate />,

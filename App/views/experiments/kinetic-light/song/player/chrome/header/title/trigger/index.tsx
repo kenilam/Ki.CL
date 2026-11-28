@@ -7,12 +7,12 @@ import * as Tb from 'react-icons/tb';
 import { Button, Heading, PopoverTrigger, Spinner } from 'design/components';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 import { usePieceContext } from '@/views/experiments/kinetic-light/song/context';
 
 const Trigger: React.FunctionComponent = () => {
   const { piece } = usePieceContext();
-  const generate = useGenerateContext();
+  const generate = useKineticLightContext();
 
   return (
     <Heading dense is='h1'>

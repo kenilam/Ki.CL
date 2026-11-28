@@ -7,13 +7,13 @@ import * as Tb from 'react-icons/tb';
 import { HyperLink } from 'design/components';
 
 // Context
-import { useGenerateContext } from '@/views/experiments/kinetic-light/context';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Constants
 import { toPath } from '@/views/experiments/kinetic-light/constants';
 
 const Generated: React.FunctionComponent = () => {
-  const { clear, generated } = useGenerateContext();
+  const { clear, generated } = useKineticLightContext();
 
   if (!generated) {
     return null;

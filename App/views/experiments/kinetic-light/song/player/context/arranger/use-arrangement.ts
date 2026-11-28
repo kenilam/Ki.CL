@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 // Hooks
-import { useArrange } from '@/views/experiments/kinetic-light/use-arrange';
+import { useKineticLightContext } from '@/views/experiments/kinetic-light/context';
 
 // Song
 import {
@@ -14,7 +14,7 @@ type Arranger = { arranging: boolean; error: Error | null };
 const useArrangement = (): Arranger => {
   const { song } = useSongContext();
   const { piece } = usePieceContext();
-  const arrange = useArrange();
+  const { arrange } = useKineticLightContext();
   const [error, setError] = useState<Error | null>(null);
   const [source, setSource] = useState(song);
 

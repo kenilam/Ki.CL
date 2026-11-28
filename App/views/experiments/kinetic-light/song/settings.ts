@@ -2,10 +2,8 @@
 import type { Song } from '@/views/experiments/kinetic-light/song/use-song';
 
 // Stage
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from '@/views/experiments/kinetic-light/stage/settings';
+import { DEFAULT_SETTINGS } from '@/views/experiments/kinetic-light/context';
+import type { Settings } from '@/views/experiments/kinetic-light/context';
 
 const settingsOf = (
   arrangement: Song['arrangement'] | undefined
