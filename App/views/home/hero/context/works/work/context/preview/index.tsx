@@ -9,11 +9,11 @@ import {
   ColorSwatchesPreview,
   KineticLightPreview,
   MusicVisualiser,
-} from '@/views/experiments/previews';
+} from '@/views/previews';
 
-import type { Props } from '@/views/home/hero/works/work';
+import type { Props } from '@/views/home/hero/context/works/work';
 
-import { CLASS_NAME as WORK } from '@/views/home/hero/works/work/constants';
+import { CLASS_NAME as WORK } from '@/views/home/hero/context/works/work/constants';
 
 const CLASS_NAME = `${WORK}__preview`;
 

@@ -19,9 +19,7 @@ const View: React.FunctionComponent = () => {
   return (
     <Text
       aria-hidden
-      className={classNames(
-        'kicl-scroll-focus-reveal-start'
-      )}
+      className={classNames('kicl-scroll-focus-reveal-start')}
       is='span'
       lookLike={LOOKS[String(isNarrow)]}
     >

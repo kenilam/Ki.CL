@@ -3,7 +3,7 @@ import React, { Suspense } from 'react';
 import { Animation, ListItem, Spinner } from 'design/components';
 import { useResponsive } from 'design/hooks';
 
-import { WORKS } from '@/views/home/hero/works/constants';
+import { WORKS } from '@/views/home/hero/context/works/constants';
 
 import { CLASS_NAME } from './constants';
 

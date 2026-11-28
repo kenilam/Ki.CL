@@ -10,7 +10,7 @@ import { useTranslation } from 'design/hooks';
 import { useScreenContext } from '@/views/experiments/home/stage/screen/context';
 
 // Previews
-import { TREE_OF_LIFE_TITLE_CLASS_NAME } from '@/views/experiments/previews';
+import { TREE_OF_LIFE_TITLE_CLASS_NAME } from '@/views/previews';
 
 const Title: React.FunctionComponent = () => {
   const { t } = useTranslation();

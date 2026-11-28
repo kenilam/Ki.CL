@@ -2,12 +2,8 @@ import React from 'react';
 
 import classNames from 'classnames';
 
-import { Byline } from '@/views/home/hero/byline';
-import { Hint } from '@/views/home/hero/hint';
-import { Mark } from '@/views/home/hero/mark';
-import { Tagline } from '@/views/home/hero/tagline';
-import { Title } from '@/views/home/hero/title';
-import { Works } from '@/views/home/hero/works';
+import { Byline, Mark, Tagline, Title, Works } from '@/views/home/hero/context';
+import { Hint } from './hint';
 
 const Narrow: React.FunctionComponent = () => {
   return (

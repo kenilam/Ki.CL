@@ -2,7 +2,7 @@ import React, { PropsWithChildren } from 'react';
 
 import { Provider } from '@/views/mark/context';
 
-import { GLYPHS } from '@/views/home/hero/mark/constants';
+import { GLYPHS } from '@/views/home/hero/context/mark/constants';
 
 const START = 0.4;
 const HOLD = 2.6;

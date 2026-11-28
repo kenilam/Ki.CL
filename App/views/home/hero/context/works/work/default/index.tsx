@@ -6,11 +6,13 @@ import { HyperLink, Layout } from 'design/components';
 
 import { EXPERIMENTS } from '@/views/routes';
 
-import { Name } from '@/views/home/hero/works/work/name';
-import { Preview } from '@/views/home/hero/works/work/preview';
-import { View } from '@/views/home/hero/works/work/view';
+import {
+  Name,
+  Preview,
+  View,
+} from '@/views/home/hero/context/works/work/context';
 
-import type { Props } from '@/views/home/hero/works/work';
+import type { Props } from '@/views/home/hero/context/works/work';
 
 const Default: React.FunctionComponent<Props> = ({ plate }) => {
   const experiment = EXPERIMENTS.find((each) => {

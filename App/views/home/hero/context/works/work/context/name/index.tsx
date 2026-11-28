@@ -5,7 +5,7 @@ import { useResponsive, useTranslation } from 'design/hooks';
 
 import { EXPERIMENTS } from '@/views/routes';
 
-import type { Props } from '@/views/home/hero/works/work';
+import type { Props } from '@/views/home/hero/context/works/work';
 
 const LOOKS = {
   true: 'h3',

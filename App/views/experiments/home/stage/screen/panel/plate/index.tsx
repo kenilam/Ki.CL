@@ -14,7 +14,7 @@ import {
   KineticLightPreview,
   MusicVisualiser,
   TreeOfLifePlate,
-} from '@/views/experiments/previews';
+} from '@/views/previews';
 
 // Styles
 import './styles.scss';

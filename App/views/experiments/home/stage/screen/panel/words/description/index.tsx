@@ -10,7 +10,7 @@ import { useTranslation } from 'design/hooks';
 import { useScreenContext } from '@/views/experiments/home/stage/screen/context';
 
 // Constants
-import { MUSIC_VISUALISER_SCENES } from '@/views/experiments/previews';
+import { MUSIC_VISUALISER_SCENES } from '@/views/previews';
 
 const Description: React.FunctionComponent = () => {
   const { t } = useTranslation('experiments');
