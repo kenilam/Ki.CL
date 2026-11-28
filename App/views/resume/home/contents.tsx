@@ -1,22 +1,15 @@
 import React from 'react';
 
-import { Provider as Active } from '@/views/active/context';
-import { Provider as Anchor } from '@/views/anchor/context';
-import { Provider as Ready } from '@/views/ready/context';
-
+import { StageProvider } from '@/views/context';
 import { ResumeHomeProvider } from './context';
 import { Page } from './page';
 
 const Contents: React.FunctionComponent = () => {
   return (
     <ResumeHomeProvider>
-      <Active>
-        <Anchor>
-          <Ready>
-            <Page />
-          </Ready>
-        </Anchor>
-      </Active>
+      <StageProvider>
+        <Page />
+      </StageProvider>
     </ResumeHomeProvider>
   );
 };

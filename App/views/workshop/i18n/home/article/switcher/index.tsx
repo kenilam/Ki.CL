@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Card, Layout, Text } from 'design/components';
 
 // Views
-import { Language } from '@/views/language';
+import { Language } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';

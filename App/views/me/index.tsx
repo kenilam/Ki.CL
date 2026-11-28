@@ -7,7 +7,7 @@ import { Navigate, Route } from 'design/router';
 import { Spinner } from 'design/components';
 
 // Views
-import { Gate } from './gate';
+import { Gate } from '@/views/me/context';
 import { Home } from './home';
 import { Password } from './password';
 

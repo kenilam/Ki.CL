@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Footer } from '@/views/footer';
+import { Footer } from '@/views/context';
 
 import { About } from './about';
 import { Hero } from './hero';

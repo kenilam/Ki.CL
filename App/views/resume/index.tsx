@@ -4,6 +4,7 @@ import React from 'react';
 import { Navigate, Route } from 'design/router';
 
 // Views
+import { ResumeEntry } from './entry';
 import { Home } from './home';
 
 // Constants
@@ -16,4 +17,4 @@ const Resume = (
   </Route>
 );
 
-export { PATH, Resume };
+export { PATH, Resume, ResumeEntry };

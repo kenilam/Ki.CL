@@ -6,7 +6,7 @@ import { useResponsive } from 'design/hooks';
 
 import { Canvas } from '@/three';
 
-import { Effects, Pause, Studio, Voxels } from '@/views/mark';
+import { Effects, Pause, Studio, Voxels } from '@/views/context';
 
 import { Drive } from './drive';
 

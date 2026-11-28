@@ -6,7 +6,7 @@ import { Animated } from 'design/components';
 import { useResponsive, useTranslation } from 'design/hooks';
 import { Background } from 'design/widgets';
 
-import { useReady } from '@/views/ready/context';
+import { useStageContext } from '@/views/context';
 
 import { TITLE_ID } from '@/views/about/home/intro/constants';
 import { useInverse } from '@/views/use-inverse';
@@ -19,7 +19,7 @@ const COLUMNS = {
 const Title: React.FunctionComponent = () => {
   const { t } = useTranslation('home');
   const { isNarrow, isWider, prefersReducedMotion } = useResponsive();
-  const { ready } = useReady();
+  const { ready } = useStageContext();
   const inverse = useInverse();
 
   return (

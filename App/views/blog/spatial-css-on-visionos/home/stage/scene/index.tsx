@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Views
-import { Pause } from '@/views/mark';
+import { Pause } from '@/views/context';
 
 // Partials
 import { Effects } from './effects';

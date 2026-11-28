@@ -7,6 +7,9 @@ const CONTACT_ID = 'kicl--views--contact';
 /** Any button opens the resume's entry dialog by this id: `command='show-modal'`. */
 const RESUME_ENTRY_ID = 'kicl-resume-entry';
 
+/** Any button opens the sign-out dialog by this id: `command='show-modal'`. */
+const SIGN_OUT_ID = 'kicl--views--account--sign-out';
+
 const CONTENT_DELAY = 240;
 
 const OPENING = 'opening';
@@ -147,7 +150,8 @@ export {
   CONTENT_DELAY,
   GLYPHS,
   MAIN_ID,
+  type Moment,
   OPENING,
   RESUME_ENTRY_ID,
-  type Moment,
+  SIGN_OUT_ID,
 };

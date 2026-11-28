@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 
 import { useInView } from 'design/hooks';
 
-import { useActive } from './active/context';
+import { useStageContext } from '@/views/context';
 
 import type { Moment } from './constants';
 
 const useMoment = <Element extends HTMLElement>(moment: Moment) => {
-  const { mark } = useActive();
+  const { mark } = useStageContext();
   const { inView, ref } = useInView<Element>({
     rootMargin: '-50% 0px -50% 0px',
   });

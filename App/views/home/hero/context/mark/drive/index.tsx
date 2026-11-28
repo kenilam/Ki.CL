@@ -1,6 +1,6 @@
 import React, { PropsWithChildren } from 'react';
 
-import { Provider } from '@/views/mark/context';
+import { MarkProvider } from '@/views/context';
 
 import { GLYPHS } from '@/views/home/hero/context/mark/constants';
 
@@ -21,7 +21,7 @@ const sway = () => {
 
 const Drive: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
   return (
-    <Provider
+    <MarkProvider
       ink='color'
       light={LIGHT}
       occlusion={OCCLUSION}
@@ -29,7 +29,7 @@ const Drive: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
       sway={sway}
     >
       {children}
-    </Provider>
+    </MarkProvider>
   );
 };
 

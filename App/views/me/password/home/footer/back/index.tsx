@@ -7,12 +7,12 @@ import { HyperLink } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 /** Go back is still above while it can be tried again, so only done links back. */
 const Back: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { stage } = usePasswordChangeContext();
+  const { stage } = useViewsContext();
 
   if (stage !== 'done') {
     return null;

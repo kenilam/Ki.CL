@@ -4,7 +4,7 @@ import { Animated } from 'design/components';
 import { useTranslation } from 'design/hooks';
 import { Background } from 'design/widgets';
 
-import { useAnchor } from '@/views/anchor/context';
+import { useStageContext } from '@/views/context';
 import { useInverse } from '@/views/use-inverse';
 
 import { useShown } from '@/views/resume/home/page/article/intro/use-shown';
@@ -15,7 +15,7 @@ const Name: React.FunctionComponent = () => {
   const { t } = useTranslation();
   const shown = useShown();
   const inverse = useInverse();
-  const anchor = useAnchor();
+  const { anchor } = useStageContext();
 
   return (
     <Animated.Heading

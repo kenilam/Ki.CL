@@ -4,8 +4,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 // Views
-import { Footer } from '@/views/footer';
-import { Menu } from '@/views/menu';
+import { Footer, Menu } from '@/views/context';
 
 // Context
 import { SpatialCssOnVisionosHomeProvider } from './context';

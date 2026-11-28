@@ -6,7 +6,7 @@ import { Kicl_ImageAgentThreadsDocument, useQuery } from 'api/client';
 import { Animation, List, ListItem, Text } from 'design/components';
 
 // Views
-import { useAccount } from '@/views/account/use-account';
+import { useViewsContext } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -21,7 +21,7 @@ import { NOTICE_ID } from '@/views/me/home/constants';
  */
 const Notice: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { me } = useAccount();
+  const { me } = useViewsContext();
 
   // One is enough to know there are any.
   const { data } = useQuery(Kicl_ImageAgentThreadsDocument, {

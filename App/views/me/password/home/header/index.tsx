@@ -11,18 +11,16 @@ import {
 } from 'design/components';
 
 // Views
-import { useAccount } from '@/views/account/use-account';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 const Header: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { me } = useAccount();
-  const { stage } = usePasswordChangeContext();
+  const { me, stage } = useViewsContext();
 
   return (
     <Layout gap='narrow' justifyItems='center'>

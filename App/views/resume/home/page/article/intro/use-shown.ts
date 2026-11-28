@@ -1,10 +1,10 @@
 import { useResponsive } from 'design/hooks';
 
-import { useReady } from '@/views/ready/context';
+import { useStageContext } from '@/views/context';
 
 const useShown = () => {
   const { prefersReducedMotion } = useResponsive();
-  const { ready } = useReady();
+  const { ready } = useStageContext();
 
   return ready || prefersReducedMotion;
 };

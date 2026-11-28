@@ -4,7 +4,7 @@ import React from 'react';
 import { Card, Spinner } from 'design/components';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 // Partials
 import { Footer } from './footer';
@@ -12,7 +12,7 @@ import { PasswordForm } from './form';
 import { Header } from './header';
 
 const Contents: React.FunctionComponent = () => {
-  const { stage } = usePasswordChangeContext();
+  const { stage } = useViewsContext();
 
   const busy = stage === 'loading' || stage === 'waiting' || stage === 'saving';
 

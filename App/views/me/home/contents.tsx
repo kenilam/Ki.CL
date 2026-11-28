@@ -4,7 +4,7 @@ import React from 'react';
 import { Card } from 'design/components';
 
 // Views
-import { useAccount } from '@/views/account/use-account';
+import { useViewsContext } from '@/views/context';
 
 // Partials
 import { Delete } from './delete';
@@ -12,7 +12,7 @@ import { Form } from './form';
 import { Header } from './header';
 
 const Contents: React.FunctionComponent = () => {
-  const { me } = useAccount();
+  const { me } = useViewsContext();
 
   // The gate above only renders this for a signed-in user.
   if (!me) {

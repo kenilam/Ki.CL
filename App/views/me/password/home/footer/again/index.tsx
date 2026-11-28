@@ -7,11 +7,11 @@ import { Button } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 const Again: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { reset, stage } = usePasswordChangeContext();
+  const { reset, stage } = useViewsContext();
 
   if (stage !== 'expired' && stage !== 'failed') {
     return null;

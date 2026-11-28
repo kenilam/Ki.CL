@@ -1,9 +1,6 @@
 import React from 'react';
 
-import { Menu } from '@/views/menu';
-import { Stage } from '@/views/stage';
-import { Footer } from '@/views/footer';
-import { Top } from '@/views/top';
+import { Footer, Menu, Stage, Top } from '@/views/context';
 
 import { MASTER } from '@/views/resume/context';
 import { useResumeHomeContext } from '@/views/resume/home/context';

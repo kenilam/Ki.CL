@@ -4,7 +4,7 @@ import React from 'react';
 import { Navigate, Route } from 'design/router';
 
 // Views
-import { Gate } from '@/views/me/gate';
+import { Gate } from '@/views/me/context';
 import { Confirm } from './confirm';
 import { Home } from './home';
 

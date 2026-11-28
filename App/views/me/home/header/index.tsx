@@ -9,7 +9,7 @@ import {
 } from 'design/components';
 
 // Views
-import { useAccount } from '@/views/account/use-account';
+import { useViewsContext } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -19,7 +19,7 @@ import { ChangePassword } from './change-password';
 
 const Header: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { me } = useAccount();
+  const { me } = useViewsContext();
 
   return (
     <Layout gap='narrow' justifyItems='center'>

@@ -7,7 +7,7 @@ import { valibotResolver, useForm } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 // Schema
 import {
@@ -18,7 +18,7 @@ import {
 /** Sends the link. A rejection is shown under the field. */
 const usePasswordForm = () => {
   const { t } = useTranslation('me');
-  const { start } = usePasswordChangeContext();
+  const { start } = useViewsContext();
   const schema = useMemo(() => passwordSchema(t), [t]);
 
   const form = useForm<PasswordValues>({

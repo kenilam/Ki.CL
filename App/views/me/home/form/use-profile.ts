@@ -10,7 +10,7 @@ import {
 import { valibotResolver, useForm } from 'design/components';
 
 // Views
-import { useAccount } from '@/views/account/use-account';
+import { useViewsContext } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -20,7 +20,7 @@ import { profileSchema, type ProfileValues } from './schema';
 
 const useProfile = () => {
   const { t } = useTranslation('me');
-  const { me } = useAccount();
+  const { me } = useViewsContext();
   const schema = useMemo(() => profileSchema(t), [t]);
 
   const form = useForm<ProfileValues>({

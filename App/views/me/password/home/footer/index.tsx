@@ -4,14 +4,14 @@ import React from 'react';
 import { Animation, CardFooter } from 'design/components';
 
 // Context
-import { usePasswordChangeContext } from '@/views/context';
+import { useViewsContext } from '@/views/context';
 
 // Partials
 import { Again } from './again';
 import { Back } from './back';
 
 const Footer: React.FunctionComponent = () => {
-  const { stage } = usePasswordChangeContext();
+  const { stage } = useViewsContext();
 
   if (!['done', 'expired', 'failed'].includes(stage)) {
     return null;
