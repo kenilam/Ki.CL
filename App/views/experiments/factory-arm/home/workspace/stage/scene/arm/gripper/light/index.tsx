@@ -4,7 +4,7 @@ import React from 'react';
 import { useStatus } from './use-status';
 
 // Constants
-import { GRIPPER } from '@/views/experiments/factory-arm/home/engine/arm';
+import { GRIPPER } from '@/views/experiments/factory-arm/home/workspace/context';
 import {
   FACE,
   TOP,

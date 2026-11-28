@@ -13,10 +13,12 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
+import {
+  toElement,
+  useStageContext,
+} from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Overlays
-import { toElement } from '@/views/experiments/factory-arm/home/workspace/stage/overlays';
 
 /**
  * The badge over what the arm can't do. It is the page's `Alert` that screen
@@ -24,7 +26,7 @@ import { toElement } from '@/views/experiments/factory-arm/home/workspace/stage/
  */
 const Notice: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { skipped, stopped } = useNoticesContext();
+  const { skipped, stopped } = useStageContext();
 
   if (!skipped && !stopped) {
     return null;

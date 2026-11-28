@@ -1,22 +1,22 @@
 // Kinematics
-import type { Joints } from '@/views/experiments/factory-arm/home/engine/kinematics';
-
-// Frames
-import {
-  aim,
-  frames,
-  place,
-} from '@/views/experiments/factory-arm/home/engine/frames';
-
-// Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
-
-// Constants
 import {
   CONE,
   RANGE,
   SENSORS,
-} from '@/views/experiments/factory-arm/home/engine/sensors';
+  aim,
+  frames,
+  place,
+} from '@/views/experiments/factory-arm/home/workspace/context';
+import type {
+  Joints,
+  Solid,
+} from '@/views/experiments/factory-arm/home/workspace/context';
+
+// Frames
+
+// Spec
+
+// Constants
 
 /**
  * What each sensor sees with the arm posed at `joints`: for every sensor with

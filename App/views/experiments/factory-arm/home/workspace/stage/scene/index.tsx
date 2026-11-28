@@ -19,7 +19,7 @@ import { Floor } from './floor';
 import { Lights } from './lights';
 import { Notice } from './notice';
 import { Obstacles } from './obstacles';
-import { Overlays } from '@/views/experiments/factory-arm/home/workspace/stage/overlays';
+import { Overlays } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 import { Pallets } from './pallets';
 import { Sensing } from './sensors';
 

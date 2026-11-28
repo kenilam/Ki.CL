@@ -4,7 +4,7 @@ import React from 'react';
 import { Fiber } from '@/three';
 
 // Context
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { useDropped } from './use-dropped';
@@ -20,7 +20,7 @@ const OPEN = { x: 1, z: 1.2 };
  * move it straight away.
  */
 const Drop: React.FunctionComponent = () => {
-  const { asked } = useObstaclesContext();
+  const { asked } = useStageContext();
   const put = usePut();
 
   Fiber.useFrame(() => {

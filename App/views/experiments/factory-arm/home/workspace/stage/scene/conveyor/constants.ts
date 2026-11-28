@@ -1,5 +1,5 @@
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
+import { CONVEYOR } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const QUARTER = Math.PI / 2;
 

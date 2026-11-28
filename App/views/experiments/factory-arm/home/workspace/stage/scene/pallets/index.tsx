@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { Pallet } from './pallet';
@@ -10,11 +10,11 @@ import { Pallet } from './pallet';
 import {
   BUFFER,
   INCOMING,
-} from '@/views/experiments/factory-arm/home/engine/layout';
+} from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** The pallets the stacks come in on, one for each stack, and the buffer pallet. */
 const Pallets: React.FunctionComponent = () => {
-  const { applied } = useFactoryArmContext();
+  const { applied } = useStageContext();
 
   return (
     <>

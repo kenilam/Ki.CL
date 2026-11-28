@@ -4,10 +4,10 @@ import React from 'react';
 import { THREE } from '@/three';
 
 // Context
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
+import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Spec
-import type { Box } from '@/views/experiments/factory-arm/home/engine/box';
+import type { Box } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Helpers
 import { tokenColor } from '@/helper';
@@ -21,7 +21,7 @@ const MATERIAL = new THREE.MeshStandardMaterial({
 type Props = Pick<Box, 'id'>;
 
 const Tape: React.FunctionComponent<Props> = ({ id }) => {
-  const { boxes } = useCasesContext();
+  const { boxes } = useEngineContext();
   const [width, height] = boxes.find((box) => {
     return box.id === id;
   })!.size;

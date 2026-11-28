@@ -13,7 +13,7 @@ import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/s
 import {
   GRIPPER,
   PLATE,
-} from '@/views/experiments/factory-arm/home/engine/arm';
+} from '@/views/experiments/factory-arm/home/workspace/context';
 import {
   FACE,
   HEIGHT,

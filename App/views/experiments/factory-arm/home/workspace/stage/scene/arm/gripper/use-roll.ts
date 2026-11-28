@@ -4,10 +4,10 @@ import { useRef } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 const useRoll = () => {
-  const { joints } = useArmContext();
+  const { joints } = useStageContext();
 
   const roll = useRef<THREE.Group>(null);
 

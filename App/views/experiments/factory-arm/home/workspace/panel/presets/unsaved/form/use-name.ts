@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useCurrent } from '@/views/experiments/factory-arm/home/workspace/panel/use-current';
 
 /** The name typed for the new preset, and saving the cell under it. */
 const useName = () => {
-  const { save } = useFactoryArmContext();
+  const { save } = useWorkspaceContext();
   const current = useCurrent();
   const [name, setName] = useState('');
 

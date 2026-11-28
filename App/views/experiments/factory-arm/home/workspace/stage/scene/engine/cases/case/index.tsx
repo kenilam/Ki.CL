@@ -8,7 +8,7 @@ import { Tape } from './tape';
 import { useCase } from './use-case';
 
 // Spec
-import type { Box } from '@/views/experiments/factory-arm/home/engine/box';
+import type { Box } from '@/views/experiments/factory-arm/home/workspace/context';
 
 type Props = Pick<Box, 'id'>;
 
@@ -18,7 +18,7 @@ type Props = Pick<Box, 'id'>;
  * be moved into it. Clicking it asks for it to go to the belt.
  */
 const Case: React.FunctionComponent<Props> = ({ id }) => {
-  const { box, cardboard, hover, select, track, visual } = useCase(id);
+  const { box, cardboard, hover, ref, select, visual } = useCase(id);
   const [width, height, depth] = box.size;
 
   return (
@@ -26,7 +26,7 @@ const Case: React.FunctionComponent<Props> = ({ id }) => {
       <RigidBody
         colliders={false}
         position={box.position}
-        ref={track}
+        ref={ref}
         rotation={[0, box.yaw, 0]}
         type='kinematicPosition'
         userData={{ box: box.id }}

@@ -4,7 +4,7 @@ import React from 'react';
 import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/scene/materials';
 
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
+import { CONVEYOR } from '@/views/experiments/factory-arm/home/workspace/context';
 import {
   BELT,
   LENGTH,

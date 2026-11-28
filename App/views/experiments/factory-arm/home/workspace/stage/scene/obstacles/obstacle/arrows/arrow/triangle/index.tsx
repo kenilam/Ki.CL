@@ -8,7 +8,7 @@ import { useLook } from './use-look';
 import { useNudge } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/use-nudge';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Constants
 import { WAYS } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/arrows/ways';

@@ -4,14 +4,19 @@ import React from 'react';
 import { Drei } from '@/three';
 
 // Partials
-import { Mounts } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/mounts';
-import { Hose } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/hose';
+import {
+  Hose,
+  Mounts,
+} from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/context';
 
 // Materials
 import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/scene/materials';
 
 // Constants
-import { LINK, SIDE } from '@/views/experiments/factory-arm/home/engine/arm';
+import {
+  LINK,
+  SIDE,
+} from '@/views/experiments/factory-arm/home/workspace/context';
 
 const QUARTER = Math.PI / 2;
 

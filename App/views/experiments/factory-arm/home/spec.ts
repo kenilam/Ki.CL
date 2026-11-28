@@ -1,16 +1,16 @@
 import type { RefObject } from 'react';
 
 // Spec
-import type { Solid } from './engine/solid';
+import type { Solid } from './workspace/context/solid';
 
 // Engine
-import type { Note } from './engine/spec';
+import type { Note } from './workspace/context/spec';
 
 // Stack
-import type { Pile } from './engine/stack';
+import type { Pile } from './workspace/context/stack';
 
 // Obstacles
-import type { Shape } from './engine/obstacles';
+import type { Shape } from './workspace/context/obstacles';
 
 /** What a run starts from: the obstacles, how the stacks are built, and how many there are. */
 type Setup = { obstacles: Solid[]; pile: Pile; stacks: 1 | 2 };

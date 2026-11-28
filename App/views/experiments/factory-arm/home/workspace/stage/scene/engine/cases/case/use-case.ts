@@ -2,7 +2,6 @@
 import type { Fiber } from '@/three';
 
 // Context
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Partials
@@ -10,19 +9,19 @@ import { useGlow } from './use-glow';
 import { usePlace } from './use-place';
 
 // Constants
-import { DRAG } from '@/views/experiments/factory-arm/home/engine/layout';
+import { DRAG } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** One case's entry, its cardboard, where it's drawn, and what a click on it asks for. */
 const useCase = (id: string) => {
-  const { boxes } = useCasesContext();
+  const {
+    boxes,
+    conductor: { ask, state },
+  } = useEngineContext();
   const box = boxes.find((each) => {
     return each.id === id;
   })!;
-  const {
-    conductor: { ask, state },
-  } = useEngineContext();
   const cardboard = useGlow(box);
-  const { track, visual } = usePlace(box);
+  const { ref, visual } = usePlace(box);
 
   const select = (event: Fiber.ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
@@ -42,7 +41,7 @@ const useCase = (id: string) => {
       : 'default';
   };
 
-  return { box, cardboard, hover, select, track, visual };
+  return { box, cardboard, hover, ref, select, visual };
 };
 
 export { useCase };

@@ -4,7 +4,7 @@ import React from 'react';
 import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/scene/materials';
 
 // Constants
-import { LINK } from '@/views/experiments/factory-arm/home/engine/arm';
+import { LINK } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const QUARTER = Math.PI / 2;
 

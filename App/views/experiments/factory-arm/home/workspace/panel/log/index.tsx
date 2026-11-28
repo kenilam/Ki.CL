@@ -7,12 +7,12 @@ import { Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { Clear } from './clear';
 import { Run } from './run';
-import { Steps } from './steps';
+import { Steps } from './context';
 
 /**
  * Every step the cell took, newest first: where each case went from and to,
@@ -22,7 +22,7 @@ import { Steps } from './steps';
  */
 const Log: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { log } = useFactoryArmContext();
+  const { log } = useWorkspaceContext();
   // The runs, newest first.
   const [latest, ...earlier] = [...new Set(log.map(({ run }) => run))];
 

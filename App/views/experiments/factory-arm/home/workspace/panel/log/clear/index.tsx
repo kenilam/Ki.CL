@@ -7,11 +7,11 @@ import { Animation, Button, SheetFooter } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const Clear: React.FunctionComponent = () => {
   const { t } = useTranslation();
-  const { clearLog, log } = useFactoryArmContext();
+  const { clearLog, log } = useWorkspaceContext();
 
   if (!log.length) {
     return null;

@@ -7,10 +7,10 @@ import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { Fiber } from '@/three';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Constants
-import { DRAG } from '@/views/experiments/factory-arm/home/engine/layout';
+import { DRAG } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Helpers
 import { tokenColor } from '@/helper';
@@ -19,7 +19,7 @@ const SIZE = 10;
 
 /** The cell floor: what a dropped case lands on. Clicking it lets go of the selected obstacle. */
 const Floor: React.FunctionComponent = () => {
-  const { select } = useSelectionContext();
+  const { select } = useStageContext();
 
   const release = (event: Fiber.ThreeEvent<MouseEvent>) => {
     if (event.delta <= DRAG) {

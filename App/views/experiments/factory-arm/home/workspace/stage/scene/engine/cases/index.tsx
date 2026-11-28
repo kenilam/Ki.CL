@@ -1,13 +1,13 @@
 import React from 'react';
 
 // Context
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
+import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Partials
 import { Case } from './case';
 
 const Cases: React.FunctionComponent = () => {
-  const { boxes } = useCasesContext();
+  const { boxes } = useEngineContext();
 
   return (
     <>

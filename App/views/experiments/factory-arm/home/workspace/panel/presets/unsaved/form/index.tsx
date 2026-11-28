@@ -7,14 +7,14 @@ import { Button, Input } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useName } from './use-name';
 
 const Form: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { next } = useFactoryArmContext();
+  const { next } = useWorkspaceContext();
   const { name, setName, submit } = useName();
 
   return (

@@ -4,8 +4,7 @@ import { useMemo } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
-import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Helpers
 import { tokenColor } from '@/helper';
@@ -15,8 +14,7 @@ const HOLDING = new THREE.Color(tokenColor('green-300'));
 const STOPPED = new THREE.Color(tokenColor('red-600'));
 
 const useStatus = () => {
-  const { joints } = useArmContext();
-  const { stopped } = useNoticesContext();
+  const { joints, stopped } = useStageContext();
 
   const material = useMemo(
     () => new THREE.MeshStandardMaterial({ color: IDLE, emissive: IDLE }),

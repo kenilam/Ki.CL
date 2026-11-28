@@ -7,8 +7,8 @@ import { Fiber, THREE } from '@/three';
 import {
   SHAPES,
   SHAPE_TYPE,
-  type Shape,
-} from '@/views/experiments/factory-arm/home/engine/obstacles';
+} from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Shape } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import type { usePut } from './use-put';

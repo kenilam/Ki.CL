@@ -7,11 +7,11 @@ import { ListItem, Switch, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const SecondStack: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { draft, setDraft } = useFactoryArmContext();
+  const { draft, setDraft } = useWorkspaceContext();
   const id = useId();
 
   return (

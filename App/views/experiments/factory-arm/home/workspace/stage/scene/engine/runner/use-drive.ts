@@ -2,15 +2,13 @@
 import { Fiber } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Kinematics
 import {
   bearing,
   forward,
-} from '@/views/experiments/factory-arm/home/engine/kinematics';
+} from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useFeel } from './use-feel';
@@ -19,9 +17,7 @@ import { useSense } from './use-sense';
 
 /** Each frame: what the arm felt and sensed goes to the conductor, its command to the arm, its events to the cell. */
 const useDrive = () => {
-  const { joints, write } = useArmContext();
-  const { moving } = useObstaclesContext();
-  const { conductor } = useEngineContext();
+  const { conductor, joints, moving, setCommand } = useEngineContext();
   const feel = useFeel();
   const flush = useFlush();
   const sense = useSense();
@@ -29,7 +25,7 @@ const useDrive = () => {
   Fiber.useFrame((_, delta) => {
     sense(feel());
 
-    write.command(
+    setCommand(
       conductor.frame({
         pad: forward(joints.current),
         facing: bearing(joints.current),

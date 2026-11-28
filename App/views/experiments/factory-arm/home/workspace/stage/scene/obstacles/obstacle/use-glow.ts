@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Helpers
 import { tokenColor } from '@/helper';
@@ -21,7 +21,7 @@ const LIT = 2500;
  * in the way of a move, and for as long as a case waits because of it.
  */
 const useGlow = (id: string) => {
-  const { obstructing, parked } = useKnowledgeContext();
+  const { obstructing, parked } = useStageContext();
 
   const material = useMemo(
     () =>

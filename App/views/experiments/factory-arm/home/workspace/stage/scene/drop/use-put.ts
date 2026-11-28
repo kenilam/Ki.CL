@@ -1,15 +1,12 @@
 import { useRef } from 'react';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Obstacles
 import { useRoom } from '@/views/experiments/factory-arm/home/workspace/stage/scene/use-room';
-import {
-  SHAPES,
-  type Shape,
-} from '@/views/experiments/factory-arm/home/engine/obstacles';
+import { SHAPES } from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Shape } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** How far out, in metres, the search for room around a spot goes, and in what steps. */
 const RINGS = [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6];
@@ -20,8 +17,7 @@ const TURNS = 12;
  * so the operator can move it straight away.
  */
 const usePut = () => {
-  const { select } = useSelectionContext();
-  const { write } = useObstaclesContext();
+  const { place, select } = useStageContext();
   const { clear, near } = useRoom();
   const count = useRef(0);
 
@@ -42,7 +38,7 @@ const usePut = () => {
         };
 
         if (clear(solid) && !near(solid)) {
-          write.place(solid);
+          place(solid);
           select(id);
 
           return;

@@ -4,7 +4,7 @@ import React from 'react';
 import { Card } from 'design/components';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { Name } from './name';
@@ -23,8 +23,7 @@ type Props = Pick<Spec.Preset, 'id'>;
  * while the arm is working asks first.
  */
 const Preset: React.FunctionComponent<Props> = ({ id }) => {
-  const { active } = useFactoryArmContext();
-  const { presets } = useFactoryArmContext();
+  const { active, presets } = useWorkspaceContext();
   const preset = presets.find((each) => {
     return each.id === id;
   });

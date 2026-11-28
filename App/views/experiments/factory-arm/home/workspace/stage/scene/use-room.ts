@@ -2,19 +2,21 @@
 import { useRapier } from '@react-three/rapier';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Arm
-import { BASE } from '@/views/experiments/factory-arm/home/engine/arm';
+import {
+  BASE,
+  CEILING,
+  collides,
+} from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Route
-import { collides } from '@/views/experiments/factory-arm/home/engine/body';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
 
 // Constants
-import { CEILING } from '@/views/experiments/factory-arm/home/engine/obstacles';
 
 /** Room left round an obstacle, in metres, so one resting against something may still slide past it. */
 const SLACK = 0.002;
@@ -26,7 +28,7 @@ const SLACK = 0.002;
  * planner's margin of the arm itself.
  */
 const useRoom = () => {
-  const { joints } = useArmContext();
+  const { joints } = useStageContext();
   const { rapier, world } = useRapier();
 
   const near = (solid: Solid) => collides(joints.current, undefined, [solid]);

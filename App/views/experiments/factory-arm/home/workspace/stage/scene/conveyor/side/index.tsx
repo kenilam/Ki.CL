@@ -7,7 +7,7 @@ import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/s
 import { Leg } from './leg';
 
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
+import { CONVEYOR } from '@/views/experiments/factory-arm/home/workspace/context';
 import {
   LEGS,
   LENGTH,

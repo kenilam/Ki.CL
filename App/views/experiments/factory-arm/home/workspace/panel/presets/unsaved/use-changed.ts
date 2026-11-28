@@ -1,13 +1,12 @@
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /**
  * Whether the cell differs from the preset it started from: an obstacle
  * moved, added or taken away, or the cases set differently in Manual.
  */
 const useChanged = () => {
-  const { applied, edited } = useFactoryArmContext();
-  const { draft } = useFactoryArmContext();
+  const { applied, draft, edited } = useWorkspaceContext();
 
   return (
     edited ||

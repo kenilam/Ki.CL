@@ -10,7 +10,7 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Constants
 import { TABS } from '@/views/experiments/factory-arm/home/workspace/panel/tabs/constants';
@@ -18,7 +18,7 @@ import { TABS } from '@/views/experiments/factory-arm/home/workspace/panel/tabs/
 /** Opens the log, which goes back to the tab it came from when pressed again. */
 const Log: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { setTab, tab } = useFactoryArmContext();
+  const { setTab, tab } = useWorkspaceContext();
   // The tab the log goes back to.
   const back = useRef<(typeof TABS)[number]>('preset');
 

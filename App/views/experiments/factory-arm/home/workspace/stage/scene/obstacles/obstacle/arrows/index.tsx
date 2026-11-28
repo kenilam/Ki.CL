@@ -4,7 +4,7 @@ import React from 'react';
 import { Arrow } from './arrow';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Constants
 import { WAYS } from './ways';

@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Context
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { useKeys } from './use-keys';
@@ -12,7 +12,7 @@ import { Obstacle } from './obstacle';
  * the arrows round it move it; Delete takes it away.
  */
 const Obstacles: React.FunctionComponent = () => {
-  const { standing } = useObstaclesContext();
+  const { standing } = useStageContext();
 
   useKeys();
 

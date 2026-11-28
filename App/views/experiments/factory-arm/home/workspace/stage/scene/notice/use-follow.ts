@@ -4,21 +4,19 @@ import { useCallback, useRef } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
-import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
+import {
+  toAnchor,
+  useStageContext,
+} from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Overlays
-import { toAnchor } from '@/views/experiments/factory-arm/home/workspace/stage/overlays';
 
 // Kinematics
-import { forward } from '@/views/experiments/factory-arm/home/engine/kinematics';
+import { forward } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** The badge's anchor, kept on the gripper when the arm has stopped, or on the case given up. */
 const useFollow = () => {
-  const { joints } = useArmContext();
-  const { bodies } = useCasesContext();
-  const { skipped, stopped } = useNoticesContext();
+  const { bodies, joints, skipped, stopped } = useStageContext();
 
   const anchor = useRef<THREE.Group>(null);
 

@@ -7,7 +7,7 @@ import { Fiber, THREE } from '@/three';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Spec
-import type { Box } from '@/views/experiments/factory-arm/home/engine/box';
+import type { Box } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Helpers
 import { tokenColor } from '@/helper';

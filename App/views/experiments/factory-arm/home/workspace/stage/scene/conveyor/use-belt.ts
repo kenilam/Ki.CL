@@ -2,17 +2,17 @@
 import { useBeforePhysicsStep } from '@react-three/rapier';
 
 // Context
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
+import { CONVEYOR } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /**
  * Takes a case out of the cell once the belt has carried it off the end. The
  * engine moves cases along the belt; this is the one place they leave.
  */
 const useBelt = () => {
-  const { bodies, remove } = useCasesContext();
+  const { bodies, remove } = useStageContext();
 
   useBeforePhysicsStep(() => {
     bodies.current.forEach(({ body }, id) => {

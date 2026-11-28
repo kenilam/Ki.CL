@@ -1,14 +1,14 @@
 // Context
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Kinematics
-import type { Point } from '@/views/experiments/factory-arm/home/engine/kinematics';
+import { STEP } from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Point } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useRoom } from '@/views/experiments/factory-arm/home/workspace/stage/scene/use-room';
 
 // Constants
-import { STEP } from '@/views/experiments/factory-arm/home/engine/obstacles';
 
 /**
  * Moves an obstacle a step one way, unless there's no room for it there. An
@@ -17,7 +17,7 @@ import { STEP } from '@/views/experiments/factory-arm/home/engine/obstacles';
  * from it, but none may be moved into that margin.
  */
 const useNudge = () => {
-  const { obstacles, write } = useObstaclesContext();
+  const { move, obstacles } = useStageContext();
   const { clear, near } = useRoom();
 
   return (id: string, way: Point) => {
@@ -36,7 +36,7 @@ const useNudge = () => {
     const moved = { id, min: shift(solid.min), max: shift(solid.max) };
 
     if (clear(moved) && !(near(moved) && !near(solid))) {
-      write.move(id, by);
+      move(id, by);
     }
   };
 };

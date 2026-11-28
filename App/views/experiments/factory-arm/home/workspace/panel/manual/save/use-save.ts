@@ -1,13 +1,12 @@
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useCurrent } from '@/views/experiments/factory-arm/home/workspace/panel/use-current';
 
 /** Saves the cell as it stands as a preset, and shows it among the presets. */
 const useSave = () => {
-  const { setTab } = useFactoryArmContext();
-  const { save } = useFactoryArmContext();
+  const { save, setTab } = useWorkspaceContext();
   const current = useCurrent();
 
   return () => {

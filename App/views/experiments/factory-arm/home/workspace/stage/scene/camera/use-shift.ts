@@ -4,14 +4,14 @@ import { useRef } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Constants
 import { PANEL } from '@/views/experiments/factory-arm/constants';
 
 const useShift = () => {
   const { width, height } = Fiber.useThree((state) => state.size);
-  const { open } = useFactoryArmContext();
+  const { open } = useStageContext();
   const shift = useRef(0);
 
   /*

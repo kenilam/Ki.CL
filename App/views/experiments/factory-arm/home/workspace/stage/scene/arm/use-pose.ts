@@ -4,17 +4,17 @@ import { useRef } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Kinematics
 import {
   solve,
   step,
-} from '@/views/experiments/factory-arm/home/engine/kinematics';
+} from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** Steps the joints toward the command each frame, and turns each link's group to match. */
 const usePose = () => {
-  const { command, joints, write } = useArmContext();
+  const { command, joints, setJoints } = useStageContext();
 
   const yaw = useRef<THREE.Group>(null);
   const shoulder = useRef<THREE.Group>(null);
@@ -28,7 +28,7 @@ const usePose = () => {
       const goal = solve(target, grip, facing);
       const next = step(joints.current, goal, Math.min(delta, 0.1));
 
-      write.joints(next);
+      setJoints(next);
 
       if (
         !yaw.current ||

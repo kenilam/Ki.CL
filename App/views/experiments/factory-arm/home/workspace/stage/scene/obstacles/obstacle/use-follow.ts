@@ -7,10 +7,10 @@ import type { RapierRigidBody } from '@react-three/rapier';
 import { Fiber } from '@/three';
 
 // Context
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const centre = ({ min, max }: Solid) => ({
   x: (min.x + max.x) / 2,
@@ -19,7 +19,7 @@ const centre = ({ min, max }: Solid) => ({
 });
 
 const useFollow = (id: string) => {
-  const { obstacles } = useObstaclesContext();
+  const { obstacles } = useStageContext();
   const body = useRef<RapierRigidBody>(null);
   const [{ x, y, z }] = useState(() =>
     centre(obstacles.current.find((solid) => solid.id === id)!)

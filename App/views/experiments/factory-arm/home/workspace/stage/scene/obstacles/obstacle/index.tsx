@@ -4,7 +4,7 @@ import React from 'react';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { Arrows } from './arrows';
@@ -14,7 +14,7 @@ import { useFollow } from './use-follow';
 import { useSize } from './use-size';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 type Props = Pick<Solid, 'id'>;
 
@@ -24,7 +24,7 @@ type Props = Pick<Solid, 'id'>;
  * room.
  */
 const Obstacle: React.FunctionComponent<Props> = ({ id }) => {
-  const { selected } = useSelectionContext();
+  const { selected } = useStageContext();
   const size = useSize(id);
   const { body, position } = useFollow(id);
 

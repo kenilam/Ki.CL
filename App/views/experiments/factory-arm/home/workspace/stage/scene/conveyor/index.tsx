@@ -14,7 +14,7 @@ import { Roller } from './roller';
 import { Side } from './side';
 
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
+import { CONVEYOR } from '@/views/experiments/factory-arm/home/workspace/context';
 import { BELT, ENDS, LENGTH, MIDDLE, SIDES, SOLID } from './constants';
 
 /** The outfeed: a belt that carries whatever lands on it off toward the viewer. */

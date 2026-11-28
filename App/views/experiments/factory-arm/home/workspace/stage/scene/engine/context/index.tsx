@@ -1,26 +1,42 @@
-import React, { PropsWithChildren, createContext, useContext } from 'react';
+import React, {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
-// Partials
-import { useEngine } from './use-engine';
+// Context
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
-const EngineContext = createContext<ReturnType<typeof useEngine> | null>(null);
+// Hooks
+import { useConductorContext } from './conductor-context';
+import { useHintContext } from './hint-context';
 
-const Provider: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const engine = useEngine();
+type ContextValue = ReturnType<typeof useStageContext> &
+  ReturnType<typeof useConductorContext> &
+  ReturnType<typeof useHintContext>;
 
-  return (
-    <EngineContext.Provider value={engine}>{children}</EngineContext.Provider>
-  );
+const Context = createContext<ContextValue | null>(null);
+
+const EngineProvider: React.FunctionComponent<PropsWithChildren> = ({
+  children,
+}) => {
+  const parent = useStageContext();
+  const conductor = useConductorContext(parent);
+  const hint = useHintContext(parent);
+
+  const value = { ...parent, ...conductor, ...hint };
+
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 };
 
 const useEngineContext = () => {
-  const engine = useContext(EngineContext);
+  const context = useContext(Context);
 
-  if (!engine) {
-    throw new Error('useEngineContext needs the engine Provider around it.');
+  if (!context) {
+    throw new Error('useEngineContext needs the EngineProvider around it.');
   }
 
-  return engine;
+  return context;
 };
 
-export { Provider, useEngineContext };
+export { EngineProvider, useEngineContext };

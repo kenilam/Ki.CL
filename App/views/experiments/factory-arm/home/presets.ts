@@ -1,5 +1,5 @@
 // Constants
-import { OBSTACLES } from './engine/obstacles';
+import { OBSTACLES } from './workspace/context/obstacles';
 
 // Spec
 import type { Preset } from './spec';

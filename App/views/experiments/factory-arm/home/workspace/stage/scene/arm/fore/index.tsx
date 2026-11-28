@@ -4,8 +4,10 @@ import React from 'react';
 import { Drei } from '@/three';
 
 // Partials
-import { Mounts } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/mounts';
-import { Hose } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/hose';
+import {
+  Hose,
+  Mounts,
+} from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/context';
 
 // Partials
 import { Motor } from './motor';
@@ -14,7 +16,7 @@ import { Motor } from './motor';
 import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/scene/materials';
 
 // Constants
-import { LINK } from '@/views/experiments/factory-arm/home/engine/arm';
+import { LINK } from '@/views/experiments/factory-arm/home/workspace/context';
 import { MOTORS, QUARTER } from './constants';
 
 /** Elbow, its motor housing, and the tapered forearm, in the elbow's frame. */

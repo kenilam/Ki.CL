@@ -4,23 +4,23 @@ import React from 'react';
 import type { Fiber } from '@/three';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { useGlow } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/use-glow';
 import { useSize } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/use-size';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import { DRAG } from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Constants
-import { DRAG } from '@/views/experiments/factory-arm/home/engine/layout';
 
 type Props = Pick<Solid, 'id'>;
 
 /** The obstacle as drawn. Clicking it selects it, or lets go of it when it's selected. */
 const Block: React.FunctionComponent<Props> = ({ id }) => {
-  const { select, selected } = useSelectionContext();
+  const { select, selected } = useStageContext();
   const material = useGlow(id);
   const size = useSize(id);
 

@@ -2,7 +2,7 @@
 import { THREE } from '@/three';
 
 // Constants
-import { PALLET } from '@/views/experiments/factory-arm/home/engine/layout';
+import { PALLET } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Helpers
 import { tokenColor } from '@/helper';

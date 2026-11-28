@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Constants
 import { WAYS } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/arrows/ways';
@@ -22,7 +22,7 @@ const ACTIVE = {
 const LIT = 250;
 
 const useLook = (id: string, axis: (typeof WAYS)[number]['axis']) => {
-  const { moving } = useObstaclesContext();
+  const { moving } = useStageContext();
   const { way } = WAYS.find((each) => {
     return each.axis === axis;
   })!;

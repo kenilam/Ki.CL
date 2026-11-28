@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Context
-import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { useFollow } from './use-follow';
@@ -12,7 +12,7 @@ import { useFollow } from './use-follow';
  * a case with no clear path.
  */
 const Notice: React.FunctionComponent = () => {
-  const { skipped, stopped } = useNoticesContext();
+  const { skipped, stopped } = useStageContext();
   const place = useFollow();
 
   if (!skipped && !stopped) {

@@ -7,31 +7,29 @@ import type { RapierRigidBody } from '@react-three/rapier';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
-import { useCasesContext } from '@/views/experiments/factory-arm/home/workspace/cases-context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Kinematics
 import {
+  CONVEYOR,
   bearing,
   forward,
-} from '@/views/experiments/factory-arm/home/engine/kinematics';
+} from '@/views/experiments/factory-arm/home/workspace/context';
+import type { Box } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Spec
-import type { Box } from '@/views/experiments/factory-arm/home/engine/box';
 
 // Constants
-import { CONVEYOR } from '@/views/experiments/factory-arm/home/engine/layout';
 
 /**
  * Places the case where the engine says each frame: on its pallet, on the
  * pad, or riding the belt.
  */
 const usePlace = (box: Box) => {
-  const { joints } = useArmContext();
-  const { write } = useCasesContext();
   const {
     conductor: { state },
+    joints,
+    track,
   } = useEngineContext();
 
   const body = useRef<RapierRigidBody>(null);
@@ -77,16 +75,16 @@ const usePlace = (box: Box) => {
     );
   });
 
-  const track = useCallback(
+  const ref = useCallback(
     (next: RapierRigidBody | null) => {
       body.current = next;
 
-      return next ? write.track(box.id, { body: next, box }) : undefined;
+      return next ? track(box.id, { body: next, box }) : undefined;
     },
-    [box, write]
+    [box, track]
   );
 
-  return { track, visual };
+  return { ref, visual };
 };
 
 export { usePlace };

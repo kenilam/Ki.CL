@@ -1,11 +1,9 @@
 // Context
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** Whether the running cell came from the preset, and building the cell from it. */
 const usePlay = (id: string) => {
-  const { active } = useFactoryArmContext();
-  const { start } = useFactoryArmContext();
-  const { presets } = useFactoryArmContext();
+  const { active, presets, start } = useWorkspaceContext();
 
   const play = () => {
     const preset = presets.find((each) => {

@@ -8,7 +8,7 @@ import { Triangle } from './triangle';
 import { useSize } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/use-size';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Constants
 import { WAYS } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/arrows/ways';

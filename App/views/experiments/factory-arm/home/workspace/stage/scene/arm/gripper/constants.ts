@@ -1,5 +1,8 @@
 // Constants
-import { GRIPPER, LINK } from '@/views/experiments/factory-arm/home/engine/arm';
+import {
+  GRIPPER,
+  LINK,
+} from '@/views/experiments/factory-arm/home/workspace/context';
 
 const QUARTER = Math.PI / 2;
 

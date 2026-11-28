@@ -1,5 +1,5 @@
 // Kinematics
-import type { Point } from '@/views/experiments/factory-arm/home/engine/kinematics';
+import type { Point } from '@/views/experiments/factory-arm/home/workspace/context';
 
 const QUARTER = Math.PI / 2;
 

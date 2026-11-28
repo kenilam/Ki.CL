@@ -1,12 +1,8 @@
 // Context
-import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
-import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
-import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Arm geometry
-import { collides } from '@/views/experiments/factory-arm/home/engine/body';
+import { collides } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** How close the arm comes to an obstacle it doesn't know of before it feels it, in metres. */
 const FEEL = 0.01;
@@ -17,11 +13,8 @@ const FEEL = 0.01;
  * what it felt this frame.
  */
 const useFeel = () => {
-  const { joints } = useArmContext();
-  const { known, write } = useKnowledgeContext();
-  const { obstacles } = useObstaclesContext();
-  const { note } = useFactoryArmContext();
-  const { conductor } = useEngineContext();
+  const { conductor, joints, known, learn, note, obstacles } =
+    useEngineContext();
 
   return () => {
     const held = conductor.state.holding?.own;
@@ -41,7 +34,7 @@ const useFeel = () => {
     );
 
     if (felt.length) {
-      write.learn(felt.map(({ id }) => id));
+      learn(felt.map(({ id }) => id));
       note(
         {
           context: 'felt',

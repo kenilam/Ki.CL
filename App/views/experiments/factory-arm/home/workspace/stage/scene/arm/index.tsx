@@ -9,7 +9,7 @@ import { Upper } from './upper';
 import { usePose } from './use-pose';
 
 // Constants
-import { LINK } from '@/views/experiments/factory-arm/home/engine/arm';
+import { LINK } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /*
  * Each link points down its own +z, and each joint pitches about its own x.

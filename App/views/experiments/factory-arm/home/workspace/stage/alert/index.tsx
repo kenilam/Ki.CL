@@ -7,7 +7,7 @@ import { Status } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 /**
  * Announces the scene's badges to screen readers. The scene is one picture
@@ -16,7 +16,7 @@ import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspac
  */
 const Alert: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { skipped, stopped } = useNoticesContext();
+  const { skipped, stopped } = useStageContext();
 
   return (
     <>

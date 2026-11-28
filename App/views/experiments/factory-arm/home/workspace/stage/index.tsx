@@ -1,43 +1,20 @@
 import React from 'react';
 
-// Libraries
-import classNames from 'classnames';
-
-// Components
-import { Frame } from 'design/components';
+// Context
+import { useWorkspaceContext } from '@/views/experiments/factory-arm/home/workspace/context';
+import { StageProvider } from './context';
 
 // Partials
-import { Alert } from './alert';
-import { Notice } from './notice';
-import { Remove } from './remove';
-import { Scene } from './scene';
-
-// Constants
-import { CLASS_NAME } from '@/views/experiments/factory-arm/constants';
+import { Contents } from './contents';
 
 const Stage: React.FunctionComponent = () => {
-  return (
-    <>
-      <Frame>
-        {/* The frame's own element: the canvas sizes itself to fill it, and the overlays sit over the canvas in its coordinates. */}
-        <figure
-          className={classNames(
-            CLASS_NAME,
-            // Dragging turns the view and pinching zooms it, so the page must not.
-            'kicl-overscroll-behavior-none',
-            'kicl-position-relative',
-            'kicl-touch-action-none',
-            'kicl-user-select-none'
-          )}
-        >
-          <Scene />
-          <Notice />
-          <Remove />
-        </figure>
-      </Frame>
+  const { run } = useWorkspaceContext();
 
-      <Alert />
-    </>
+  // Each run builds the stage and its cell again from the applied setup.
+  return (
+    <StageProvider key={run}>
+      <Contents />
+    </StageProvider>
   );
 };
 

@@ -4,11 +4,10 @@ import { useEffect } from 'react';
 import { Fiber, THREE } from '@/three';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import { useStageContext } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Kinematics
-import type { Point } from '@/views/experiments/factory-arm/home/engine/kinematics';
+import type { Point } from '@/views/experiments/factory-arm/home/workspace/context';
 
 // Partials
 import { useNudge } from './use-nudge';
@@ -25,8 +24,7 @@ const KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
  * the arrows drawn round it.
  */
 const useKeys = () => {
-  const { select, selected } = useSelectionContext();
-  const { write } = useObstaclesContext();
+  const { select, selected, withdraw } = useStageContext();
   const camera = Fiber.useThree((state) => state.camera);
   const nudge = useNudge();
 
@@ -45,7 +43,7 @@ const useKeys = () => {
       if (event.key === 'Delete' || event.key === 'Backspace') {
         event.preventDefault();
         select(null);
-        write.withdraw(selected);
+        withdraw(selected);
 
         return;
       }
@@ -87,7 +85,7 @@ const useKeys = () => {
     window.addEventListener('keydown', press);
 
     return () => window.removeEventListener('keydown', press);
-  }, [camera, nudge, select, selected, write]);
+  }, [camera, nudge, select, selected, withdraw]);
 };
 
 export { useKeys };

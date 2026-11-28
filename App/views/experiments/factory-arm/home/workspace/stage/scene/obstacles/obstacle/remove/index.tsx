@@ -1,13 +1,13 @@
 import React from 'react';
 
 // Overlays
-import { toAnchor } from '@/views/experiments/factory-arm/home/workspace/stage/overlays';
+import { toAnchor } from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Partials
 import { useSize } from '@/views/experiments/factory-arm/home/workspace/stage/scene/obstacles/obstacle/use-size';
 
 // Spec
-import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
+import type { Solid } from '@/views/experiments/factory-arm/home/workspace/context';
 
 /** How far above the obstacle's top the button floats, clear of its up arrow, in metres. */
 const ABOVE = 0.4;

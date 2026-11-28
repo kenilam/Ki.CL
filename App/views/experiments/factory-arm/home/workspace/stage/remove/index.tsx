@@ -13,11 +13,12 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useSelectionContext } from '@/views/experiments/factory-arm/home/workspace/selection-context';
-import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
+import {
+  toElement,
+  useStageContext,
+} from '@/views/experiments/factory-arm/home/workspace/stage/context';
 
 // Overlays
-import { toElement } from '@/views/experiments/factory-arm/home/workspace/stage/overlays';
 
 /**
  * A button over the selected obstacle that takes it out of the cell, as the
@@ -25,8 +26,7 @@ import { toElement } from '@/views/experiments/factory-arm/home/workspace/stage/
  */
 const Remove: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { select, selected } = useSelectionContext();
-  const { write } = useObstaclesContext();
+  const { select, selected, withdraw } = useStageContext();
 
   if (!selected) {
     return null;
@@ -42,7 +42,7 @@ const Remove: React.FunctionComponent = () => {
       )}
       onClick={() => {
         select(null);
-        write.withdraw(selected);
+        withdraw(selected);
       }}
       ref={toElement('remove')}
       style={{ visibility: 'hidden' }}

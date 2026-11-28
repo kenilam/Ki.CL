@@ -4,7 +4,7 @@ import React from 'react';
 import { Drei } from '@/three';
 
 // Partials
-import { Mounts } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/mounts';
+import { Mounts } from '@/views/experiments/factory-arm/home/workspace/stage/scene/arm/context';
 import { Light } from './light';
 import { Plate } from './plate';
 import { useRoll } from './use-roll';
@@ -13,7 +13,10 @@ import { useRoll } from './use-roll';
 import { MATERIAL } from '@/views/experiments/factory-arm/home/workspace/stage/scene/materials';
 
 // Constants
-import { GRIPPER, LINK } from '@/views/experiments/factory-arm/home/engine/arm';
+import {
+  GRIPPER,
+  LINK,
+} from '@/views/experiments/factory-arm/home/workspace/context';
 import { HEIGHT, MIDDLE, QUARTER } from './constants';
 
 /** Vacuum box gripper, in the wrist's frame; its pad face is the arm's tip. */
