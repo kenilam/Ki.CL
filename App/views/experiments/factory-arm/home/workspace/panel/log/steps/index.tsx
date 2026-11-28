@@ -4,7 +4,7 @@ import React from 'react';
 import { List } from 'design/components';
 
 // Context
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { type Entry } from '@/views/experiments/factory-arm/home/spec';
 
 // Partials
@@ -14,7 +14,7 @@ type Props = Pick<Entry, 'run'>;
 
 /** A run's steps in the log, newest first. */
 const Steps: React.FunctionComponent<Props> = ({ run }) => {
-  const { log } = useLogContext();
+  const { log } = useFactoryArmContext();
 
   return (
     <List gap='narrower' is='ol'>

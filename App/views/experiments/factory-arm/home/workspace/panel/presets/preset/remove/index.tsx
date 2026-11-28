@@ -7,7 +7,7 @@ import { Button } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePresetsContext } from '@/views/experiments/factory-arm/home/presets-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Spec
 import type * as Spec from '@/views/experiments/factory-arm/home/spec';
@@ -17,7 +17,7 @@ type Props = Pick<Spec.Preset, 'id'>;
 /** Removes a preset the operator saved. */
 const Remove: React.FunctionComponent<Props> = ({ id }) => {
   const { t } = useTranslation();
-  const { discard } = usePresetsContext();
+  const { discard } = useFactoryArmContext();
 
   return (
     <Button onClick={() => discard(id)} size='small' variant='ghost'>

@@ -4,8 +4,8 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import type { useAppliedContext } from '@/views/experiments/factory-arm/home/context/applied-context';
+import type { useLogContext } from '@/views/experiments/factory-arm/home/context/log-context';
 
 // Partials
 import { PRESETS } from '@/views/experiments/factory-arm/home/presets';
@@ -15,10 +15,13 @@ import { useSaved } from './use-saved';
 import type { Setup } from '@/views/experiments/factory-arm/home/spec';
 
 /** The presets, the ones that ship with the page and the operator's own. */
-const usePresets = () => {
+const usePresetsContext = ({
+  apply,
+  forget,
+  note,
+}: Pick<ReturnType<typeof useAppliedContext>, 'apply' | 'forget'> &
+  Pick<ReturnType<typeof useLogContext>, 'note'>) => {
   const { t } = useTranslation('factory-arm');
-  const { apply, forget } = useAppliedContext();
-  const { note } = useLogContext();
   const { discard: drop, save: keep, saved } = useSaved();
 
   // A removed preset can't stay the active one.
@@ -55,4 +58,4 @@ const usePresets = () => {
   );
 };
 
-export { usePresets };
+export { usePresetsContext };

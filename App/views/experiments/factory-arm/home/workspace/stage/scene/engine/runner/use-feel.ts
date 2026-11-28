@@ -2,7 +2,7 @@
 import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
 import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
 import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Arm geometry
@@ -20,7 +20,7 @@ const useFeel = () => {
   const { joints } = useArmContext();
   const { known, write } = useKnowledgeContext();
   const { obstacles } = useObstaclesContext();
-  const { note } = useLogContext();
+  const { note } = useFactoryArmContext();
   const { conductor } = useEngineContext();
 
   return () => {

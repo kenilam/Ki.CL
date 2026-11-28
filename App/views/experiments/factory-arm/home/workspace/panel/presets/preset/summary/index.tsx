@@ -7,7 +7,7 @@ import { CardDescription } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePresetsContext } from '@/views/experiments/factory-arm/home/presets-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Spec
 import type * as Spec from '@/views/experiments/factory-arm/home/spec';
@@ -17,7 +17,7 @@ type Props = Pick<Spec.Preset, 'id'>;
 /** How many layers, obstacles and stacks the preset builds. */
 const Summary: React.FunctionComponent<Props> = ({ id }) => {
   const { t } = useTranslation('factory-arm');
-  const { presets } = usePresetsContext();
+  const { presets } = useFactoryArmContext();
   const preset = presets.find((each) => {
     return each.id === id;
   });

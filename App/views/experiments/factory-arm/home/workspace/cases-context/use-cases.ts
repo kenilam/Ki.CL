@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import type { RapierRigidBody } from '@react-three/rapier';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Stack
 import { stack } from '@/views/experiments/factory-arm/home/engine/stack';
@@ -16,7 +16,7 @@ type Body = { body: RapierRigidBody; box: Box };
 
 /** The cases the arm moves, built from the applied setup, and their bodies. */
 const useCases = () => {
-  const { applied } = useAppliedContext();
+  const { applied } = useFactoryArmContext();
   const bodies = useRef(new Map<string, Body>());
   const [boxes, setBoxes] = useState(() => stack(applied.pile, applied.stacks));
 

@@ -13,7 +13,7 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { type Entry } from '@/views/experiments/factory-arm/home/spec';
 
 // Helpers
@@ -24,7 +24,7 @@ type Props = Pick<Entry, 'id'>;
 /** One step, with its time and a dot for how it went. */
 const Step: React.FunctionComponent<Props> = ({ id }) => {
   const { i18n, t } = useTranslation('factory-arm');
-  const { log } = useLogContext();
+  const { log } = useFactoryArmContext();
   const entry = log.find((each) => {
     return each.id === id;
   });

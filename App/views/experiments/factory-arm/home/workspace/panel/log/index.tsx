@@ -7,7 +7,7 @@ import { Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Clear } from './clear';
@@ -22,7 +22,7 @@ import { Steps } from './steps';
  */
 const Log: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { log } = useLogContext();
+  const { log } = useFactoryArmContext();
   // The runs, newest first.
   const [latest, ...earlier] = [...new Set(log.map(({ run }) => run))];
 

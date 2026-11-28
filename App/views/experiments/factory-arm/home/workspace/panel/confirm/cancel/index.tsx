@@ -7,11 +7,11 @@ import { Button, ListItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePendingContext } from '@/views/experiments/factory-arm/home/pending-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 const Cancel: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { cancel } = usePendingContext();
+  const { cancel } = useFactoryArmContext();
 
   return (
     <ListItem>

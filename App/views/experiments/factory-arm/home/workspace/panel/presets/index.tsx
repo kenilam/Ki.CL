@@ -4,7 +4,7 @@ import React from 'react';
 import { List } from 'design/components';
 
 // Context
-import { usePresetsContext } from '@/views/experiments/factory-arm/home/presets-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Preset } from './preset';
@@ -15,7 +15,7 @@ import { Unsaved } from './unsaved';
  * Once the cell is changed, a footer offers to save it as a new one.
  */
 const Presets: React.FunctionComponent = () => {
-  const { presets } = usePresetsContext();
+  const { presets } = useFactoryArmContext();
 
   return (
     <>

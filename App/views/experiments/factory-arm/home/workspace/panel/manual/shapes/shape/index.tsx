@@ -10,7 +10,7 @@ import { Button, ListItem, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useCellContext } from '@/views/experiments/factory-arm/home/cell-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Obstacles
 import {
@@ -25,7 +25,7 @@ type Props = { shape: (typeof NAMES)[number] };
 
 const Shape: React.FunctionComponent<Props> = ({ shape }) => {
   const { t } = useTranslation('factory-arm');
-  const { cell } = useCellContext();
+  const { cell } = useFactoryArmContext();
   const [width, height, depth] = SHAPES[shape].size;
 
   return (

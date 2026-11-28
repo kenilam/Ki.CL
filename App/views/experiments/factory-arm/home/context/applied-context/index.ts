@@ -17,7 +17,7 @@ const [FIRST] = PRESETS;
  * the cell has changed since. The page opens on the last run, as it was left,
  * or on the first preset.
  */
-const useApplied = () => {
+const useAppliedContext = () => {
   const [previous] = useState(last.read);
   const [applied, setApplied] = useState<Setup>(previous?.setup ?? FIRST);
   // The preset the running cell was built from, or saved as; none when set up by hand.
@@ -50,4 +50,4 @@ const useApplied = () => {
   return { active, applied, apply, edit, edited, forget };
 };
 
-export { useApplied };
+export { useAppliedContext };

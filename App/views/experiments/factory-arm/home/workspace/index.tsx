@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Context
-import { useRunContext } from '@/views/experiments/factory-arm/home/run-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { Provider as ArmProvider } from './arm-context';
 import { Provider as CasesProvider } from './cases-context';
 import { Provider as KnowledgeProvider } from './knowledge-context';
@@ -23,7 +23,7 @@ import { Stage } from './stage';
  * behind the settings button.
  */
 const Workspace: React.FunctionComponent = () => {
-  const { run } = useRunContext();
+  const { run } = useFactoryArmContext();
 
   return (
     <>

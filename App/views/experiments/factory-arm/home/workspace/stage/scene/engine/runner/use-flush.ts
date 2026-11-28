@@ -1,13 +1,13 @@
 // Context
 import { useNoticesContext } from '@/views/experiments/factory-arm/home/workspace/notices-context';
 import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 const useFlush = () => {
   const { alarm, calm, skip } = useNoticesContext();
   const { write } = useKnowledgeContext();
-  const { note } = useLogContext();
+  const { note } = useFactoryArmContext();
   const { conductor } = useEngineContext();
 
   return () => {

@@ -7,7 +7,7 @@ import { Segmented, SegmentedItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePanelContext } from '@/views/experiments/factory-arm/home/panel-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 
@@ -17,7 +17,7 @@ import { TABS } from '@/views/experiments/factory-arm/home/workspace/panel/tabs/
 /** Switches the panel between presets and the manual setup. */
 const Switch: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { setTab, tab } = usePanelContext();
+  const { setTab, tab } = useFactoryArmContext();
 
   return (
     <Segmented

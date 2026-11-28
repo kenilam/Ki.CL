@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
-import { useDraftContext } from '@/views/experiments/factory-arm/home/draft-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
-import { usePanelContext } from '@/views/experiments/factory-arm/home/panel-context';
+import type { useAppliedContext } from '@/views/experiments/factory-arm/home/context/applied-context';
+import type { useDraftContext } from '@/views/experiments/factory-arm/home/context/draft-context';
+import type { useLogContext } from '@/views/experiments/factory-arm/home/context/log-context';
+import type { usePanelContext } from '@/views/experiments/factory-arm/home/context/panel-context';
 
 // Spec
 import type {
@@ -25,11 +25,15 @@ const started = (setup: Preset | Setup): Step => {
 };
 
 /** The runs: how many there have been, and building the cell again for the next. */
-const useRun = () => {
-  const { apply } = useAppliedContext();
-  const { setDraft } = useDraftContext();
-  const { begin } = useLogContext();
-  const { fold } = usePanelContext();
+const useRunContext = ({
+  apply,
+  setDraft,
+  begin,
+  fold,
+}: Pick<ReturnType<typeof useAppliedContext>, 'apply'> &
+  Pick<ReturnType<typeof useDraftContext>, 'setDraft'> &
+  Pick<ReturnType<typeof useLogContext>, 'begin'> &
+  Pick<ReturnType<typeof usePanelContext>, 'fold'>) => {
   // Counts runs; the cell is built again whenever it goes up.
   const [run, setRun] = useState(0);
 
@@ -49,4 +53,4 @@ const useRun = () => {
   return useMemo(() => ({ proceed, run }), [proceed, run]);
 };
 
-export { useRun };
+export { useRunContext };

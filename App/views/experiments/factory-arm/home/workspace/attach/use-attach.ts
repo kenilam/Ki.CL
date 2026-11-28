@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 
 // Context
-import { useCellContext } from '@/views/experiments/factory-arm/home/cell-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useArmContext } from '@/views/experiments/factory-arm/home/workspace/arm-context';
 import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
 
 /** The panel reaches this run's cell through the setup, which outlives it. */
 const useAttach = () => {
-  const { attach } = useCellContext();
+  const { attach } = useFactoryArmContext();
   const { working } = useArmContext();
   const { obstacles, write } = useObstaclesContext();
 

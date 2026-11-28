@@ -8,8 +8,7 @@ import type { Shape } from '@/views/experiments/factory-arm/home/engine/obstacle
 import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
 
 /**
@@ -18,8 +17,8 @@ import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/worksp
  * setup, and the arm knows where it now stands.
  */
 const useObstacles = () => {
-  const { applied, edit } = useAppliedContext();
-  const { note } = useLogContext();
+  const { applied, edit } = useFactoryArmContext();
+  const { note } = useFactoryArmContext();
   const {
     write: { placed, removed },
   } = useKnowledgeContext();

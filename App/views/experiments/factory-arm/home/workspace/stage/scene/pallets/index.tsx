@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Pallet } from './pallet';
@@ -14,7 +14,7 @@ import {
 
 /** The pallets the stacks come in on, one for each stack, and the buffer pallet. */
 const Pallets: React.FunctionComponent = () => {
-  const { applied } = useAppliedContext();
+  const { applied } = useFactoryArmContext();
 
   return (
     <>

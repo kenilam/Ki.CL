@@ -10,11 +10,11 @@ import * as Tb from 'react-icons/tb';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useDraftContext } from '@/views/experiments/factory-arm/home/draft-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 const Seed: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { draft, setDraft } = useDraftContext();
+  const { draft, setDraft } = useFactoryArmContext();
 
   return (
     <ListItem

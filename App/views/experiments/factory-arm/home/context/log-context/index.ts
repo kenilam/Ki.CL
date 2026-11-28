@@ -10,7 +10,7 @@ import type { Entry, Step } from '@/views/experiments/factory-arm/home/spec';
 const LIMIT = 1000;
 
 /** Every step the cell took, across runs, and kept in this browser across visits. */
-const useLog = () => {
+const useLogContext = () => {
   // Earlier visits' runs come back from this browser; this visit's carry on from them.
   const [log, setLog] = useState<Entry[]>(kept.read);
   const counted = useRef(Math.max(0, ...log.map(({ id }) => id)));
@@ -59,4 +59,4 @@ const useLog = () => {
   );
 };
 
-export { useLog };
+export { useLogContext };

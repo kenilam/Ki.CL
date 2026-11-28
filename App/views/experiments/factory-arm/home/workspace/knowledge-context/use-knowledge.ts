@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 
 // Context
-import { useAppliedContext } from '@/views/experiments/factory-arm/home/applied-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Obstacles
 import { vision } from '@/views/experiments/factory-arm/home/engine/vision';
@@ -16,7 +16,7 @@ import { vision } from '@/views/experiments/factory-arm/home/engine/vision';
  * each obstacle last stood in the way of a move.
  */
 const useKnowledge = () => {
-  const { applied } = useAppliedContext();
+  const { applied } = useFactoryArmContext();
   const found = useRef(0);
   // What the overhead camera sees is known before the arm moves.
   const known = useRef(new Set(vision(applied.obstacles)));

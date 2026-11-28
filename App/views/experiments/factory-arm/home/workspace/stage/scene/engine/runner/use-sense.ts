@@ -3,7 +3,7 @@ import { useRef } from 'react';
 // Context
 import { useKnowledgeContext } from '@/views/experiments/factory-arm/home/workspace/knowledge-context';
 import { useObstaclesContext } from '@/views/experiments/factory-arm/home/workspace/obstacles-context';
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { useEngineContext } from '@/views/experiments/factory-arm/home/workspace/stage/scene/engine/context';
 
 // Spec
@@ -17,7 +17,7 @@ import type { Solid } from '@/views/experiments/factory-arm/home/engine/solid';
 const useSense = () => {
   const { found, known } = useKnowledgeContext();
   const { obstacles } = useObstaclesContext();
-  const { note } = useLogContext();
+  const { note } = useFactoryArmContext();
   const { conductor } = useEngineContext();
 
   // The obstacles and what was known of them, as the conductor was last told.

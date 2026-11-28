@@ -7,14 +7,13 @@ import { Button, ListItem } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePendingContext } from '@/views/experiments/factory-arm/home/pending-context';
-import { useRunContext } from '@/views/experiments/factory-arm/home/run-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 /** Builds the cell again with the setup that was waiting on the answer. */
 const Proceed: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { cancel, pending } = usePendingContext();
-  const { proceed } = useRunContext();
+  const { cancel, pending } = useFactoryArmContext();
+  const { proceed } = useFactoryArmContext();
 
   const confirm = () => {
     cancel();

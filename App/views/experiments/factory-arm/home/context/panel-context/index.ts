@@ -6,7 +6,7 @@ import { useResponsive } from 'design/hooks';
 type Tab = 'preset' | 'manual' | 'log';
 
 /** Which tab the panel shows, and whether it's open; kept here so it stays as left across runs. */
-const usePanel = () => {
+const usePanelContext = () => {
   const { isNarrow } = useResponsive();
   const [tab, setTab] = useState<Tab>('preset');
   // Open beside the stage where there's room for it, folded away on small screens.
@@ -23,4 +23,4 @@ const usePanel = () => {
   );
 };
 
-export { usePanel };
+export { usePanelContext };

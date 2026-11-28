@@ -7,7 +7,7 @@ import { Details, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useLogContext } from '@/views/experiments/factory-arm/home/log-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 import { type Entry } from '@/views/experiments/factory-arm/home/spec';
 
 // Partials
@@ -24,7 +24,7 @@ type Props = {
 /** An earlier run, folded into a disclosure named by how it started, to open when wanted. */
 const Run: React.FunctionComponent<Props> = ({ id: run }) => {
   const { i18n, t } = useTranslation('factory-arm');
-  const { log } = useLogContext();
+  const { log } = useFactoryArmContext();
   const entries = log.filter((entry) => entry.run === run);
   // Oldest last: the step that started that run. A run the page opened with wasn't started by a step.
   const first = entries[entries.length - 1];

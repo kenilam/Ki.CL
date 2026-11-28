@@ -7,7 +7,7 @@ import { Sheet } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePanelContext } from '@/views/experiments/factory-arm/home/panel-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Confirm } from './confirm';
@@ -32,7 +32,7 @@ const CONTENTS = {
  */
 const Panel: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { open, setOpen, tab } = usePanelContext();
+  const { open, setOpen, tab } = useFactoryArmContext();
 
   return (
     <Sheet

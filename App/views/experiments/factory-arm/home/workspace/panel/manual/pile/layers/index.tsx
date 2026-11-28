@@ -7,7 +7,7 @@ import { ListItem, Select } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useDraftContext } from '@/views/experiments/factory-arm/home/draft-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Option } from './option';
@@ -17,7 +17,7 @@ import { LAYERS } from './constants';
 
 const Layers: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { draft, setDraft } = useDraftContext();
+  const { draft, setDraft } = useFactoryArmContext();
   const id = useId();
 
   return (

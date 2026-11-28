@@ -4,7 +4,7 @@ import React from 'react';
 import { Dialog, List } from 'design/components';
 
 // Context
-import { usePendingContext } from '@/views/experiments/factory-arm/home/pending-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { Cancel } from './cancel';
@@ -19,7 +19,7 @@ import { MESSAGE_ID, TITLE_ID } from './constants';
  * drops what it has queued and the case on its pad.
  */
 const Confirm: React.FunctionComponent = () => {
-  const { cancel, pending } = usePendingContext();
+  const { cancel, pending } = useFactoryArmContext();
 
   return (
     <Dialog

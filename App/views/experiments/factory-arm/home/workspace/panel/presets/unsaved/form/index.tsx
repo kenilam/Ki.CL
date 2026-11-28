@@ -7,14 +7,14 @@ import { Button, Input } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { usePresetsContext } from '@/views/experiments/factory-arm/home/presets-context';
+import { useFactoryArmContext } from '@/views/experiments/factory-arm/home/context';
 
 // Partials
 import { useName } from './use-name';
 
 const Form: React.FunctionComponent = () => {
   const { t } = useTranslation('factory-arm');
-  const { next } = usePresetsContext();
+  const { next } = useFactoryArmContext();
   const { name, setName, submit } = useName();
 
   return (
