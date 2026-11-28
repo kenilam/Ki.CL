@@ -47,6 +47,21 @@
       {
         "case": "kebabCase"
       }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../*"],
+            "message": "Climb with a path alias, never ../."
+          },
+          {
+            "group": ["react-icons/*", "!react-icons/tb", "!react-icons/lib"],
+            "message": "Icons come from Tabler Icons: react-icons/tb."
+          }
+        ]
+      }
     ]
   },
   "overrides": [
@@ -54,6 +69,26 @@
       "files": ["**/*.config.{ts,js,mjs,cjs}", "**/codegen.ts"],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["App/.client/**", "**/scripts/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react-icons/*",
+                  "!react-icons/tb",
+                  "!react-icons/lib"
+                ],
+                "message": "Icons come from Tabler Icons: react-icons/tb."
+              }
+            ]
+          }
+        ]
       }
     }
   ]
