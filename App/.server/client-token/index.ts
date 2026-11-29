@@ -89,19 +89,28 @@ function verify(
   }
 }
 
-const publicKey = process.env.KICL_CLIENT_PUBLIC_KEY
-  ? toPublicKey(process.env.KICL_CLIENT_PUBLIC_KEY)
-  : null;
+/** `deny` lists the subjects cut off before their token expires, comma-separated. */
+function trust({
+  deny,
+  key,
+}: {
+  deny: string | undefined;
+  key: string | undefined;
+}) {
+  return {
+    denied: new Set(
+      deny
+        ?.split(',')
+        .map((sub) => {
+          return sub.trim();
+        })
+        .filter(Boolean)
+    ),
+    publicKey: key ? toPublicKey(key) : null,
+  };
+}
 
-/** Subjects cut off before their token expires, comma-separated. */
-const denied = new Set(
-  (process.env.KICL_CLIENT_DENY ?? '')
-    .split(',')
-    .map((sub) => {
-      return sub.trim();
-    })
-    .filter(Boolean)
-);
+type Trust = ReturnType<typeof trust>;
 
 /**
  * Reads the client's token and removes it, so it never reaches the services.
@@ -109,7 +118,10 @@ const denied = new Set(
  * through Express. `undefined` when no token was sent, `null` when one was
  * sent and failed.
  */
-function check(request: IncomingMessage): Claims | null | undefined {
+function check(
+  request: IncomingMessage,
+  { denied, publicKey }: Trust
+): Claims | null | undefined {
   const token = request.headers[TOKEN_HEADER];
 
   delete request.headers[TOKEN_HEADER];
@@ -123,9 +135,9 @@ function check(request: IncomingMessage): Claims | null | undefined {
   return verified && !denied.has(verified.sub) ? verified : null;
 }
 
-function apply(app: Express): void {
+function apply(app: Express, trusted: Trust): void {
   app.use((request, response, next) => {
-    const claims = check(request);
+    const claims = check(request, trusted);
 
     // A token that was sent but does not verify is refused outright, so a
     // client with an expired one sees why instead of a password prompt.
@@ -144,5 +156,14 @@ function apply(app: Express): void {
   });
 }
 
-export { TOKEN_HEADER, apply, check, sign, toPrivateKey, toPublicKey, verify };
-export type { Claims };
+export {
+  TOKEN_HEADER,
+  apply,
+  check,
+  sign,
+  toPrivateKey,
+  toPublicKey,
+  trust,
+  verify,
+};
+export type { Claims, Trust };

@@ -12,7 +12,7 @@ export function use(middleware: RequestHandler): void {
 }
 
 // An upgrade skips Express, so the socket route is handed it here, after the same client-token check.
-export function attach(server: Server): void {
+export function attach(server: Server, trusted: clientToken.Trust): void {
   const upgrade = subscriptions?.upgrade;
 
   if (!upgrade) {
@@ -20,7 +20,7 @@ export function attach(server: Server): void {
   }
 
   server.on('upgrade', (request, socket, head) => {
-    if (clientToken.check(request) === null) {
+    if (clientToken.check(request, trusted) === null) {
       socket.destroy();
       return;
     }

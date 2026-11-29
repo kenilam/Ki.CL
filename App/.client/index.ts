@@ -23,7 +23,8 @@ import * as dotenv from 'dotenv';
 import { getAlias, getStyleLayer, LAYER_ORDER } from './helper';
 
 import fs from 'node:fs';
-import { collectMiddleware } from '../middleware/collect';
+import * as env from '../env';
+import { createCollect } from '../middleware/collect';
 import {
   CARD_PATH,
   isPath as isCrawlPath,
@@ -31,15 +32,10 @@ import {
 import { createTexts, escapeJson } from '../middleware/texts';
 
 import configJSON from '../app.config.json';
-import { DEV, UNITS } from '../units';
+import { UNITS } from '../units';
 import tsconfigJSON from '../tsconfig.json';
 
 dotenv.config({ path: `${appRoot.path}/.env` });
-
-const OPEN = `https://${configJSON.host}.${configJSON.domain}:${process.env.PORT}`;
-
-const API_URL = process.env.KICL_API_URL || DEV.api;
-const CORE_URL = process.env.KICL_CORE_URL || DEV.assets;
 
 /*
  * Kept in step with `App/.server/proxy` - the two run the same site and have
@@ -70,17 +66,14 @@ type PreviewServer = Exclude<
   undefined
 >;
 type Proxy = PreviewServer['proxy'];
-type Open = PreviewServer['open'];
 
 type Props = {
   config?: typeof configJSON;
-  open?: Open;
-  proxy?: Proxy;
   root?: string;
   tsconfig?: typeof tsconfigJSON;
 };
 
-const DEFAULT: Omit<Required<Props>, 'proxy' | 'open'> = {
+const DEFAULT: Required<Props> = {
   config: configJSON,
   root: appRoot.path,
   tsconfig: tsconfigJSON,
@@ -89,81 +82,27 @@ const DEFAULT: Omit<Required<Props>, 'proxy' | 'open'> = {
 const getConfig = ({
   config = DEFAULT.config,
   root = DEFAULT.root,
-  proxy,
   tsconfig = DEFAULT.tsconfig,
 }: Props = DEFAULT) => {
-  return defineConfig(async (env) => {
-    const production = env.mode === 'production';
+  return defineConfig(async ({ command, mode }) => {
+    const production = mode === 'production';
 
-    console.log(`Running in ${env.mode} mode`);
+    console.log(`Running in ${mode} mode`);
 
-    const backendProxy: Proxy = {
-      /*
-       * First, since Vite takes the first match: core's images, ahead of the units' own routes.
-       *
-       * Narrowed to the individual segments rather than all of `/assets`,
-       * because a production build emits the site's own bundles there too.
-       * Forwarding the whole prefix sent the application's JavaScript to an
-       * API that has never heard of it, so `vite preview` served a blank page
-       * and 404'd its own bootstrap - the same trap `App/.server/proxy`
-       * already sprang.
-       *
-       * The prefix itself cannot move: image URLs are stored in the database
-       * as `/assets/taxon-visual/*`. The trailing slash matters: Vite matches
-       * by prefix, and the site's own `taxon-visual-*.js` chunk starts the same.
-       */
-      ...Object.fromEntries(
-        ASSET_SEGMENTS.map((segment) => {
-          return [
-            `/assets/${segment}/`,
-            {
-              target: CORE_URL,
-              changeOrigin: true,
-              secure: false,
-            },
-          ];
-        })
-      ),
-      ...Object.fromEntries(
-        Object.values(UNITS).flatMap(({ address, env, url, paths }) => {
-          return paths.map((path) => {
-            return [
-              `${address}${path}`,
-              {
-                target: process.env[env] || url,
-                changeOrigin: true,
-                secure: false,
-                rewrite: (request: string) => {
-                  return request.slice(address.length);
-                },
-                // A service redirects within its own root, so its address on the site goes back in front.
-                configure: (proxy) => {
-                  proxy.on('proxyRes', (response) => {
-                    const { location } = response.headers;
-
-                    if (address && location?.startsWith('/')) {
-                      response.headers.location = `${address}${location}`;
-                    }
-                  });
-                },
-              },
-            ];
-          });
-        })
-      ),
-      // The graph, after the API's client, which shares its prefix.
-      '/api': {
-        target: API_URL,
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-        rewrite: (request: string) => {
-          return request.slice('/api'.length);
-        },
-      },
-    };
-
-    const texts = createTexts({ url: API_URL });
+    // A build serves nothing, and the image is built where there is no `.env`.
+    const values =
+      command === 'serve'
+        ? env.read([
+            'PORT',
+            'TURNSTILE_SITE_KEY',
+            'KICL_ANALYTICS_SALT',
+            'KICL_API_URL',
+            'KICL_CORE_URL',
+            ...Object.values(UNITS).map((unit) => {
+              return unit.env;
+            }),
+          ])
+        : null;
 
     const plugins: UserConfig['plugins'] = [
       // Federation must run early so shared virtual modules exist before dep optimize
@@ -227,34 +166,36 @@ const getConfig = ({
            */
           disableDynamicRemoteTypeHints: true,
         },
-        dts: {
-          consumeTypes: {
-            /*
-             * Pointed at the remote directly, and absolutely.
-             *
-             * The runtime entry above is deliberately relative so the browser
-             * loads it same-origin through the Vite proxy, avoiding mixed
-             * content and CORS. But type consumption runs in Node, where a
-             * path with no origin cannot be fetched at all - which is why this
-             * step failed silently on every start and left `App/@mf-types`
-             * frozen at whatever it last contained.
-             *
-             * The file names are the remote's, not the plugin defaults: its
-             * own config sets `typesFolder: 'types'`, so it emits `types.zip`
-             * and `types.d.ts` rather than `@mf-types.zip` and `apis.d.ts`.
-             */
-            remoteTypeUrls: Object.fromEntries(
-              Object.entries(UNITS).map(([name, { env, url, types }]) => {
-                const root = `${process.env[env] || url}/client/${types}`;
+        dts: values
+          ? {
+              consumeTypes: {
+                /*
+                 * Pointed at the remote directly, and absolutely.
+                 *
+                 * The runtime entry above is deliberately relative so the browser
+                 * loads it same-origin through the Vite proxy, avoiding mixed
+                 * content and CORS. But type consumption runs in Node, where a
+                 * path with no origin cannot be fetched at all - which is why this
+                 * step failed silently on every start and left `App/@mf-types`
+                 * frozen at whatever it last contained.
+                 *
+                 * The file names are the remote's, not the plugin defaults: its
+                 * own config sets `typesFolder: 'types'`, so it emits `types.zip`
+                 * and `types.d.ts` rather than `@mf-types.zip` and `apis.d.ts`.
+                 */
+                remoteTypeUrls: Object.fromEntries(
+                  Object.entries(UNITS).map(([name, unit]) => {
+                    const root = `${values[unit.env]}/client/${unit.types}`;
 
-                return [
-                  name,
-                  { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
-                ];
-              })
-            ),
-          },
-        },
+                    return [
+                      name,
+                      { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
+                    ];
+                  })
+                ),
+              },
+            }
+          : false,
       }),
       {
         name: 'kicl-remote-entries',
@@ -277,99 +218,6 @@ const getConfig = ({
       // A .gz and a .br beside each built file, which the server sends as they are.
       compression({ algorithms: ['gzip', 'brotliCompress'] }),
       react(),
-      /*
-       * The shell and the manifest ask for their words by `{{key}}`. The
-       * server fills them in on each request, and this does the same while
-       * developing. A build keeps the braces, for the server.
-       */
-      {
-        name: 'kicl-texts',
-        apply: 'serve',
-        configureServer(server) {
-          server.middlewares.use('/site.webmanifest', (_, response) => {
-            response.setHeader('Content-Type', 'application/manifest+json');
-            response.end(
-              texts.fill(
-                fs.readFileSync(
-                  `${appRoot.path}/App/public/site.webmanifest`,
-                  'utf8'
-                ),
-                escapeJson
-              )
-            );
-          });
-        },
-        transformIndexHtml: (html) => {
-          return texts.fill(html);
-        },
-      },
-      // robots.txt, sitemap.xml, llms.txt and link previews, built as the server builds them.
-      {
-        name: 'kicl-crawl',
-        apply: 'serve',
-        configureServer(server) {
-          server.middlewares.use(async (request, response, next) => {
-            const path = request.url?.split('?')[0] ?? '';
-
-            if (!isCrawlPath(path)) {
-              return next();
-            }
-
-            const { crawl } = await server.ssrLoadModule(
-              '/middleware/crawl/index.ts'
-            );
-            const { body, cache, type } = crawl(path, { gated: false, texts });
-
-            response.setHeader('Cache-Control', cache);
-            response.setHeader('Content-Type', type);
-            response.end(body);
-          });
-
-          server.middlewares.use(async (request, response, next) => {
-            const path = request.url?.split('?')[0] ?? '';
-
-            if (!CARD_PATH.test(path)) {
-              return next();
-            }
-
-            const { card } = await server.ssrLoadModule(
-              '/middleware/crawl/index.ts'
-            );
-            const png = await card(path, texts);
-
-            if (!png) {
-              response.statusCode = 404;
-              response.end();
-
-              return;
-            }
-
-            response.setHeader('Content-Type', 'image/png');
-            response.end(png);
-          });
-        },
-        async transformIndexHtml(html, { originalUrl = '/', server }) {
-          if (!server) {
-            return html;
-          }
-
-          const { head } = await server.ssrLoadModule(
-            '/middleware/crawl/index.ts'
-          );
-
-          return head(html, originalUrl.split('?')[0], texts);
-        },
-      },
-      // Analytics batches land here in development, as they do on the server.
-      {
-        name: 'kicl-collect',
-        configureServer(server) {
-          server.middlewares.use(collectMiddleware);
-        },
-        configurePreviewServer(server) {
-          server.middlewares.use(collectMiddleware);
-        },
-      },
       tsconfigPaths({
         // Runtime Vite aliases only - `api/*` stays a TS path to `@mf-types`
         // and must not shadow the Module Federation remote.
@@ -552,32 +400,207 @@ const getConfig = ({
         ],
       },
       plugins,
-      preview: {
-        open: OPEN,
-        port: Number(process.env.PORT),
-        proxy: {
-          ...backendProxy,
-          ...proxy,
-        },
-      },
       publicDir: './public',
       resolve: {
         alias: getAlias(tsconfig),
       },
+    };
+
+    if (!values) {
+      return result;
+    }
+
+    const texts = createTexts({ url: values.KICL_API_URL });
+    const collect = createCollect({ salt: values.KICL_ANALYTICS_SALT });
+    const environment = env.expose({
+      NODE_ENV: process.env.NODE_ENV,
+      TURNSTILE_SITE_KEY: values.TURNSTILE_SITE_KEY,
+    });
+    const host = `${config.host}.${config.domain}`;
+    const port = Number(values.PORT);
+    const open = `https://${host}:${port}`;
+
+    const proxy: Proxy = {
+      /*
+       * First, since Vite takes the first match: core's images, ahead of the units' own routes.
+       *
+       * Narrowed to the individual segments rather than all of `/assets`,
+       * because a production build emits the site's own bundles there too.
+       * Forwarding the whole prefix sent the application's JavaScript to an
+       * API that has never heard of it, so `vite preview` served a blank page
+       * and 404'd its own bootstrap - the same trap `App/.server/proxy`
+       * already sprang.
+       *
+       * The prefix itself cannot move: image URLs are stored in the database
+       * as `/assets/taxon-visual/*`. The trailing slash matters: Vite matches
+       * by prefix, and the site's own `taxon-visual-*.js` chunk starts the same.
+       */
+      ...Object.fromEntries(
+        ASSET_SEGMENTS.map((segment) => {
+          return [
+            `/assets/${segment}/`,
+            {
+              target: values.KICL_CORE_URL,
+              changeOrigin: true,
+              secure: false,
+            },
+          ];
+        })
+      ),
+      ...Object.fromEntries(
+        Object.values(UNITS).flatMap(({ address, env: name, paths }) => {
+          return paths.map((path) => {
+            return [
+              `${address}${path}`,
+              {
+                target: values[name],
+                changeOrigin: true,
+                secure: false,
+                rewrite: (request: string) => {
+                  return request.slice(address.length);
+                },
+                // A service redirects within its own root, so its address on the site goes back in front.
+                configure: (proxy) => {
+                  proxy.on('proxyRes', (response) => {
+                    const { location } = response.headers;
+
+                    if (address && location?.startsWith('/')) {
+                      response.headers.location = `${address}${location}`;
+                    }
+                  });
+                },
+              },
+            ];
+          });
+        })
+      ),
+      // The graph, after the API's client, which shares its prefix.
+      '/api': {
+        target: values.KICL_API_URL,
+        changeOrigin: true,
+        secure: false,
+        ws: true,
+        rewrite: (request: string) => {
+          return request.slice('/api'.length);
+        },
+      },
+    };
+
+    return {
+      ...result,
+      plugins: [
+        ...plugins,
+        {
+          name: 'kicl-env',
+          configureServer(server) {
+            server.middlewares.use(environment);
+          },
+          configurePreviewServer(server) {
+            server.middlewares.use(environment);
+          },
+        },
+        /*
+         * The shell and the manifest ask for their words by `{{key}}`. The
+         * server fills them in on each request, and this does the same while
+         * developing. A build keeps the braces, for the server.
+         */
+        {
+          name: 'kicl-texts',
+          configureServer(server) {
+            server.middlewares.use('/site.webmanifest', (_, response) => {
+              response.setHeader('Content-Type', 'application/manifest+json');
+              response.end(
+                texts.fill(
+                  fs.readFileSync(
+                    `${appRoot.path}/App/public/site.webmanifest`,
+                    'utf8'
+                  ),
+                  escapeJson
+                )
+              );
+            });
+          },
+          transformIndexHtml: (html) => {
+            return texts.fill(html);
+          },
+        },
+        // robots.txt, sitemap.xml, llms.txt and link previews, built as the server builds them.
+        {
+          name: 'kicl-crawl',
+          configureServer(server) {
+            server.middlewares.use(async (request, response, next) => {
+              const path = request.url?.split('?')[0] ?? '';
+
+              if (!isCrawlPath(path)) {
+                return next();
+              }
+
+              const { crawl } = await server.ssrLoadModule(
+                '/middleware/crawl/index.ts'
+              );
+              const { body, cache, type } = crawl(path, {
+                gated: false,
+                texts,
+              });
+
+              response.setHeader('Cache-Control', cache);
+              response.setHeader('Content-Type', type);
+              response.end(body);
+            });
+
+            server.middlewares.use(async (request, response, next) => {
+              const path = request.url?.split('?')[0] ?? '';
+
+              if (!CARD_PATH.test(path)) {
+                return next();
+              }
+
+              const { card } = await server.ssrLoadModule(
+                '/middleware/crawl/index.ts'
+              );
+              const png = await card(path, texts);
+
+              if (!png) {
+                response.statusCode = 404;
+                response.end();
+
+                return;
+              }
+
+              response.setHeader('Content-Type', 'image/png');
+              response.end(png);
+            });
+          },
+          async transformIndexHtml(html, { originalUrl = '/', server }) {
+            if (!server) {
+              return html;
+            }
+
+            const { head } = await server.ssrLoadModule(
+              '/middleware/crawl/index.ts'
+            );
+
+            return head(html, originalUrl.split('?')[0], texts);
+          },
+        },
+        // Analytics batches land here in development, as they do on the server.
+        {
+          name: 'kicl-collect',
+          configureServer(server) {
+            server.middlewares.use(collect);
+          },
+          configurePreviewServer(server) {
+            server.middlewares.use(collect);
+          },
+        },
+      ],
+      preview: { open, port, proxy },
       server: {
-        host: `${config.host}.${config.domain}`,
-        hmr: {
-          protocol: 'wss',
-          host: `${config.host}.${config.domain}`,
-          port: Number(process.env.PORT),
-          clientPort: Number(process.env.PORT),
-        },
-        open: OPEN,
-        port: Number(process.env.PORT),
-        proxy: {
-          ...backendProxy,
-          ...proxy,
-        },
+        host,
+        hmr: { protocol: 'wss', host, port, clientPort: port },
+        open,
+        port,
+        proxy,
         strictPort: true,
         watch: {
           alwaysStat: true,
@@ -586,8 +609,6 @@ const getConfig = ({
         },
       },
     };
-
-    return result;
   });
 };
 

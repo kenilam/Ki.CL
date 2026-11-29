@@ -26,20 +26,15 @@ const crawl = (path: Path, source: Source) => {
   return { body: write(source), cache: CACHE, type };
 };
 
-const applyCrawl = (app: Express, texts: Source['texts']): void => {
-  const gated = Boolean(process.env.KICL_GATE_PASSWORD);
-
+const applyCrawl = (app: Express, source: Source): void => {
   Object.entries(DOCUMENTS).forEach(([path, { type, write }]) => {
     app.get(path, (_request, response) => {
-      response
-        .setHeader('Cache-Control', CACHE)
-        .type(type)
-        .send(write({ gated, texts }));
+      response.setHeader('Cache-Control', CACHE).type(type).send(write(source));
     });
   });
 
   app.get(CARD_PATH, async (request, response) => {
-    const png = await card(request.path, texts);
+    const png = await card(request.path, source.texts);
 
     if (!png) {
       response.sendStatus(404);

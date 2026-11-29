@@ -20,9 +20,13 @@ const OPEN = /^\/portfolio(\/|$)/;
  * production. The check used to tell a page load from those by
  * `Sec-Fetch-Mode`, a header any client can set.
  */
-export function createGate(texts: ServerTexts): RequestHandler {
-  const password = process.env.KICL_GATE_PASSWORD;
-
+export function createGate({
+  password,
+  texts,
+}: {
+  password: string | undefined;
+  texts: ServerTexts;
+}): RequestHandler {
   if (!password) {
     return (_request, _response, next) => {
       return next();

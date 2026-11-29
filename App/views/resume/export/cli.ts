@@ -173,7 +173,9 @@ const localUrl = () => {
     readFileSync(join(APP, 'app.config.json'), 'utf8')
   );
 
-  return `https://${host}.${domain}:${process.env.PORT ?? 3001}`;
+  const port = process.env.PORT || fail('PORT is not set in .env');
+
+  return `https://${host}.${domain}:${port}`;
 };
 
 const base = (values.url ?? localUrl()).replace(/\/$/, '');
