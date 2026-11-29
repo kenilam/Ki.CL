@@ -1,14 +1,27 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-import { Orb } from '@/views/experiments/daylight/context';
+const Contents = React.lazy(async () => {
+  try {
+    const { Preview } = await import('daylight/preview');
 
-import { PreviewProvider } from './context';
+    return { default: Preview };
+  } catch (error) {
+    // The card still shows, without its preview.
+    console.warn(error);
+
+    return {
+      default: () => {
+        return null;
+      },
+    };
+  }
+});
 
 const Preview: React.FunctionComponent = () => {
   return (
-    <PreviewProvider>
-      <Orb />
-    </PreviewProvider>
+    <Suspense fallback={null}>
+      <Contents />
+    </Suspense>
   );
 };
 

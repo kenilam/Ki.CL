@@ -48,6 +48,13 @@
         "./@mf-types/color-swatches/*",
         "./@mf-types/color-swatches/compiled-types/Client/src/*"
       ],
+      "daylight": [
+        "./@mf-types/daylight"
+      ],
+      "daylight/*": [
+        "./@mf-types/daylight/*",
+        "./@mf-types/daylight/compiled-types/Client/src/*"
+      ],
       "i18n/*": [
         "./@mf-types/i18n/*",
         "./@mf-types/i18n/compiled-types/Client/src/*"
