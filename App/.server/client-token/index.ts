@@ -144,5 +144,5 @@ function apply(app: Express): void {
   });
 }
 
-export { apply, check, sign, toPrivateKey, toPublicKey, verify };
+export { TOKEN_HEADER, apply, check, sign, toPrivateKey, toPublicKey, verify };
 export type { Claims };
