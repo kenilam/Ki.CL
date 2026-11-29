@@ -7,7 +7,7 @@ import { BackLink } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/daylight/constants';
 
 type Props = Pick<React.ComponentProps<typeof BackLink>, 'className'>;
@@ -19,7 +19,7 @@ const Back: React.FunctionComponent<Props> = ({ className }) => {
     <BackLink
       className={className}
       label={t('experiments')}
-      to={toExperimentsPath(PATH)}
+      to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
     />
   );
 };
