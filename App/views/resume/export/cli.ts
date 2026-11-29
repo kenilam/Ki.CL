@@ -265,7 +265,7 @@ const print = async (tab: Tab, job: Job): Promise<number | string> => {
   }
 
   if (ready.fingerprint !== expected(version)) {
-    return 'The page does not say what the files in App/locales/en-US say. Seed the database: make translations.seed in Ki.CL-core.';
+    return 'The page does not say what the files in App/locales/en-US say. Send them: make words.';
   }
 
   if (!ready.face) {
