@@ -2,40 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "core-dev",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/kenilam/Development/Ki.CL-core && PORT=3110 exec yarn run development"
-      ],
-      "port": 3110
-    },
-    {
-      "name": "backend-dev",
-      "runtimeExecutable": "sh",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/kenilam/Development/Ki.CL-api && exec yarn run development"
-      ],
-      "port": 3100
-    },
-    {
       "name": "frontend-dev",
       "runtimeExecutable": "yarn",
-      "runtimeArgs": [
-        "run",
-        "development"
-      ],
+      "runtimeArgs": ["run", "development"],
       "port": 3001,
       "url": "https://localhost:3001"
     },
     {
       "name": "frontend-preview",
       "runtimeExecutable": "yarn",
-      "runtimeArgs": [
-        "run",
-        "production"
-      ],
+      "runtimeArgs": ["run", "production"],
       "port": 3001,
       "url": "http://localhost:3001"
     }

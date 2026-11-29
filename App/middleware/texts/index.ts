@@ -13,7 +13,10 @@ import fs from 'fs';
  * database was seeded from, or nothing for the other namespaces.
  */
 
-const BACKEND_URL = process.env.KICL_BACKEND_URL || 'http://localhost:3100';
+const BACKEND_URL =
+  process.env.KICL_BACKEND_URL ||
+  process.env.KICL_HOST_URL ||
+  'http://localhost:3100';
 
 const TTL_MS = 60_000;
 const TIMEOUT_MS = 2000;
@@ -66,12 +69,18 @@ const escapeJson = (text: string) => {
 /**
  * @param token This server's identity for the API, where the API asks for
  * one. Vite's dev server has none and needs none.
+ * @param headers Sent with every request, such as the client token a Ki.CL
+ * deployment's gate wants from a dev server that borrows its units.
  */
-const createTexts = (
-  token: () => string | null = () => {
+const createTexts = ({
+  headers = {},
+  token = () => {
     return null;
-  }
-) => {
+  },
+}: {
+  headers?: Record<string, string>;
+  token?: () => string | null;
+} = {}) => {
   const namespaces = new Set(['server']);
   let texts = seeded;
   let words = new Map<string, Texts>();
@@ -92,6 +101,7 @@ const createTexts = (
         }),
         headers: {
           'Content-Type': 'application/json',
+          ...headers,
           ...(identity && { Authorization: `Bearer ${identity}` }),
         },
         method: 'POST',

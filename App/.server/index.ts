@@ -72,8 +72,10 @@ async function Server() {
     // Before the gate, which lets a verified client through.
     clientToken.apply(app);
 
-    const texts = createTexts(() => {
-      return idToken.current(proxy.BACKEND_URL);
+    const texts = createTexts({
+      token: () => {
+        return idToken.current(proxy.BACKEND_URL);
+      },
     });
 
     // Ahead of the proxy and the built files, so it covers both.

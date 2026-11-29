@@ -23,7 +23,7 @@ import { WhatThisIs } from './what-this-is';
 // Constants
 import { ARTICLE_ID } from '@/views/experiments/image-agent/home/constants';
 
-/** How it was made, under the start page, as on the Music Visualiser. */
+/** How it was made, under the start page. */
 const Article: React.FunctionComponent = () => {
   const { t } = useTranslation();
   const id = useId();

@@ -1,4 +1,4 @@
-/** Must match `ACTION` in the gateway's `Server/turnstile.ts`. */
+/** The action the API checks on the Turnstile token that starts a session. */
 const ACTION = 'exchange-token';
 
 /** The gateway reads the token from this header. */

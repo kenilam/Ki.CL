@@ -1,6 +1,6 @@
 ---
 name: cloud-session
-description: Run, verify and screenshot the Ki.CL frontend inside a Claude Code on the web container - what the SessionStart hook already did, how to start Vite, how to render the site when the backend cannot boot, and how to take a WebGL screenshot with the preinstalled Chromium. Use when asked to run the app, check a change in the browser, or when `make run` fails in a cloud session.
+description: Run, verify and screenshot the Ki.CL frontend inside a Claude Code on the web container - what the SessionStart hook already did, how to start Vite, how to borrow the units from the dev deployment, and how to take a WebGL screenshot with the preinstalled Chromium. Use when asked to run the app, check a change in the browser, or when `make run` fails in a cloud session.
 ---
 
 # Ki.CL in a cloud session
@@ -28,34 +28,23 @@ Curl it with the proxy bypassed, and accept the mkcert certificate:
 curl -sk --noproxy '*' https://localhost.kicl.com:3001/ | head
 ```
 
-## The backend is not available here
+## Units come from the dev deployment
 
-`Ki.CL-core`, which the gateway in `Ki.CL-api` sends `/api` to, refuses
-to start without `MONGODB_ATLAS_URI`, which is
-gitignored and never in a cloud clone. Without a backend the host's Module
-Federation runtime cannot load `/client/remoteEntry.js` and blocks all
-rendering, so the page stays blank.
-
-The workaround is to serve the backend's built Client package on the port
-the host expects (`3100`, the `KICL_BACKEND_URL` default). The backend's own
-SessionStart hook has already run codegen and built `Client/dist`, so:
+Only this repo is checked out here, so the gateway, the design system and the
+other units can't run beside the host, and without them the Module Federation
+runtime can't load and the page stays blank. Borrow them from the dev
+deployment instead: every unit without a URL of its own in `.env` then comes
+from there, at the same address, and the deployment's gate takes the client
+token in place of its password.
 
 ```bash
-node .claude/skills/cloud-session/serve-remote.mjs &   # serves ../Ki.CL-api/Client/dist
-# With KICL_STATIC_DIR=<dir> it also serves <dir> at /assets/static, with byte
-# ranges: lay files out as in the bucket (music/open-lofi/*.mp3) to try them.
+printf 'KICL_HOST_URL=https://dev.ki-cl.com\nKICL_CLIENT_TOKEN=%s\n' "<token>" >> .env
 make run
 ```
 
-Pass a different dist path or port as arguments if the clone lives
-elsewhere. Anything under `/api` answers 503, so views that need GraphQL
-show their loading or error state, but the shell, Home and static views
-render.
-
-Start the stand-in before Vite. On start Vite pulls `types.d.ts` and
-`types.zip` from the remote into `App/@mf-types`, which is what the
-TypeScript checker overlay needs. If Vite came up first, restart it once the
-stand-in is listening.
+Ask for a token; it's minted with `make client-token` on a machine that holds
+the private key. If the egress proxy blocks `dev.ki-cl.com`, the page stays
+blank: say so rather than serving a stand-in.
 
 ## Screenshots
 
