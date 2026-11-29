@@ -15,7 +15,10 @@ import { visitorLocation } from './visitor-location';
  * Receives the browser's analytics batches. Mounted ahead of the static files,
  * whose catch-all would otherwise answer with index.html.
  */
-export function applyCollect(app: Express): void {
+export function applyCollect(
+  app: Express,
+  { salt }: Pick<Parameters<typeof record>[0], 'salt'>
+): void {
   app.post(
     COLLECT_PATH,
     express.json({
@@ -24,10 +27,14 @@ export function applyCollect(app: Express): void {
       type: ['application/json', 'text/plain'],
     }),
     (request, response) => {
-      record(request.body, {
-        address: visitorAddress(request),
-        userAgent: request.get('user-agent'),
-        ...visitorLocation(request),
+      record({
+        body: request.body,
+        salt,
+        visitor: {
+          address: visitorAddress(request),
+          userAgent: request.get('user-agent'),
+          ...visitorLocation(request),
+        },
       });
 
       response.status(204).end();
@@ -51,39 +58,47 @@ export function applyCollect(app: Express): void {
  * The same endpoint for `vite` and `vite preview`, which have no Express. The
  * body is read by hand because Connect does not parse it.
  */
-export function collectMiddleware(
-  request: IncomingMessage,
-  response: ServerResponse,
-  next: () => void
-): void {
-  if (request.method !== 'POST' || request.url !== COLLECT_PATH) {
-    next();
+export function createCollect({
+  salt,
+}: Pick<Parameters<typeof record>[0], 'salt'>) {
+  return (
+    request: IncomingMessage,
+    response: ServerResponse,
+    next: () => void
+  ): void => {
+    if (request.method !== 'POST' || request.url !== COLLECT_PATH) {
+      next();
 
-    return;
-  }
-
-  let body = '';
-
-  request.on('data', (chunk: Buffer) => {
-    body += chunk;
-
-    if (body.length > BODY_LIMIT_BYTES) {
-      request.destroy();
-    }
-  });
-
-  request.on('end', () => {
-    try {
-      record(JSON.parse(body), {
-        address: visitorAddress(request),
-        userAgent: request.headers['user-agent'],
-        ...visitorLocation(request),
-      });
-    } catch {
-      // A malformed batch is dropped, the same as an invalid event.
+      return;
     }
 
-    response.statusCode = 204;
-    response.end();
-  });
+    let body = '';
+
+    request.on('data', (chunk: Buffer) => {
+      body += chunk;
+
+      if (body.length > BODY_LIMIT_BYTES) {
+        request.destroy();
+      }
+    });
+
+    request.on('end', () => {
+      try {
+        record({
+          body: JSON.parse(body),
+          salt,
+          visitor: {
+            address: visitorAddress(request),
+            userAgent: request.headers['user-agent'],
+            ...visitorLocation(request),
+          },
+        });
+      } catch {
+        // A malformed batch is dropped, the same as an invalid event.
+      }
+
+      response.statusCode = 204;
+      response.end();
+    });
+  };
 }

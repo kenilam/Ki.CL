@@ -63,3 +63,5 @@ App/@mf-types/
 
 # AI generated
 .ua
+
+.claude/

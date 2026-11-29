@@ -20,7 +20,10 @@ async function mint(audience: Audience) {
     return value;
   } catch (error) {
     // Expected locally, where there's no metadata server and the services take calls without one.
-    console.warn(`Proxy: no identity token for ${audience} -`, error instanceof Error ? error.message : String(error));
+    console.warn(
+      `Proxy: no identity token for ${audience} -`,
+      error instanceof Error ? error.message : String(error)
+    );
 
     return null;
   }

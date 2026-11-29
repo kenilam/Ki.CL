@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 
 /** Where the browser sends its batches. */
 export const COLLECT_PATH = '/collect';
@@ -27,22 +27,20 @@ type Visitor = {
   userAgent?: string;
 };
 
-/*
- * Without a configured salt each instance makes its own, so the same visitor
- * gets a different session on each Cloud Run instance. Set KICL_ANALYTICS_SALT
- * to keep them consistent.
- */
-const SALT = process.env.KICL_ANALYTICS_SALT || randomBytes(16).toString('hex');
+type Batch = { body: unknown; salt: string; visitor: Visitor };
 
 /**
  * A visitor id that needs no cookie. The date is part of the hash, so the same
  * person is a new visitor each day and nothing links one day to the next.
  */
-function session({ address = '', userAgent = '' }: Visitor): string {
+function session({
+  salt,
+  visitor: { address = '', userAgent = '' },
+}: Pick<Batch, 'salt' | 'visitor'>): string {
   const day = new Date().toISOString().slice(0, 10);
 
   return createHash('sha256')
-    .update(`${SALT}|${day}|${address}|${userAgent}`)
+    .update(`${salt}|${day}|${address}|${userAgent}`)
     .digest('hex')
     .slice(0, 16);
 }
@@ -87,14 +85,14 @@ function parse(value: unknown): Event | null {
  * Cloud Logging as `jsonPayload`, and a log sink moves them to BigQuery.
  * Returns how many were kept.
  */
-export function record(body: unknown, visitor: Visitor): number {
+export function record({ body, salt, visitor }: Batch): number {
   const events = (body as { events?: unknown })?.events;
 
   if (!Array.isArray(events)) {
     return 0;
   }
 
-  const id = session(visitor);
+  const id = session({ salt, visitor });
   const kept = events.slice(0, MAX_EVENTS).map(parse).filter(Boolean);
 
   kept.forEach((event) => {

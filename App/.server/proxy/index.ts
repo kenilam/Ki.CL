@@ -2,7 +2,7 @@ import type { Express, NextFunction, Request, Response } from 'express';
 import { createProxyMiddleware, type Options } from 'http-proxy-middleware';
 
 import * as idToken from '@/.server/proxy/id-token';
-import { AUDIENCES, ROUTES } from '@/.server/proxy/targets';
+import * as targets from '@/.server/proxy/targets';
 import * as upgrade from '@/.server/proxy/upgrade';
 
 // The services are private on Cloud Run, so the browser reaches them through here, with this server's identity token.
@@ -15,9 +15,11 @@ type ProxyResponse = Parameters<
   NonNullable<NonNullable<Options['on']>['proxyRes']>
 >[0];
 
-const authorize = ({ target }: (typeof ROUTES)[number]) => {
+type Route = ReturnType<typeof targets.routes>[number];
+
+const authorize = ({ target }: Route) => {
   return (proxyRequest: ProxyRequest) => {
-    const token = idToken.current(target);
+    const token = idToken.current(new URL(target).origin);
 
     if (token) {
       proxyRequest.setHeader('Authorization', `Bearer ${token}`);
@@ -26,7 +28,7 @@ const authorize = ({ target }: (typeof ROUTES)[number]) => {
 };
 
 // A service redirects within its own root, so its address on the site goes back in front.
-const restore = ({ address }: (typeof ROUTES)[number]) => {
+const restore = ({ address }: Route) => {
   return (proxyResponse: ProxyResponse) => {
     const { location } = proxyResponse.headers;
 
@@ -36,20 +38,22 @@ const restore = ({ address }: (typeof ROUTES)[number]) => {
   };
 };
 
-export async function warm(): Promise<void> {
-  await idToken.warm(AUDIENCES);
+export async function warm(routes: Route[]): Promise<void> {
+  await idToken.warm(targets.audiences(routes));
 }
 
-export function apply(app: Express): void {
+export function apply(app: Express, routes: Route[]): void {
+  const audiences = targets.audiences(routes);
+
   // Fetched before the proxy, whose hooks can't await.
   app.use(
     async (_request: Request, _response: Response, next: NextFunction) => {
-      await Promise.all(AUDIENCES.map(idToken.get));
+      await Promise.all(audiences.map(idToken.get));
       next();
     }
   );
 
-  ROUTES.forEach((route) => {
+  routes.forEach((route) => {
     const { address, path, target, ws } = route;
 
     // `pathFilter`, not a mount path: mounting strips the prefix before a rewrite can see it.
@@ -74,4 +78,4 @@ export function apply(app: Express): void {
   });
 }
 
-export { BACKEND_URL } from '@/.server/proxy/targets';
+export { routes } from '@/.server/proxy/targets';

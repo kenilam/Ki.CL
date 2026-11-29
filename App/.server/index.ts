@@ -9,7 +9,8 @@ import compression from 'compression';
 
 import colors from 'colors';
 
-import { Env } from '@/env';
+import * as env from '@/env';
+import { UNITS } from '@/units';
 
 import * as clientToken from './client-token';
 import { applyCollect } from '@/middleware/collect';
@@ -24,8 +25,6 @@ import * as upgrade from './proxy/upgrade';
 import { createTexts, escapeJson } from '@/middleware/texts';
 
 dotenv.config({ path: `${appRoot.path}/.env` });
-
-const middlewares = Object.values({ ...Env });
 
 /** Where the build puts its content-hashed files. */
 const ASSETS = '/assets/';
@@ -52,9 +51,22 @@ function cacheControl(file: string): string {
 }
 
 async function Server() {
-  if (!Number.isInteger(Number(process.env.PORT))) {
-    throw new Error('Server Error: invalid port');
-  }
+  const values = env.read([
+    'PORT',
+    'TURNSTILE_SITE_KEY',
+    'KICL_ANALYTICS_SALT',
+    'KICL_API_URL',
+    'KICL_CORE_URL',
+    ...Object.values(UNITS).map((unit) => {
+      return unit.env;
+    }),
+  ]);
+  const password = process.env.KICL_GATE_PASSWORD;
+  const trusted = clientToken.trust({
+    deny: process.env.KICL_CLIENT_DENY,
+    key: process.env.KICL_CLIENT_PUBLIC_KEY,
+  });
+  const routes = proxy.routes(values);
 
   try {
     const baseurl = [appRoot.path, 'App', 'build'].filter(Boolean).join('/');
@@ -70,11 +82,12 @@ async function Server() {
     applyHeaders(app);
 
     // Before the gate, which lets a verified client through.
-    clientToken.apply(app);
+    clientToken.apply(app, trusted);
 
     const texts = createTexts({
+      url: values.KICL_API_URL,
       token: () => {
-        return idToken.current(proxy.BACKEND_URL);
+        return idToken.current(new URL(values.KICL_API_URL).origin);
       },
     });
 
@@ -87,16 +100,23 @@ async function Server() {
      * so a proxied route mounted after it would return the SPA shell instead of
      * the remote entry, and module federation would fail on a 200.
      */
-    proxy.apply(app);
+    proxy.apply(app, routes);
 
-    applyCollect(app);
+    applyCollect(app, { salt: values.KICL_ANALYTICS_SALT });
+
+    app.use(
+      env.expose({
+        NODE_ENV: process.env.NODE_ENV,
+        TURNSTILE_SITE_KEY: values.TURNSTILE_SITE_KEY,
+      })
+    );
 
     /*
      * Ahead of the built files: the shell and the manifest ask for their words
      * by `{{key}}`, so neither is sent as the file it is on disk.
      */
     const shell: RequestHandler[] = [
-      createGate(texts),
+      createGate({ password, texts }),
       (request, responses) => {
         const file = `${baseurl}/index.html`;
 
@@ -111,7 +131,7 @@ async function Server() {
 
     app.get(['/', '/index.html'], ...shell);
 
-    applyCrawl(app, texts);
+    applyCrawl(app, { gated: Boolean(password), texts });
 
     app.get('/site.webmanifest', (_, responses) => {
       responses
@@ -135,10 +155,6 @@ async function Server() {
       })
     );
 
-    const middlewarePaths = middlewares.map(({ path }) => {
-      return path;
-    });
-
     app.get('/health', (_, responses) => {
       responses.status(200).send('ok');
     });
@@ -151,12 +167,6 @@ async function Server() {
     app.get(
       /(.*)/,
       (request, responses, next) => {
-        if (middlewarePaths.includes(request.path.replace(/\/$/, ''))) {
-          next('route');
-
-          return;
-        }
-
         /*
          * A built file that is gone, asked for by a page from an earlier
          * release. Answering with the shell would hand the browser HTML where
@@ -173,19 +183,11 @@ async function Server() {
       ...shell
     );
 
-    if (middlewares) {
-      middlewares.forEach(({ middleware }) => {
-        middleware(app);
-      });
-    }
-
     app.use(express.json());
     app.use(hpp());
 
-    const port = process.env.PORT;
-
-    const server = app.listen(port, () => {
-      console.info('Server running on port: ', colors.green(String(port)));
+    const server = app.listen(values.PORT, () => {
+      console.info('Server running on port: ', colors.green(values.PORT));
     });
 
     /*
@@ -193,9 +195,9 @@ async function Server() {
      * and so a misconfigured identity is visible in the startup log rather than
      * as a puzzling 403 later.
      */
-    void proxy.warm();
+    void proxy.warm(routes);
 
-    upgrade.attach(server);
+    upgrade.attach(server, trusted);
   } catch (error) {
     console.error(
       colors.red('An error occurred when attempting to start application'),
@@ -206,4 +208,4 @@ async function Server() {
 
 Server();
 
-export { middlewares, Server };
+export { Server };

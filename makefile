@@ -39,9 +39,10 @@ codegen:
 	@echo done
 
 # The dev server's port, from .env; whatever already holds it is stopped first.
-DEV_PORT := $(or $(shell grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2),3001)
+DEV_PORT := $(shell grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2)
 
 run:
+	$(if $(DEV_PORT),,$(error PORT is not set in .env))
 	@scripts/free-port.sh $(DEV_PORT)
 	@echo ⌛ running development...
 	yarn run development

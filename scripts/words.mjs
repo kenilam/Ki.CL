@@ -62,7 +62,7 @@ async function service() {
   }
 
   if (!process.env.BUCKET) {
-    throw new Error('Set I18N_URL in .env to the local Ki.CL-i18n service.');
+    throw new Error('I18N_URL is not set in .env');
   }
 
   return deployed();

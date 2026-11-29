@@ -1,11 +1,7 @@
 import appRoot from 'app-root-path';
 import * as nodePath from 'path';
 
-import * as dotenv from 'dotenv';
-
 import { AliasOptions } from 'vite';
-
-dotenv.config({ path: `${appRoot.path}/.env` });
 
 /**
  * Paths are resolved relative to App/tsconfig.json (TS 6+: no baseUrl).
