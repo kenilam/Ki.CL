@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { Kicl_DeleteMeDocument, useMutation } from 'api/client';
+import { Kicl_IdentityDeleteMeDocument, useMutation } from 'api/client';
 
 // Session
 import { useEnded } from '@/session';
@@ -31,7 +31,7 @@ const useDelete = () => {
     resolver: valibotResolver(schema),
   });
 
-  const [deleteMe] = useMutation(Kicl_DeleteMeDocument);
+  const [deleteMe] = useMutation(Kicl_IdentityDeleteMeDocument);
 
   const onSubmit = async (values: DeleteValues) => {
     try {

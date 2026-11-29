@@ -1,6 +1,6 @@
 import {
-  Kicl_PasswordChangeConfirmDocument,
-  Kicl_PasswordChangeLinkDocument,
+  Kicl_IdentityPasswordChangeConfirmDocument,
+  Kicl_IdentityPasswordChangeLinkDocument,
   skipToken,
   useMutation,
   useQuery,
@@ -18,12 +18,12 @@ const useConfirm = () => {
   const [id, secret] = useLocation().hash.slice(1).split('.');
 
   const [confirm, { data, error, loading }] = useMutation(
-    Kicl_PasswordChangeConfirmDocument
+    Kicl_IdentityPasswordChangeConfirmDocument
   );
 
   // Asked on load, so a link that was already used doesn't offer to confirm again.
   const { data: link, loading: checking } = useQuery(
-    Kicl_PasswordChangeLinkDocument,
+    Kicl_IdentityPasswordChangeLinkDocument,
     id && secret
       ? {
           fetchPolicy: 'network-only',
@@ -32,10 +32,13 @@ const useConfirm = () => {
       : skipToken
   );
 
-  const confirmed = Boolean(data?.passwordChangeConfirm);
+  const confirmed = Boolean(data?.identityPasswordChangeConfirm);
   const invalid =
     !confirmed &&
-    (!id || !secret || Boolean(error) || link?.passwordChangeLink === false);
+    (!id ||
+      !secret ||
+      Boolean(error) ||
+      link?.identityPasswordChangeLink === false);
 
   const onClick = async () => {
     try {

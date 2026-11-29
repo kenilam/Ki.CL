@@ -1,13 +1,13 @@
 import { useCallback } from 'react';
 
-import { Kicl_SignOutDocument, useMutation } from 'api/client';
+import { Kicl_IdentitySignOutDocument, useMutation } from 'api/client';
 
 import { useEnded } from './use-ended';
 
 /** Signs the user out without a page load. */
 function useSignOut() {
   const ended = useEnded();
-  const [signOut] = useMutation(Kicl_SignOutDocument);
+  const [signOut] = useMutation(Kicl_IdentitySignOutDocument);
 
   return useCallback(async () => {
     await signOut();

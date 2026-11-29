@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
 import {
-  Kicl_MeDocument,
-  Kicl_UpdateMeDocument,
+  Kicl_IdentityMeDocument,
+  Kicl_IdentityUpdateMeDocument,
   useMutation,
 } from 'api/client';
 
@@ -33,14 +33,14 @@ const useProfile = () => {
     resolver: valibotResolver(schema),
   });
 
-  const [updateMe] = useMutation(Kicl_UpdateMeDocument);
+  const [updateMe] = useMutation(Kicl_IdentityUpdateMeDocument);
 
   const onSubmit = async (names: ProfileValues) => {
     try {
       await updateMe({
-        // The header reads the same `Me`, so it follows.
+        // The header reads the same `identityMe`, so it follows.
         awaitRefetchQueries: true,
-        refetchQueries: [Kicl_MeDocument],
+        refetchQueries: [Kicl_IdentityMeDocument],
         variables: { updateMe: names },
       });
 
