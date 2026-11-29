@@ -73,8 +73,9 @@ async function Server() {
     clientToken.apply(app);
 
     const texts = createTexts({
+      url: proxy.API_URL,
       token: () => {
-        return idToken.current(proxy.BACKEND_URL);
+        return idToken.current(new URL(proxy.API_URL).origin);
       },
     });
 

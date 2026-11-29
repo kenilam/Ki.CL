@@ -17,7 +17,7 @@ type ProxyResponse = Parameters<
 
 const authorize = ({ target }: (typeof ROUTES)[number]) => {
   return (proxyRequest: ProxyRequest) => {
-    const token = idToken.current(target);
+    const token = idToken.current(new URL(target).origin);
 
     if (token) {
       proxyRequest.setHeader('Authorization', `Bearer ${token}`);
@@ -74,4 +74,4 @@ export function apply(app: Express): void {
   });
 }
 
-export { BACKEND_URL } from '@/.server/proxy/targets';
+export { API_URL } from '@/.server/proxy/targets';

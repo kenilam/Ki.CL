@@ -1,104 +1,123 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>{{gate_title}}</title>
-<style>
-  /* Values copied from the site's tokens and components, because this page cannot load the site's CSS. */
-  :root {
-    --bg: #141414;
-    --ink: #f4f5f2;
-    --button-bg: #f4f5f2;
-    --button-ink: #4b4b4b;
-  }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{{gate_title}}</title>
+    <style>
+      /* Values copied from the site's tokens and components, because this page cannot load the site's CSS. */
+      :root {
+        --bg: #141414;
+        --ink: #f4f5f2;
+        --button-bg: #f4f5f2;
+        --button-ink: #4b4b4b;
+      }
 
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f4f5f2;
-      --ink: #141414;
-      --button-bg: #4b4b4b;
-      --button-ink: #f4f5f2;
-    }
-  }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f5f2;
+          --ink: #141414;
+          --button-bg: #4b4b4b;
+          --button-ink: #f4f5f2;
+        }
+      }
 
-  * {
-    margin: 0;
-    box-sizing: border-box;
-    font-family: system-ui, sans-serif;
-    font-size: inherit;
-    font-weight: 300;
-    letter-spacing: 0.08rem;
-    line-height: 1.5;
-  }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+        font-family: system-ui, sans-serif;
+        font-size: inherit;
+        font-weight: 300;
+        letter-spacing: 0.08rem;
+        line-height: 1.5;
+      }
 
-  body {
-    min-block-size: 100dvh;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 1rem;
-    padding: 2rem 1rem;
-    background: var(--bg);
-    color: var(--ink);
-    text-align: center;
-  }
+      body {
+        min-block-size: 100dvh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 2rem 1rem;
+        background: var(--bg);
+        color: var(--ink);
+        text-align: center;
+      }
 
-  header, footer { display: grid; gap: 0.5rem; justify-items: center; }
+      header,
+      footer {
+        display: grid;
+        gap: 0.5rem;
+        justify-items: center;
+      }
 
-  /* Text variant="secondary" */
-  .secondary { color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+      /* Text variant="secondary" */
+      .secondary {
+        color: color-mix(in srgb, var(--ink) 80%, var(--bg));
+      }
 
-  /* The eyebrow: kicl-font-size-small, kicl-letter-spacing, kicl-text-transform-uppercase */
-  .eyebrow { font-size: 0.8rem; text-transform: uppercase; }
+      /* The eyebrow: kicl-font-size-small, kicl-letter-spacing, kicl-text-transform-uppercase */
+      .eyebrow {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+      }
 
-  /* Heading with kicl-font-size-extreme and kicl-line-height-narrowest */
-  h1 {
-    font-size: min(25dvw, 10rem);
-    font-weight: 700;
-    line-height: 0.8;
-  }
+      /* Heading with kicl-font-size-extreme and kicl-line-height-narrowest */
+      h1 {
+        font-size: min(25dvw, 10rem);
+        font-weight: 700;
+        line-height: 0.8;
+      }
 
-  strong { font-weight: 600; }
+      strong {
+        font-weight: 600;
+      }
 
-  footer p { font-size: 0.8rem; }
+      footer p {
+        font-size: 0.8rem;
+      }
 
-  img {
-    inline-size: min(100vw - 2rem, 28rem);
-    block-size: auto;
-  }
+      img {
+        inline-size: min(100vw - 2rem, 28rem);
+        block-size: auto;
+      }
 
-  /* Button, primary, size="small" */
-  .action {
-    display: inline-block;
-    font-size: 0.7rem;
-    line-height: 1;
-    text-transform: uppercase;
-    padding: 0.5rem 1rem;
-    margin-block-start: 0.5rem;
-    border: 0.2px solid transparent;
-    border-radius: 0.5rem;
-    background: var(--button-bg);
-    color: var(--button-ink);
-    text-decoration: none;
-  }
+      /* Button, primary, size="small" */
+      .action {
+        display: inline-block;
+        font-size: 0.7rem;
+        line-height: 1;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        margin-block-start: 0.5rem;
+        border: 0.2px solid transparent;
+        border-radius: 0.5rem;
+        background: var(--button-bg);
+        color: var(--button-ink);
+        text-decoration: none;
+      }
 
-  .action:focus-visible { outline: 2px solid var(--button-bg); outline-offset: 1px; }
-</style>
-</head>
-<body>
-  <header>
-    <p class="eyebrow secondary">{{gate_eyebrow}}</p>
-    <h1>{{status}}</h1>
-    <p>{{gate_question}} <strong>{{gate_answer}}</strong></p>
-  </header>
+      .action:focus-visible {
+        outline: 2px solid var(--button-bg);
+        outline-offset: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow secondary">{{gate_eyebrow}}</p>
+      <h1>{{status}}</h1>
+      <p>{{gate_question}} <strong>{{gate_answer}}</strong></p>
+    </header>
 
-  <img src="guard.webp" width="760" height="600" alt="{{gate_alt}}">
+    <img src="guard.webp" width="760" height="600" alt="{{gate_alt}}" />
 
-  <footer>
-    <p class="secondary">{{gate_notice_{{status}}}}<br>{{gate_advice_{{status}}}}</p>
-    <a class="action" href="{{href}}">{{gate_action_{{status}}}}</a>
-  </footer>
-</body>
+    <footer>
+      <p class="secondary">
+        {{gate_notice_{{status}}}}<br />{{gate_advice_{{status}}}}
+      </p>
+      <a class="action" href="{{href}}">{{gate_action_{{status}}}}</a>
+    </footer>
+  </body>
 </html>

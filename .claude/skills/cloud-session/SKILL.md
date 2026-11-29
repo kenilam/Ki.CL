@@ -30,21 +30,11 @@ curl -sk --noproxy '*' https://localhost.kicl.com:3001/ | head
 
 ## Units come from the dev deployment
 
-Only this repo is checked out here, so the gateway, the design system and the
-other units can't run beside the host, and without them the Module Federation
-runtime can't load and the page stays blank. Borrow them from the dev
-deployment instead: every unit without a URL of its own in `.env` then comes
-from there, at the same address, and the deployment's gate takes the client
-token in place of its password.
-
-```bash
-printf 'KICL_HOST_URL=https://dev.ki-cl.com\nKICL_CLIENT_TOKEN=%s\n' "<token>" >> .env
-make run
-```
-
-Ask for a token; it's minted with `make client-token` on a machine that holds
-the private key. If the egress proxy blocks `dev.ki-cl.com`, the page stays
-blank: say so rather than serving a stand-in.
+Only this repo is checked out here, so the api, the design system and the
+other units can't run beside the host. They don't need to: by default every
+unit, the graph and `/assets` come from the dev deployment, which serves them
+without a token, so `make run` works as it is. If the egress proxy blocks
+`dev.ki-cl.com`, the page stays blank: say so rather than serving a stand-in.
 
 ## Screenshots
 

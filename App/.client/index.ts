@@ -28,33 +28,18 @@ import {
   CARD_PATH,
   isPath as isCrawlPath,
 } from '../middleware/crawl/constants';
-import { TOKEN_HEADER } from '../.server/client-token';
 import { createTexts, escapeJson } from '../middleware/texts';
 
 import configJSON from '../app.config.json';
-import { UNITS } from '../units';
+import { DEV, UNITS } from '../units';
 import tsconfigJSON from '../tsconfig.json';
 
 dotenv.config({ path: `${appRoot.path}/.env` });
 
 const OPEN = `https://${configJSON.host}.${configJSON.domain}:${process.env.PORT}`;
 
-// Files kept in the buckets come from dev, so the site runs locally without Google Cloud credentials.
-const DEV_URL = 'https://dev.ki-cl.com';
-
-/*
- * With KICL_HOST_URL, a unit that has no URL of its own comes from that Ki.CL deployment, as in a cloud session where
- * no other repo is checked out. The deployment already places each unit at its address, so nothing is stripped, and
- * its gate wants the client token.
- */
-const HOST_URL = process.env.KICL_HOST_URL;
-const HOST_HEADERS: Record<string, string> = process.env.KICL_CLIENT_TOKEN
-  ? { [TOKEN_HEADER]: process.env.KICL_CLIENT_TOKEN }
-  : {};
-
-const isBorrowed = (env: string) => {
-  return !process.env[env] && Boolean(HOST_URL);
-};
+const API_URL = process.env.KICL_API_URL || DEV.api;
+const CORE_URL = process.env.KICL_CORE_URL || DEV.assets;
 
 /*
  * Kept in step with `App/.server/proxy` - the two run the same site and have
@@ -114,7 +99,7 @@ const getConfig = ({
 
     const backendProxy: Proxy = {
       /*
-       * First, since Vite takes the first match: files kept in the buckets come from dev, ahead of the units' own routes.
+       * First, since Vite takes the first match: core's images, ahead of the units' own routes.
        *
        * Narrowed to the individual segments rather than all of `/assets`,
        * because a production build emits the site's own bundles there too.
@@ -132,46 +117,20 @@ const getConfig = ({
           return [
             `/assets/${segment}/`,
             {
-              target: DEV_URL,
+              target: CORE_URL,
               changeOrigin: true,
-              secure: true,
+              secure: false,
             },
           ];
         })
       ),
       ...Object.fromEntries(
-        Object.values(UNITS)
-          .filter(({ paths }) => {
-            return paths.some((path) => {
-              return path === '/files';
-            });
-          })
-          .map(({ address }) => {
-            return [
-              `${address}/files/`,
-              { target: DEV_URL, changeOrigin: true, secure: true },
-            ];
-          })
-      ),
-      ...Object.fromEntries(
-        Object.values(UNITS).flatMap(({ address, env, local, paths }) => {
+        Object.values(UNITS).flatMap(({ address, env, url, paths }) => {
           return paths.map((path) => {
-            if (isBorrowed(env)) {
-              return [
-                `${address}${path}`,
-                {
-                  target: HOST_URL,
-                  changeOrigin: true,
-                  secure: true,
-                  headers: HOST_HEADERS,
-                },
-              ];
-            }
-
             return [
               `${address}${path}`,
               {
-                target: process.env[env] || local,
+                target: process.env[env] || url,
                 changeOrigin: true,
                 secure: false,
                 rewrite: (request: string) => {
@@ -193,23 +152,18 @@ const getConfig = ({
         })
       ),
       // The graph, after the API's client, which shares its prefix.
-      '/api': isBorrowed(UNITS.api.env)
-        ? {
-            target: HOST_URL,
-            changeOrigin: true,
-            secure: true,
-            ws: true,
-            headers: HOST_HEADERS,
-          }
-        : {
-            target: process.env[UNITS.api.env] || UNITS.api.local,
-            changeOrigin: true,
-            secure: false,
-            ws: true,
-          },
+      '/api': {
+        target: API_URL,
+        changeOrigin: true,
+        secure: false,
+        ws: true,
+        rewrite: (request: string) => {
+          return request.slice('/api'.length);
+        },
+      },
     };
 
-    const texts = createTexts({ headers: HOST_HEADERS });
+    const texts = createTexts({ url: API_URL });
 
     const plugins: UserConfig['plugins'] = [
       // Federation must run early so shared virtual modules exist before dep optimize
@@ -290,18 +244,14 @@ const getConfig = ({
              * and `types.d.ts` rather than `@mf-types.zip` and `apis.d.ts`.
              */
             remoteTypeUrls: Object.fromEntries(
-              Object.entries(UNITS).map(
-                ([name, { address, env, local, types }]) => {
-                  const root = isBorrowed(env)
-                    ? `${HOST_URL}${address}/client/${types}`
-                    : `${process.env[env] || local}/client/${types}`;
+              Object.entries(UNITS).map(([name, { env, url, types }]) => {
+                const root = `${process.env[env] || url}/client/${types}`;
 
-                  return [
-                    name,
-                    { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
-                  ];
-                }
-              )
+                return [
+                  name,
+                  { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
+                ];
+              })
             ),
           },
         },
