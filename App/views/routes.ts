@@ -12,7 +12,7 @@ import { PATH as BLOG_PATH } from '@/views/blog/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
-import { toPath as toDaylightPath } from '@/views/experiments/daylight/constants';
+import { PATH as DAYLIGHT } from '@/views/experiments/daylight/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
 import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
 import { toPath as toMusicVisualiserPath } from '@/views/experiments/music-visualiser/constants';
@@ -88,7 +88,7 @@ const EXPERIMENTS: readonly Experiment[] = [
     context: 'daylight',
     level: 'warning',
     plate: 'daylight',
-    to: toDaylightPath(),
+    to: `/${EXPERIMENTS_PATH}/${DAYLIGHT}`,
   },
   {
     context: 'kinetic_light',

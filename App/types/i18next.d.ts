@@ -4,7 +4,6 @@ import type about from '@/locales/en-US/about.json';
 import type architecture from '@/locales/en-US/architecture.json';
 import type blog from '@/locales/en-US/blog.json';
 import type common from '@/locales/en-US/common.json';
-import type daylight from '@/locales/en-US/daylight.json';
 import type experiments from '@/locales/en-US/experiments.json';
 import type factoryArm from '@/locales/en-US/factory-arm.json';
 import type home from '@/locales/en-US/home.json';
@@ -28,7 +27,6 @@ declare module 'i18next' {
       architecture: typeof architecture;
       blog: typeof blog;
       common: typeof common;
-      daylight: typeof daylight;
       experiments: typeof experiments;
       'factory-arm': typeof factoryArm;
       home: typeof home;

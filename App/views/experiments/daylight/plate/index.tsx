@@ -1,15 +1,27 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Partials
-import { Orb } from '@/views/experiments/daylight/context';
-import { PlateProvider } from './context';
+const Contents = React.lazy(async () => {
+  try {
+    const { Plate } = await import('daylight/plate');
 
-/** The drawing with no places marked, for the experiments home. */
+    return { default: Plate };
+  } catch (error) {
+    // The card still shows, without its preview.
+    console.warn(error);
+
+    return {
+      default: () => {
+        return null;
+      },
+    };
+  }
+});
+
 const Plate: React.FunctionComponent = () => {
   return (
-    <PlateProvider>
-      <Orb />
-    </PlateProvider>
+    <Suspense fallback={null}>
+      <Contents />
+    </Suspense>
   );
 };
 

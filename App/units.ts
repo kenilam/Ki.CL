@@ -1,5 +1,6 @@
 import { PATH as COLOR_SWATCHES } from './views/experiments/color-swatches/constants';
 import { PATH as EXPERIMENTS } from './views/experiments/constants';
+import { PATH as DAYLIGHT } from './views/experiments/daylight/constants';
 
 // Where Ki.CL places each unit: everything under `address` goes to the service at the URL in `env` (or `local`) without
 // it, so each service answers at its own root, on `paths`. `types` names the type files beside its remote entry. The
@@ -17,6 +18,13 @@ const UNITS = {
     paths: ['/client', '/files'],
     env: 'KICL_COLOR_SWATCHES_URL',
     local: 'http://localhost:3601',
+    types: '@mf-types',
+  },
+  daylight: {
+    address: `/${EXPERIMENTS}/${DAYLIGHT}`,
+    paths: ['/client'],
+    env: 'KICL_DAYLIGHT_URL',
+    local: 'http://localhost:3701',
     types: '@mf-types',
   },
   design: {
