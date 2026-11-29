@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from 'react';
 
 import {
-  Kicl_MeDocument,
-  Kicl_SignInDocument,
+  Kicl_IdentityMeDocument,
+  Kicl_IdentitySignInDocument,
   useMutation,
   type SignInInput,
 } from 'api/client';
@@ -27,8 +27,8 @@ const useSignIn = () => {
     resolver: valibotResolver(schema),
   });
 
-  const [signIn] = useMutation(Kicl_SignInDocument, {
-    refetchQueries: [Kicl_MeDocument],
+  const [signIn] = useMutation(Kicl_IdentitySignInDocument, {
+    refetchQueries: [Kicl_IdentityMeDocument],
   });
 
   const onSubmit = useCallback(

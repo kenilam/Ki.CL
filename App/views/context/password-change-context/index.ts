@@ -2,10 +2,10 @@ import { useCallback, useState } from 'react';
 
 import {
   type PasswordChangeRequestInput,
-  Kicl_PasswordChangeCompleteDocument,
-  Kicl_PasswordChangeDocument,
-  Kicl_PasswordChangeRequestDocument,
-  Kicl_PasswordChangeUpdatedDocument,
+  Kicl_IdentityPasswordChangeCompleteDocument,
+  Kicl_IdentityPasswordChangeDocument,
+  Kicl_IdentityPasswordChangeRequestDocument,
+  Kicl_IdentityPasswordChangeUpdatedDocument,
   skipToken,
   useMutation,
   useQuery,
@@ -38,11 +38,11 @@ function usePasswordChangeContext() {
   const [local, setLocal] = useState<{ id: string; stage: Stage }>();
 
   const { data, loading } = useQuery(
-    Kicl_PasswordChangeDocument,
+    Kicl_IdentityPasswordChangeDocument,
     here ? { fetchPolicy: 'network-only' } : skipToken
   );
 
-  const open = here ? data?.passwordChange : undefined;
+  const open = here ? data?.identityPasswordChange : undefined;
   const id = local?.id ?? open?.id ?? '';
   const stage =
     local?.stage ?? (loading ? 'loading' : open ? 'waiting' : 'idle');
@@ -64,8 +64,8 @@ function usePasswordChangeContext() {
     }
   }
 
-  const [request] = useMutation(Kicl_PasswordChangeRequestDocument);
-  const [complete] = useMutation(Kicl_PasswordChangeCompleteDocument);
+  const [request] = useMutation(Kicl_IdentityPasswordChangeRequestDocument);
+  const [complete] = useMutation(Kicl_IdentityPasswordChangeCompleteDocument);
 
   /** Rejects with the API's error, for the form to show. */
   const start = useCallback(
@@ -75,7 +75,10 @@ function usePasswordChangeContext() {
       });
 
       if (data) {
-        setLocal({ id: data.passwordChangeRequest.id, stage: 'waiting' });
+        setLocal({
+          id: data.identityPasswordChangeRequest.id,
+          stage: 'waiting',
+        });
       }
     },
     [request]
@@ -93,9 +96,9 @@ function usePasswordChangeContext() {
   }, [complete, id]);
 
   // Only open while waiting, so the API stops watching once this has its answer.
-  useSubscription(Kicl_PasswordChangeUpdatedDocument, {
+  useSubscription(Kicl_IdentityPasswordChangeUpdatedDocument, {
     onData: ({ data: { data } }) => {
-      const status = data?.passwordChangeUpdated.status;
+      const status = data?.identityPasswordChangeUpdated.status;
 
       if (status === 'CONFIRMED') {
         void finish();

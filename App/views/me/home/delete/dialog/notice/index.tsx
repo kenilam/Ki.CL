@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { Kicl_ImageAgentThreadsDocument, useQuery } from 'api/client';
+import {
+  Kicl_ImageAgentThreadsDocument,
+  Kicl_PortfoliosDocument,
+  useQuery,
+} from 'api/client';
 
 // Components
 import { Animation, List, ListItem, Text } from 'design/components';
-
-// Views
-import { useViewsContext } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -21,18 +22,20 @@ import { NOTICE_ID } from '@/views/me/home/constants';
  */
 const Notice: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
-  const { me } = useViewsContext();
 
+  const portfolios = useQuery(Kicl_PortfoliosDocument, {
+    fetchPolicy: 'cache-and-network',
+  });
   // One is enough to know there are any.
-  const { data } = useQuery(Kicl_ImageAgentThreadsDocument, {
+  const threads = useQuery(Kicl_ImageAgentThreadsDocument, {
     fetchPolicy: 'cache-and-network',
     variables: { limit: 1 },
   });
 
-  const portfolios = me?.portfolios.length ?? 0;
-  const conversations = Boolean(data?.imageAgentThreads.length);
+  const pieces = portfolios.data?.portfolios.length ?? 0;
+  const conversations = Boolean(threads.data?.imageAgentThreads.length);
 
-  if (!portfolios && !conversations) {
+  if (!pieces && !conversations) {
     return (
       <Animation delay={150} property='slide-from-top'>
         <Text id={NOTICE_ID} is='p'>
@@ -52,9 +55,9 @@ const Notice: React.FunctionComponent = () => {
       <Animation delay={150} property='slide-from-top'>
         <List gap='narrower' id={`${NOTICE_ID}-list`} is='ul'>
           <ListItem>{t('deletes', { context: 'account' })}</ListItem>
-          {portfolios ? (
+          {pieces ? (
             <ListItem>
-              {t('deletes', { context: 'portfolios', count: portfolios })}
+              {t('deletes', { context: 'portfolios', count: pieces })}
             </ListItem>
           ) : null}
           {conversations ? (
