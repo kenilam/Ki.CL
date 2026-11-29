@@ -7,7 +7,7 @@ import { BackLink, Heading, Layout, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/image-agent/constants';
 
 /** The start page's title and a line about it. */
@@ -22,7 +22,7 @@ const Header: React.FunctionComponent = () => {
       <header>
         <BackLink
           label={translations.common.t('experiments')}
-          to={toExperimentsPath(PATH)}
+          to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
         <Heading dense is='h1' lookLike='display'>
           {translations.common.t('experiment', { context: 'image_agent' })}

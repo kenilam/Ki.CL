@@ -10,7 +10,7 @@ import { BackLink } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/factory-arm/constants';
 
 const Back: React.FunctionComponent = () => {
@@ -25,7 +25,7 @@ const Back: React.FunctionComponent = () => {
         'kicl-z-index-floating'
       )}
       label={t('experiments')}
-      to={toExperimentsPath(PATH)}
+      to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
     />
   );
 };

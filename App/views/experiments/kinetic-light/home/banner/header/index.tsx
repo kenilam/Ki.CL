@@ -10,7 +10,7 @@ import { useTranslation } from 'design/hooks';
 import { Allowance } from '@/views/experiments/kinetic-light/context';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/kinetic-light/constants';
 
 const Header: React.FunctionComponent = () => {
@@ -24,7 +24,7 @@ const Header: React.FunctionComponent = () => {
       <header>
         <BackLink
           label={translations.common.t('experiments')}
-          to={toExperimentsPath(PATH)}
+          to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
         <Heading dense is='h1' lookLike='display'>
           {translations.common.t('experiment', { context: 'kinetic_light' })}

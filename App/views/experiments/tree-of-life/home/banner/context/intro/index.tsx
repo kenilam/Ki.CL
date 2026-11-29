@@ -7,7 +7,7 @@ import { BackLink, Heading, HyperLink, Text } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import {
   PATH,
   ROOT_NODE_ID,
@@ -25,7 +25,7 @@ const Intro: React.FunctionComponent = () => {
     <>
       <BackLink
         label={translations.common.t('experiments')}
-        to={toExperimentsPath(PATH)}
+        to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
       />
       <Heading className={TITLE_CLASS_NAME} dense is='h1' lookLike='display'>
         {translations.common.t('experiment', { context: 'tree_of_life' })}

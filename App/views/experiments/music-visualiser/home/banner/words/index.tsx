@@ -17,7 +17,7 @@ import { SCENES } from '@/views/experiments/music-visualiser/spec';
 import { useTranslation } from 'design/hooks';
 
 // Constants
-import { toPath as toExperimentsPath } from '@/views/experiments/constants';
+import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { CLASS_NAME as HOME } from '@/views/experiments/music-visualiser/home/constants';
 import {
   PATH,
@@ -50,7 +50,7 @@ const Words: React.FunctionComponent = () => {
       >
         <BackLink
           label={translations.common.t('experiments')}
-          to={toExperimentsPath(PATH)}
+          to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
         <Heading dense is='h1' lookLike='display'>
           {translations.common.t('experiment', { context: 'music_visualiser' })}
