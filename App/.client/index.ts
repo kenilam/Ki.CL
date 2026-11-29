@@ -303,7 +303,9 @@ const getConfig = ({
                 global_defs: {
                   exports: 'document',
                   module: 'document',
-                  process: JSON.stringify(process.env || {}),
+                  process: JSON.stringify({
+                    env: { NODE_ENV: process.env.NODE_ENV },
+                  }),
                 },
               },
             }),
@@ -376,7 +378,7 @@ const getConfig = ({
       },
       envDir: appRoot.path,
       define: {
-        'process.env': process.env,
+        'process.env': { NODE_ENV: process.env.NODE_ENV },
       },
       logLevel: 'error',
       // Shared MF packages must not be prebundled - esbuild would bake in
