@@ -39,6 +39,12 @@ The scripts in `gcp/` and `make resume.pdf` read the project and resource names 
 cp gcp/.env.template gcp/.env   # once, then fill it in
 ```
 
+## Release
+
+A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-develop` trigger, which deploys `ki-cl-dev` (dev.ki-cl.com). The Release workflow fast-forwards `main` to `develop`, and the main trigger deploys `ki-cl` (ki-cl.com). A host change that needs a remote's change releases after that remote, since CI typechecks against the remotes' production types.
+
+The `Words` step runs `scripts/words.mjs`, which sends `App/locales` to Ki.CL-i18n before the deploy. Dev's Ki.CL-i18n translates what's new at once, and production's copies dev's translations, so a change reaches dev first. A failed send doesn't stop the deploy, and the nightly run fills in what's missing. Locally, `make words` sends the same files to `I18N_URL` in `.env`, and `make words.prune` removes keys a release after the code stops reading them.
+
 ## Resume
 `/resume` is the master version, and each tailored version is at `/resume/<version>`: `manager`, `frontend-ai`, `react-native` and `architecture`. The content is typed data in `App/views/resume/content`. A line several versions share is one constant in `shared.ts`, and each version's file picks its lines and their order.
 
