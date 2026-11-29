@@ -149,7 +149,7 @@
       "why": "I built this to figure out what it takes to put an AI feature in front of real people without letting costs get out of hand or unsafe requests slip through."
     }
   },
-  "description": "$t(common:experiment_description_image_agent)",
+  "description": "Describe a picture and the agent draws it. If it needs more detail, it asks first.",
   "diagram": {
     "allowance": {
       "description": "Per person: one turn running at a time, five seconds between messages, 40 messages and five pictures a day. Across everyone: 1,000 messages and 200 pictures a day, and 10 new people an hour. Both sets are checked when ImageAgentSend runs, which takes a thread id and the text. The ImageAgentAllowance query reports the person’s remaining pictures, the limit, when the next message is allowed, whether a turn is busy, and the running conversations.",
@@ -315,6 +315,7 @@
   "error_limited": "Too many requests for now. Try again later.",
   "error_too_long": "Keep it to {{max}} characters or fewer.",
   "error_unreachable": "Could not reach the conversation. Check your connection and reload.",
+  "experiment": "Image Agent",
   "images_left_one": "{{count}} image left",
   "images_left_other": "{{count}} images left",
   "images_left_zero": "none left",

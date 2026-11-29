@@ -1,7 +1,7 @@
-import { ORIGIN } from './constants';
+import { ORIGIN, type Source } from './constants';
 import { PRIVATE } from './pages';
 
-const robots = (gated: boolean) => {
+const robots = ({ gated }: Pick<Source, 'gated'>) => {
   if (gated) {
     return 'User-agent: *\nDisallow: /\n';
   }

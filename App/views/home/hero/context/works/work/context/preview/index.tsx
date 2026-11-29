@@ -8,7 +8,7 @@ import {
   DaylightPreview,
   ColorSwatchesPreview,
   KineticLightPreview,
-  MusicVisualiser,
+  MusicVisualiserPreview,
 } from '@/views/previews';
 
 import type { Props } from '@/views/home/hero/context/works/work';
@@ -18,9 +18,9 @@ import { CLASS_NAME as WORK } from '@/views/home/hero/context/works/work/constan
 const CLASS_NAME = `${WORK}__preview`;
 
 const PREVIEWS: Record<Props['plate'], React.ReactNode> = {
-  daylight: <DaylightPreview />,
+  daylight: <DaylightPreview motion />,
   'kinetic-light': <KineticLightPreview />,
-  'music-visualiser': <MusicVisualiser />,
+  'music-visualiser': <MusicVisualiserPreview />,
   'color-swatches': <ColorSwatchesPreview />,
 };
 

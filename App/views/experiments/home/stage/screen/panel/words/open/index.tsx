@@ -10,11 +10,12 @@ import { useTranslation } from 'design/hooks';
 import { useScreenContext } from '@/views/experiments/home/stage/screen/context';
 
 const Open: React.FunctionComponent = () => {
+  const { experiment } = useScreenContext();
   const translations = {
     common: useTranslation(),
+    experiment: useTranslation(experiment.namespace),
     experiments: useTranslation('experiments'),
   };
-  const { experiment } = useScreenContext();
 
   return (
     <HyperLink
@@ -28,9 +29,7 @@ const Open: React.FunctionComponent = () => {
       <Text is='span' className='kicl-hidden'>
         {translations.experiments.t('action', {
           context: 'open_title',
-          title: translations.common.t('experiment', {
-            context: experiment.context,
-          }),
+          title: translations.experiment.t('experiment'),
         })}
       </Text>
     </HyperLink>

@@ -5,7 +5,7 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
 import { CARD, CARD_PATH } from '@/middleware/crawl/constants';
-import { preview } from '@/middleware/crawl/previews';
+import { preview, type Texts } from '@/middleware/crawl/previews';
 
 import { layout } from './layout';
 
@@ -32,9 +32,9 @@ const FONTS = [
 ];
 
 /** The page's card as PNG, or null when `path` names no page's card. */
-const card = async (path: string) => {
+const card = async (path: string, texts: Texts) => {
   const [, to = '/'] = CARD_PATH.exec(path) ?? [];
-  const page = preview(to);
+  const page = preview(to, texts);
 
   if (!CARD_PATH.test(path) || page.to !== to) {
     return null;

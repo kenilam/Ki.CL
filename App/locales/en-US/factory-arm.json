@@ -6,6 +6,7 @@
   "action_restart": "Restart {{name}}",
   "action_run": "Run {{name}}",
   "action_save": "Save as preset",
+  "experiment": "Factory Arm",
   "hint": "Drag to the stage",
   "label_layers": "Layers",
   "label_preset_name": "Preset name",
@@ -78,7 +79,6 @@
   "tab_log": "Log",
   "tab_manual": "Manual",
   "tab_preset": "Preset",
-  "title": "$t(common:experiment_factory_arm)",
   "title_cases": "Cases",
   "title_obstacles": "Obstacles"
 }

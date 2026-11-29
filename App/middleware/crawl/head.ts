@@ -1,5 +1,5 @@
 import { ORIGIN, toCard } from './constants';
-import { preview } from './previews';
+import { preview, type Texts } from './previews';
 
 const HTML: Record<string, string> = {
   '"': '&quot;',
@@ -14,8 +14,8 @@ const escapeHtml = (text: string) => {
   });
 };
 
-const head = (html: string, path: string) => {
-  const { description, title, to, type = 'website' } = preview(path);
+const head = (html: string, path: string, texts: Texts) => {
+  const { description, title, to, type = 'website' } = preview(path, texts);
 
   const values: Record<string, string> = {
     description,

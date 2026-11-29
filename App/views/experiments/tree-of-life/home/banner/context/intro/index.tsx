@@ -28,10 +28,10 @@ const Intro: React.FunctionComponent = () => {
         to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
       />
       <Heading className={TITLE_CLASS_NAME} dense is='h1' lookLike='display'>
-        {translations.common.t('experiment', { context: 'tree_of_life' })}
+        {translations.treeOfLife.t('experiment')}
       </Heading>
       <Text className='kicl-max-inline-size-columns-8' is='p'>
-        {translations.treeOfLife.t('lede')}
+        {translations.treeOfLife.t('description')}
       </Text>
       <HyperLink
         className='kicl-margin-block-start-narrow'

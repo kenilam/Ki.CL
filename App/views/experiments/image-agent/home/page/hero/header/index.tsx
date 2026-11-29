@@ -25,7 +25,7 @@ const Header: React.FunctionComponent = () => {
           to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
         <Heading dense is='h1' lookLike='display'>
-          {translations.common.t('experiment', { context: 'image_agent' })}
+          {translations.imageAgent.t('experiment')}
         </Heading>
         <Text className='kicl-max-inline-size-columns-8' dense is='p'>
           {translations.imageAgent.t('description')}

@@ -1,5 +1,9 @@
 import React, { Suspense } from 'react';
 
+type Props = React.ComponentProps<
+  (typeof import('daylight/preview'))['Preview']
+>;
+
 const Contents = React.lazy(async () => {
   try {
     const { Preview } = await import('daylight/preview');
@@ -10,17 +14,17 @@ const Contents = React.lazy(async () => {
     console.warn(error);
 
     return {
-      default: () => {
+      default: (_: Props) => {
         return null;
       },
     };
   }
 });
 
-const Preview: React.FunctionComponent = () => {
+const Preview: React.FunctionComponent<Props> = ({ motion }) => {
   return (
     <Suspense fallback={null}>
-      <Contents />
+      <Contents motion={motion} />
     </Suspense>
   );
 };

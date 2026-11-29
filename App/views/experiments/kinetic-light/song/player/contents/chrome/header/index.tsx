@@ -14,14 +14,14 @@ import { Title } from './title';
 import { toPath } from '@/views/experiments/kinetic-light/constants';
 
 const Header: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('kinetic-light');
 
   return (
     <Layout autoFlow='row' gap='narrowest' justifyItems='start'>
       <header className='kicl-pointer-events-auto'>
         <BackLink
           className='kicl-margin-block-end'
-          label={t('experiment', { context: 'kinetic_light' })}
+          label={t('experiment')}
           to={toPath()}
         />
         <Title />

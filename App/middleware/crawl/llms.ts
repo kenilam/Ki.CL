@@ -1,7 +1,8 @@
 import { FILE } from '@/views/resume/constants';
 import { EXPERIMENTS, PAGES, POSTS, TOPICS } from '@/views/routes';
 
-import { ORIGIN } from './constants';
+import { ORIGIN, type Source } from './constants';
+import { preview } from './previews';
 import * as Words from './words';
 
 const link = (path: string, name: string, note?: string) => {
@@ -10,7 +11,7 @@ const link = (path: string, name: string, note?: string) => {
   return note ? `${target}: ${Words.fill(note)}` : target;
 };
 
-const llms = () => {
+const llms = ({ texts }: Pick<Source, 'texts'>) => {
   return [
     `# ${Words.SERVER.document_title}`,
     '',
@@ -24,12 +25,10 @@ const llms = () => {
     `## ${Words.COMMON.experiments}`,
     '',
     link(PAGES.experiments, Words.COMMON.experiments),
-    ...EXPERIMENTS.map(({ context, to }) => {
-      return link(
-        to,
-        Words.COMMON[`experiment_${context}`],
-        Words.EXPERIMENTS[`description_${context}`]
-      );
+    ...EXPERIMENTS.map(({ to }) => {
+      const { description, title } = preview(to, texts);
+
+      return link(to, title, description);
     }),
     '',
     `## ${Words.COMMON.workshop}`,

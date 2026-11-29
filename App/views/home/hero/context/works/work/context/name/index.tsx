@@ -13,11 +13,11 @@ const LOOKS = {
 } as const;
 
 const Name: React.FunctionComponent<Props> = ({ plate }) => {
-  const { t } = useTranslation();
   const { isNarrow } = useResponsive();
   const experiment = EXPERIMENTS.find((each) => {
     return each.plate === plate;
   });
+  const { t } = useTranslation(experiment?.namespace);
 
   if (!experiment) {
     return null;
@@ -29,7 +29,7 @@ const Name: React.FunctionComponent<Props> = ({ plate }) => {
       is='h3'
       lookLike={LOOKS[String(isNarrow)]}
     >
-      {t('experiment', { context: experiment.context })}
+      {t('experiment')}
     </Heading>
   );
 };

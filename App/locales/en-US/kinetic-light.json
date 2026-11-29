@@ -85,6 +85,7 @@
   "beat_none": "No drums",
   "beat_percussion": "Hand percussion",
   "credit_wurlitzer": "Wurlitzer samples by Greg Sullivan, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)",
+  "description": "Open a MIDI or MusicXML file, or upload sheet music as an image or PDF. The music plays on a piano while a ball of light for each staff bounces from note to note across the score.",
   "diagram": {
     "beat": {
       "description": "The page reads three things from the song’s notes: the grid the notes fall on, which is eighths, triplets or sixteenths, whichever nine in ten notes fit; where long bass notes start; and how loud the notes are on average. It then goes through the song one step of the grid at a time. At each step it asks whether the step is on a beat or between beats, which beat of the bar it is, whether a long bass note starts there, and whether it’s the first step of a round. The drum sound picked in the player decides which drum plays for each answer. The result is a drum part at the notes’ loudness, played with the song.",
@@ -195,6 +196,7 @@
   "error_too_large": "This file is over {{size}}. Pick a smaller one.",
   "error_type": "This isn’t a MIDI, MusicXML, image or PDF file.",
   "error_unreadable": "This file couldn’t be read. Try another one.",
+  "experiment": "Kinetic Light",
   "hint_file": "MIDI, MusicXML, image or PDF · Up to {{size}}",
   "kind_file": "MIDI or MusicXML",
   "kind_midi": "MIDI",
@@ -209,7 +211,6 @@
   "label_songs": "Songs",
   "label_voice": "Sound",
   "label_zoom": "Zoom",
-  "lede": "$t(common:experiment_description_kinetic_light)",
   "privacy": "Each song you make is kept for 30 days. Until then it’s listed under Songs in this browser. Images and PDFs aren’t kept. Only the notes and chords read from them are saved. A MIDI or MusicXML file is saved with the song, because the song plays from it.",
   "prompt_replay": "Play again?",
   "prompt_start": "Start playing?",

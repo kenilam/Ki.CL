@@ -13,8 +13,8 @@ import { useScreenContext } from '@/views/experiments/home/stage/screen/context'
 import { TREE_OF_LIFE_TITLE_CLASS_NAME } from '@/views/previews';
 
 const Title: React.FunctionComponent = () => {
-  const { t } = useTranslation();
   const { experiment } = useScreenContext();
+  const { t } = useTranslation(experiment.namespace);
 
   return (
     <Heading
@@ -27,7 +27,7 @@ const Title: React.FunctionComponent = () => {
       is='h2'
       lookLike='display'
     >
-      {t('experiment', { context: experiment.context })}
+      {t('experiment')}
     </Heading>
   );
 };

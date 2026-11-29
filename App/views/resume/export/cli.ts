@@ -124,18 +124,20 @@ const { positionals, values } = parseArgs({
 });
 
 /** `$t(links.github)`: a line that carries another, as i18next reads it. */
-const NESTED = /\$t\(((?:common:)?[\w.]+)\)/g;
+const NESTED = /\$t\(((?:[\w-]+:)?[\w.]+)\)/g;
 
-/** `common:name` is in the common namespace. Anything else is the resume's. */
+/** `tree-of-life:experiment` is in that namespace's file. Anything else is the resume's. */
 const read = (key: string) => {
   const [name, namespace] = key.split(':').reverse();
+  const words = namespace
+    ? JSON.parse(
+        readFileSync(join(APP, 'locales/en-US', `${namespace}.json`), 'utf8')
+      )
+    : RESUME;
 
-  return name.split('.').reduce<unknown>(
-    (branch, step) => {
-      return (branch as Record<string, unknown> | undefined)?.[step];
-    },
-    namespace ? COMMON : RESUME
-  ) as string | undefined;
+  return name.split('.').reduce<unknown>((branch, step) => {
+    return (branch as Record<string, unknown> | undefined)?.[step];
+  }, words) as string | undefined;
 };
 
 /**

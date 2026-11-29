@@ -1,3 +1,5 @@
+import type { Texts } from './previews';
+
 const ORIGIN = 'https://ki-cl.com';
 
 const PATHS = ['/llms.txt', '/robots.txt', '/sitemap.xml'] as const;
@@ -19,4 +21,16 @@ const toCard = (to: string) => {
   return `/og${to === '/' ? '' : to}.png`;
 };
 
-export { CARD, CARD_PATH, ORIGIN, PATHS, isPath, toCard, type Path };
+/** What a document is written from: whether the site is behind its gate, and the words the server holds. */
+type Source = { gated: boolean; texts: Texts };
+
+export {
+  CARD,
+  CARD_PATH,
+  ORIGIN,
+  PATHS,
+  isPath,
+  toCard,
+  type Path,
+  type Source,
+};

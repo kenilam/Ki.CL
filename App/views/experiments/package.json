@@ -4,11 +4,8 @@
   "type": "module",
   "workspaces": [
     "tree-of-life",
-    "music-visualiser",
     "image-agent",
     "factory-arm",
-    "daylight",
-    "kinetic-light",
-    "swatch"
+    "kinetic-light"
   ]
 }

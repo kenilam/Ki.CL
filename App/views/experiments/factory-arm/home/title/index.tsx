@@ -11,7 +11,7 @@ const Title: React.FunctionComponent = () => {
 
   return (
     <Heading is='h1' className='kicl-hidden'>
-      {t('title')}
+      {t('experiment')}
     </Heading>
   );
 };

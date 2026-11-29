@@ -11,14 +11,16 @@ import type imageAgent from '@/locales/en-US/image-agent.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
 import type kineticLight from '@/locales/en-US/kinetic-light.json';
 import type me from '@/locales/en-US/me.json';
-import type musicVisualiser from '@/locales/en-US/music-visualiser.json';
 import type portfolio from '@/locales/en-US/portfolio.json';
 import type resume from '@/locales/en-US/resume.json';
 import type spatialCss from '@/locales/en-US/spatial-css.json';
 import type treeOfLife from '@/locales/en-US/tree-of-life.json';
 import type workshop from '@/locales/en-US/workshop.json';
 
-/** Keys are checked against the English files, which seed the database. */
+/**
+ * Keys are checked against the English files, which seed the database. A unit's namespace is its own, so only the
+ * keys this repo reads from it are declared: its name and its one-line description.
+ */
 declare module 'i18next' {
   interface CustomTypeOptions {
     defaultNS: 'common';
@@ -26,7 +28,9 @@ declare module 'i18next' {
       about: typeof about;
       architecture: typeof architecture;
       blog: typeof blog;
+      'color-swatches': { description: string; experiment: string };
       common: typeof common;
+      daylight: { description: string; experiment: string };
       experiments: typeof experiments;
       'factory-arm': typeof factoryArm;
       home: typeof home;
@@ -34,7 +38,7 @@ declare module 'i18next' {
       internationalisation: typeof internationalisation;
       'kinetic-light': typeof kineticLight;
       me: typeof me;
-      'music-visualiser': typeof musicVisualiser;
+      'music-visualiser': { description: string; experiment: string };
       portfolio: typeof portfolio;
       resume: typeof resume;
       'spatial-css': typeof spatialCss;

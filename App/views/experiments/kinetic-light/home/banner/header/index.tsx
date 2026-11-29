@@ -27,10 +27,10 @@ const Header: React.FunctionComponent = () => {
           to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
         <Heading dense is='h1' lookLike='display'>
-          {translations.common.t('experiment', { context: 'kinetic_light' })}
+          {translations.kineticLight.t('experiment')}
         </Heading>
         <Text className='kicl-max-inline-size-columns-8' dense is='p'>
-          {translations.kineticLight.t('lede')}
+          {translations.kineticLight.t('description')}
         </Text>
         <Allowance />
       </header>

@@ -2,9 +2,9 @@ import React, { Suspense } from 'react';
 
 const Contents = React.lazy(async () => {
   try {
-    const { Plate } = await import('daylight/plate');
+    const { Preview } = await import('music-visualiser/preview');
 
-    return { default: Plate };
+    return { default: Preview };
   } catch (error) {
     // The card still shows, without its preview.
     console.warn(error);
@@ -17,7 +17,7 @@ const Contents = React.lazy(async () => {
   }
 });
 
-const Plate: React.FunctionComponent = () => {
+const Preview: React.FunctionComponent = () => {
   return (
     <Suspense fallback={null}>
       <Contents />
@@ -25,4 +25,4 @@ const Plate: React.FunctionComponent = () => {
   );
 };
 
-export { Plate };
+export { Preview };
