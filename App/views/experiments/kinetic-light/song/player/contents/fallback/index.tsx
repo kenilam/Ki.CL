@@ -25,10 +25,7 @@ const CLASS_NAME = `${VIEW}__player__fallback`;
 
 const Fallback: React.FunctionComponent = () => {
   const { song } = useSongContext();
-  const translations = {
-    common: useTranslation(),
-    kineticLight: useTranslation('kinetic-light'),
-  };
+  const { t } = useTranslation('kinetic-light');
 
   if (!song) {
     return <Status404 />;
@@ -46,14 +43,13 @@ const Fallback: React.FunctionComponent = () => {
       )}
     >
       <Heading dense is='h1' lookLike='display'>
-        {translations.common.t('experiment', { context: 'kinetic_light' })}
+        {t('experiment')}
       </Heading>
       <Text is='p' variant='secondary' className='kicl-margin-block-end'>
-        {song.failure ??
-          translations.kineticLight.t('status', { context: 'waiting' })}
+        {song.failure ?? t('status', { context: 'waiting' })}
       </Text>
       <HyperLink lookLikeButton to={toPath()}>
-        {translations.kineticLight.t('action', { context: 'choose' })}
+        {t('action', { context: 'choose' })}
       </HyperLink>
     </article>
   );

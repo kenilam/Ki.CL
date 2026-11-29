@@ -124,11 +124,20 @@ const getConfig = ({
           ];
         })
       ),
-      [`${UNITS['color-swatches'].address}/files/`]: {
-        target: DEV_URL,
-        changeOrigin: true,
-        secure: true,
-      },
+      ...Object.fromEntries(
+        Object.values(UNITS)
+          .filter(({ paths }) => {
+            return paths.some((path) => {
+              return path === '/files';
+            });
+          })
+          .map(({ address }) => {
+            return [
+              `${address}/files/`,
+              { target: DEV_URL, changeOrigin: true, secure: true },
+            ];
+          })
+      ),
       ...Object.fromEntries(
         Object.values(UNITS).flatMap(({ address, env, local, paths }) => {
           return paths.map((path) => {
@@ -320,7 +329,7 @@ const getConfig = ({
             const { crawl } = await server.ssrLoadModule(
               '/middleware/crawl/index.ts'
             );
-            const { body, cache, type } = crawl(path, false);
+            const { body, cache, type } = crawl(path, { gated: false, texts });
 
             response.setHeader('Cache-Control', cache);
             response.setHeader('Content-Type', type);
@@ -337,7 +346,7 @@ const getConfig = ({
             const { card } = await server.ssrLoadModule(
               '/middleware/crawl/index.ts'
             );
-            const png = await card(path);
+            const png = await card(path, texts);
 
             if (!png) {
               response.statusCode = 404;
@@ -359,7 +368,7 @@ const getConfig = ({
             '/middleware/crawl/index.ts'
           );
 
-          return head(html, originalUrl.split('?')[0]);
+          return head(html, originalUrl.split('?')[0], texts);
         },
       },
       // Analytics batches land here in development, as they do on the server.

@@ -18,7 +18,8 @@ import {
 } from '@/views/blog/spatial-css-on-visionos/home/article/context';
 
 const Why: React.FunctionComponent = () => {
-  const { t } = useTranslation('spatial-css');
+  // The canvas line names Kinetic Light, nested from its own words.
+  const { t } = useTranslation(['spatial-css', 'kinetic-light']);
   const ref = useSection<HTMLElement>('why');
 
   return (

@@ -101,13 +101,15 @@ async function Server() {
         responses
           .setHeader('Cache-Control', cacheControl(file))
           .type('html')
-          .send(texts.fill(head(fs.readFileSync(file, 'utf8'), request.path)));
+          .send(
+            texts.fill(head(fs.readFileSync(file, 'utf8'), request.path, texts))
+          );
       },
     ];
 
     app.get(['/', '/index.html'], ...shell);
 
-    applyCrawl(app);
+    applyCrawl(app, texts);
 
     app.get('/site.webmanifest', (_, responses) => {
       responses

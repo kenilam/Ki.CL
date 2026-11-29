@@ -15,7 +15,7 @@ import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/const
 import { PATH as DAYLIGHT } from '@/views/experiments/daylight/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
 import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
-import { toPath as toMusicVisualiserPath } from '@/views/experiments/music-visualiser/constants';
+import { PATH as MUSIC_VISUALISER } from '@/views/experiments/music-visualiser/constants';
 import { PATH as TREE_OF_LIFE } from '@/views/experiments/tree-of-life/constants';
 import { PATH as HOME_PATH } from '@/views/home/constants';
 import { PATH as ME_PATH } from '@/views/me/constants';
@@ -46,14 +46,14 @@ const ROUTES = [
 
 /** `level` is the accent of the panel's button. */
 type Experiment = Pick<ButtonProps, 'level'> & {
-  /** Names it in `common` (`experiment_<context>`) and describes it here (`description_<context>`). */
-  context:
+  /** The experiment's own words, where `experiment` names it and `description` says what it is in one line. */
+  namespace:
     | 'daylight'
-    | 'image_agent'
-    | 'kinetic_light'
-    | 'color_swatches'
-    | 'music_visualiser'
-    | 'tree_of_life';
+    | 'image-agent'
+    | 'kinetic-light'
+    | 'color-swatches'
+    | 'music-visualiser'
+    | 'tree-of-life';
   /** Which background Stage/Screen paints. */
   plate:
     | 'daylight'
@@ -68,36 +68,36 @@ type Experiment = Pick<ButtonProps, 'level'> & {
 /** In the order they were made; the number shown is this order. */
 const EXPERIMENTS: readonly Experiment[] = [
   {
-    context: 'tree_of_life',
+    namespace: 'tree-of-life',
     level: 'confirm',
     plate: 'tree-of-life',
     to: `/${EXPERIMENTS_PATH}/${TREE_OF_LIFE}`,
   },
   {
-    context: 'music_visualiser',
+    namespace: 'music-visualiser',
     level: 'warning',
     plate: 'music-visualiser',
-    to: toMusicVisualiserPath(),
+    to: `/${EXPERIMENTS_PATH}/${MUSIC_VISUALISER}`,
   },
   {
-    context: 'image_agent',
+    namespace: 'image-agent',
     plate: 'image-agent',
     to: toImageAgentPath(),
   },
   {
-    context: 'daylight',
+    namespace: 'daylight',
     level: 'warning',
     plate: 'daylight',
     to: `/${EXPERIMENTS_PATH}/${DAYLIGHT}`,
   },
   {
-    context: 'kinetic_light',
+    namespace: 'kinetic-light',
     level: 'neutral',
     plate: 'kinetic-light',
     to: toKineticLightPath(),
   },
   {
-    context: 'color_swatches',
+    namespace: 'color-swatches',
     plate: 'color-swatches',
     to: `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`,
   },

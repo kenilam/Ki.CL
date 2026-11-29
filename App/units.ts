@@ -1,6 +1,7 @@
 import { PATH as COLOR_SWATCHES } from './views/experiments/color-swatches/constants';
 import { PATH as EXPERIMENTS } from './views/experiments/constants';
 import { PATH as DAYLIGHT } from './views/experiments/daylight/constants';
+import { PATH as MUSIC_VISUALISER } from './views/experiments/music-visualiser/constants';
 
 // Where Ki.CL places each unit: everything under `address` goes to the service at the URL in `env` (or `local`) without
 // it, so each service answers at its own root, on `paths`. `types` names the type files beside its remote entry. The
@@ -39,6 +40,13 @@ const UNITS = {
     paths: ['/client'],
     env: 'KICL_I18N_URL',
     local: 'http://localhost:3501',
+    types: '@mf-types',
+  },
+  'music-visualiser': {
+    address: `/${EXPERIMENTS}/${MUSIC_VISUALISER}`,
+    paths: ['/client', '/files'],
+    env: 'KICL_MUSIC_VISUALISER_URL',
+    local: 'http://localhost:3801',
     types: '@mf-types',
   },
   moonshot: {

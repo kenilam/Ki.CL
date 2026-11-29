@@ -14,11 +14,11 @@ import { toPath } from '@/views/experiments/tree-of-life/constants';
 import { CLASS_NAME } from '@/views/experiments/tree-of-life/node/constants';
 
 const Back: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('tree-of-life');
 
   return (
     <nav
-      aria-label={t('experiment', { context: 'tree_of_life' })}
+      aria-label={t('experiment')}
       className={classNames(
         `${CLASS_NAME}__chrome`,
         'kicl-position-fixed',

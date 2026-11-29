@@ -3827,12 +3827,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"app.views.experiments.music-visualiser@workspace:App/views/experiments/music-visualiser":
-  version: 0.0.0-use.local
-  resolution: "app.views.experiments.music-visualiser@workspace:App/views/experiments/music-visualiser"
-  languageName: unknown
-  linkType: soft
-
 "app.views.experiments.tree-of-life@workspace:App/views/experiments/tree-of-life":
   version: 0.0.0-use.local
   resolution: "app.views.experiments.tree-of-life@workspace:App/views/experiments/tree-of-life"

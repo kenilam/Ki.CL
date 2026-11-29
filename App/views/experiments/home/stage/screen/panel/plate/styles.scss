@@ -35,6 +35,15 @@
   }
 }
 
+// The panel's words are at its foot, so on a tall panel the globe goes above the middle: the picture is a
+// quarter taller and lifted by that quarter, which puts its middle an eighth of the panel above the panel's.
+.kicl--views--experiments__home__screen__plate--daylight {
+  @media (orientation: portrait) {
+    block-size: 125%;
+    translate: 0 -20%;
+  }
+}
+
 // Settles from slightly larger. The frame clips it, so the larger picture
 // never passes the edge.
 @keyframes kicl--views--experiments__home__screen__plate--arrive {

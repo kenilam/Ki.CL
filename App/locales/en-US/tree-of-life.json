@@ -49,9 +49,11 @@
       "p2": "It doesn’t show what any of them look like. Every tip is just a name. I wanted the shape and the creatures on the same page."
     }
   },
+  "description": "Walk from the origin of life to any of about 2.3 million species, following the branches that join them.",
   "error_exhausted": "The drawing services have run out of quota, so no plate can be drawn right now. Try again later.",
   "error_unfinished": "The drawing did not finish. Reload to send it back for another try.",
   "error_unreachable": "Could not reach the plate. Check your connection and reload.",
+  "experiment": "Tree of Life",
   "hint_land": "Skip to the finished tree",
   "hint_play": "Play the tree out branch by branch",
   "label_animation": "Animation",
@@ -59,7 +61,6 @@
   "label_rank": "Rank",
   "label_scene": "The tree of life around the taxon in view",
   "label_taxa": "Taxa in view",
-  "lede": "$t(common:experiment_description_tree_of_life)",
   "not_visited": "not yet visited",
   "origin": "Origin of life",
   "plate_alt": "Plate of {{name}}, drawn from a description",

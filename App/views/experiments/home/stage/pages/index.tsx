@@ -17,7 +17,12 @@ import { SCREENS } from '@/views/experiments/home/stage/screens';
  * all sit at the top, so the dots would lead nowhere; they are hidden then.
  */
 const Pages: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation([
+    'common',
+    ...SCREENS.map(({ experiment }) => {
+      return experiment.namespace;
+    }),
+  ]);
 
   return (
     <PageIndicator
@@ -29,7 +34,7 @@ const Pages: React.FunctionComponent = () => {
       pages={SCREENS.map(({ experiment }) => {
         return {
           id: experiment.plate,
-          label: t('experiment', { context: experiment.context }),
+          label: t('experiment', { ns: experiment.namespace }),
         };
       })}
     />

@@ -21,12 +21,12 @@ import { Scene } from './scene';
 
 // The `h1` is the experiment's name: the taxon's title is missing until the lineage resolves.
 const Contents: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('tree-of-life');
 
   return (
     <NodeProvider>
       <Heading is='h1' className='kicl-hidden'>
-        {t('experiment', { context: 'tree_of_life' })}
+        {t('experiment')}
       </Heading>
 
       {/* The labels are placed in the canvas's own coordinates, so they share its box. */}

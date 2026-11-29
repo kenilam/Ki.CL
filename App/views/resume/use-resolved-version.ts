@@ -9,7 +9,13 @@ import { useTranslation } from 'design/hooks';
 const useResolvedVersion = (slug?: string) => {
   const translations = {
     common: useTranslation(),
-    resume: useTranslation('resume'),
+    // The projects name experiments, nested from each one's own words.
+    resume: useTranslation([
+      'resume',
+      'factory-arm',
+      'image-agent',
+      'tree-of-life',
+    ]),
   };
 
   const found = findVersion(slug);
