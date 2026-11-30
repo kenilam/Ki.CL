@@ -97,6 +97,7 @@ const getConfig = ({
             'TURNSTILE_SITE_KEY',
             'KICL_ANALYTICS_SALT',
             'KICL_API_URL',
+            'KICL_CLIENT_KEY',
             'KICL_CORE_URL',
             ...Object.values(UNITS).map((unit) => {
               return unit.env;
@@ -154,48 +155,18 @@ const getConfig = ({
         },
         dev: {
           /*
-           * The one remote is declared statically above, and its types are
-           * pulled at start by `consumeTypes` below. Dynamic remote type hints
-           * serve remotes registered at runtime instead: the plugin injects a
-           * browser-side runtime plugin that opens a WebSocket to the dev
-           * server on 127.0.0.1:16322, and whenever the browser is not on the
-           * same machine as Vite - a remote preview, a tunnelled port - that
+           * Types come from `make types`. Dynamic remote type hints serve
+           * remotes registered at runtime: the plugin injects a browser-side
+           * runtime plugin that opens a WebSocket to the dev server on
+           * 127.0.0.1:16322, and whenever the browser is not on the same
+           * machine as Vite - a remote preview, a tunnelled port - that
            * socket cannot connect and every page load logs
-           * `dynamic-remote-type-hints-plugin err: [object Event]`. Nothing is
-           * lost by turning it off; hot types reload stays on.
+           * `dynamic-remote-type-hints-plugin err: [object Event]`.
            */
           disableDynamicRemoteTypeHints: true,
         },
-        dts: values
-          ? {
-              consumeTypes: {
-                /*
-                 * Pointed at the remote directly, and absolutely.
-                 *
-                 * The runtime entry above is deliberately relative so the browser
-                 * loads it same-origin through the Vite proxy, avoiding mixed
-                 * content and CORS. But type consumption runs in Node, where a
-                 * path with no origin cannot be fetched at all - which is why this
-                 * step failed silently on every start and left `App/@mf-types`
-                 * frozen at whatever it last contained.
-                 *
-                 * The file names are the remote's, not the plugin defaults: its
-                 * own config sets `typesFolder: 'types'`, so it emits `types.zip`
-                 * and `types.d.ts` rather than `@mf-types.zip` and `apis.d.ts`.
-                 */
-                remoteTypeUrls: Object.fromEntries(
-                  Object.entries(UNITS).map(([name, unit]) => {
-                    const root = `${values[unit.env]}/client/${unit.types}`;
-
-                    return [
-                      name,
-                      { alias: name, api: `${root}.d.ts`, zip: `${root}.zip` },
-                    ];
-                  })
-                ),
-              },
-            }
-          : false,
+        // The plugin's type download can't send the client key, so `make types` downloads them instead.
+        dts: false,
       }),
       {
         name: 'kicl-remote-entries',
@@ -412,7 +383,10 @@ const getConfig = ({
       return result;
     }
 
-    const texts = createTexts({ url: values.KICL_API_URL });
+    const texts = createTexts({
+      url: values.KICL_API_URL,
+      key: values.KICL_CLIENT_KEY,
+    });
     const collect = createCollect({ salt: values.KICL_ANALYTICS_SALT });
     const environment = env.expose({
       NODE_ENV: process.env.NODE_ENV,
@@ -421,6 +395,7 @@ const getConfig = ({
     const host = `${config.host}.${config.domain}`;
     const port = Number(values.PORT);
     const open = `https://${host}:${port}`;
+    const headers = { 'x-client-key': values.KICL_CLIENT_KEY };
 
     const proxy: Proxy = {
       /*
@@ -445,6 +420,7 @@ const getConfig = ({
               target: values.KICL_CORE_URL,
               changeOrigin: true,
               secure: false,
+              headers,
             },
           ];
         })
@@ -458,6 +434,7 @@ const getConfig = ({
                 target: values[name],
                 changeOrigin: true,
                 secure: false,
+                headers,
                 rewrite: (request: string) => {
                   return request.slice(address.length);
                 },
@@ -482,6 +459,7 @@ const getConfig = ({
         changeOrigin: true,
         secure: false,
         ws: true,
+        headers,
         rewrite: (request: string) => {
           return request.slice('/api'.length);
         },

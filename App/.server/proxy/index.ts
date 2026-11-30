@@ -5,7 +5,7 @@ import * as idToken from '@/.server/proxy/id-token';
 import * as targets from '@/.server/proxy/targets';
 import * as upgrade from '@/.server/proxy/upgrade';
 
-// The services are private on Cloud Run, so the browser reaches them through here, with this server's identity token.
+// The services are private on Cloud Run, so the browser reaches them through here, with this server's identity token and the client key.
 
 type ProxyRequest = Parameters<
   NonNullable<NonNullable<Options['on']>['proxyReq']>
@@ -42,7 +42,15 @@ export async function warm(routes: Route[]): Promise<void> {
   await idToken.warm(targets.audiences(routes));
 }
 
-export function apply(app: Express, routes: Route[]): void {
+export function apply({
+  app,
+  routes,
+  key,
+}: {
+  app: Express;
+  routes: Route[];
+  key: string;
+}): void {
   const audiences = targets.audiences(routes);
 
   // Fetched before the proxy, whose hooks can't await.
@@ -61,6 +69,7 @@ export function apply(app: Express, routes: Route[]): void {
       pathFilter: `${path}/**`,
       target,
       changeOrigin: true,
+      headers: { 'x-client-key': key },
       ws: ws ?? false,
       ...(address ? { pathRewrite: { [`^${address}`]: '' } } : {}),
       on: {
