@@ -16,6 +16,7 @@ steps:
     allowFailure: true
     env:
       - BUCKET=$_REGISTRY_BUCKET
+    secretEnv: ['KICL_CLIENT_KEY']
     args: ['scripts/words.mjs', '$_LOCALES']
 
   - id: Deploy
@@ -47,3 +48,8 @@ options:
 
 images:
   - $_IMAGE
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/$_CLIENT_KEY_SECRET/versions/latest
+      env: KICL_CLIENT_KEY

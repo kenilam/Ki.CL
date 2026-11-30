@@ -69,6 +69,12 @@ async function service() {
 }
 
 const { url, headers } = await service();
+const key = process.env.KICL_CLIENT_KEY;
+
+if (!key) {
+  throw new Error('KICL_CLIENT_KEY is not set in .env');
+}
+
 const address = new URL('/internal/english', url);
 
 // Run a release later, since the revision still live asks for the old keys.
@@ -78,7 +84,11 @@ if (mode === 'prune') {
 
 const response = await fetch(address, {
   method: 'POST',
-  headers: { ...headers, 'Content-Type': 'application/json' },
+  headers: {
+    ...headers,
+    'Content-Type': 'application/json',
+    'x-client-key': key,
+  },
   body: JSON.stringify(english),
 });
 
