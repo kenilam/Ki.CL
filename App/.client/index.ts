@@ -104,6 +104,13 @@ const getConfig = ({
           ])
         : null;
 
+    if (values) {
+      // The federation plugin's type download takes its request headers from here, and every unit checks the key.
+      process.env.MF_ENV_HEADERS = JSON.stringify({
+        'x-client-key': values.KICL_CLIENT_KEY,
+      });
+    }
+
     const plugins: UserConfig['plugins'] = [
       // Federation must run early so shared virtual modules exist before dep optimize
       federation({
@@ -154,8 +161,7 @@ const getConfig = ({
         },
         dev: {
           /*
-           * Types come from `make types`. Dynamic remote type hints serve
-           * remotes registered at runtime: the plugin injects a browser-side
+           * Dynamic remote type hints serve remotes registered at runtime: the plugin injects a browser-side
            * runtime plugin that opens a WebSocket to the dev server on
            * 127.0.0.1:16322, and whenever the browser is not on the same
            * machine as Vite - a remote preview, a tunnelled port - that
@@ -164,8 +170,27 @@ const getConfig = ({
            */
           disableDynamicRemoteTypeHints: true,
         },
-        // The plugin's type download can't send the client key, so `make types` downloads them instead.
-        dts: false,
+        dts: values
+          ? {
+              consumeTypes: {
+                remoteTypeUrls: Object.fromEntries(
+                  Object.entries(UNITS).map(([name, unit]) => {
+                    const root = `${values[unit.env]}/client`;
+
+                    return [
+                      name,
+                      {
+                        alias: name,
+                        zip: `${root}/@mf-types.zip`,
+                        api: `${root}/@mf-types.d.ts`,
+                      },
+                    ];
+                  })
+                ),
+              },
+              generateTypes: false,
+            }
+          : false,
       }),
       {
         name: 'kicl-remote-entries',

@@ -44,7 +44,6 @@ DEV_PORT := $(shell grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2)
 run:
 	$(if $(DEV_PORT),,$(error PORT is not set in .env))
 	@scripts/free-port.sh $(DEV_PORT)
-	-@$(MAKE) --no-print-directory types
 	@echo ⌛ running development...
 	yarn run development
 
@@ -79,10 +78,6 @@ gcp.analytics:
 	@gcloud logging read 'resource.type="cloud_run_revision" AND jsonPayload.analytics.type="$(or $(TYPE),pageview)"' \
 		--freshness="$(or $(SINCE),1d)" --limit="$(or $(LIMIT),200)" \
 		--format='table(timestamp.date(tz=LOCAL):label=TIME, jsonPayload.analytics.region:label=FROM, jsonPayload.analytics.city:label=CITY, jsonPayload.analytics.path:label=PATH, jsonPayload.analytics.target:label=TARGET, jsonPayload.analytics.value:label=VALUE, jsonPayload.analytics.referrer:label=REFERRER, jsonPayload.analytics.session:label=SESSION)'
-
-# Each unit's types into App/@mf-types, from the URLs in .env, with the client key. A unit that can't answer keeps the copy on disk.
-types:
-	@yarn workspace app.server exec tsx remote-types/cli.ts
 
 # This repo's English, sent to KICL_I18N_URL in .env the way each deploy's Words step sends it. A release later, words.prune also removes the keys the files no longer have.
 words:
