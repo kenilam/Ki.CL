@@ -13,7 +13,7 @@ make run.production     # clean build dir, build client, then vite preview
 make build               # vite build --debug (client bundle only)
 make server              # build:server → runs the Express static/SSR-ish server (App/.server)
 make test                # Node's test runner through tsx, every *.test.ts under App
-make words            # this repo's English to the local Ki.CL-i18n at I18N_URL; words.prune a release later
+make words            # this repo's English to Ki.CL-i18n at KICL_I18N_URL; words.prune a release later
 make codegen             # run codegen (type generation)
 make start               # yarn install + development (one-step bootstrap)
 make gcp.analytics TYPE=click SINCE=7d   # analytics events from the production logs (pageview by default)
@@ -65,7 +65,7 @@ A value that differs between machines or deployments, such as a URL, a port, a k
 - `KICL_GATE_PASSWORD`: optional. When it is set, as on dev, the server asks for it before it sends the shell. Empty, there is no gate, as in production.
 - `KICL_RESUME_PHONE`: optional, and only on this machine. The phone number in the private resume PDFs (`make resume.pdf.private`). Empty, they carry none.
 - `CHROME_PATH` and `CHROME_ARGS`: optional, for the resume export. The Chrome to print with when it isn't installed in the usual place, and extra flags for it, such as `--no-sandbox` in a container that runs as root.
-- `I18N_URL`: the local Ki.CL-i18n service that `make words` sends this repo's English to. The deploy's `Words` step doesn't use it: it finds the service through the registry bucket in `BUCKET`, which only Cloud Build sets.
+- `KICL_I18N_URL` is also where `make words` sends this repo's English. The deploy's `Words` step doesn't use it: it finds the service through the registry bucket in `BUCKET`, which only Cloud Build sets.
 
 `gcp/.env` holds what `gcp/env.sh`, `make resume.pdf` and the Kinetic Light samples' `upload.sh` read: `PROJECT` and `REGION`, the project the services run in and their region, and `STATIC_BUCKET`, the bucket behind `/assets/static`.
 
@@ -81,7 +81,7 @@ UI copy is not written in components. It lives in `App/locales/en-US/<namespace>
 - `common` is flat: every key is a short name for the phrase, at the top level, with no groups. Phrases of one kind share a base and are read by context: `action_print` with `t('action', { context: 'print' })`, `session_failed` with `t('session', { context: 'failed' })`, `sign_out_confirm`, `organisation_apple`. A word on its own is a plain key: `resume`, `account`. The key says what the words are, not where they are used.
 - Keys are lower case with underscores, never camel case: `send_message`, `react_native`. A key must not end in `_one`, `_other`, `_zero`, `_two`, `_few` or `_many` unless it is a plural form, because i18next reads those endings as plurals.
 - Keys are typed from the JSON files in `App/types/i18next.d.ts`. Add a new namespace there.
-- After adding or changing a key, run `make words` before you look at the page, since the site shows the key itself until the database has it. It sends `App/locales` to the local Ki.CL-i18n service at `I18N_URL` in `.env`, which writes it and translates what's new. A deploy sends the English the same way. Dev translates it, and production copies dev's translations, so a release reaches dev first.
+- After adding or changing a key, run `make words` before you look at the page, since the site shows the key itself until the database has it. It sends `App/locales` to Ki.CL-i18n at `KICL_I18N_URL` in `.env`, which writes it and translates what's new. A deploy sends the English the same way. Dev translates it, and production copies dev's translations, so a release reaches dev first.
 - `make words` never removes a key. Remove dead keys with `make words.prune` one release later. A string whose placeholders change gets a new key.
 - `common.json` is also bundled, and used only when the API cannot be reached.
 - Only English is written in files. Ki.CL-i18n translates the other languages into the database. A language is used only once every string is translated; until then the API answers in the visitor's next accepted language, then `en-US`, so i18next has no `fallbackLng`.
