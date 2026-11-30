@@ -36,8 +36,7 @@ export function createGate({
   const expected = Buffer.from(password);
 
   return (request, response, next) => {
-    // A client with a valid token (see `client-token`) has already been let in.
-    if (response.locals.client || OPEN.test(request.path)) {
+    if (OPEN.test(request.path)) {
       next();
 
       return;

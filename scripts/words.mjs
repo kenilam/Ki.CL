@@ -32,33 +32,13 @@ async function deployed() {
       }
     )
   ).json();
-  // The metadata server only gives ID tokens to a dedicated build account, so the default one mints its own.
-  const email = await (
-    await fetch(`${METADATA}email`, { headers: FLAVOR })
-  ).text();
-  const { token: identity } = await (
-    await fetch(
-      `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${email}:generateIdToken`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token.access_token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ audience: 'ki-cl-subgraphs' }),
-      }
-    )
-  ).json();
 
-  return {
-    url: record.url,
-    headers: { 'X-Serverless-Authorization': `Bearer ${identity}` },
-  };
+  return record.url;
 }
 
 async function service() {
   if (process.env.I18N_URL) {
-    return { url: process.env.I18N_URL, headers: {} };
+    return process.env.I18N_URL;
   }
 
   if (!process.env.BUCKET) {
@@ -68,7 +48,7 @@ async function service() {
   return deployed();
 }
 
-const { url, headers } = await service();
+const url = await service();
 const key = process.env.KICL_CLIENT_KEY;
 
 if (!key) {
@@ -85,7 +65,6 @@ if (mode === 'prune') {
 const response = await fetch(address, {
   method: 'POST',
   headers: {
-    ...headers,
     'Content-Type': 'application/json',
     'x-client-key': key,
   },

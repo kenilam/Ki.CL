@@ -12,7 +12,6 @@ import colors from 'colors';
 import * as env from '@/env';
 import { UNITS } from '@/units';
 
-import * as clientToken from './client-token';
 import { applyCollect } from '@/middleware/collect';
 import { applyCrawl, head } from '@/middleware/crawl';
 import { createGate } from './gate';
@@ -20,7 +19,6 @@ import { applyHeaders } from './headers';
 import { createNavigation } from './navigation';
 import { precompressed } from './precompressed';
 import * as proxy from './proxy';
-import * as idToken from './proxy/id-token';
 import * as upgrade from './proxy/upgrade';
 import { createTexts, escapeJson } from '@/middleware/texts';
 
@@ -62,10 +60,6 @@ async function Server() {
     }),
   ]);
   const password = process.env.KICL_GATE_PASSWORD;
-  const trusted = clientToken.trust({
-    deny: process.env.KICL_CLIENT_DENY,
-    key: process.env.KICL_CLIENT_PUBLIC_KEY,
-  });
   const routes = proxy.routes(values);
 
   try {
@@ -81,15 +75,9 @@ async function Server() {
 
     applyHeaders(app);
 
-    // Before the gate, which lets a verified client through.
-    clientToken.apply(app, trusted);
-
     const texts = createTexts({
       url: `${values.KICL_API_URL}/api`,
       key: values.KICL_CLIENT_KEY,
-      token: () => {
-        return idToken.current(new URL(values.KICL_API_URL).origin);
-      },
     });
 
     // Ahead of the proxy and the built files, so it covers both.
@@ -191,14 +179,7 @@ async function Server() {
       console.info('Server running on port: ', colors.green(values.PORT));
     });
 
-    /*
-     * Fetched once at boot so the first proxied request does not pay for it,
-     * and so a misconfigured identity is visible in the startup log rather than
-     * as a puzzling 403 later.
-     */
-    void proxy.warm(routes);
-
-    upgrade.attach(server, trusted);
+    upgrade.attach(server);
   } catch (error) {
     console.error(
       colors.red('An error occurred when attempting to start application'),
