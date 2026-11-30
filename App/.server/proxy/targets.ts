@@ -38,14 +38,4 @@ const routes = (
   ];
 };
 
-const audiences = (list: Route[]) => {
-  return [
-    ...new Set(
-      list.map(({ target }) => {
-        return new URL(target).origin;
-      })
-    ),
-  ];
-};
-
-export { audiences, routes };
+export { routes };

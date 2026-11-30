@@ -61,21 +61,7 @@ const escapeJson = (text: string) => {
   return JSON.stringify(text).slice(1, -1);
 };
 
-/**
- * @param token This server's identity for the API, where the API asks for
- * one. Vite's dev server has none and needs none.
- */
-const createTexts = ({
-  url,
-  key,
-  token = () => {
-    return null;
-  },
-}: {
-  url: string;
-  key: string;
-  token?: () => string | null;
-}) => {
+const createTexts = ({ url, key }: { url: string; key: string }) => {
   const namespaces = new Set(['server']);
   let texts = seeded;
   let words = new Map<string, Texts>();
@@ -86,8 +72,6 @@ const createTexts = ({
     loading = true;
 
     try {
-      const identity = token();
-
       const response = await fetch(url, {
         body: JSON.stringify({
           operationName: 'kicl_i18nTranslations',
@@ -97,7 +81,6 @@ const createTexts = ({
         headers: {
           'Content-Type': 'application/json',
           'x-client-key': key,
-          ...(identity && { Authorization: `Bearer ${identity}` }),
         },
         method: 'POST',
         signal: AbortSignal.timeout(TIMEOUT_MS),

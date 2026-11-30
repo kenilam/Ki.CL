@@ -1,8 +1,7 @@
 import type { Server } from 'node:http';
+import type { Socket } from 'node:net';
 
 import type { RequestHandler } from 'http-proxy-middleware';
-
-import * as clientToken from '@/.server/client-token';
 
 let subscriptions: RequestHandler | null = null;
 
@@ -11,8 +10,8 @@ export function use(middleware: RequestHandler): void {
   subscriptions = middleware;
 }
 
-// An upgrade skips Express, so the socket route is handed it here, after the same client-token check.
-export function attach(server: Server, trusted: clientToken.Trust): void {
+// An upgrade skips Express, so the socket route is handed it here.
+export function attach(server: Server): void {
   const upgrade = subscriptions?.upgrade;
 
   if (!upgrade) {
@@ -20,11 +19,7 @@ export function attach(server: Server, trusted: clientToken.Trust): void {
   }
 
   server.on('upgrade', (request, socket, head) => {
-    if (clientToken.check(request, trusted) === null) {
-      socket.destroy();
-      return;
-    }
-
-    upgrade(request, socket, head);
+    // Node types the upgrade's socket as a Duplex; for an HTTP server it is always a net.Socket.
+    upgrade(request, socket as Socket, head);
   });
 }
