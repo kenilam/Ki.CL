@@ -4,56 +4,48 @@ import { PATH as DAYLIGHT } from './views/experiments/daylight/constants';
 import { PATH as MUSIC_VISUALISER } from './views/experiments/music-visualiser/constants';
 
 // Where Ki.CL places each unit: everything under `address` goes to the service at the URL in `env` without it, so each
-// service answers at its own root, on `paths`. `types` names the type files beside its remote entry. The api's root
+// service answers at its own root, on `paths`. The api's root
 // also answers the graph at its own `/api`, which the site places at `/api` too.
 const UNITS = {
   api: {
     address: '/api',
     paths: ['/client'],
     env: 'KICL_API_URL',
-    types: 'types',
   },
   'color-swatches': {
     address: `/${EXPERIMENTS}/${COLOR_SWATCHES}`,
     paths: ['/client', '/files'],
     env: 'KICL_COLOR_SWATCHES_URL',
-    types: '@mf-types',
   },
   daylight: {
     address: `/${EXPERIMENTS}/${DAYLIGHT}`,
     paths: ['/client'],
     env: 'KICL_DAYLIGHT_URL',
-    types: '@mf-types',
   },
   design: {
     address: '/design',
     paths: ['/client'],
     env: 'KICL_DESIGN_URL',
-    types: 'types',
   },
   i18n: {
     address: '/i18n',
     paths: ['/client'],
     env: 'KICL_I18N_URL',
-    types: '@mf-types',
   },
   'music-visualiser': {
     address: `/${EXPERIMENTS}/${MUSIC_VISUALISER}`,
     paths: ['/client', '/files'],
     env: 'KICL_MUSIC_VISUALISER_URL',
-    types: '@mf-types',
   },
   moonshot: {
     address: '/moonshot',
     paths: ['/api', '/client'],
     env: 'KICL_MOONSHOT_URL',
-    types: '@mf-types',
   },
   notification: {
     address: '/notification',
     paths: ['/client'],
     env: 'KICL_NOTIFICATION_URL',
-    types: '@mf-types',
   },
 } as const;
 

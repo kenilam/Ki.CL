@@ -34,7 +34,7 @@
       "intro": "Building a remote leaves three kinds of file, and each has its own job:",
       "file_entry": "**`remoteEntry.js`** – the remote entry. It's the only file whose name stays the same from one release to the next, so the server sends it with `Cache-Control: no-cache` and the browser checks it on every visit.",
       "file_assets": "**`assets/`** – the code of the exposed modules, split into chunks named after a hash of their content. A new release means new names, so browsers can keep these for a year.",
-      "file_types": "**`types.zip`** – the TypeScript declarations of the exposed modules, for the host to download while it's being developed.",
+      "file_types": "**`@mf-types.zip`** – the TypeScript declarations of the exposed modules, for the host to download while it's being developed.",
       "compressed": "Each file also gets a `.gz` and a `.br` copy, which the server sends as they are.",
       "entry_intro": "Open the remote entry and the whole contract between host and remote is in its last line: two functions.",
       "entry_explain": "`init` is the handshake. The host passes in its share scope, and the remote adds the shared libraries it brought. `get` is the delivery. Ask it for `./components` and it waits for the handshake to finish, imports that module's chunk, and returns a function that hands the module over. Ask for something the remote doesn't expose, and it throws."
