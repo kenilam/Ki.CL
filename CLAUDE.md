@@ -65,7 +65,7 @@ A value that differs between machines or deployments, such as a URL, a port, a k
 - `KICL_GATE_PASSWORD`: optional. When it is set, as on dev, the server asks for it before it sends the shell. Empty, there is no gate, as in production.
 - `KICL_RESUME_PHONE`: optional, and only on this machine. The phone number in the private resume PDFs (`make resume.pdf.private`). Empty, they carry none.
 - `CHROME_PATH` and `CHROME_ARGS`: optional, for the resume export. The Chrome to print with when it isn't installed in the usual place, and extra flags for it, such as `--no-sandbox` in a container that runs as root.
-- `KICL_I18N_URL` is also where `make words` sends this repo's English. The deploy's `Words` step doesn't use it: it finds the service through the registry bucket in `BUCKET`, which only Cloud Build sets.
+- `KICL_I18N_URL` is also where `make words` sends this repo's English. The deploy's `Words` step takes it from the `_I18N_URL` substitution.
 
 `gcp/.env` holds what `gcp/env.sh`, `make resume.pdf` and the Kinetic Light samples' `upload.sh` read: `PROJECT` and `REGION`, the project the services run in and their region, and `STATIC_BUCKET`, the bucket behind `/assets/static`.
 

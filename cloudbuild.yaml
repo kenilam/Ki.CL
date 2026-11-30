@@ -15,7 +15,7 @@ steps:
     entrypoint: node
     allowFailure: true
     env:
-      - BUCKET=$_REGISTRY_BUCKET
+      - KICL_I18N_URL=$_I18N_URL
     secretEnv: ['KICL_CLIENT_KEY']
     args: ['scripts/words.mjs', '$_LOCALES']
 
@@ -38,7 +38,7 @@ substitutions:
   _AR_REPOSITORY: cloud-run-source-deploy
   _DEPLOY_REGION: us-central1
   _SERVICE_NAME: ki-cl-dev
-  _REGISTRY_BUCKET: ki-cl-registry-dev
+  _I18N_URL: https://ki-cl-i18n-dev-3b7w7lzexq-uc.a.run.app
   _LOCALES: App/locales
   _IMAGE: ${_AR_HOSTNAME}/${PROJECT_ID}/${_AR_REPOSITORY}/ki.cl/${_SERVICE_NAME}:${COMMIT_SHA}
 

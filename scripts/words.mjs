@@ -16,39 +16,12 @@ const english = Object.fromEntries(
     })
 );
 
-const METADATA =
-  'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/';
-const FLAVOR = { 'Metadata-Flavor': 'Google' };
+const url = process.env.KICL_I18N_URL;
 
-async function deployed() {
-  const token = await (
-    await fetch(`${METADATA}token`, { headers: FLAVOR })
-  ).json();
-  const record = await (
-    await fetch(
-      `https://storage.googleapis.com/storage/v1/b/${process.env.BUCKET}/o/services%2Fi18n.json?alt=media`,
-      {
-        headers: { Authorization: `Bearer ${token.access_token}` },
-      }
-    )
-  ).json();
-
-  return record.url;
+if (!url) {
+  throw new Error('KICL_I18N_URL is not set in .env');
 }
 
-async function service() {
-  if (process.env.KICL_I18N_URL) {
-    return process.env.KICL_I18N_URL;
-  }
-
-  if (!process.env.BUCKET) {
-    throw new Error('KICL_I18N_URL is not set in .env');
-  }
-
-  return deployed();
-}
-
-const url = await service();
 const key = process.env.KICL_CLIENT_KEY;
 
 if (!key) {
