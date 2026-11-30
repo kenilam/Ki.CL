@@ -96,7 +96,6 @@ const getConfig = ({
             'PORT',
             'TURNSTILE_SITE_KEY',
             'KICL_ANALYTICS_SALT',
-            'KICL_API_URL',
             'KICL_CLIENT_KEY',
             'KICL_CORE_URL',
             ...Object.values(UNITS).map((unit) => {
@@ -384,7 +383,7 @@ const getConfig = ({
     }
 
     const texts = createTexts({
-      url: values.KICL_API_URL,
+      url: `${values.KICL_API_URL}/api`,
       key: values.KICL_CLIENT_KEY,
     });
     const collect = createCollect({ salt: values.KICL_ANALYTICS_SALT });
@@ -460,9 +459,6 @@ const getConfig = ({
         secure: false,
         ws: true,
         headers,
-        rewrite: (request: string) => {
-          return request.slice('/api'.length);
-        },
       },
     };
 

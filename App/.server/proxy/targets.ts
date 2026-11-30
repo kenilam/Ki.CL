@@ -12,9 +12,7 @@ type Route = {
 
 const routes = (
   targets: Record<
-    | 'KICL_API_URL'
-    | 'KICL_CORE_URL'
-    | (typeof UNITS)[keyof typeof UNITS]['env'],
+    'KICL_CORE_URL' | (typeof UNITS)[keyof typeof UNITS]['env'],
     string
   >
 ): Route[] => {
@@ -29,7 +27,7 @@ const routes = (
       });
     }),
     // After the API's client, which shares its prefix.
-    { address: '/api', path: '/api', target: targets.KICL_API_URL, ws: true },
+    { address: '', path: '/api', target: targets.KICL_API_URL, ws: true },
     ...ASSET_SEGMENTS.map((segment) => {
       return {
         address: '',

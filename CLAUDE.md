@@ -60,10 +60,10 @@ A value that differs between machines or deployments, such as a URL, a port, a k
 - `NODE_ENV`: `development` or `production`, sent to the browser at `/env`. Vite sets it from its mode and the image sets `production`, so `.env` can leave it empty.
 - `TURNSTILE_SITE_KEY`: the site key of the session gate's Turnstile widget. It has to match the api the site talks to, so with dev's api it is dev's key.
 - `KICL_ANALYTICS_SALT`: a secret mixed into each analytics visitor id. Every instance needs the same one, or one visitor counts as several.
-- `KICL_API_URL`: the api's GraphQL endpoint, where `/api` goes.
+- `KICL_API_URL`: the api's root. `/api` goes to its `/api`, the graph, and `/api/client` to its `/client`.
 - `KICL_CLIENT_KEY`: the key every service checks first. Both proxies send it as `x-client-key` on everything they forward, and so does the server's own call to the api, so a browser never sees it. Each environment has its own; a `.env` holds the key of the environment its URLs point at.
 - `KICL_CORE_URL`: core's root, where `/assets/taxon-visual/*` and `/assets/static/*` go.
-- `KICL_API_CLIENT_URL`, `KICL_COLOR_SWATCHES_URL`, `KICL_DAYLIGHT_URL`, `KICL_DESIGN_URL`, `KICL_I18N_URL`, `KICL_MOONSHOT_URL`, `KICL_MUSIC_VISUALISER_URL` and `KICL_NOTIFICATION_URL`: each unit's root, named by `env` in its entry in `App/units.ts`.
+- `KICL_COLOR_SWATCHES_URL`, `KICL_DAYLIGHT_URL`, `KICL_DESIGN_URL`, `KICL_I18N_URL`, `KICL_MOONSHOT_URL`, `KICL_MUSIC_VISUALISER_URL` and `KICL_NOTIFICATION_URL`: each unit's root, named by `env` in its entry in `App/units.ts`.
 - `KICL_GATE_PASSWORD`: optional. When it is set, as on dev, the server asks for it before it sends the shell. Empty, there is no gate, as in production.
 - `KICL_CLIENT_PUBLIC_KEY`: optional. The public key that verifies client tokens, which `make client-token.keys` prints. Empty, every client token is refused.
 - `KICL_CLIENT_DENY`: optional. Client token subjects to refuse before their tokens expire, comma-separated.
