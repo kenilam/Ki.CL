@@ -1,7 +1,7 @@
 /** The action the API checks on the Turnstile token that starts a session. */
 const ACTION = 'exchange-token';
 
-/** The gateway reads the token from this header. */
+/** The api reads the token from this header. */
 const TOKEN_HEADER = 'x-turnstile-token';
 
 const SESSION_PATH = '/api/session';

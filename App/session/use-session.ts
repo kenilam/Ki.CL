@@ -19,7 +19,7 @@ type Stage =
 
 /**
  * Where the gate is. A visitor without a session goes straight to the widget,
- * since the gateway answers a request without one with CAPTCHA_REQUIRED.
+ * since the api answers a request without one with CAPTCHA_REQUIRED.
  *
  * A session that ends later, through a sign-out or a refused renewal, calls
  * `restart`, and a request that answers CAPTCHA_REQUIRED calls `challenge`.

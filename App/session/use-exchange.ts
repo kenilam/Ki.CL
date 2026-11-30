@@ -27,7 +27,7 @@ async function codeOf(response: Response): Promise<string> {
   }
 }
 
-/** Asks the gateway for a session with a Turnstile token. A live session is kept as it is. */
+/** Asks the api for a session with a Turnstile token. A live session is kept as it is. */
 function useExchange() {
   return useCallback(async (token: string): Promise<Outcome> => {
     try {
