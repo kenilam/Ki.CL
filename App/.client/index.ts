@@ -117,6 +117,7 @@ const getConfig = ({
         name: 'kicl',
         // Client SPA host - avoid pulling Node SSR entry loaders into the browser graph.
         target: 'web',
+        shareStrategy: 'loaded-first',
         moduleParseIdleTimeout: 60,
         runtimePlugins: [nodePath.join(appRoot.path, 'App/remotes.ts')],
         remotes: Object.fromEntries(

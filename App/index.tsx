@@ -15,6 +15,8 @@ import { App } from '@/app';
     return;
   }
 
+  appRoot.removeAttribute('aria-busy');
+
   const root = ReactDOM.createRoot(appRoot);
 
   root.render(

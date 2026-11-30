@@ -42,6 +42,12 @@ This app does not talk to GraphQL directly - it consumes the **Backend** repo's 
 
 `App.tsx` lazy-loads `Provider` from the remote and gates rendering behind `EnvProvider` (client-side env/config context) and a `Suspense`/`Spinner` fallback, wrapping `LocalStorageProvider` → `View`.
 
+### Startup
+
+`App/index.html` paints the design system's spinner icon in plain HTML and CSS before any script runs, with `aria-busy` on `<app-root>`, and preloads `/env`. React's first render replaces both. The host uses Module Federation's `loaded-first` share strategy, so a remote loads when a page first uses it, not at startup. Before the app starts, the plugin preloads the remotes the entry reaches through static imports and nothing else. A remote every page needs before it can render is imported statically, like `i18n` in `App/language`, so it loads beside the design system; one that a single page needs is an `import()` behind that page's `Suspense`. A static import outside that graph isn't preloaded, and its binding stays `undefined` until the remote arrives.
+
+`@module-federation/vite` carries a Yarn patch in `.yarn/patches` for two things its release doesn't do yet: following `resolve.alias` in that startup scan, so `@/` imports count, and preloading in the dev server under `loaded-first`. Without it the page renders before `design/components` arrives and React fails on an `undefined` component. Drop the patch once a release does both.
+
 ### Notifications
 
 The bell is a remote of its own, `notification` from [Ki.CL-notifications](https://github.com/kenilam/Ki.CL-notifications), loaded lazily beside the `Outlet` on every page (`App/views/shell/main/page/outlet`) as `<Notification />`. It brings its own queries, runs them through the host's Apollo client, and translates each notification with the namespace the sender names, so the host keeps no list of kinds of work or icons. A notice's path is relative to its sender, which doesn't know where the host placed it, so the host passes the bell `resolve`, which puts that path under the sender's page from `NOTICES` in `App/views/routes.ts`; a sender with no page here shows unlinked. It sits at `/notification`, like every unit. A view that starts work needs to do nothing for it: the bell reads the list again on navigation and when the page regains focus, and keeps a socket open only while something is still running.
