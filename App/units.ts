@@ -4,13 +4,13 @@ import { PATH as DAYLIGHT } from './views/experiments/daylight/constants';
 import { PATH as MUSIC_VISUALISER } from './views/experiments/music-visualiser/constants';
 
 // Where Ki.CL places each unit: everything under `address` goes to the service at the URL in `env` without it, so each
-// service answers at its own root, on `paths`. `types` names the type files beside its remote entry. The graph itself
-// is the api's own `/api`, so the API's client shares that prefix.
+// service answers at its own root, on `paths`. `types` names the type files beside its remote entry. The api's root
+// also answers the graph at its own `/api`, which the site places at `/api` too.
 const UNITS = {
   api: {
     address: '/api',
     paths: ['/client'],
-    env: 'KICL_API_CLIENT_URL',
+    env: 'KICL_API_URL',
     types: 'types',
   },
   'color-swatches': {

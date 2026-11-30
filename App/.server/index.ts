@@ -55,7 +55,6 @@ async function Server() {
     'PORT',
     'TURNSTILE_SITE_KEY',
     'KICL_ANALYTICS_SALT',
-    'KICL_API_URL',
     'KICL_CLIENT_KEY',
     'KICL_CORE_URL',
     ...Object.values(UNITS).map((unit) => {
@@ -86,7 +85,7 @@ async function Server() {
     clientToken.apply(app, trusted);
 
     const texts = createTexts({
-      url: values.KICL_API_URL,
+      url: `${values.KICL_API_URL}/api`,
       key: values.KICL_CLIENT_KEY,
       token: () => {
         return idToken.current(new URL(values.KICL_API_URL).origin);
