@@ -67,11 +67,13 @@ const escapeJson = (text: string) => {
  */
 const createTexts = ({
   url,
+  key,
   token = () => {
     return null;
   },
 }: {
   url: string;
+  key: string;
   token?: () => string | null;
 }) => {
   const namespaces = new Set(['server']);
@@ -94,6 +96,7 @@ const createTexts = ({
         }),
         headers: {
           'Content-Type': 'application/json',
+          'x-client-key': key,
           ...(identity && { Authorization: `Bearer ${identity}` }),
         },
         method: 'POST',

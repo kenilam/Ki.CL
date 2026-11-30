@@ -56,6 +56,7 @@ async function Server() {
     'TURNSTILE_SITE_KEY',
     'KICL_ANALYTICS_SALT',
     'KICL_API_URL',
+    'KICL_CLIENT_KEY',
     'KICL_CORE_URL',
     ...Object.values(UNITS).map((unit) => {
       return unit.env;
@@ -86,6 +87,7 @@ async function Server() {
 
     const texts = createTexts({
       url: values.KICL_API_URL,
+      key: values.KICL_CLIENT_KEY,
       token: () => {
         return idToken.current(new URL(values.KICL_API_URL).origin);
       },
@@ -100,7 +102,7 @@ async function Server() {
      * so a proxied route mounted after it would return the SPA shell instead of
      * the remote entry, and module federation would fail on a 200.
      */
-    proxy.apply(app, routes);
+    proxy.apply({ app, routes, key: values.KICL_CLIENT_KEY });
 
     applyCollect(app, { salt: values.KICL_ANALYTICS_SALT });
 
