@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "type": "module",
   "dependencies": {
-    "@module-federation/vite": "^1.23.5",
+    "@module-federation/vite": "patch:@module-federation/vite@npm%3A1.23.7#~/.yarn/patches/@module-federation-vite-npm-1.23.7-9d8cc4f308.patch",
     "@rollup/plugin-dynamic-import-vars": "2.1.5",
     "@rollup/plugin-terser": "^0.4.4",
     "@vite/vitejs-client": "2.2.10",

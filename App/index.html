@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/env" as="fetch" crossorigin vite-ignore />
     <!--
       The wordmark's first two glyphs, as geometry rather than a raster, so the
       fill can follow the browser's colour scheme. Stays in the repository
@@ -39,9 +41,51 @@
         '__mf_remote_dependency_pending',
       ];
     </script>
+    <style>
+      /* Painted before the site's code arrives, and replaced by React's first render. The icon and spin are the design system's spinner. */
+      app-root:has(> .kicl-first-paint) {
+        display: grid;
+        min-block-size: 100dvh;
+        place-items: center;
+      }
+
+      .kicl-first-paint {
+        animation: kicl-first-paint 1s linear infinite;
+        block-size: 1em;
+        inline-size: 1em;
+      }
+
+      @keyframes kicl-first-paint {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kicl-first-paint {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root aria-busy="true">
+      <svg
+        class="kicl-first-paint"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"
+        />
+        <path d="M20 4v5h-5" />
+      </svg>
+    </app-root>
     <noscript>{{document_noscript}}</noscript>
     <script type="module" src="./index.tsx"></script>
   </body>
