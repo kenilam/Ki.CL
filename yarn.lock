@@ -3817,7 +3817,6 @@ __metadata:
     express: "npm:5.2.1"
     hpp: "npm:^0.2.3"
     http-proxy-middleware: "npm:^3.0.5"
-    tsx: "npm:^4.20.6"
   languageName: unknown
   linkType: soft
 
@@ -7907,6 +7906,7 @@ __metadata:
     cross-env: "npm:10.1.0"
     cz-conventional-changelog: "npm:3.3.0"
     dotenv: "npm:17.4.2"
+    esbuild: "npm:~0.28.0"
     events: "npm:3.3.0"
     helmet: "npm:8.3.0"
     husky: "npm:9.1.7"
@@ -7935,6 +7935,7 @@ __metadata:
     stylelint-scss: "npm:7.3.0"
     ts-node: "npm:10.9.2"
     tslib: "npm:2.8.1"
+    tsx: "npm:^4.20.6"
     typescript: "npm:7"
     yargs: "npm:18.1.0"
   languageName: unknown

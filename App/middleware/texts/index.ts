@@ -1,5 +1,7 @@
 import fs from 'fs';
 
+import appRoot from 'app-root-path';
+
 /**
  * The words this server writes itself: the shell's title and description, the
  * web manifest's name, the gate's page and its plain error bodies. They are in
@@ -36,10 +38,7 @@ const toTexts = (rows: Row[], namespace: Row['namespace']): Texts => {
 };
 
 const seeded: Texts = JSON.parse(
-  fs.readFileSync(
-    new URL('../../locales/en-US/server.json', import.meta.url),
-    'utf8'
-  )
+  fs.readFileSync(appRoot.resolve('App/locales/en-US/server.json'), 'utf8')
 );
 
 const HTML: Record<string, string> = {
