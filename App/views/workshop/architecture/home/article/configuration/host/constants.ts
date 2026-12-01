@@ -1,8 +1,9 @@
 const SOURCE = `federation({
   name: 'kicl',
+  shareStrategy: 'loaded-first',
   remotes: {
-    api: { type: 'module', name: 'api', entry: '/client/remoteEntry.js' },
-    design: { type: 'module', name: 'design', entry: '/design/remoteEntry.js' },
+    api: { type: 'module', name: 'api', entry: '/api/client/mf-manifest.json' },
+    design: { type: 'module', name: 'design', entry: '/design/client/mf-manifest.json' },
   },
   shared: {
     react: { singleton: true, eager: true, requiredVersion: '^19.0.0' },

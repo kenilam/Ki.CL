@@ -127,7 +127,7 @@ const getConfig = ({
               {
                 type: 'module',
                 name,
-                entry: `${address}/client/remoteEntry.js`,
+                entry: `${address}/client/mf-manifest.json`,
               },
             ];
           })
@@ -193,22 +193,6 @@ const getConfig = ({
             }
           : false,
       }),
-      {
-        name: 'kicl-remote-entries',
-        transformIndexHtml: () => {
-          return [UNITS.api, UNITS.design].map(({ address }) => {
-            return {
-              tag: 'link',
-              attrs: {
-                rel: 'modulepreload',
-                crossorigin: true,
-                href: `${address}/client/remoteEntry.js`,
-              },
-              injectTo: 'head',
-            };
-          });
-        },
-      },
       dynamicImport(),
       inspect(),
       // A .gz and a .br beside each built file, which the server sends as they are.

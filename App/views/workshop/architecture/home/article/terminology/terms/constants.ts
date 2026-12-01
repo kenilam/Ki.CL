@@ -3,6 +3,7 @@ const TERMS = [
   'remote',
   'exposed',
   'entry',
+  'manifest',
   'shared',
   'scope',
   'feature',

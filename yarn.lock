@@ -1783,14 +1783,14 @@ __metadata:
 
 "@module-federation/vite@patch:@module-federation/vite@npm%3A1.23.7#~/.yarn/patches/@module-federation-vite-npm-1.23.7-9d8cc4f308.patch":
   version: 1.23.7
-  resolution: "@module-federation/vite@patch:@module-federation/vite@npm%3A1.23.7#~/.yarn/patches/@module-federation-vite-npm-1.23.7-9d8cc4f308.patch::version=1.23.7&hash=294e34"
+  resolution: "@module-federation/vite@patch:@module-federation/vite@npm%3A1.23.7#~/.yarn/patches/@module-federation-vite-npm-1.23.7-9d8cc4f308.patch::version=1.23.7&hash=f36dd6"
   dependencies:
     "@module-federation/dts-plugin": "npm:2.9.2"
     "@module-federation/runtime": "npm:2.9.2"
     "@module-federation/sdk": "npm:2.9.2"
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-  checksum: 10c0/cba19516967aeb00a2c64e344ec8694157dc2ba9bce726fecb0f7c55fcd9ccaca69a47a9c8b936db7eda291ba01edc971cd8b80b269825eb644409b60c92915a
+  checksum: 10c0/2516e813771b9ac5566584eb8f3683be8a71a6bbac974596f2fd7e52efec34facf9fba9321c5210173c91362562a8a399c8c940e9aa51fd14537e1f42bb220e7
   languageName: node
   linkType: hard
 

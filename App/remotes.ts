@@ -15,7 +15,7 @@ const plugin: ModuleFederationRuntimePlugin = {
       UNITS[(args.remote.alias ?? args.remote.name) as keyof typeof UNITS];
 
     if (unit && 'entry' in args.remote) {
-      args.remote.entry = `${unit.address}/client/remoteEntry.js`;
+      args.remote.entry = `${unit.address}/client/mf-manifest.json`;
     }
 
     return args;
