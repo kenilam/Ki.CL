@@ -11,7 +11,7 @@ make install            # yarn install
 make run                # development: frees the dev port from .env, then vite --host --debug
 make run.production     # clean build dir, build client, then vite preview
 make build               # vite build --debug (client bundle only)
-make server              # build:server → runs the Express static/SSR-ish server (App/.server)
+make server              # build:server bundles the Express server (App/.server), then serve runs the bundle with node
 make test                # Node's test runner through tsx, every *.test.ts under App
 make words            # this repo's English to Ki.CL-i18n at KICL_I18N_URL; words.prune a release later
 make codegen             # run codegen (type generation)
@@ -22,7 +22,7 @@ make resume.pdf          # the public resume PDF, printed from the site running 
 make resume.pdf.private OUT=~/Desktop/resume   # every version, Letter and A4, with the phone number from .env
 ```
 
-Other scripts not wrapped by `make`: `yarn lint:oxlint` (oxlint `--fix`), `yarn lint:stylelint` (`App/**/*.{css,scss} --fix`), `yarn lint:staged` (husky pre-commit, prettier+oxlint+stylelint via `lint-staged`). Single test file: `yarn workspace app.server exec tsx --test $PWD/App/path/to/file.test.ts`.
+Other scripts not wrapped by `make`: `yarn lint:oxlint` (oxlint `--fix`), `yarn lint:stylelint` (`App/**/*.{css,scss} --fix`), `yarn lint:staged` (husky pre-commit, prettier+oxlint+stylelint via `lint-staged`). Single test file: `yarn tsx --tsconfig App/.server/tsconfig.json --test App/path/to/file.test.ts`.
 
 ## Architecture
 
@@ -30,6 +30,7 @@ Other scripts not wrapped by `make`: `yarn lint:oxlint` (oxlint `--fix`), `yarn 
 
 - **`App/.client`** - Vite config factory (`getConfig` in `App/.client/index.ts`), consumed by `App/vite.config.ts`. Produces the SPA build (`App/build`).
 - **`App/.server`** - a small Express server (`App/.server/index.ts`) that serves the built `App/build` static output in production, with custom range-request handling for video and content-type sniffing for images. Not a dev server - `make run` uses Vite's own dev server directly.
+  - The image bundles the server with esbuild (`yarn build:server`, into `App/.server/dist/index.js`) and starts it with `node` alone, as `yarn serve` and `make server` do locally. Started through yarn, it kept several yarn processes, cross-env and tsx's CLI running beside it. Packages stay outside the bundle, since `@resvg/resvg-js` is native. Server scripts and tests run from the repo root. The server opens its files by their path from the root, `appRoot.resolve('App/.server/page.html')`, because inside the bundle every module's `import.meta.url` is the bundle's own. The path goes through `app-root-path` rather than the working directory because Vite runs in `App` and loads the same middleware.
 - **`App/env`** - the environment. `read` takes the names a process needs and stops it on any that are missing, and `expose` answers `/env` with the part the browser may know, which `App/env/client` loads. The dev server and the server both mount `expose`. See "Environment" below.
 
 ### Module Federation: the design system remote
@@ -98,7 +99,7 @@ UI copy is not written in components. It lives in `App/locales/en-US/<namespace>
 
 ### Path aliases
 
-`@/*` → `App/*`, `api`/`api/*` → federated remote (types only, see above), `^/*` → repo root. Same-folder `./` is fine. Rewrite reachable `../` climbs to `@/...` when editing a file (`.cursor/rules/ts-path-aliases.mdc`). `App/.server` and the scripts it runs (`views/resume/export/cli.ts`) use `@/` too, since tsx loads `App/.server/tsconfig.json`, which extends the App config. The exception is `App/.client`, the Vite config, which loads before any alias exists (`get-alias.ts` imports `../../tsconfig.json`). The remotes import themselves by their federation names (see the root `CLAUDE.md`).
+`@/*` → `App/*`, `api`/`api/*` → federated remote (types only, see above), `^/*` → repo root. Same-folder `./` is fine. Rewrite reachable `../` climbs to `@/...` when editing a file (`.cursor/rules/ts-path-aliases.mdc`). `App/.server`, the tests and `views/resume/export/cli.ts` use `@/` too, since esbuild and tsx are given `App/.server/tsconfig.json`, which extends the App config. The exception is `App/.client`, the Vite config, which loads before any alias exists (`get-alias.ts` imports `../../tsconfig.json`). The remotes import themselves by their federation names (see the root `CLAUDE.md`).
 
 ### Design system discipline (enforced by Cursor rules, apply the same bar here)
 

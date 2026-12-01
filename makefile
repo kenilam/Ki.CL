@@ -4,9 +4,8 @@ build:
 	@echo done
 
 server:
-	@echo ⌛ building...
-	yarn run build:server
-	@echo done
+	@echo ⌛ running the server...
+	yarn run build:server && yarn run serve
 
 clean.build:
 	@echo ⌛ cleaning build...
@@ -62,10 +61,10 @@ start:
 # commit the record. The second writes every version on Letter and A4, with the phone number from
 # KICL_RESUME_PHONE in .env, into a folder outside the repository.
 resume.pdf:
-	@yarn workspace app.server exec tsx ../views/resume/export/cli.ts public
+	@yarn tsx --tsconfig App/.server/tsconfig.json App/views/resume/export/cli.ts public
 
 resume.pdf.private:
-	@yarn workspace app.server exec tsx ../views/resume/export/cli.ts private --out "$(OUT)"
+	@yarn tsx --tsconfig App/.server/tsconfig.json App/views/resume/export/cli.ts private --out "$(OUT)"
 
 test:
 	@echo ⌛ running testing...

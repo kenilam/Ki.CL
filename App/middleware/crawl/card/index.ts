@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 import { Resvg } from '@resvg/resvg-js';
+import appRoot from 'app-root-path';
 import satori from 'satori';
 
 import { CARD, CARD_PATH } from '@/middleware/crawl/constants';
@@ -9,7 +10,7 @@ import { preview, type Texts } from '@/middleware/crawl/previews';
 
 import { layout } from './layout';
 
-const require = createRequire(import.meta.url);
+const require = createRequire(appRoot.resolve('App/package.json'));
 
 const font = (name: string, file: string, weight: 400 | 500 | 700) => {
   return {

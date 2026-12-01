@@ -1,5 +1,7 @@
 import fs from 'fs';
 
+import appRoot from 'app-root-path';
+
 /**
  * The page a visitor sees after cancelling the password prompt, or on opening
  * a script in a tab (see `navigation`), before its words are filled in. The
@@ -7,11 +9,11 @@ import fs from 'fs';
  * URL to ask for it by.
  */
 const image = fs
-  .readFileSync(new URL('./guard.webp', import.meta.url))
+  .readFileSync(appRoot.resolve('App/.server/guard.webp'))
   .toString('base64');
 
 const html = fs
-  .readFileSync(new URL('./page.html', import.meta.url), 'utf8')
+  .readFileSync(appRoot.resolve('App/.server/page.html'), 'utf8')
   .replace('src="guard.webp"', `src="data:image/webp;base64,${image}"`);
 
 const HREF = { 401: '', 403: '/' } as const;

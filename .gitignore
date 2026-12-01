@@ -50,6 +50,7 @@ node_modules
 ################
 App/.Caches
 App/build
+App/.server/dist
 
 # Env files #
 #############

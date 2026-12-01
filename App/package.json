@@ -10,7 +10,6 @@
   "main": "index.tsx",
   "scripts": {
     "build:client": "vite build --debug",
-    "build:server": "yarn workspace app.server run start",
     "development": "vite --host --debug",
     "preview": "vite preview --host",
     "production": "yarn run build:client && yarn run preview"

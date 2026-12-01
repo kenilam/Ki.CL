@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 
+import appRoot from 'app-root-path';
 import { createElement } from 'react';
 
 import { ORIGIN } from '@/middleware/crawl/constants';
 
 const LOGO = `data:image/svg+xml;base64,${readFileSync(
-  new URL('./logo.svg', import.meta.url)
+  appRoot.resolve('App/middleware/crawl/card/logo.svg')
 ).toString('base64')}`;
 
 const LOGO_HEIGHT = 48;

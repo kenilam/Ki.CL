@@ -6,16 +6,12 @@
     "compression": "^1.8.0",
     "express": "5.2.1",
     "hpp": "^0.2.3",
-    "http-proxy-middleware": "^3.0.5",
-    "tsx": "^4.20.6"
+    "http-proxy-middleware": "^3.0.5"
   },
   "devDependencies": {
     "@types/compression": "^1.7.5",
     "@types/express": "5.0.6",
     "@types/hpp": "^0.2.6"
-  },
-  "scripts": {
-    "start": "tsx index.ts"
   },
   "type": "module"
 }
