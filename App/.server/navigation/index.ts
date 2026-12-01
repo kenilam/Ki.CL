@@ -3,8 +3,8 @@ import type { RequestHandler } from 'express';
 import { page } from '@/.server/page';
 import type { ServerTexts } from '@/middleware/texts';
 
-/** Files a page loads and nobody opens: scripts, styles and their maps. */
-const PARTS = /\.(css|js|map|mjs)$/;
+/** Files a page loads and nobody opens: scripts, styles, the remotes' manifests and their maps. */
+const PARTS = /\.(css|js|json|map|mjs)$/;
 
 /** What `Sec-Fetch-Dest` says when the file is to be shown, not loaded. */
 const SHOWN = new Set(['document', 'embed', 'frame', 'iframe', 'object']);

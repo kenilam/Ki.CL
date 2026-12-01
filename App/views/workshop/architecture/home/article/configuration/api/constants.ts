@@ -1,6 +1,7 @@
 const SOURCE = `federation({
   name: 'api',
   filename: 'remoteEntry.js',
+  manifest: true,
   exposes: {
     './client': './src/index.ts',
   },

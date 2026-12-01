@@ -60,6 +60,14 @@ describe('navigation', () => {
     );
   });
 
+  test("a remote's manifest opened as a page is refused, and sent when a page fetches it", async () => {
+    const opened = await ask('/design/client/mf-manifest.json', 'document');
+    const fetched = await ask('/design/client/mf-manifest.json', 'empty');
+
+    assert.equal(opened.status, 403);
+    assert.equal(fetched.status, 200);
+  });
+
   test('a browser that does not say is sent the file', async () => {
     assert.equal((await ask('/assets/index-abc.css')).status, 200);
   });

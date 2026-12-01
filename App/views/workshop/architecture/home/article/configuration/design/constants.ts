@@ -1,6 +1,7 @@
 const SOURCE = `federation({
   name: 'design',
   filename: 'remoteEntry.js',
+  manifest: true,
   exposes: {
     './components': './src/components/index.ts',
     './core': './src/core/index.ts',

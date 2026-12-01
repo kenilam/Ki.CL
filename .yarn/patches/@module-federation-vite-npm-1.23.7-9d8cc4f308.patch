@@ -1,8 +1,31 @@
 diff --git a/lib/index.js b/lib/index.js
-index 5d97e2d185173af7f7d0787c6884be26d21324d3..8db2d9500160f6c78750af5c38a5484d4881aed5 100644
+index 5d97e2d185173af7f7d0787c6884be26d21324d3..92095bdbc0efbce9f18d23825b3417ee6d187cbc 100644
 --- a/lib/index.js
 +++ b/lib/index.js
-@@ -6675,7 +6675,7 @@ const addEntry = ({ entryName, entryPath, fileName, inject = "entry", forceClien
+@@ -6530,6 +6530,13 @@ function escapeHtmlAttr(value) {
+ function getExistingHrefSet(html) {
+ 	return new Set(Array.from(html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi), (match) => match[1]));
+ }
++const isManifestUrl = (url) => /\.json(?:[?#]|$)/i.test(url);
++function injectManifestPreloads(html, hrefs) {
++	const existingHrefs = getExistingHrefSet(html);
++	const tags = hrefs.filter((href) => isManifestUrl(href) && !existingHrefs.has(href)).map((href) => `<link rel="preload" as="fetch" crossorigin href="${escapeHtmlAttr(href)}">`).join("");
++	if (!tags) return html;
++	return html.includes("</head>") ? html.replace("</head>", `${tags}</head>`) : `${tags}${html}`;
++}
+ function injectHostInitPreloads(html, bundle, resolvePath, externalHrefs = []) {
+ 	const existingHrefs = getExistingHrefSet(html);
+ 	const hrefs = [];
+@@ -6547,7 +6554,7 @@ function injectHostInitPreloads(html, bundle, resolvePath, externalHrefs = []) {
+ 		hrefs.push(href);
+ 	}
+ 	if (hrefs.length === 0) return html;
+-	const tags = hrefs.map((href) => `<link rel="modulepreload" crossorigin href="${escapeHtmlAttr(href)}">`).join("");
++	const tags = hrefs.map((href) => isManifestUrl(href) ? `<link rel="preload" as="fetch" crossorigin href="${escapeHtmlAttr(href)}">` : `<link rel="modulepreload" crossorigin href="${escapeHtmlAttr(href)}">`).join("");
+ 	return html.includes("</head>") ? html.replace("</head>", `${tags}</head>`) : `${tags}${html}`;
+ }
+ function appendRemoteEntryWarmup(bundle, entryFileName) {
+@@ -6675,7 +6682,7 @@ const addEntry = ({ entryName, entryPath, fileName, inject = "entry", forceClien
  		return _command === "build" || viteConfig?.command === "build";
  	}
  	function isLoadedFirstClientBuildFor(shareStrategy) {
@@ -11,7 +34,35 @@ index 5d97e2d185173af7f7d0787c6884be26d21324d3..8db2d9500160f6c78750af5c38a5484d
  	}
  	function skipSvelteKitSsrBuild() {
  		return isBuildCommand() && viteConfig?.build?.ssr && hasPackageDependency("@sveltejs/kit");
-@@ -12132,7 +12132,15 @@ function getAutomaticJsxRuntime(config) {
+@@ -6739,7 +6746,7 @@ const __mfCurrentScript = document.currentScript;
+ 		const remoteSources = isLoadedFirstClientBuild ? Array.from(getPreloadRemotes(normalizedOptions)) : Object.keys(getUsedRemotesMap(normalizedOptions));
+ 		return Array.from(new Set(remoteSources.flatMap((remote) => {
+ 			const registration = getRemoteRegistration(remote, normalizedOptions.remotes, federationOptions);
+-			return registration && (registration.type === "module" || registration.type === "esm") && /^(?:https?:)?\/\//.test(registration.entry) && !/\.json(?:[?#]|$)/i.test(registration.entry) ? [registration.entry] : [];
++			return registration && (registration.type === "module" || registration.type === "esm") && /^(?:(?:https?:)?\/\/|\/)/.test(registration.entry) ? [registration.entry] : [];
+ 		})));
+ 	}
+ 	async function warmupDevEntryGraph(entryUrl) {
+@@ -6783,7 +6790,7 @@ const __mfCurrentScript = document.currentScript;
+ 			const registration = isLoadedFirstClientBuild ? getRemoteRegistration(remote, normalizedOptions.remotes, federationOptions) : void 0;
+ 			return `__mfPreloadRemote(${JSON.stringify(getRuntimeRemoteId(remote, normalizedOptions.remotes, federationOptions))}, ${JSON.stringify(remote)}${registration ? `, ${JSON.stringify(registration)}` : ""})`;
+ 		}).join(",") : "";
+-		const remoteEntryPrefetchUrls = shouldPreloadRemotes ? getRemoteEntryPreloadUrls() : [];
++		const remoteEntryPrefetchUrls = shouldPreloadRemotes ? getRemoteEntryPreloadUrls().filter((url) => !isManifestUrl(url)) : [];
+ 		const remoteEntryPrefetchBlock = remoteEntryPrefetchUrls.length > 0 ? `const __mfRemoteEntryPrefetchUrls = ${JSON.stringify(remoteEntryPrefetchUrls)};
+ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
+   import(/* @vite-ignore */ __mfRemoteEntryPrefetchUrl).catch(() => {});
+@@ -7003,7 +7010,8 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
+ 					}).toString();
+ 					return toViteEncodedId(`${DEV_HTML_PROXY_PREFIX}${query}`);
+ 				});
+-				return html === c ? injectEntryScript(c, stripBase(devEntryPath)) : html;
++				const entryHtml = html === c ? injectEntryScript(c, stripBase(devEntryPath)) : html;
++				return _command === "serve" && waitsForInit ? injectManifestPreloads(entryHtml, getRemoteEntryPreloadUrls()) : entryHtml;
+ 			}
+ 		},
+ 		resolveId(id) {
+@@ -12132,7 +12140,15 @@ function getAutomaticJsxRuntime(config) {
  		return `${(typeof jsx === "object" ? jsx.importSource : void 0) ?? transform.jsxImportSource ?? "react"}/${(typeof jsx === "object" ? jsx.development : void 0) ?? transform.jsxDev ?? true ? "jsx-dev-runtime" : "jsx-runtime"}`;
  	}
  }
@@ -28,7 +79,7 @@ index 5d97e2d185173af7f7d0787c6884be26d21324d3..8db2d9500160f6c78750af5c38a5484d
  	const sourceExtensions = [
  		".mjs",
  		".js",
-@@ -12149,8 +12157,9 @@ function registerEntryImports(options, projectRoot, recordShared = true, entryFi
+@@ -12149,8 +12165,9 @@ function registerEntryImports(options, projectRoot, recordShared = true, entryFi
  	let hasJsxSource = false;
  	const enqueue = (request, importer = path$1.join(root, "index.html"), preloadRemotes = false) => {
  		const cleanRequest = request.replace(/[?#].*$/, "");
@@ -40,7 +91,7 @@ index 5d97e2d185173af7f7d0787c6884be26d21324d3..8db2d9500160f6c78750af5c38a5484d
  		const relative = path$1.relative(root, base);
  		if (relative.startsWith(`..${path$1.sep}`) || path$1.isAbsolute(relative)) return;
  		const file = [
-@@ -12242,7 +12251,7 @@ function createEarlyVirtualModulesPlugin(options) {
+@@ -12242,7 +12259,7 @@ function createEarlyVirtualModulesPlugin(options) {
  				}
  			}
  			if (!config.build?.ssr && (hasShared(options) || hasRemotes(options))) {
