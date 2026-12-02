@@ -6,7 +6,7 @@ export const COLLECT_PATH = '/collect';
 /** Anything larger is not a batch this site's client would send. */
 export const BODY_LIMIT_BYTES = 16 * 1024;
 
-const TYPES = ['pageview', 'click', 'scroll', 'duration'] as const;
+const TYPES = ['pageview', 'click', 'scroll', 'duration', 'timing'] as const;
 
 const MAX_EVENTS = 50;
 const MAX_TEXT = 512;

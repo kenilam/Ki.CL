@@ -3,7 +3,7 @@ const COLLECT_PATH = '/collect';
 const MAX_EVENTS = 50;
 
 type Event = {
-  type: 'pageview' | 'click' | 'scroll' | 'duration';
+  type: 'pageview' | 'click' | 'scroll' | 'duration' | 'timing';
   path: string;
   referrer?: string;
   target?: string;
