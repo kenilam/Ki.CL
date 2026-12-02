@@ -1,3 +1,6 @@
+import * as http from 'node:http';
+import * as https from 'node:https';
+
 import type { Express } from 'express';
 import { createProxyMiddleware, type Options } from 'http-proxy-middleware';
 
@@ -41,6 +44,8 @@ export function apply({
       target,
       changeOrigin: true,
       headers: { 'x-client-key': key },
+      // Without an agent, http-proxy opens and closes a connection for every request; Node's own agents keep them open a few seconds for the next.
+      agent: target.startsWith('https:') ? https.globalAgent : http.globalAgent,
       ws: ws ?? false,
       ...(address ? { pathRewrite: { [`^${address}`]: '' } } : {}),
       on: {
