@@ -107,7 +107,7 @@
     "stylelint-scss": "7.3.0",
     "tsx": "^4.20.6"
   },
-  "packageManager": "yarn@4.17.1",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "lodash@npm:4.17.21": "4.17.23"
   }
