@@ -72,7 +72,9 @@ test:
 	@echo ✅ done
 
 # Analytics events from the site's logs, newest first.
-# `make gcp.analytics TYPE=click SINCE=7d LIMIT=500`; TYPE is pageview, click, scroll or duration.
+# `make gcp.analytics TYPE=click SINCE=7d LIMIT=500`; TYPE is pageview, click, scroll, duration or timing.
+# A timing's target is ttfb, fcp, lcp, inp, cls or mount, in milliseconds from the start of the page load, except
+# cls, the layout shift score, in thousandths. Each visit sends them once, from the page it landed on.
 gcp.analytics:
 	@gcloud logging read 'resource.type="cloud_run_revision" AND jsonPayload.analytics.type="$(or $(TYPE),pageview)"' \
 		--freshness="$(or $(SINCE),1d)" --limit="$(or $(LIMIT),200)" \
