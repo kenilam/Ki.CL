@@ -1,12 +1,12 @@
 import type React from 'react';
 
 // Remotes
-import type { Notification } from 'notification';
+import type { NotificationProvider } from 'notification';
 
 // Routes
-import { NOTICES } from '@/views/routes';
+import { NOTICES } from './routes';
 
-type Resolve = React.ComponentProps<typeof Notification>['resolve'];
+type Resolve = React.ComponentProps<typeof NotificationProvider>['resolve'];
 
 // A notice's source is `<collection>/<id>`, and its path is relative to that sender's page on this site.
 const resolve: Resolve = ({ path, source }) => {

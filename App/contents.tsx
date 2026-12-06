@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, type PropsWithChildren } from 'react';
 
 // I18n
 import { ready } from '@/language';
@@ -14,12 +14,27 @@ import { Spinner } from 'design/components';
 
 // View
 import { Views as View } from '@/views';
+import { resolve } from '@/views/resolve';
 
 const Provider = lazy(async () => {
-  // The words outside any route load under the same spinner as the provider.
-  const [{ Provider }] = await Promise.all([import('api/client'), ready()]);
+  // The words outside any route, and the provider every page tells the visitor through, load under the same spinner as the API's.
+  const [api, notification] = await Promise.all([
+    import('api/client'),
+    import('notification'),
+    ready(),
+  ]);
 
-  return { default: Provider };
+  return {
+    default: ({ children }: PropsWithChildren) => {
+      return (
+        <api.Provider>
+          <notification.NotificationProvider resolve={resolve}>
+            {children}
+          </notification.NotificationProvider>
+        </api.Provider>
+      );
+    },
+  };
 });
 
 const Contents: React.FunctionComponent = () => {
