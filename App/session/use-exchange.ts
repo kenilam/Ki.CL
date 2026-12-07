@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { hasSession } from 'api/client';
 
 import { SESSION_PATH, TOKEN_HEADER } from './constants';
+import { useNotifySignedOut } from './use-notify-signed-out';
 
 type Outcome = 'ready' | 'rejected' | 'limited' | 'blocked' | 'failed';
 
@@ -27,26 +28,40 @@ async function codeOf(response: Response): Promise<string> {
   }
 }
 
-/** Asks the api for a session with a Turnstile token. A live session is kept as it is. */
+/**
+ * Asks the api for a session with a Turnstile token. A live session is kept
+ * as it is, and one that ended while signed in is told in the bell.
+ */
 function useExchange() {
-  return useCallback(async (token: string): Promise<Outcome> => {
-    try {
-      const response = await fetch(SESSION_PATH, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { [TOKEN_HEADER]: token },
-      });
+  const notifySignedOut = useNotifySignedOut();
 
-      if (!response.ok) {
-        return CODES[await codeOf(response)] ?? 'failed';
+  return useCallback(
+    async (token: string): Promise<Outcome> => {
+      try {
+        const response = await fetch(SESSION_PATH, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { [TOKEN_HEADER]: token },
+        });
+
+        if (!response.ok) {
+          return CODES[await codeOf(response)] ?? 'failed';
+        }
+
+        const { ended }: { ended?: boolean } = await response.json();
+
+        if (ended) {
+          notifySignedOut();
+        }
+
+        return hasSession() ? 'ready' : 'blocked';
+      } catch (error) {
+        console.error('Session: bootstrap failed', error);
+        return 'failed';
       }
-
-      return hasSession() ? 'ready' : 'blocked';
-    } catch (error) {
-      console.error('Session: bootstrap failed', error);
-      return 'failed';
-    }
-  }, []);
+    },
+    [notifySignedOut]
+  );
 }
 
 export { useExchange };

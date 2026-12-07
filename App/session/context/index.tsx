@@ -5,11 +5,12 @@ import React, {
   useEffect,
 } from 'react';
 
-import { onUnauthenticated } from 'api/client';
+import { onEnded, onUnauthenticated } from 'api/client';
 
 // Hooks
 import { isChallenge } from '@/session/is-challenge';
 import { useSession } from '@/session/use-session';
+import { useNotifySignedOut } from '@/session/use-notify-signed-out';
 
 const Context = createContext<ReturnType<typeof useSession> | null>(null);
 
@@ -23,10 +24,15 @@ const SessionProvider: React.FunctionComponent<React.PropsWithChildren> = ({
 }) => {
   const session = useSession();
   const { restart } = session;
+  const notifySignedOut = useNotifySignedOut();
 
   useEffect(() => {
     return onUnauthenticated(restart);
   }, [restart]);
+
+  useEffect(() => {
+    return onEnded(notifySignedOut);
+  }, [notifySignedOut]);
 
   return <Context.Provider value={session}>{children}</Context.Provider>;
 };
