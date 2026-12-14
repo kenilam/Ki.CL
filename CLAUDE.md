@@ -198,7 +198,7 @@ Control flow:
 
 - Return early. No `if / else if / else` chains.
 - `condition ? value : null`, never `condition && value`.
-- When one value picks one of several things of the same shape, write a static map and read it once, `{CONTENTS[tab]}`, keyed by a union so TypeScript checks every entry. Keep `if` or `switch` when the branches do different work, or when the key is untrusted input, since a plain object also answers `constructor`.
+- When one value picks one of several things of the same shape, write a static map and read it once, `{CONTENTS[tab]}`, keyed by a union so TypeScript checks every entry. Handlers picked by a union's tag are a map too, when each branch is one call with the same arguments, and so are the components or `React.lazy` versions a `switch` or an `if` chain would return, each drawn from its own member's fields: derive the union from the map's parameters, and call through a named mapped type over a generic key, `type Handlers = { [K in keyof Changes]: (props: Props<K>) => ReturnType<(typeof TYPES)[K]> }` with `Props<K>` typing the member as `Changes[K] & { type: K }`, so TypeScript ties each handler to its own member instead of reducing the call to `never` ([TypeScript#47109](https://github.com/microsoft/TypeScript/pull/47109)). Each handler's own return type carries through, so the call needs no annotation. Keep `if` or `switch` when the branches do different work, or when the key is untrusted input, since a plain object also answers `constructor`.
 - When the same call would sit in more than one branch, build its argument first and call it once.
 - Every function has a block body with an explicit `return`, and every `if` has braces, so a breakpoint or a log fits without a rewrite.
 
