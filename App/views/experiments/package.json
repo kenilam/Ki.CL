@@ -5,7 +5,6 @@
   "workspaces": [
     "tree-of-life",
     "image-agent",
-    "factory-arm",
     "kinetic-light"
   ]
 }

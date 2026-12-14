@@ -12,18 +12,22 @@ type Route = {
 
 const routes = (
   targets: Record<
-    'KICL_CORE_URL' | (typeof UNITS)[keyof typeof UNITS]['env'],
+    | 'KICL_CORE_URL'
+    | (typeof UNITS)[keyof typeof UNITS]['services'][number]['env'],
     string
   >
 ): Route[] => {
   return [
-    ...Object.values(UNITS).flatMap(({ address, env, paths }) => {
-      return paths.map((path) => {
-        return {
-          address,
-          path: `${address}${path}`,
-          target: targets[env],
-        };
+    ...Object.values(UNITS).flatMap(({ address, services }) => {
+      return services.flatMap((service) => {
+        return service.paths.map((path) => {
+          return {
+            address,
+            path: `${address}${path}`,
+            target: targets[service.env],
+            ws: 'ws' in service && service.ws,
+          };
+        });
       });
     }),
     // After the API's client, which shares its prefix.

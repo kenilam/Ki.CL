@@ -98,8 +98,10 @@ const getConfig = ({
             'KICL_ANALYTICS_SALT',
             'KICL_CLIENT_KEY',
             'KICL_CORE_URL',
-            ...Object.values(UNITS).map((unit) => {
-              return unit.env;
+            ...Object.values(UNITS).flatMap(({ services }) => {
+              return services.map(({ env }) => {
+                return env;
+              });
             }),
           ])
         : null;
@@ -174,17 +176,25 @@ const getConfig = ({
           ? {
               consumeTypes: {
                 remoteTypeUrls: Object.fromEntries(
-                  Object.entries(UNITS).map(([name, unit]) => {
-                    const root = `${values[unit.env]}/client`;
+                  Object.entries(UNITS).flatMap(([name, { services }]) => {
+                    return services
+                      .filter(({ paths }) => {
+                        return paths.some((path) => {
+                          return path === '/client';
+                        });
+                      })
+                      .map(({ env }) => {
+                        const root = `${values[env]}/client`;
 
-                    return [
-                      name,
-                      {
-                        alias: name,
-                        zip: `${root}/@mf-types.zip`,
-                        api: `${root}/@mf-types.d.ts`,
-                      },
-                    ];
+                        return [
+                          name,
+                          {
+                            alias: name,
+                            zip: `${root}/@mf-types.zip`,
+                            api: `${root}/@mf-types.d.ts`,
+                          },
+                        ];
+                      });
                   })
                 ),
               },
@@ -434,30 +444,33 @@ const getConfig = ({
         })
       ),
       ...Object.fromEntries(
-        Object.values(UNITS).flatMap(({ address, env: name, paths }) => {
-          return paths.map((path) => {
-            return [
-              `${address}${path}`,
-              {
-                target: values[name],
-                changeOrigin: true,
-                secure: false,
-                headers,
-                rewrite: (request: string) => {
-                  return request.slice(address.length);
-                },
-                // A service redirects within its own root, so its address on the site goes back in front.
-                configure: (proxy) => {
-                  proxy.on('proxyRes', (response) => {
-                    const { location } = response.headers;
+        Object.values(UNITS).flatMap(({ address, services }) => {
+          return services.flatMap((service) => {
+            return service.paths.map((path) => {
+              return [
+                `${address}${path}`,
+                {
+                  target: values[service.env],
+                  changeOrigin: true,
+                  secure: false,
+                  ws: 'ws' in service && service.ws,
+                  headers,
+                  rewrite: (request: string) => {
+                    return request.slice(address.length);
+                  },
+                  // A service redirects within its own root, so its address on the site goes back in front.
+                  configure: (proxy) => {
+                    proxy.on('proxyRes', (response) => {
+                      const { location } = response.headers;
 
-                    if (address && location?.startsWith('/')) {
-                      response.headers.location = `${address}${location}`;
-                    }
-                  });
+                      if (address && location?.startsWith('/')) {
+                        response.headers.location = `${address}${location}`;
+                      }
+                    });
+                  },
                 },
-              },
-            ];
+              ];
+            });
           });
         })
       ),
