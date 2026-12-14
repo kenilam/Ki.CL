@@ -3,23 +3,19 @@ import type { Socket } from 'node:net';
 
 import type { RequestHandler } from 'http-proxy-middleware';
 
-let subscriptions: RequestHandler | null = null;
+const sockets: RequestHandler[] = [];
 
-/** The one route that carries WebSockets. */
+/** A route that carries WebSockets. */
 export function use(middleware: RequestHandler): void {
-  subscriptions = middleware;
+  sockets.push(middleware);
 }
 
-// An upgrade skips Express, so the socket route is handed it here.
+// An upgrade skips Express, so every socket route is handed it here, and each takes only its own path.
 export function attach(server: Server): void {
-  const upgrade = subscriptions?.upgrade;
-
-  if (!upgrade) {
-    return;
-  }
-
   server.on('upgrade', (request, socket, head) => {
-    // Node types the upgrade's socket as a Duplex; for an HTTP server it is always a net.Socket.
-    upgrade(request, socket as Socket, head);
+    sockets.forEach(({ upgrade }) => {
+      // Node types the upgrade's socket as a Duplex; for an HTTP server it is always a net.Socket.
+      upgrade(request, socket as Socket, head);
+    });
   });
 }

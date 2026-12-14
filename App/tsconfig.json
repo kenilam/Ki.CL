@@ -33,6 +33,11 @@
         "./@mf-types/daylight/*",
         "./@mf-types/daylight/compiled-types/Client/src/*"
       ],
+      "arm": ["./@mf-types/arm"],
+      "arm/*": [
+        "./@mf-types/arm/*",
+        "./@mf-types/arm/compiled-types/Client/src/*"
+      ],
       "music-visualiser": ["./@mf-types/music-visualiser"],
       "music-visualiser/*": [
         "./@mf-types/music-visualiser/*",

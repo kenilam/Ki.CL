@@ -55,8 +55,10 @@ async function Server() {
     'KICL_ANALYTICS_SALT',
     'KICL_CLIENT_KEY',
     'KICL_CORE_URL',
-    ...Object.values(UNITS).map((unit) => {
-      return unit.env;
+    ...Object.values(UNITS).flatMap(({ services }) => {
+      return services.map(({ env }) => {
+        return env;
+      });
     }),
   ]);
   const password = process.env.KICL_GATE_PASSWORD;

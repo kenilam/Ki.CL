@@ -1,8 +1,5 @@
 import React from 'react';
 
-// Libraries
-import classNames from 'classnames';
-
 // Components
 import { BackLink } from 'design/components';
 
@@ -13,17 +10,14 @@ import { useTranslation } from 'design/hooks';
 import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/factory-arm/constants';
 
-const Back: React.FunctionComponent = () => {
+type Props = Pick<React.ComponentProps<typeof BackLink>, 'className'>;
+
+const Back: React.FunctionComponent<Props> = ({ className }) => {
   const { t } = useTranslation();
 
   return (
     <BackLink
-      className={classNames(
-        'kicl-position-fixed',
-        'kicl-inset-block-start',
-        'kicl-inset-inline-start',
-        'kicl-z-index-floating'
-      )}
+      className={className}
       label={t('experiments')}
       to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
     />

@@ -5,7 +5,6 @@ import type architecture from '@/locales/en-US/architecture.json';
 import type blog from '@/locales/en-US/blog.json';
 import type common from '@/locales/en-US/common.json';
 import type experiments from '@/locales/en-US/experiments.json';
-import type factoryArm from '@/locales/en-US/factory-arm.json';
 import type home from '@/locales/en-US/home.json';
 import type imageAgent from '@/locales/en-US/image-agent.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
@@ -27,12 +26,12 @@ declare module 'i18next' {
     resources: {
       about: typeof about;
       architecture: typeof architecture;
+      arm: { experiment: string };
       blog: typeof blog;
       'color-swatches': { description: string; experiment: string };
       common: typeof common;
       daylight: { description: string; experiment: string };
       experiments: typeof experiments;
-      'factory-arm': typeof factoryArm;
       home: typeof home;
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
