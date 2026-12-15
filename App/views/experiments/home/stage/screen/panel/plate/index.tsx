@@ -10,6 +10,7 @@ import { useScreenContext } from '@/views/experiments/home/stage/screen/context'
 import {
   DaylightPreview,
   ColorSwatchesPreview,
+  FactoryArmPreview,
   ImageAgentBackdrop,
   KineticLightPreview,
   MusicVisualiserPreview,
@@ -28,6 +29,7 @@ const BACKDROPS = {
   'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiserPreview />,
   'color-swatches': <ColorSwatchesPreview />,
+  'factory-arm': <FactoryArmPreview />,
   'tree-of-life': <TreeOfLifePlate />,
 };
 

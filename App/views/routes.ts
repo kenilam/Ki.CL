@@ -13,6 +13,7 @@ import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
 import { PATH as DAYLIGHT } from '@/views/experiments/daylight/constants';
+import { PATH as FACTORY_ARM } from '@/views/experiments/factory-arm/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
 import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
 import { PATH as MUSIC_VISUALISER } from '@/views/experiments/music-visualiser/constants';
@@ -48,6 +49,7 @@ const ROUTES = [
 type Experiment = Pick<ButtonProps, 'level'> & {
   /** The experiment's own words, where `experiment` names it and `description` says what it is in one line. */
   namespace:
+    | 'arm'
     | 'daylight'
     | 'image-agent'
     | 'kinetic-light'
@@ -60,6 +62,7 @@ type Experiment = Pick<ButtonProps, 'level'> & {
     | 'image-agent'
     | 'kinetic-light'
     | 'color-swatches'
+    | 'factory-arm'
     | 'music-visualiser'
     | 'tree-of-life';
   to: string;
@@ -100,6 +103,11 @@ const EXPERIMENTS: readonly Experiment[] = [
     namespace: 'color-swatches',
     plate: 'color-swatches',
     to: `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`,
+  },
+  {
+    namespace: 'arm',
+    plate: 'factory-arm',
+    to: `/${EXPERIMENTS_PATH}/${FACTORY_ARM}`,
   },
 ];
 

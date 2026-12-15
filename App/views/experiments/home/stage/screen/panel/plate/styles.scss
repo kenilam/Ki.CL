@@ -44,6 +44,20 @@
   }
 }
 
+// The panel's words are at its foot, so the floor rests on their first line,
+// in the room above it that the panel measures less the words' own top
+// padding, and keeps a gutter clear of the page indicator at the inline end.
+.kicl--views--experiments__home__screen__plate--factory-arm {
+  --kicl--arm__preview--inset-block-end: calc(
+    var(--kicl--views--experiments__home__screen--words) -
+    var(--kicl-gutter-extreme)
+  );
+  --kicl--arm__preview--inset-inline-end: calc(
+    var(--kicl--components--frame--page-inset) +
+    var(--kicl--components--page-indicator--inline-size) + var(--kicl-gutter)
+  );
+}
+
 // Settles from slightly larger. The frame clips it, so the larger picture
 // never passes the edge.
 @keyframes kicl--views--experiments__home__screen__plate--arrive {
