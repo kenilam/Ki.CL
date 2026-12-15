@@ -21,10 +21,13 @@ import { CLASS_NAME as SCREEN } from '@/views/experiments/home/stage/screen/cons
 const CLASS_NAME = `${SCREEN}__words`;
 
 /** The text block. The only part of the panel that takes the pointer. */
-const Words: React.FunctionComponent = () => {
+const Words: React.FunctionComponent<
+  Pick<React.ComponentProps<'article'>, 'ref'>
+> = ({ ref }) => {
   return (
     <Layout autoFlow='row' gap='narrow' justifyItems='start'>
       <article
+        ref={ref}
         className={classNames(
           CLASS_NAME,
           'kicl-animation-none-reduced-motion',
