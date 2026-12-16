@@ -47,4 +47,6 @@ const LOOKS: Record<Shot, Look> = {
   why: 'flat',
 };
 
-export { LOOKS, ORDER, type Look, type Shot };
+const SIZE = { height: 3.8, width: 9 };
+
+export { LOOKS, ORDER, SIZE, type Look, type Shot };

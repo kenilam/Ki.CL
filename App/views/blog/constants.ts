@@ -1,3 +1,5 @@
 const PATH = 'blog';
 
-export { PATH };
+const CLASS_NAME = 'kicl--views--blog';
+
+export { CLASS_NAME, PATH };

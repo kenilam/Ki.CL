@@ -36,5 +36,4 @@ const useSpatialCssOnVisionosHomeContext = () => {
 export { SpatialCssOnVisionosHomeProvider, useSpatialCssOnVisionosHomeContext };
 
 export { TERMS, type Section } from './constants';
-export { LOOKS, ORDER, type Look, type Shot } from './shots';
-export { Slot } from './slot';
+export { LOOKS, ORDER, SIZE, type Look, type Shot } from './shots';

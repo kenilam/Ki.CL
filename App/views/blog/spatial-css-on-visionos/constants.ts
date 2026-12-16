@@ -10,6 +10,4 @@ const TITLE_ID = `${CLASS_NAME}__title`;
 
 const LIFT = `${CLASS_NAME}__lift`;
 
-const SLOT = `${CLASS_NAME}__slot`;
-
-export { CLASS_NAME, LIFT, PATH, SLOT, TITLE_ID, TO };
+export { CLASS_NAME, LIFT, PATH, TITLE_ID, TO };

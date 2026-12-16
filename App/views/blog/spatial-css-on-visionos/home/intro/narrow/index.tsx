@@ -10,7 +10,8 @@ import { Layout } from 'design/components';
 import { Published } from '@/views/blog/context';
 
 // Partials
-import { Slot } from '@/views/blog/spatial-css-on-visionos/home/context';
+import { Slot } from '@/views/blog/context';
+import { LOOKS } from '@/views/blog/spatial-css-on-visionos/home/context';
 import {
   Lead,
   Support,
@@ -37,7 +38,7 @@ const Narrow: React.FunctionComponent = () => {
               'kicl-scroll-leave-far'
             )}
           >
-            <Slot id='intro' />
+            <Slot look={LOOKS.intro} />
             <Support />
             <Title />
           </div>
