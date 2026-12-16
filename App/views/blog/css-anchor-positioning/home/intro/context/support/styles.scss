@@ -1,0 +1,13 @@
+.kicl--views--blog--anchor-positioning__support {
+  @supports (anchor-name: --kicl) {
+    &__off {
+      display: none;
+    }
+  }
+
+  @supports not (anchor-name: --kicl) {
+    &__on {
+      display: none;
+    }
+  }
+}

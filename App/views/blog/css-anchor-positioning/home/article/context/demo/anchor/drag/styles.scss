@@ -1,0 +1,17 @@
+.kicl--views--blog--anchor-positioning__demo__drag {
+  align-self: start;
+  cursor: grab;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  justify-self: start;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &--centered {
+    inset-inline-start: 0;
+    justify-self: center;
+  }
+}

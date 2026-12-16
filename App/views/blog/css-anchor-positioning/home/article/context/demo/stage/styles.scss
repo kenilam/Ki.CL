@@ -1,0 +1,9 @@
+.kicl--views--blog--anchor-positioning__demo__stage {
+  background-image: radial-gradient(
+    var(--kicl-color-neutral-a16) var(--kicl-size-1px),
+    transparent 0
+  );
+  background-size: var(--kicl-size) var(--kicl-size);
+  block-size: calc(var(--kicl-size-12x) * 2);
+  border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+}

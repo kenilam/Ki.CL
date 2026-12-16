@@ -1,6 +1,7 @@
 import 'i18next';
 
 import type about from '@/locales/en-US/about.json';
+import type anchorPositioning from '@/locales/en-US/anchor-positioning.json';
 import type architecture from '@/locales/en-US/architecture.json';
 import type blog from '@/locales/en-US/blog.json';
 import type common from '@/locales/en-US/common.json';
@@ -25,6 +26,7 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       about: typeof about;
+      'anchor-positioning': typeof anchorPositioning;
       architecture: typeof architecture;
       arm: { experiment: string };
       blog: typeof blog;

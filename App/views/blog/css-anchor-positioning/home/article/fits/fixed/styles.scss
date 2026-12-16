@@ -1,0 +1,10 @@
+// The stage's last child, so the back link comes before it and can be its anchor.
+.kicl--views--blog--anchor-positioning__demo__stage--fixed::after {
+  @supports (anchor-name: --a) {
+    border-block-start: var(--kicl-size-1px) dashed var(--kicl-color-neutral-48);
+    content: '';
+    inset-block-start: anchor(--back start);
+    inset-inline: 0;
+    position: absolute;
+  }
+}

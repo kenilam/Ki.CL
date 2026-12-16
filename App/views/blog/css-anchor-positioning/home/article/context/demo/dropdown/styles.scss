@@ -1,0 +1,10 @@
+.kicl--views--blog--anchor-positioning__demo__dropdown {
+  background-color: var(--kicl-surface-color);
+  border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+  margin-block: var(--kicl-gutter-narrower);
+  padding: var(--kicl-gutter-narrower);
+
+  .kicl--components--button {
+    --kicl--components--button--border-color: transparent;
+  }
+}

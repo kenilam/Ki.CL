@@ -9,6 +9,7 @@ import type { ButtonProps } from 'design/components';
 // Paths
 import { PATH as ABOUT_PATH } from '@/views/about/constants';
 import { PATH as BLOG_PATH } from '@/views/blog/constants';
+import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
@@ -143,7 +144,7 @@ const TOPICS: readonly Topic[] = [
 
 type Post = {
   /** Its title is `title_<context>` in `blog`, and its description `description_<context>`. */
-  context: 'spatial_css';
+  context: 'anchor_positioning' | 'spatial_css';
   /** The day it was published, as `YYYY-MM-DD`. */
   published: string;
   to: string;
@@ -151,6 +152,11 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'anchor_positioning',
+    published: '2026-12-15',
+    to: ANCHOR_POSITIONING,
+  },
   {
     context: 'spatial_css',
     published: '2026-11-18',
