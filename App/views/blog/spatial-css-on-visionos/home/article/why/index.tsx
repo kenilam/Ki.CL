@@ -11,7 +11,8 @@ import { useTranslation } from 'design/hooks';
 import { useSection } from '@/views/blog/spatial-css-on-visionos/home/use-section';
 
 // Partials
-import { Slot } from '@/views/blog/spatial-css-on-visionos/home/context';
+import { Slot } from '@/views/blog/context';
+import { LOOKS } from '@/views/blog/spatial-css-on-visionos/home/context';
 import {
   Term,
   Title,
@@ -33,7 +34,7 @@ const Why: React.FunctionComponent = () => {
       >
         <Term id='why' />
         <Title id='why' />
-        <Slot id='why' />
+        <Slot look={LOOKS.why} />
         <Text className='kicl-scroll-reveal' is='p'>
           <Markdown>{t('article.why.rule')}</Markdown>
         </Text>

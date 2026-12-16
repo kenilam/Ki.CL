@@ -4,6 +4,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 // Views
+import { Stage } from '@/views/blog/context';
 import { Footer, Menu } from '@/views/context';
 
 // Context
@@ -24,7 +25,7 @@ import { Room } from './article/room';
 import { Trying } from './article/trying';
 import { Why } from './article/why';
 import { Intro } from './intro';
-import { Stage } from './stage';
+import { Scene } from './scene';
 
 // Constants
 import {
@@ -38,7 +39,9 @@ import './styles.scss';
 const Contents: React.FunctionComponent = () => {
   return (
     <SpatialCssOnVisionosHomeProvider>
-      <Stage />
+      <Stage>
+        <Scene />
+      </Stage>
       <article
         aria-labelledby={TITLE_ID}
         className={classNames(

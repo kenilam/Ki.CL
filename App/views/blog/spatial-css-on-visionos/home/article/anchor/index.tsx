@@ -11,7 +11,8 @@ import { useTranslation } from 'design/hooks';
 import { useSection } from '@/views/blog/spatial-css-on-visionos/home/use-section';
 
 // Partials
-import { Slot } from '@/views/blog/spatial-css-on-visionos/home/context';
+import { Slot } from '@/views/blog/context';
+import { LOOKS } from '@/views/blog/spatial-css-on-visionos/home/context';
 import {
   Term,
   Title,
@@ -35,7 +36,7 @@ const Anchor: React.FunctionComponent = () => {
       >
         <Term id='anchor' />
         <Title id='anchor' />
-        <Slot id='anchor' />
+        <Slot look={LOOKS.anchor} />
         <Text className='kicl-scroll-reveal' is='p'>
           <Markdown>{t('article.anchor.nesting')}</Markdown>
         </Text>
