@@ -11,7 +11,7 @@
       "source": "English is the source of truth. Every string lives in an English locale file and is referenced by key.",
       "backend": "The same translation system handles frontend content and backend messages, including validation errors, API responses and emails.",
       "platform": "Language negotiation uses the browser's `Accept-Language` header. There's no need for a separate cookie, query parameter or custom header to maintain the same information.",
-      "complete": "A page always uses one language. If a translation isn't complete, the system falls back to the next language in the reader's preferences rather than mixing languages.",
+      "complete": "A page uses one language. If a translation isn't complete, the system falls back to the next language in the reader's preferences rather than mixing languages.",
       "no_code": "Adding a language or changing a string shouldn't require changes to application components."
     },
     "how": {
@@ -47,7 +47,7 @@
       "result_script": "Traditional Chinese",
       "preference_excluded": "`de;q=0.9, fr;q=0`, with German incomplete",
       "result_excluded": "English",
-      "note": "The last example is worth noting: French isn't considered because `q=0` explicitly excludes it."
+      "note": "In the last example French isn't considered, because `q=0` excludes it."
     },
     "serving": {
       "title": "Serving the selected language",

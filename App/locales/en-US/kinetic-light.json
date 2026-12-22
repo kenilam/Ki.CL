@@ -25,10 +25,10 @@
     },
     "reading": {
       "background": "Reading a sheet takes a while, so it carries on in the background. You can leave the page, and a notification appears when the song is ready.",
-      "bars": "One detail that matters here is keeping the chords aligned with the music. I give Gemini the number of bars homr found on each line, so it has some structure to work with rather than trying to interpret the entire page independently.",
+      "bars": "To keep the chords aligned with the music, I give Gemini the number of bars homr found on each line.",
       "chords": "The chords play softly under the notes, as a bass note and up to four chord tones held until the next chord. If homr can’t read a sheet, only the chords play.",
       "done": "Once the reading is complete, the API saves the result and the browser can turn it into a performance.",
-      "how_files": "They’re relatively straightforward. The browser reads the file directly, so every note is available exactly as written. It then sends the file to the API, which saves it as a song.",
+      "how_files": "The browser reads a MIDI or MusicXML file directly, so every note is available exactly as written. It then sends the file to the API, which saves it as a song.",
       "how_sheet": "It’s a different story. A photograph or PDF doesn’t tell you where the notes are in a format a computer can play. Kinetic Light first needs to understand what’s written on the page.",
       "intro": "There are two ways to get music into Kinetic Light, and they need quite different approaches.",
       "readers": "First, [homr](https://github.com/liebharc/homr), an optical music recognition system running on its own server, reads the notes. Then Gemini fills in the information homr doesn’t reliably capture: chord symbols, the title and tempo.",
@@ -72,7 +72,7 @@
     "what_this_is": {
       "idea": "I came across something online that got me thinking: what if I could build something that reads sheet music and turns it into a live performance?",
       "piano": "I’ve always wanted to play the piano. I also have a soft spot for piano-infused melodic techno, where a piano melody sits somewhere between an instrument and an electronic soundscape.",
-      "presence": "Not just playing the notes, but giving them a visual presence.",
+      "presence": "It plays the notes, and it shows them too.",
       "start": "That’s where Kinetic Light started.",
       "summary": "You can give it a MIDI or MusicXML file, or upload a photo or PDF of sheet music. It reads the music, plays it on a piano with a drum beat, and projects the score onto a dark floor. As the music plays, balls of light move from note to note, following the melody and chords.",
       "three": "The idea was to bring together three things: reading music, making music, and visualising it."
@@ -85,7 +85,7 @@
   "beat_none": "No drums",
   "beat_percussion": "Hand percussion",
   "credit_wurlitzer": "Wurlitzer samples by Greg Sullivan, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)",
-  "description": "Open a MIDI or MusicXML file, or upload sheet music as an image or PDF. The music plays on a piano while a ball of light for each staff bounces from note to note across the score.",
+  "description": "Open a MIDI or MusicXML file, or upload sheet music as an image or PDF. The music plays on a piano while balls of light bounce from note to note across the score.",
   "diagram": {
     "beat": {
       "description": "The page reads three things from the song’s notes: the grid the notes fall on, which is eighths, triplets or sixteenths, whichever nine in ten notes fit; where long bass notes start; and how loud the notes are on average. It then goes through the song one step of the grid at a time. At each step it asks whether the step is on a beat or between beats, which beat of the bar it is, whether a long bass note starts there, and whether it’s the first step of a round. The drum sound picked in the player decides which drum plays for each answer. The result is a drum part at the notes’ loudness, played with the song.",
@@ -211,7 +211,7 @@
   "label_songs": "Songs",
   "label_voice": "Sound",
   "label_zoom": "Zoom",
-  "privacy": "Each song you make is kept for 30 days. Until then it’s listed under Songs in this browser. Images and PDFs aren’t kept. Only the notes and chords read from them are saved. A MIDI or MusicXML file is saved with the song, because the song plays from it.",
+  "privacy": "Each song you make is kept for 30 days. Until then it’s listed under Songs in this browser. Images and PDFs aren’t kept. Only what’s read from them is saved: the notes, the chords, the title and the tempo. A MIDI or MusicXML file is saved with the song, because the song plays from it.",
   "prompt_replay": "Play again?",
   "prompt_start": "Start playing?",
   "scene": "{{title}}, played as balls of light bouncing across its score",
