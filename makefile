@@ -92,6 +92,10 @@ gcp.analytics.assistants:
 		--freshness="$(or $(SINCE),7d)" --limit="$(or $(LIMIT),200)" \
 		--format='table(timestamp.date(tz=LOCAL):label=TIME, jsonPayload.analytics.region:label=FROM, jsonPayload.analytics.path:label=PATH, jsonPayload.analytics.referrer:label=REFERRER, jsonPayload.analytics.source:label=SOURCE)'
 
+# The Plan progress page's words: its repository's README, one key per section, written into the English files so it is sent and translated like the rest. Run it when the README changes, then make words.
+mcp.readme:
+	@node scripts/readme.mjs App/locales plan-progress plugins.url_plan_progress
+
 # This repo's English, sent to KICL_I18N_URL in .env the way each deploy's Words step sends it. A release later, words.prune also removes the keys the files no longer have.
 words:
 	@node --env-file-if-exists=.env scripts/words.mjs App/locales
