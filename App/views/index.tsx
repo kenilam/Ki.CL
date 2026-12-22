@@ -4,7 +4,7 @@ import React from 'react';
 import { Router, Route } from 'design/router';
 
 // Status
-import { ErrorElement, Status404 } from 'design/status';
+import { ErrorElement } from 'design/status';
 
 // Views
 import { About } from './about';
@@ -17,6 +17,7 @@ import { Resume } from './resume';
 import { Workshop } from './workshop';
 
 // Partials
+import { NotFound } from './context';
 import { Element } from './element';
 
 const Views: React.FunctionComponent = () => {
@@ -31,7 +32,7 @@ const Views: React.FunctionComponent = () => {
         {Portfolio}
         {Resume}
         {Workshop}
-        <Route path='*' element={<Status404 />} />
+        <Route path='*' element={<NotFound />} />
       </Route>
     </Router>
   );

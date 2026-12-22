@@ -14,6 +14,9 @@ import { useTranslation } from 'design/hooks';
 // Context
 import { useAccessContext } from '@/views/portfolio/moonshot/gate/context';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Header: React.FunctionComponent = () => {
   const { t } = useTranslation('portfolio');
   const { signedIn } = useAccessContext();
@@ -22,6 +25,7 @@ const Header: React.FunctionComponent = () => {
     <Layout gap='narrow' justifyItems='center'>
       <CardHeader className='kicl-text-align-center'>
         {/* The page's only heading, kept at the card title's size. */}
+        <DocumentTitle>{t('title')}</DocumentTitle>
         <CardTitle className='kicl-font-size' is='h1'>
           {t('title')}
         </CardTitle>

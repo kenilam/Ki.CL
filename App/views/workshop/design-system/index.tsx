@@ -6,6 +6,9 @@ import { Route } from 'design/router';
 // Components
 import { Spinner } from 'design/components';
 
+// Partials
+import { Title } from './title';
+
 // Constants
 import { PATH } from './constants';
 
@@ -21,6 +24,7 @@ const DesignSystem = (
     path={`${PATH}/*`}
     element={
       <Suspense fallback={<Spinner />}>
+        <Title />
         <Contents />
       </Suspense>
     }

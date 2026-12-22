@@ -16,7 +16,7 @@ import {
 import { useTranslation } from 'design/hooks';
 
 // Context
-import { useViewsContext } from '@/views/context';
+import { DocumentTitle, useViewsContext } from '@/views/context';
 
 const Header: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
@@ -27,6 +27,7 @@ const Header: React.FunctionComponent = () => {
       <CardHeader className='kicl-text-align-center'>
         {stage !== 'done' ? <BackLink /> : null}
         {/* Announced as it changes: the answer arrives from another tab or device. */}
+        <DocumentTitle>{t('title', { context: stage })}</DocumentTitle>
         <CardTitle aria-live='polite' className='kicl-font-size' is='h1'>
           {t('title', { context: stage })}
         </CardTitle>

@@ -31,7 +31,7 @@
     <meta property="og:image:alt" content="{{page.title}}" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- The server fills in the words in braces: plain names from the `server` namespace, `page.` names from `App/middleware/crawl/previews.ts`. -->
-    <title>{{page.title}} - {{document_title}}</title>
+    <title>{{page.document_title}}</title>
     <script type="application/ld+json">
       {{page.data}}
     </script>
@@ -53,8 +53,13 @@
         place-items: center;
       }
 
-      /* The page's words, shown until the site's code has drawn the page. Plain rules, since no token has loaded yet. */
+      /*
+       * The page's words, beside the app so React's first render leaves them. They wait three seconds before they show:
+       * the session removes them once it is live, so they are seen only where the page never draws, after a failed
+       * check or when the site's code never arrives. Plain rules, since no token has loaded yet.
+       */
       .kicl-first-paint-words {
+        animation: kicl-first-paint-words 1ms 3s backwards;
         font:
           1rem/1.6 system-ui,
           sans-serif;
@@ -63,8 +68,13 @@
         padding: 2rem 1.5rem;
       }
 
-      .kicl-first-paint:not(:only-child) {
-        display: none;
+      @keyframes kicl-first-paint-words {
+        from {
+          block-size: 0;
+          overflow: hidden;
+          padding-block: 0;
+          visibility: hidden;
+        }
       }
 
       .kicl-first-paint {
@@ -85,6 +95,18 @@
         }
       }
     </style>
+    <!-- Without script the app never draws, so the words show at once and the spinner goes. -->
+    <noscript>
+      <style>
+        app-root {
+          display: none;
+        }
+
+        .kicl-first-paint-words {
+          animation: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <app-root aria-busy="true">
@@ -103,8 +125,8 @@
         />
         <path d="M20 4v5h-5" />
       </svg>
-      {{page.content}}
     </app-root>
+    {{page.content}}
     <noscript>{{document_noscript}}</noscript>
     <script type="module" src="./index.tsx"></script>
   </body>

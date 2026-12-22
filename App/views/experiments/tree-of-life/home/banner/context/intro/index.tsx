@@ -15,6 +15,9 @@ import {
 } from '@/views/experiments/tree-of-life/constants';
 import { TITLE_CLASS_NAME } from '@/views/experiments/tree-of-life/context';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Intro: React.FunctionComponent = () => {
   const translations = {
     common: useTranslation(),
@@ -27,6 +30,7 @@ const Intro: React.FunctionComponent = () => {
         label={translations.common.t('experiments')}
         to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
       />
+      <DocumentTitle>{translations.treeOfLife.t('experiment')}</DocumentTitle>
       <Heading className={TITLE_CLASS_NAME} dense is='h1' lookLike='display'>
         {translations.treeOfLife.t('experiment')}
       </Heading>

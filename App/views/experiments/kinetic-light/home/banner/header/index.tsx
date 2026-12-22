@@ -13,6 +13,9 @@ import { Allowance } from '@/views/experiments/kinetic-light/context';
 import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/kinetic-light/constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Header: React.FunctionComponent = () => {
   const translations = {
     common: useTranslation(),
@@ -26,6 +29,9 @@ const Header: React.FunctionComponent = () => {
           label={translations.common.t('experiments')}
           to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
+        <DocumentTitle>
+          {translations.kineticLight.t('experiment')}
+        </DocumentTitle>
         <Heading dense is='h1' lookLike='display'>
           {translations.kineticLight.t('experiment')}
         </Heading>

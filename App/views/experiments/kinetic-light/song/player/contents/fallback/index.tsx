@@ -6,9 +6,6 @@ import classNames from 'classnames';
 // Components
 import { Heading, HyperLink, Text } from 'design/components';
 
-// Status
-import { Status404 } from 'design/status';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
 
@@ -21,6 +18,9 @@ import {
   toPath,
 } from '@/views/experiments/kinetic-light/constants';
 
+// Context
+import { DocumentTitle, NotFound } from '@/views/context';
+
 const CLASS_NAME = `${VIEW}__player__fallback`;
 
 const Fallback: React.FunctionComponent = () => {
@@ -28,7 +28,7 @@ const Fallback: React.FunctionComponent = () => {
   const { t } = useTranslation('kinetic-light');
 
   if (!song) {
-    return <Status404 />;
+    return <NotFound />;
   }
 
   return (
@@ -42,6 +42,7 @@ const Fallback: React.FunctionComponent = () => {
         'kicl-padding-inline-frame'
       )}
     >
+      <DocumentTitle>{t('experiment')}</DocumentTitle>
       <Heading dense is='h1' lookLike='display'>
         {t('experiment')}
       </Heading>

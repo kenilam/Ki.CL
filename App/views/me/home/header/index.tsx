@@ -9,7 +9,7 @@ import {
 } from 'design/components';
 
 // Views
-import { useViewsContext } from '@/views/context';
+import { DocumentTitle, useViewsContext } from '@/views/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -24,6 +24,7 @@ const Header: React.FunctionComponent = () => {
   return (
     <Layout gap='narrow' justifyItems='center'>
       <CardHeader className='kicl-text-align-center'>
+        <DocumentTitle>{t('title', { context: 'profile' })}</DocumentTitle>
         <CardTitle className='kicl-font-size' is='h1'>
           {t('title', { context: 'profile' })}
         </CardTitle>

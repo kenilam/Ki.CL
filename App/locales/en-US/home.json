@@ -7,5 +7,6 @@
   "tagline_about": "I build products for a living and teach code to paint for fun.",
   "title": "Personal projects are where curiosity becomes craft.",
   "title_about": "A technologist with an art\u00a0brain",
+  "title_document": "$t(common:name), design technologist",
   "workshop": "Every page here is built from one **design system**, served in the reader's language through **i18n**, and put together at runtime by a federated **architecture**."
 }

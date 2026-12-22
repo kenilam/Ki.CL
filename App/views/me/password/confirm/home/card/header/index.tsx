@@ -15,6 +15,9 @@ import { useTranslation } from 'design/hooks';
 // Context
 import { useConfirmContext } from '@/views/me/password/confirm/home/context';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Header: React.FunctionComponent = () => {
   const { t } = useTranslation('me');
   const { checking, confirmed } = useConfirmContext();
@@ -22,6 +25,9 @@ const Header: React.FunctionComponent = () => {
   return (
     <Layout gap='narrow' justifyItems='center'>
       <CardHeader className='kicl-text-align-center'>
+        <DocumentTitle>
+          {t('title', { context: confirmed ? 'confirmed' : 'confirm' })}
+        </DocumentTitle>
         <CardTitle aria-live='polite' className='kicl-font-size' is='h1'>
           {t('title', { context: confirmed ? 'confirmed' : 'confirm' })}
         </CardTitle>

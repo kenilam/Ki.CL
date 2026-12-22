@@ -4,6 +4,7 @@ import { data } from './data';
 import type { Texts } from './constants';
 import { escape } from '@/middleware/texts';
 import { preview } from './previews';
+import * as Words from './words';
 
 /** For JSON inside a script element, which a `<` could end. */
 const escapeScript = (json: string) => {
@@ -12,13 +13,20 @@ const escapeScript = (json: string) => {
 
 const head = (html: string, path: string, texts: Texts) => {
   const page = preview(toPage(path), texts);
-  const { description, title, to, type = 'website' } = page;
+  const { description, documentTitle = page.title, title, to } = page;
+  const { type = 'website' } = page;
   const language = texts.language ?? 'en-US';
 
   const values: Record<string, string> = {
     content: content(path, texts),
     data: escapeScript(JSON.stringify(data(page, texts))),
     description: escape.html(description),
+    document_title: escape.html(
+      Words.read(texts, 'common', 'document_title_page').replace(
+        '{{title}}',
+        documentTitle
+      )
+    ),
     direction: new Intl.Locale(language).getTextInfo().direction ?? 'auto',
     image: escape.html(`${ORIGIN}${toCard(to)}`),
     language: escape.html(language),

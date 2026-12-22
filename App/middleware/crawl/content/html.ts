@@ -2,6 +2,7 @@ import { Marked } from 'marked';
 
 import type { Texts } from '@/middleware/crawl/constants';
 import * as Words from '@/middleware/crawl/words';
+import { FIRST_PAINT_WORDS } from '@/session/constants';
 import { PAGES, ROUTES } from '@/views/routes';
 
 import { blocks } from './blocks';
@@ -29,7 +30,7 @@ const inline = (text: string) => {
   });
 };
 
-/** The page as the shell shows it until the site's script has drawn it, and all a reader without script gets. */
+/** The page as the shell holds it for a reader the site's script never draws it for: one without script, or one that can't pass the session check. */
 const html = (path: string, texts: Texts) => {
   const lines = blocks(path, texts).map(({ is, text }, index, all) => {
     const open = is === 'li' && all[index - 1]?.is !== 'li' ? '<ul>' : '';
@@ -42,7 +43,7 @@ const html = (path: string, texts: Texts) => {
   });
 
   return [
-    '<main class="kicl-first-paint-words">',
+    `<main class="${FIRST_PAINT_WORDS}">`,
     ...lines,
     `<nav><ul>${menu.join('')}</ul></nav>`,
     '</main>',

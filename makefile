@@ -37,6 +37,9 @@ codegen:
 	yarn run codegen
 	@echo done
 
+structure:
+	node scripts/structure.mjs
+
 # The dev server's port, from .env; whatever already holds it is stopped first.
 DEV_PORT := $(shell grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2)
 

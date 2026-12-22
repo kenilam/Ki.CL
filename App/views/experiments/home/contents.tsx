@@ -19,6 +19,9 @@ import './styles.scss';
 // Constants
 import { CLASS_NAME } from './constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 /**
  * The experiments index: a pinned stage of full-screen panels, then a
  * closing section in normal flow.
@@ -33,6 +36,7 @@ const Contents: React.FunctionComponent = () => {
         aria-labelledby={titleId}
         className={classNames(CLASS_NAME, 'kicl-inline-size-full')}
       >
+        <DocumentTitle>{t('experiments')}</DocumentTitle>
         <Heading className='kicl-hidden' id={titleId}>
           {t('experiments')}
         </Heading>

@@ -10,6 +10,9 @@ import { useTranslation } from 'design/hooks';
 import { PATH as EXPERIMENTS } from '@/views/experiments/constants';
 import { PATH } from '@/views/experiments/image-agent/constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 /** The start page's title and a line about it. */
 const Header: React.FunctionComponent = () => {
   const translations = {
@@ -24,6 +27,7 @@ const Header: React.FunctionComponent = () => {
           label={translations.common.t('experiments')}
           to={{ pathname: `/${EXPERIMENTS}`, hash: PATH }}
         />
+        <DocumentTitle>{translations.imageAgent.t('experiment')}</DocumentTitle>
         <Heading dense is='h1' lookLike='display'>
           {translations.imageAgent.t('experiment')}
         </Heading>
