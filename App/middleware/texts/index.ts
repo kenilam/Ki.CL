@@ -10,10 +10,11 @@ import { createStore } from './store';
  * from the API, in the language a visitor asks for, and a page asks for the
  * `server` namespace's by `{{key}}`.
  *
- * A page is never held up for them. The copy in memory answers, refreshed in
- * the background. Until the API has answered once it is this repo's English,
- * or nothing for a namespace another repo owns, and a language the API hasn't
- * answered in yet is English too.
+ * The copy in memory answers, refreshed in the background. Until the API has
+ * answered once it is this repo's English, or nothing for a unit's namespace,
+ * which another repo owns, and a language the API hasn't answered in yet is
+ * English too. `written` is how a page that reads a unit's words waits for
+ * them.
  */
 const createTexts = (source: Source) => {
   const store = createStore();
@@ -52,7 +53,47 @@ const createTexts = (source: Source) => {
     };
   };
 
-  return { fill, load: loader.load, speaking, text, word };
+  type Reader = ReturnType<typeof speaking>;
+
+  const attempt = async <Body>(
+    header: string | undefined,
+    write: (reader: Reader) => Body | Promise<Body>
+  ) => {
+    const reader = speaking(header);
+    const read = new Set<string>();
+    const body = await write({
+      ...reader,
+      word: (namespace, key) => {
+        read.add(namespace);
+
+        return reader.word(namespace, key);
+      },
+    });
+
+    return { body, complete: [...read].every(store.holds) };
+  };
+
+  /**
+   * What `write` makes of the words as one visitor reads them. When it read a
+   * namespace the server doesn't hold, this waits for the API and writes
+   * again, and `complete` is false when the words still aren't there.
+   */
+  const written = async <Body>(
+    header: string | undefined,
+    write: (reader: Reader) => Body | Promise<Body>
+  ) => {
+    const first = await attempt(header, write);
+
+    if (first.complete) {
+      return first;
+    }
+
+    await loader.settle();
+
+    return attempt(header, write);
+  };
+
+  return { fill, load: loader.load, speaking, text, word, written };
 };
 
 export { createTexts, escape };

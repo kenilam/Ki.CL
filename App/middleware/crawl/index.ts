@@ -1,4 +1,4 @@
-import type { Express } from 'express';
+import type { Express, Response } from 'express';
 
 import { card } from './card';
 import type { ServerTexts } from '@/middleware/texts';
@@ -33,6 +33,22 @@ const DOCUMENTS: Record<
 
 const CACHE = 'public, max-age=3600';
 
+/** How soon a reader is asked back when a page's words weren't here yet, in seconds. */
+const RETRY_AFTER = '10';
+
+/**
+ * Says whether an answer may be kept. One written without a unit's words is
+ * 503 with `Retry-After`, so a crawler comes back for it and files nothing.
+ */
+const keep = (response: Response, complete: boolean, cache = CACHE) => {
+  return complete
+    ? response.setHeader('Cache-Control', cache)
+    : response
+        .status(503)
+        .setHeader('Cache-Control', 'no-store')
+        .setHeader('Retry-After', RETRY_AFTER);
+};
+
 const crawl = (path: Path, source: Source) => {
   const { type, write } = DOCUMENTS[path];
 
@@ -50,15 +66,17 @@ const twin = (path: string, texts: Texts) => {
 
 const applyCrawl = (
   app: Express,
-  source: Source & { texts: Pick<ServerTexts, 'speaking'> }
+  source: Source & { texts: Pick<ServerTexts, 'written'> }
 ): void => {
   // Asks for every page's words once, so the first visitor's page has them.
   previews(source.texts);
 
-  app.get(TWIN, (request, response) => {
-    const body = twin(
-      request.path,
-      source.texts.speaking(request.get('accept-language'))
+  app.get(TWIN, async (request, response) => {
+    const { body, complete } = await source.texts.written(
+      request.get('accept-language'),
+      (texts) => {
+        return twin(request.path, texts);
+      }
     );
 
     if (!body) {
@@ -67,30 +85,39 @@ const applyCrawl = (
       return;
     }
 
-    response
-      .setHeader('Cache-Control', CACHE)
+    keep(response, complete)
       .vary('Accept-Language')
       .type('text/markdown')
-      .send(body);
+      .send(complete ? body : '');
   });
 
   Object.entries(DOCUMENTS).forEach(([path, { type, write }]) => {
-    app.get(path, (_request, response) => {
-      response.setHeader('Cache-Control', CACHE).type(type).send(write(source));
+    app.get(path, async (_request, response) => {
+      const { body, complete } = await source.texts.written('', (texts) => {
+        return write({ ...source, texts });
+      });
+
+      keep(response, complete)
+        .type(type)
+        .send(complete ? body : '');
     });
   });
 
   app.get(CARD_PATH, async (request, response) => {
-    const png = await card(request.path, source.texts);
+    const { body, complete } = await source.texts.written('', (texts) => {
+      return card(request.path, texts);
+    });
 
-    if (!png) {
+    if (!body) {
       response.sendStatus(404);
 
       return;
     }
 
-    response.setHeader('Cache-Control', CACHE).type('png').send(png);
+    keep(response, complete)
+      .type('png')
+      .send(complete ? body : '');
   });
 };
 
-export { applyCrawl, card, crawl, head, status, twin };
+export { applyCrawl, card, crawl, head, keep, status, twin };

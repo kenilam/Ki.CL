@@ -1,7 +1,12 @@
+import { setTimeout as wait } from 'node:timers/promises';
+
 import * as api from './api';
 import type { createStore } from './store';
 
 const TTL_MS = 60_000;
+
+/** How long a request waits for words the server doesn't hold yet. */
+const WAIT_MS = 3000;
 
 /** How many `Accept-Language` headers are remembered before starting over. */
 const HEADERS = 200;
@@ -58,7 +63,21 @@ const createLoader = (
     asked.clear();
   };
 
-  return { load, refresh, want };
+  let settling: Promise<void> | undefined;
+
+  /**
+   * Waits for the API's English, which every language falls back to, for at
+   * most `WAIT_MS`. Requests that wait together share one question.
+   */
+  const settle = async () => {
+    settling ??= load().finally(() => {
+      settling = undefined;
+    });
+
+    await Promise.race([settling, wait(WAIT_MS, undefined, { ref: false })]);
+  };
+
+  return { load, refresh, settle, want };
 };
 
 export { createLoader };

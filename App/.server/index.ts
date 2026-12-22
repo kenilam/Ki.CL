@@ -13,7 +13,7 @@ import * as env from '@/env';
 import { UNITS } from '@/units';
 
 import { applyCollect } from '@/middleware/collect';
-import { applyCrawl, head, status } from '@/middleware/crawl';
+import { applyCrawl, head, keep, status } from '@/middleware/crawl';
 import { createGate } from './gate';
 import { applyHeaders } from './headers';
 import { createNavigation } from './navigation';
@@ -108,7 +108,7 @@ async function Server() {
      */
     const shell: RequestHandler[] = [
       createGate({ password, texts }),
-      (request, responses) => {
+      async (request, responses) => {
         const file = `${baseurl}/index.html`;
         const answer = status(request.path);
 
@@ -118,19 +118,20 @@ async function Server() {
           return;
         }
 
-        responses
-          .status(answer.status)
-          .setHeader('Cache-Control', cacheControl(file))
+        // Filled first: a page's own words may hold braces of their own.
+        const filled = texts.fill(fs.readFileSync(file, 'utf8'));
+        const { body, complete } = await texts.written(
+          request.get('accept-language'),
+          (reader) => {
+            return head(filled, request.path, reader);
+          }
+        );
+
+        // Without its words the shell still goes out, since a browser draws the page from it whatever the status.
+        keep(responses.status(answer.status), complete, cacheControl(file))
           .vary('Accept-Language')
           .type('html')
-          .send(
-            // Filled first: a page's own words may hold braces of their own.
-            head(
-              texts.fill(fs.readFileSync(file, 'utf8')),
-              request.path,
-              texts.speaking(request.get('accept-language'))
-            )
-          );
+          .send(body);
       },
     ];
 
