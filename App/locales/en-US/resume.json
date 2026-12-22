@@ -35,7 +35,7 @@
         "mcp": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
         "mcp_manager": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
         "messaging": "Designed asynchronous processing infrastructure using [RabbitMQ](https://www.rabbitmq.com/) for translation, scheduling, [Workday](https://www.workday.com/) and bulk-email workflows, and built the supporting email service.",
-        "modernised": "Modernized the internal course-scheduling and orientation platforms.",
+        "modernised": "Moved the internal course-scheduling and orientation platforms from [Ember.js](https://emberjs.com/) to [React](https://react.dev/). The PHP services became a subgraph that is being phased out, replaced by [gRPC](https://grpc.io/) services in [Swift](https://www.swift.org/), one subgraph per business unit.",
         "modernised_across_teams": "Modernized the internal course-scheduling and orientation platforms across distributed teams."
       },
       "title": "Lead Software Development Engineer"
