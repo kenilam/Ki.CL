@@ -4,12 +4,14 @@ import React from 'react';
 import * as Tb from 'react-icons/tb';
 
 // Components
-import { Heading, HyperLink, Layout, Text } from 'design/components';
+import { BackLink, Heading, HyperLink, Layout, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
 
 // Constants
+import { PATH as WORKSHOP } from '@/views/workshop/constants';
+import { PATH as MCP } from '@/views/workshop/mcp/constants';
 import { TITLE_ID } from '@/views/workshop/mcp/plan-progress/constants';
 
 // Context
@@ -24,6 +26,10 @@ const Header: React.FunctionComponent = () => {
   return (
     <Layout gap='normal'>
       <header>
+        <BackLink
+          label={translations.common.t('mcp')}
+          to={{ pathname: `/${WORKSHOP}/${MCP}` }}
+        />
         <DocumentTitle>
           {translations.mcp.t('plugins.plan_progress')}
         </DocumentTitle>
