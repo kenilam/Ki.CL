@@ -37,9 +37,9 @@
     "failover": {
       "alike": "Running out of quota and running out of credit look similar, but they need different handling.",
       "before_split": "I originally treated both cases as exhausted quota. That meant an empty account was retried every 30 minutes, even though nothing had changed.",
-      "chain_pictures": "**Images:** OpenAI `gpt-image-1`, Cloudflare Flux Schnell, Pollinations Flux, then Gemini Image.",
+      "chain_pictures": "**Images:** [OpenAI](https://openai.com/) [`gpt-image-1`](https://developers.openai.com/api/docs/models/gpt-image-1), [Cloudflare](https://developers.cloudflare.com/workers-ai/) [Flux Schnell](https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/), [Pollinations](https://pollinations.ai/) Flux, then [Gemini](https://ai.google.dev/) Image.",
       "chain_reviews": "**Review:** `gpt-4o`, then Gemini.",
-      "chain_text": "**Text:** `gpt-4o-mini`, Llama 3.3 70B on Groq, then Gemini Flash models.",
+      "chain_text": "**Text:** `gpt-4o-mini`, [Llama 3.3](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) 70B on [Groq](https://groq.com/), then Gemini Flash models.",
       "chains_intro": "I use separate fallback chains for image generation, text and image review.",
       "everything": "If every provider fails, the error tells the person whether trying again later is likely to help.",
       "first_version": "The first version always told people to try again shortly, even when waiting wouldn’t fix anything.",
@@ -60,7 +60,7 @@
     "governing": {
       "check_classifier": "**Classifier.** Decide whether the message is actually asking for a picture.",
       "check_limits": "**Limits.** Reject requests that exceed the allowance before saving anything.",
-      "check_moderation": "**Moderation.** Use OpenAI’s moderation model to check for unsafe content.",
+      "check_moderation": "**Moderation.** Use [OpenAI’s moderation model](https://developers.openai.com/api/docs/guides/moderation) to check for unsafe content.",
       "check_rules": "**Rules.** Catch obvious problems in code, without calling a model.",
       "checks": "Every message passes through four checks, from cheapest to most expensive:",
       "clarifier": "Only messages that pass all four reach the clarifier, which decides whether there’s enough detail to draw.",
@@ -91,7 +91,7 @@
       "across_everyone": "Across everyone",
       "checked": "The `ImageAgentSend`{info} mutation checks these limits on every request. `ImageAgentAllowance`{info} reports how many pictures remain, the limit, when the next message is allowed, whether a turn is running, and which conversations are active.",
       "cost": "Pictures cost money to generate, and the agent doesn’t require an account. I needed limits at both the individual and service level.",
-      "counts": "Usage counts live in MongoDB rather than in memory, so restarting the server doesn’t reset anyone’s limits. A picture counts as soon as drawing starts, even if a provider later refuses the request or generation fails.",
+      "counts": "Usage counts live in [MongoDB](https://www.mongodb.com/) rather than in memory, so restarting the server doesn’t reset anyone’s limits. A picture counts as soon as drawing starts, even if a provider later refuses the request or generation fails.",
       "day": "A day means the last 24 hours, not the calendar day.",
       "everyone_messages": "1,000 messages per day",
       "everyone_people": "10 new people per hour",
@@ -107,7 +107,7 @@
       "shared": "When a daily or hourly limit is reached, the error doesn’t reveal which limit was hit or when it resets. That makes it harder to use the error response to work out how to get around the limits.",
       "title": "Limits",
       "title_person": "Who counts as a person?",
-      "token": "On the first visit, they pass a Turnstile check and receive a token. Every subsequent request is counted against that session.",
+      "token": "On the first visit, they pass a [Turnstile](https://www.cloudflare.com/products/turnstile/) check and receive a token. Every subsequent request is counted against that session.",
       "turnstile": "Turnstile makes it harder to automate repeated visits and bypass the limits."
     },
     "retrieval": {
@@ -124,7 +124,7 @@
       "vector_store": "I’d consider a vector store if I needed to search beyond a person’s current conversations, for example to find briefs from other people’s pictures that scored well. For a handful of conversations per person, matching words was enough."
     },
     "sending": {
-      "broker": "With two servers, it breaks: a turn running on one server can’t send updates to a browser connected to the other. I’d need a shared message broker, such as Redis, before running multiple instances.",
+      "broker": "With two servers, it breaks: a turn running on one server can’t send updates to a browser connected to the other. I’d need a shared message broker, such as [Redis](https://redis.io/), before running multiple instances.",
       "handle": "I handle this when a conversation is read or a new message is sent. If a turn has been quiet for too long, I mark it as failed and let the person continue.",
       "idle": "When the turn finishes, the conversation returns to `IDLE`{confirm}.",
       "marks_failed": "The conversation gets the message: “I stopped before I could finish the last request.”",
@@ -137,7 +137,7 @@
       "restart": "A deployment can kill a running turn and leave its conversation stuck in `THINKING`{warning} or `DRAWING`{info}. Since only one turn can run at a time, the person can’t continue until that state is cleared.",
       "same_write": "When a message arrives, I save it and mark the conversation as `THINKING`{warning} in the same database write. That way, two requests can’t both start a turn against the same conversation. If it’s already `THINKING`{warning} or `DRAWING`{info}, another request is rejected.",
       "streams": "While the agent works, it sends short status updates so people know what’s happening, whether it’s checking a request, working on the prompt or drawing.",
-      "subscription": "Drawing takes about a minute, so I didn’t want to keep the original request open while it runs. The browser gets the rest of the updates through a GraphQL subscription, `ImageAgentThreadUpdated`{info}. Whenever something changes, the server sends the conversation back to the browser.",
+      "subscription": "Drawing takes about a minute, so I didn’t want to keep the original request open while it runs. The browser gets the rest of the updates through a [GraphQL subscription](https://graphql.org/learn/subscriptions/), `ImageAgentThreadUpdated`{info}. Whenever something changes, the server sends the conversation back to the browser.",
       "title": "Sending a message",
       "title_pub_sub": "Pub/sub",
       "title_recovering": "Recovering from restarts",

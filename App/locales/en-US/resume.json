@@ -12,7 +12,7 @@
     "contract_web_react_native": "Contract Web Designer, [Le Ciel Bleu](https://www.restir.com/lecielbleu) · Aug 2009 – Oct 2010. Brand sites, e-commerce and a native iPhone app.",
     "hasco": "Web and Product Designer, [Hasco Enterprise](https://www.hasco.co.jp/), Osaka · Nov 2010 – Aug 2011",
     "le_ciel_bleu": "Contract Web Designer, [Le Ciel Bleu](https://www.restir.com/lecielbleu) · Aug 2009 – Oct 2010",
-    "senior_ui_react_native": "Senior UI Developer, Apple (contract via [Tech Mahindra](https://www.techmahindra.com/)) · May 2013 – Jan 2014. UI and iOS application development with [Objective-C](https://developer.apple.com/documentation/objectivec) and AngularJS."
+    "senior_ui_react_native": "Senior UI Developer, Apple (contract via [Tech Mahindra](https://www.techmahindra.com/)) · May 2013 – Jan 2014. UI and iOS application development with [Objective-C](https://developer.apple.com/documentation/objectivec) and [AngularJS](https://angularjs.org/)."
   },
   "education": {
     "ba": "[BA Fine Arts (Painting / Sculpture)](https://www.brighton.ac.uk/courses/study/fine-art-ba-hons.aspx), [University of Brighton](https://www.brighton.ac.uk/) · 2003",
@@ -23,21 +23,20 @@
     "apple": {
       "dates": "Mar 2023 – Present",
       "points": {
-        "ai_workflows": "Developed AI-assisted developer workflows using internal [LLMs](https://en.wikipedia.org/wiki/Large_language_model) and [Playwright](https://playwright.dev/) [MCP](https://modelcontextprotocol.io/) to orchestrate end-to-end testing, enabling QA agents to validate applications through headless [Chromium](https://www.chromium.org/) and automated deployment pipelines.",
-        "design_system": "Designed and scaled shared design systems across multiple products, improving UX consistency and development efficiency.",
+        "ai_workflows": "Built end-to-end test workflows on internal [LLMs](https://en.wikipedia.org/wiki/Large_language_model) and [Playwright](https://playwright.dev/) [MCP](https://modelcontextprotocol.io/): on every deploy, QA agents test each application in headless [Chromium](https://www.chromium.org/) as a step in the pipeline.",
+        "design_system": "Designed the shared design systems that more than 10 products build on.",
         "design_systems": "$t(experience.apple.points.design_system) Also built marketing and enterprise design systems.",
-        "federation": "Architected a federated application platform comprising a [Module Federation](https://module-federation.io/) front end and [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ [Node.js](https://nodejs.org/), [PHP](https://www.php.net/) and [Swift](https://www.swift.org/) subgraphs, replacing a legacy PHP system. More than 10 federated mini-apps consume the shared component library and federated graph.",
-        "federation_manager": "Architected a federated application platform: a [Module Federation](https://module-federation.io/) front end and [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ subgraphs, with more than 10 federated mini-apps consuming the shared component library and federated graph.",
-        "federation_react_native": "Architected a federated application platform comprising a [Module Federation](https://module-federation.io/) front end and [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ subgraphs. More than 10 federated mini-apps consume the shared component library and federated graph.",
-        "lead": "Lead design and engineering for [Apple](https://www.apple.com/) University’s cross-platform ecosystem, spanning design systems, UX architecture, backend services and full-stack implementation.",
-        "lead_frontend_ai": "Lead design and engineering for [Apple](https://www.apple.com/) University’s cross-platform ecosystem, spanning UX architecture, backend services and full-stack implementation.",
-        "lead_manager": "Lead design and engineering for [Apple](https://www.apple.com/) University’s cross-platform ecosystem, partnering with product, design and engineering stakeholders across distributed teams.",
-        "mcp": "Built an [MCP](https://modelcontextprotocol.io/) server exposing component-library capabilities and [GraphQL](https://graphql.org/) gateway schemas, enabling non-technical product owners to prototype solutions and deploy them to isolated sandboxes.",
-        "mcp_manager": "Built an [MCP](https://modelcontextprotocol.io/) server that enables non-technical product owners to prototype solutions from component-library capabilities and [GraphQL](https://graphql.org/) gateway schemas, and deploy them to isolated sandboxes.",
-        "messaging": "Designed asynchronous processing infrastructure using [RabbitMQ](https://www.rabbitmq.com/) for translation, scheduling, [Workday](https://www.workday.com/) and bulk-email workflows, and built the supporting email service.",
-        "modernised": "Modernized internal platforms for course scheduling and orientation, improving usability, performance and maintainability.",
-        "modernised_across_teams": "Modernized internal platforms for course scheduling and orientation, improving usability, performance and maintainability across distributed teams.",
-        "stakeholders": "Work with product owners, designers and engineering stakeholders to translate business needs into technical solutions and deliver cross-platform experiences."
+        "federation": "Designed a federated platform that replaced a PHP system: a [Module Federation](https://module-federation.io/) frontend and an [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ [Node.js](https://nodejs.org/), [PHP](https://www.php.net/) and [Swift](https://www.swift.org/) subgraphs. More than 10 mini-apps use the shared component library and the graph.",
+        "federation_manager": "Designed a federated platform: a [Module Federation](https://module-federation.io/) frontend and an [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ subgraphs. More than 10 mini-apps use the shared component library and the graph.",
+        "federation_react_native": "Architected a federated application platform comprising a [Module Federation](https://module-federation.io/) frontend and [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ subgraphs. More than 10 federated mini-apps consume the shared component library and federated graph.",
+        "lead": "Lead design and engineering for [Apple](https://www.apple.com/) University’s platform: its design systems, frontend and backend services.",
+        "lead_frontend_ai": "Lead design and engineering for [Apple](https://www.apple.com/) University’s platform: its frontend and backend services.",
+        "lead_manager": "Lead design and engineering for [Apple](https://www.apple.com/) University’s platform, working with product, design and engineering teams in the US, EMEA and JAPAC.",
+        "mcp": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
+        "mcp_manager": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
+        "messaging": "Designed the [RabbitMQ](https://www.rabbitmq.com/) queues behind translation, scheduling, the sync of employee records with [Workday](https://www.workday.com/) and bulk email, and built the email service.",
+        "modernised": "Moved the internal course-scheduling and orientation platforms from [Ember.js](https://emberjs.com/) to [React](https://react.dev/). The PHP services became a subgraph that is being phased out, replaced by [gRPC](https://grpc.io/) services in [Swift](https://www.swift.org/), one subgraph per business unit.",
+        "modernised_across_teams": "$t(experience.apple.points.modernised) Worked with teams in the US, EMEA and JAPAC."
       },
       "title": "Lead Software Development Engineer"
     },
@@ -47,7 +46,7 @@
         "built_kiosk_frontend_ai": "Built a kiosk that showed live transaction data on a 3D globe, using [D3.js](https://d3js.org/) and [Three.js](https://threejs.org/).",
         "contributed_animation_master": "Contributed animation standards and UI components to the design system, and built the loading spinner that shipped on [eBay.com](https://www.ebay.com/).",
         "prototypes": "Prototyped search results and item pages in collaboration with product teams. A left-navigation redesign increased engagement with third-level categories by 2% in Q4 2014.",
-        "prototypes_manager": "UX partner to product teams on the search results page, the item page and the design system. A left-navigation redesign increased engagement with third-level categories by 2% in Q4 2014."
+        "prototypes_manager": "Worked with product teams on the search results page, the item page and the design system. A left-navigation redesign increased engagement with third-level categories by 2% in Q4 2014."
       },
       "title": "Design Engineer III, Human Interface Group"
     },
@@ -57,7 +56,7 @@
         "ab_testing": "Helped product teams prototype and deliver experimental features through weekly A/B testing.",
         "embedded_manager": "Embedded team members with product teams to roll out a new design system and its website, build components for [Indeed](https://www.indeed.com/) Inbox, and run A/B tests with the Job Alert and Email team.",
         "embedded_master": "Embedded design technologists within product teams, working with design and product stakeholders to roll out a new design system and website.",
-        "hired_2_manager": "Hired two design technologists in San Francisco and opened requisitions for UI and front-end roles in Mountain View.",
+        "hired_2_manager": "Hired two design technologists in San Francisco and opened requisitions for UI and frontend roles in Mountain View.",
         "planned_timelines_manager": "Planned timelines, technology and staffing for prototypes that went to user testing and then to engineering.",
         "ran_quarterly_manager": "Led quarterly performance reviews and calibration.",
         "team": "Managed a cross-functional design technology team of four that rolled out a new design system and shipped experimental features to weekly A/B tests.",
@@ -70,7 +69,7 @@
     "rakuten": {
       "dates": "Jan 2019 – Jan 2020",
       "points": {
-        "launch": "Helped launch Rakuten Ready’s pickup MVP and delivered delivery monitoring for its [Chipotle](https://www.chipotle.com/) partnership, working across product and partner requirements."
+        "launch": "Helped launch [Rakuten Ready](https://global.rakuten.com/corp/)’s pickup MVP and built delivery monitoring for its [Chipotle](https://www.chipotle.com/) partnership."
       },
       "title": "Senior UX and Software Engineer"
     },
@@ -95,16 +94,15 @@
       "points": {
         "added_request_architecture": "Added request tracing from client to data source with DevOps, so teams could see where a fault started.",
         "extended_support_manager": "Ran on-call and user support across time zones, with engineers in Singapore, Japan, China and Berlin alongside the San Jose core.",
-        "federation": "Architected and implemented a [GraphQL](https://graphql.org/) federation layer and [Vite](https://vite.dev/)-based front-end infrastructure, establishing modular development across internal systems supporting [Tesla Energy](https://tesla.com/energy)’s global operations.",
-        "federation_react_native": "Architected and implemented a [GraphQL](https://graphql.org/) federation layer and [Vite](https://vite.dev/)-based front-end infrastructure, establishing modular development across internal systems.",
+        "federation": "Designed and built a [GraphQL](https://graphql.org/) federation layer for [Tesla Energy](https://tesla.com/energy)’s internal systems, so each domain team owned its own subgraph, and a [Vite](https://vite.dev/) monorepo for their frontends. My team owned its workflow, releases and DevOps, and other teams contributed to it.",
+        "federation_react_native": "Designed and built a [GraphQL](https://graphql.org/) federation layer for internal systems, so each domain team owned its own subgraph, and a [Vite](https://vite.dev/) monorepo for their frontends. My team owned its workflow, releases and DevOps, and other teams contributed to it.",
         "led": "Led UI/UX engineering for [Tesla Energy](https://tesla.com/energy)’s Solar platform, managing and mentoring an eight-person core team.",
         "led_manager": "Managed and mentored the eight-person cross-functional core team that owned the Solar platform’s apps, sprints, releases, infrastructure, incidents and on-call, while leading its UI/UX engineering at [Tesla Energy](https://tesla.com/energy).",
         "moved_centralised_architecture": "Moved a centralized [GraphQL](https://graphql.org/) platform to a federated gateway with domain-owned subgraphs. The existing schema was mounted as one subgraph so nothing had to move early, and schema checks in CI caught breaking changes before deploy.",
         "outages": "Reduced system outages from more than 20 per week to near zero. Identified and resolved a platform-wide reliability issue caused by generated code opening a database connection pool on every request.",
         "outages_manager": "Reduced system outages from more than 20 per week to near zero. Led the diagnosis of a platform-wide failure, added request tracing with DevOps, and set up a formal on-call rotation and an incident taxonomy.",
         "outages_react_native": "Reduced system outages from more than 20 per week to near zero.",
-        "stakeholders": "Worked across engineering and product stakeholders to prioritize platform improvements, resolve operational issues and deliver reliable systems supporting energy operations.",
-        "standards": "Established front-end architecture standards and drove [TypeScript](https://www.typescriptlang.org/) adoption across the organization.",
+        "standards": "Set the frontend architecture standards, and planned and led the move to [TypeScript](https://www.typescriptlang.org/): migrated the monorepo, required it for new code, wrote the shared config and lint rules, and taught the other teams.",
         "won_adoption_manager": "Won adoption of a [GraphQL](https://graphql.org/) federation layer across teams I did not manage, by migrating one team first and letting the others opt in."
       },
       "title": "Staff Software Engineer"
@@ -116,7 +114,7 @@
   "figure_reviews": "reviews",
   "figure_sessions": "sessions",
   "headline_architecture": "Staff Software Engineer · Platform and systems architecture",
-  "headline_frontend_ai": "Lead Front-End Engineer · Design systems, federated platforms and AI products",
+  "headline_frontend_ai": "Lead Frontend Engineer · Design systems, federated platforms and AI products",
   "headline_manager": "Engineering Manager and Staff Software Engineer",
   "headline_master": "Creative Technologist & Software Engineering Leader",
   "headline_react_native": "Lead Product Engineer · React, React Native and design systems",
@@ -140,10 +138,10 @@
   },
   "location": "San Jose, California",
   "mentoring": "ADPList mentor: $t(common:mentoring_sessions) sessions and $t(common:mentoring_minutes) minutes supporting designers and engineers, with 52 reviews. Ranked in the top 10% of mentors in my field. $t(links.adplist)",
-  "mentoring_manager": "ADPList mentor: $t(common:mentoring_sessions) sessions and $t(common:mentoring_minutes) minutes, with 52 reviews. Ranked in the top 10% of mentors in my field. Sessions cover front-end and design problems, general mentorship and turning ideas into businesses. $t(links.adplist)",
+  "mentoring_manager": "ADPList mentor: $t(common:mentoring_sessions) sessions and $t(common:mentoring_minutes) minutes, with 52 reviews. Ranked in the top 10% of mentors in my field. Sessions cover frontend and design problems, general mentorship and turning ideas into businesses. $t(links.adplist)",
   "more": "{{count}} more",
   "name_architecture": "Architecture",
-  "name_frontend_ai": "Front end and AI",
+  "name_frontend_ai": "Frontend and AI",
   "name_manager": "Manager",
   "name_master": "Master",
   "name_react_native": "React Native",
@@ -162,11 +160,11 @@
       "interpreter_react_native": "**Interpreter (prototype).** A speech interpreter for two-way conversation. The [Expo](https://expo.dev/) app ([React Native](https://reactnative.dev/), [Tamagui](https://tamagui.dev/)) records push-to-talk audio and sends each utterance over a [WebSocket](https://developer.mozilla.org/docs/Web/API/WebSockets_API) to a [Fastify](https://fastify.dev/) server. The server detects the speaker's language, translates with [Claude](https://claude.com/) using the conversation so far, and streams captions back. The phone then speaks the result on-device. 21 languages, including Cantonese and Mandarin.",
       "ki_architecture": "**$t(projects.labels.ki).** A [React](https://react.dev/) host loads design-system, API-client and experiment remotes at runtime. The [GraphQL](https://graphql.org/) API ([Apollo Server](https://www.apollographql.com/docs/apollo-server/), [MongoDB](https://www.mongodb.com/)) sits behind a same-origin proxy that injects server-issued keys. Production runs on [Google Cloud Run](https://cloud.google.com/run).",
       "ki_frontend_ai": "**$t(projects.labels.ki).** The federated platform under all of these. A [React](https://react.dev/) host loads a design-system remote and a typed [GraphQL](https://graphql.org/) client at runtime, and production runs on [Google Cloud Run](https://cloud.google.com/run).",
-      "ki_master": "**$t(projects.labels.ki).** My personal platform, built as a federated architecture. A [React](https://react.dev/) host loads a design-system remote and typed [GraphQL](https://graphql.org/) client at runtime, backed by [Apollo Server](https://www.apollographql.com/docs/apollo-server/) and [MongoDB](https://www.mongodb.com/). Deployed on [Google Cloud Run](https://cloud.google.com/run).",
-      "ki_react_native": "**$t(projects.labels.ki).** My personal platform, built as a federated architecture. A [React](https://react.dev/) host loads a design-system remote and typed [GraphQL](https://graphql.org/) client at runtime. Deployed on [Google Cloud Run](https://cloud.google.com/run).",
+      "ki_master": "**$t(projects.labels.ki).** My own site. A [React](https://react.dev/) host loads a design-system remote and a typed [GraphQL](https://graphql.org/) client at runtime, backed by [Apollo Server](https://www.apollographql.com/docs/apollo-server/) and [MongoDB](https://www.mongodb.com/). Deployed on [Google Cloud Run](https://cloud.google.com/run).",
+      "ki_react_native": "**$t(projects.labels.ki).** My own site. A [React](https://react.dev/) host loads a design-system remote and a typed [GraphQL](https://graphql.org/) client at runtime. Deployed on [Google Cloud Run](https://cloud.google.com/run).",
       "tree_architecture": "**[$t(tree-of-life:experiment)](/experiments/tree-of-life).** The [Open Tree of Life](https://tree.opentreeoflife.org/)’s 2.3 million species, cached in [MongoDB](https://www.mongodb.com/) as a parent-pointer tree with idempotent upserts, since lineages that share ancestors are written at once. Illustrations are generated in the background and arrive over a [GraphQL](https://graphql.org/) subscription. Text, image and vision calls each fail over across providers, with timeouts and cooldowns.",
       "tree_frontend_ai": "**[$t(tree-of-life:experiment)](/experiments/tree-of-life).** A walk through the [Open Tree of Life](https://tree.opentreeoflife.org/)’s 2.3 million species, cached in [MongoDB](https://www.mongodb.com/) as a parent-pointer tree. Illustrations are generated on demand by a fixed pipeline: resolve the lineage, pick a species, write the prompt, generate, score with a vision model, retry once. Text, image and vision calls each have their own provider failover chain, with timeouts and cooldowns.",
-      "tree_master": "**[$t(tree-of-life:experiment)](/experiments/tree-of-life).** An interactive exploration of the [Open Tree of Life](https://tree.opentreeoflife.org/)’s 2.3 million species. Each organism’s illustration is generated on demand through a fixed AI pipeline with provider failover and vision-model review.",
+      "tree_master": "**[$t(tree-of-life:experiment)](/experiments/tree-of-life).** A walk through the [Open Tree of Life](https://tree.opentreeoflife.org/)’s 2.3 million species. Each organism’s illustration is generated on demand through a fixed AI pipeline with provider failover and vision-model review.",
       "writing_frontend_ai": "**Writing reviewer** (code only: $t(links.moonshot)). Reviews commit messages, pull-request descriptions and READMEs with [Claude](https://claude.com/). The model returns structured edits, each tied to a named rule. Code locates every quote and drops any edit that does not match exactly. It turns away prompt-injection attempts and has an eval set."
     },
     "labels": {
@@ -186,7 +184,7 @@
     "ai_manager": "**$t(skills.labels.ai):** [LLM](https://en.wikipedia.org/wiki/Large_language_model) applications, [MCP](https://modelcontextprotocol.io/) servers.",
     "ai_master": "**$t(skills.labels.ai):** [LLM](https://en.wikipedia.org/wiki/Large_language_model) applications, [Claude](https://claude.com/), [OpenAI](https://openai.com/) and [Groq](https://groq.com/) APIs, [MCP](https://modelcontextprotocol.io/) servers, AI-assisted development, agent orchestration, retrieval-augmented generation, structured outputs, model evaluation, multimodal workflows.",
     "ai_react_native": "**$t(skills.labels.ai):** [LLM](https://en.wikipedia.org/wiki/Large_language_model) applications, [Claude](https://claude.com/) and [OpenAI](https://openai.com/) APIs, [MCP](https://modelcontextprotocol.io/) servers.",
-    "architecture_architecture": "**$t(skills.labels.architecture):** Federated [GraphQL](https://graphql.org/) ([Apollo Federation](https://www.apollographql.com/docs/federation/)), [micro-frontends](/workshop/architecture) (Module Federation), API gateways and BFFs, messaging ([RabbitMQ](https://www.rabbitmq.com/)), [gRPC](https://grpc.io/), [WebSockets](https://developer.mozilla.org/docs/Web/API/WebSockets_API) and [Protobuf](https://protobuf.dev/), request tracing and incident response.",
+    "architecture_architecture": "**$t(skills.labels.architecture):** Federated [GraphQL](https://graphql.org/) ([Apollo Federation](https://www.apollographql.com/docs/federation/)), [micro-frontends](/workshop/architecture) ([Module Federation](https://module-federation.io/)), API gateways and BFFs, messaging ([RabbitMQ](https://www.rabbitmq.com/)), [gRPC](https://grpc.io/), [WebSockets](https://developer.mozilla.org/docs/Web/API/WebSockets_API) and [Protobuf](https://protobuf.dev/), request tracing and incident response.",
     "back_architecture": "**$t(skills.labels.back):** [Node.js](https://nodejs.org/), [GraphQL](https://graphql.org/) subscriptions, [MongoDB](https://www.mongodb.com/), [SQL](https://en.wikipedia.org/wiki/SQL), [Python](https://www.python.org/).",
     "back_frontend_ai": "**$t(skills.labels.back):** [Node.js](https://nodejs.org/), [GraphQL](https://graphql.org/), [Apollo Federation](https://www.apollographql.com/docs/federation/), subscriptions, [gRPC](https://grpc.io/), [RabbitMQ](https://www.rabbitmq.com/), [MongoDB](https://www.mongodb.com/), [SQL](https://en.wikipedia.org/wiki/SQL), [WebSockets](https://developer.mozilla.org/docs/Web/API/WebSockets_API), [Python](https://www.python.org/).",
     "back_master": "**$t(skills.labels.back):** [Node.js](https://nodejs.org/), [GraphQL](https://graphql.org/), [Apollo Federation](https://www.apollographql.com/docs/federation/), microservices, API design, [gRPC](https://grpc.io/), [RabbitMQ](https://www.rabbitmq.com/), event-driven architecture, [MongoDB](https://www.mongodb.com/), [SQL](https://en.wikipedia.org/wiki/SQL), [WebSockets](https://developer.mozilla.org/docs/Web/API/WebSockets_API), [Python](https://www.python.org/).",
@@ -199,17 +197,17 @@
     "front_frontend_ai": "**$t(skills.labels.front):** [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [Next.js](https://nextjs.org/), [Vue](https://vuejs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/), [WebGL](https://www.khronos.org/webgl/), [Sass](https://sass-lang.com/), [Tailwind](https://tailwindcss.com/), [React Native](https://reactnative.dev/) ([Expo](https://expo.dev/)).",
     "front_master": "**$t(skills.labels.front):** [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [React Native](https://reactnative.dev/) ([Expo](https://expo.dev/)), [Next.js](https://nextjs.org/), [Vue](https://vuejs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/), [WebGL](https://www.khronos.org/webgl/), [Sass](https://sass-lang.com/), [Tailwind](https://tailwindcss.com/).",
     "labels": {
-      "ai": "AI & Agentic Systems",
+      "ai": "AI & agentic systems",
       "architecture": "Architecture",
-      "back": "Backend & Distributed Systems",
-      "design": "Design & Accessibility",
+      "back": "Backend & distributed systems",
+      "design": "Design & accessibility",
       "engineering": "Engineering",
-      "front": "Frontend & Architecture",
+      "front": "Frontend & architecture",
       "frontend": "Frontend",
       "leadership": "Leadership",
-      "mobile": "Mobile & Frontend",
+      "mobile": "Mobile & frontend",
       "native": "Native iOS, earlier work",
-      "platform": "Cloud & Platform Engineering"
+      "platform": "Cloud & platform engineering"
     },
     "leadership_manager": "**$t(skills.labels.leadership):** People management, hiring, quarterly performance reviews and calibration, mentoring, on-call and incident process, stakeholder management, cross-team architecture.",
     "mobile_react_native": "**$t(skills.labels.mobile):** [React Native](https://reactnative.dev/), [Expo](https://expo.dev/), [Tamagui](https://tamagui.dev/), [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [Next.js](https://nextjs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/).",
@@ -217,10 +215,10 @@
     "platform": "**$t(skills.labels.platform):** [Google Cloud Platform](https://cloud.google.com/), [Cloud Run](https://cloud.google.com/run), [Docker](https://www.docker.com/), CI/CD, [GitHub Actions](https://github.com/features/actions), [Jenkins](https://www.jenkins.io/), deployment automation, system reliability.",
     "platform_architecture": "**$t(skills.labels.platform):** [Google Cloud Platform](https://cloud.google.com/), [Cloud Run](https://cloud.google.com/run), load balancing, [Docker](https://www.docker.com/), CI/CD, [GitHub Actions](https://github.com/features/actions), [Jenkins](https://www.jenkins.io/)."
   },
-  "summary_architecture": "Staff-level engineer with 15+ years of experience designing platforms that many teams and products share. At Apple I built a federated front end and a GraphQL gateway across 20+ subgraphs. At Tesla I architected a GraphQL federation layer and front-end infrastructure, and reduced system outages from more than 20 per week to near zero. I work across the stack, from design systems to deployment.",
-  "summary_frontend_ai": "Front-end and full-stack engineer with 15+ years of experience, currently leading design and engineering for Apple University’s platform. I build design systems and federated front-end and GraphQL architectures, and I ship AI features end to end: an MCP server at Apple, and public agents of my own with cost, abuse and quality controls built in. I trained in fine art and design before moving into engineering.",
-  "summary_manager": "Engineering manager and staff engineer with 15+ years of experience in front-end platforms and design systems. I managed an eight-person team at Tesla and a team of four at Indeed, where I also hired and led quarterly performance reviews and calibration. I still build, currently leading design and engineering for Apple University’s platform, and I mentor through ADPList, with $t(common:mentoring_sessions) sessions so far.",
-  "summary_master": "I’m a technologist with an artist’s eye and an engineer’s mind. My background in fine art and design shapes how I approach technology: exploring possibilities, understanding people and turning complex ideas into thoughtful experiences and working systems. Over 15+ years, I’ve worked across product design, full-stack engineering and software architecture, building platforms and leading teams across the US and Japan. My experience spans AI-assisted development, distributed systems, design systems and product engineering, most recently at Apple and Tesla.",
+  "summary_architecture": "Staff-level engineer with 15+ years of experience designing platforms that many teams and products share. At Apple I built a federated frontend and a GraphQL gateway across 20+ subgraphs. At Tesla I architected a GraphQL federation layer and frontend infrastructure, and reduced system outages from more than 20 per week to near zero. I work across the stack, from design systems to deployment.",
+  "summary_frontend_ai": "Frontend and full-stack engineer with 15+ years of experience, currently leading design and engineering for Apple University’s platform. I build design systems and federated frontend and GraphQL architectures, and I ship AI features end to end: an MCP server at Apple, and public agents of my own with cost, abuse and quality controls built in. I trained in fine art and design before moving into engineering.",
+  "summary_manager": "Engineering manager and staff engineer with 15+ years of experience in frontend platforms and design systems. I managed an eight-person team at Tesla and a team of four at Indeed, where I also hired and led quarterly performance reviews and calibration. I still build, currently leading design and engineering for Apple University’s platform, and I mentor through ADPList, with $t(common:mentoring_sessions) sessions so far.",
+  "summary_master": "I trained in fine art and design before moving into engineering. Over 15+ years I’ve worked in product design, full-stack engineering and software architecture, in the US and Japan. At Apple I lead design and engineering for Apple University’s platform. At Tesla I led the eight-person team that ran the Solar platform and cut its outages from more than 20 a week to near zero.",
   "summary_react_native": "Product engineer with 15+ years of experience building interfaces, from the iPad kiosk in every Apple Store to the platform behind Apple University. React and TypeScript are my daily tools on the web. I build with React Native and Expo in my own apps, and I did native iOS work earlier in my career. I managed teams at Tesla and Indeed, and I trained in fine art and design.",
   "title_earlier": "Earlier",
   "title_education": "Education",
@@ -230,6 +228,6 @@
   "title_projects": "Projects",
   "title_recognition": "Community recognition",
   "title_sections": "Sections",
-  "title_skills": "Technical Skills",
+  "title_skills": "Technical skills",
   "title_summary": "Summary"
 }

@@ -24,7 +24,9 @@ const FifteenAttempts: React.FunctionComponent = () => {
 
   return (
     <Details heading='h3' summary={t('title', { context: 'fifteen_attempts' })}>
-      <Text is='p'>{t('article.fifteen_attempts.webgl')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.fifteen_attempts.webgl')}</Markdown>
+      </Text>
       <Text is='p'>{t('article.fifteen_attempts.html')}</Text>
       <Figure
         data={V14}

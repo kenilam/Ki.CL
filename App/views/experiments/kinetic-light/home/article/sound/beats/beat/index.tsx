@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Components
-import { Heading, ListItem, Text } from 'design/components';
+import { Heading, ListItem, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -19,7 +19,9 @@ const Beat: React.FunctionComponent<Props> = ({ context }) => {
       <Heading dense is='h4'>
         {t('beat', { context })}
       </Heading>
-      <Text is='p'>{t('article.sound.drum', { context })}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.sound.drum', { context })}</Markdown>
+      </Text>
     </ListItem>
   );
 };

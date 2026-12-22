@@ -1,9 +1,9 @@
 # Setup
 
 ## Preparation
-Make sure you have [yarn](https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable), you can install it with: the following
+Yarn 4 comes through [corepack](https://nodejs.org/api/corepack.html), which Node 24 includes. Turn it on once:
 ```BASH
-npm install --global yarn
+corepack enable
 ```
 
 Install Dependencies
@@ -23,7 +23,7 @@ make run
 
 ## To run the app in production mode:
 ```BASH
-make run:production
+make run.production
 ```
 
 ## To run test
@@ -55,7 +55,7 @@ make resume.pdf.private OUT=~/Desktop/resume/designed   # every version, Letter 
 ```
 The public PDF is not in the repository. `make resume.pdf` uploads it to the static bucket, where the site serves it at `/assets/static/resume/keni-lam-resume.pdf` through the API. It needs `gcloud`, signed in, and `STATIC_BUCKET` in `gcp/.env`.
 
-It also writes `content/exported.json`, a fingerprint of the content the PDF was made from. Commit it. The page offers the file only while the fingerprint matches, so after a content edit the download is hidden until the next export, and print still works.
+It also writes `App/views/resume/exported.json`, a fingerprint of the content the PDF was made from. Commit it. The page offers the file only while the fingerprint matches, so after a content edit the download is hidden until the next export, and print still works.
 
 The phone number is `KICL_RESUME_PHONE` in `.env`. It goes into the private PDFs only. This repository is public, so the number is in no commit, no bundle and not in the public PDF.
 

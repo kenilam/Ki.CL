@@ -179,7 +179,7 @@ The content has no store of its own. Its structure is TypeScript and its English
 | 10 | Paper size left to the reader. The export asks for Letter and A4 | A reader in London prints on A4 and one in San Jose on Letter, from the same page | Two sizes to check for the two-page limit | A fixed size is ever required. Then `@page { size }` per export |
 | 11 | A small DevTools-protocol client on Node's own WebSocket, not Playwright or Puppeteer | No dependency, no browser download, nothing for Renovate to update | A client of about 200 lines that is ours to maintain. It needs Chrome installed | It needs a second browser, or grows retries and tracing. Then `playwright-core` |
 
-The breaking point of the whole design is decision 1. The page is a route in a shell that will not render without the API client remote and a session, so the resume is exactly as available as the least available of three services.
+The breaking point of the whole design is decision 1. The page is a route in a shell that will not render without the API client remote and a session, so the resume is down whenever any of three services is.
 
 ## 7. Failure modes and degradation
 

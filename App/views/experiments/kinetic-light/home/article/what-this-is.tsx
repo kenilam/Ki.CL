@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Components
-import { Details, Text } from 'design/components';
+import { Details, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -31,7 +31,9 @@ const WhatThisIs: React.FunctionComponent = () => {
         {translations.kineticLight.t('article.what_this_is.start')}
       </Text>
       <Text is='p'>
-        {translations.kineticLight.t('article.what_this_is.summary')}
+        <Markdown>
+          {translations.kineticLight.t('article.what_this_is.summary')}
+        </Markdown>
       </Text>
       <Text is='p'>
         {translations.kineticLight.t('article.what_this_is.three')}
