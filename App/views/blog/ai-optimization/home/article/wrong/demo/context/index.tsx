@@ -6,15 +6,17 @@ import React, {
 
 // Hooks
 import { useCaseContext } from './case-context';
+import { usePlayContext } from './play-context';
 
-type ContextValue = ReturnType<typeof useCaseContext>;
+type ContextValue = ReturnType<typeof useCaseContext> &
+  ReturnType<typeof usePlayContext>;
 
 const Context = createContext<ContextValue | null>(null);
 
 const WrongProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const value = useCaseContext();
+  const value = { ...useCaseContext(), ...usePlayContext() };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 };
