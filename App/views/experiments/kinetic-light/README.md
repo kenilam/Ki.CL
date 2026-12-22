@@ -72,28 +72,11 @@ along, on an acoustic kit or a drum machine, or not at all.
   - A MIDI file's own drum part plays instead, on any drum sound and even
     after the song is arranged: `context/midi.ts` keeps it and plays each
     General MIDI drum on the closest sample.
-- **The model's arrangement.** Generate arranges a song before it's
-  ready: a MIDI or MusicXML file right after it's saved, and a sheet once its
-  read finishes, while the home page says "Choosing the sound and the beat…".
-  The home page moves to the song when it's done. In the player's title menu
-  the file input stays on screen but disabled, its hint gives way to each
-  step as it streams in, and when the song is ready the form is replaced by
-  a link to it, so the song playing isn't interrupted. The generate slice,
-  `context/generate-context/`, holds the new song as `generated` and each page decides what to do with
-  it. A sheet whose read finished
-  after the visitor left, or a song made before arrangements, gets one the
-  first time its owner opens it, and Play waits until it comes. `context/generate-context/use-arrange.ts` asks once for each song, whichever of these
-  gets there first. `context/outline.ts` turns the piece into an outline: the
-  title, tempo, beats per bar, and for each bar where notes start on the
-  beat's grid, with `b` for a bass note. `use-arrange.ts` sends it with
-  `kineticLightArrange`, and the API asks a text model to choose the piano,
-  the drums, zoom, colour and glow, and to write the drums in sections, each
-  with a one-bar pattern, a fill on its last bar and a crash. The song keeps
-  it, so a song is arranged once, and anyone with the link gets it.
-  `context/arrangement.ts` plays the sections instead of the fixed beat, in
-  any drum style. When an older song's arrangement
-  arrives, the player starts again from it. Changing a setting afterwards
-  only changes the page that's open.
+- **The model's arrangement.** Every song is arranged once by a text model, and the song keeps the result, so anyone with the link gets it. `context/arrangement.ts` plays the arrangement's sections instead of the fixed beat, in any drum style.
+  - Generate arranges a song before it's ready: a MIDI or MusicXML file right after it's saved, and a sheet once its read finishes. A sheet whose read finished after the visitor left, or a song made before arrangements, gets one the first time its owner opens it, and Play waits until it comes. `context/generate-context/use-arrange.ts` asks once for each song, whichever of these gets there first.
+  - While a song is being arranged, the home page says "Choosing the sound and the beat…", and moves to the song when it's done. In the player's title menu the file input stays on screen but disabled, its hint gives way to each step as it streams in, and when the song is ready the form is replaced by a link to it, so the song playing isn't interrupted. The generate slice, `context/generate-context/`, holds the new song as `generated` and each page decides what to do with it.
+  - `context/outline.ts` turns the piece into an outline: the title, tempo, beats per bar, and for each bar where notes start on the beat's grid, with `b` for a bass note. `use-arrange.ts` sends it with `kineticLightArrange`, and the API asks a text model to choose the piano, the drums, zoom, colour and glow, and to write the drums in sections, each with a one-bar pattern, a fill on its last bar and a crash.
+  - When an older song's arrangement arrives, the player starts again from it. Changing a setting afterwards only changes the page that's open.
 - **`context/generate-context/use-readings.ts`** asks the API for the visitor's sheets still being
   read, and subscribes to `kineticLightReadingUpdated` while one is. The home
   form shows its progress through `status/`: the notes, then the bar and
@@ -186,25 +169,9 @@ along, on an acoustic kit or a drum machine, or not at all.
     1.6 seconds of real time, so it pulls back into the ball while the music
     is paused and grows again as it moves, a faint copy of the trail under the floor and a soft vertical streak
     beneath it for the reflection.
-  - The loop has no seam on screen. The next copy of the score lies a few bars'
-    width of empty floor after this one's last barline (`widthOf`). A round in
-    `context/stage-context/playhead.ts` is the 1.2 second lead, the song and the five-second
-    hold. During the hold each ball rises off its last note toward a point in
-    the air halfway across the gap, short of the next round's first note, and
-    the camera moves forward with it. While "Play again?" is up the Transport is
-    paused, so the balls drift in the air on the page's own clock. Pausing
-    mid-song doesn't freeze them: `ease` keeps the scene's time running at a
-    speed that dies away over about a third of a second, so the balls slow to a
-    stop along their paths. Once they're down to half speed, a gentle drift a
-    little above their notes fades in. On resume they speed up again while the music catches up to them, and the
-    Transport pauses the hold early by the same amount so the slowdown ends
-    before the next round. On replay they
-    swoop forward and down onto their first notes on an eased curve as the music
-    starts. `unwrap` keeps the clock counting through each round, and a jump
-    back to the lead-in, from a stop or a new arrangement, starts again from the
-    first round. The sheet draws this round's copy and the one before it. The
-    next copy stays hidden while the balls fly toward it, and fades in under
-    them as the next round starts.
+  - The loop has no seam on screen. The next copy of the score lies a few bars' width of empty floor after this one's last barline (`widthOf`). A round in `context/stage-context/playhead.ts` is the 1.2 second lead, the song and the five-second hold. During the hold each ball rises off its last note toward a point in the air halfway across the gap, short of the next round's first note, and the camera moves forward with it. While "Play again?" is up the Transport is paused, so the balls drift in the air on the page's own clock. `unwrap` keeps the clock counting through each round, and a jump back to the lead-in, from a stop or a new arrangement, starts again from the first round. The sheet draws this round's copy and the one before it. The next copy stays hidden while the balls fly toward it, and fades in under them as the next round starts.
+  - Pausing mid-song doesn't freeze the balls: `ease` keeps the scene's time running at a speed that dies away over about a third of a second, so the balls slow to a stop along their paths. Once they're down to half speed, a gentle drift a little above their notes fades in. On resume they speed up again while the music catches up to them, and the Transport pauses the hold early by the same amount so the slowdown ends before the next round.
+  - On replay the balls swoop forward and down onto their first notes on an eased curve as the music starts.
   - `camera/shots.ts` picks a shot from the time: from above the staves, a
     sweep from the front, low along the floor, or down the staff lines. It
     changes at each of the arrangement's sections, or every eight bars
