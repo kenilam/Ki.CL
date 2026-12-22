@@ -11,7 +11,7 @@
       "alt": "The fourteenth version: a wide, pale map of the tree with labeled nodes spread across the frame.",
       "caption_map": "The fourteenth version, a map with the whole tree in view.",
       "html": "Versions nine to thirteen went the other way. They built the tree in HTML and SVG, one clade at a time, with drag and zoom instead of a fixed picture. Names became readable, but the sense of distance from the origin was gone and the whole thing felt flat.",
-      "webgl": "It took fifteen versions to get here, each a fresh start rather than a revision of the last. The first eight used WebGL to draw every loaded branch at once, on a cream background borrowed from the graphic. Past a few hundred taxa, the drawing collapsed into a mat of dots, each the same few pixels wherever it sat.",
+      "webgl": "It took fifteen versions to get here, each a fresh start rather than a revision of the last. The first eight used [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) to draw every loaded branch at once, on a cream background borrowed from the graphic. Past a few hundred taxa, the drawing collapsed into a mat of dots, each the same few pixels wherever it sat.",
       "widest": "The fourteenth was the widest of them. It showed everything, so nothing stood out. The fifteenth, [the one on the site now]({{current}}), does the opposite. It frames one taxon and what sits near it, fades the rest, and the taxon in the URL decides what’s on screen."
     },
     "figure": {
@@ -20,18 +20,18 @@
     "quota": {
       "p1": "Generation runs across a chain of providers, tried in order, each with its own bounded retries. A provider that hits a limit it can’t retry past goes into cooldown and is skipped, so the next one takes the request. Text, images and vision each have their own chain.",
       "p2": "There are two ways to run out. A daily allowance comes back the next day, and an empty balance only comes back when someone pays. I’d been treating both as a thirty-minute cooldown, so the site retried a spent account every half hour and told readers to “try again shortly” when only a top-up would help. The backend now tells the two apart.",
-      "p3": "A plate takes about a minute, much longer than a request should, so it’s generated in the background. The query returns whatever exists now, and a GraphQL subscription sends the finished plate when it’s ready."
+      "p3": "A plate takes about a minute, much longer than a request should, so it’s generated in the background. The query returns whatever exists now, and a [GraphQL subscription](https://graphql.org/learn/subscriptions/) sends the finished plate when it’s ready."
     },
     "the_backend": {
       "p1": "Open Tree answers questions about subtrees. Ask it for a node and it returns what hangs below, but not what sits above, so the node arrives with no parent.",
       "p2": "I stored nodes as they came, and “no parent” is also how the origin of life is stored. So after a fetch that started at *Panthera*, the site served that genus as the root of all life and grew the tree from there. It took a long time to trace, because the symptom showed up far from the cause. Now the first fetch of a node also fetches its lineage back to the origin, including the unnamed nodes in between, so every node is stored with a real parent and only the origin has none.",
-      "p3": "Everything is cached in MongoDB. Each node stores only its parent, and its children come from a reverse lookup. Lineages that share ancestors are often written at the same time, so two requests can race for the same node. That first happened when I emptied the database, and writes are idempotent upserts so the race does no harm."
+      "p3": "Everything is cached in [MongoDB](https://www.mongodb.com/). Each node stores only its parent, and its children come from a reverse lookup. Lineages that share ancestors are often written at the same time, so two requests can race for the same node. That first happened when I emptied the database, and writes are idempotent upserts so the race does no harm."
     },
     "the_picture": {
       "alt": "A screen grab of a tree of life graphic: colored branches radiating from “$t(origin)” at the base, each tip ending in a painted organism.",
       "caption": "The graphic I was aiming for. Around 250 tips, every one illustrated by hand.",
       "p1": "I wanted every branch of life on one sheet, with something recognizable at the end of each branch, like a horse, a nautilus or a fly agaric.",
-      "p2": "The Open Tree of Life holds about 2.3 million tips. That’s too many to draw, illustrate or fetch, and almost every decision below comes from that number. So I stopped trying to draw the whole tree and started choosing what to show at any one point."
+      "p2": "The [Open Tree of Life](https://tree.opentreeoflife.org/) holds about 2.3 million tips. That’s too many to draw, illustrate or fetch, and almost every decision below comes from that number. So I stopped trying to draw the whole tree and started choosing what to show at any one point."
     },
     "tuning_the_reviewer": {
       "p1": "Scoring turned out to matter more than generating. For a long stretch every plate in the library, more than a hundred images, carried the same score: `overall 7, taxonMatch 7, pass true`. It was a hardcoded fallback. The vision provider had run out of credit, the call threw, and the pipeline filled in a pass instead of recording that no review had happened.",

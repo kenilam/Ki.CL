@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Components
-import { Details, Text } from 'design/components';
+import { Details, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -18,7 +18,9 @@ const ThePicture: React.FunctionComponent = () => {
   return (
     <Details heading='h3' summary={t('title', { context: 'the_picture' })}>
       <Text is='p'>{t('article.the_picture.p1')}</Text>
-      <Text is='p'>{t('article.the_picture.p2')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.the_picture.p2')}</Markdown>
+      </Text>
       <Figure
         data={ORIGINAL_VISION}
         alt={t('article.the_picture.alt')}

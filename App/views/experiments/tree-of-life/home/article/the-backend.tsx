@@ -15,7 +15,9 @@ const TheBackend: React.FunctionComponent = () => {
       <Text is='p'>
         <Markdown>{t('article.the_backend.p2')}</Markdown>
       </Text>
-      <Text is='p'>{t('article.the_backend.p3')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.the_backend.p3')}</Markdown>
+      </Text>
     </Details>
   );
 };
