@@ -28,6 +28,7 @@ import { PATH as WORKSHOP_PATH } from '@/views/workshop/constants';
 import { PATH as ARCHITECTURE } from '@/views/workshop/architecture/constants';
 import { PATH as DESIGN_SYSTEM } from '@/views/workshop/design-system/constants';
 import { PATH as I18N } from '@/views/workshop/i18n/constants';
+import { PATH as MCP } from '@/views/workshop/mcp/constants';
 
 const PAGES = {
   about: `/${ABOUT_PATH}`,
@@ -118,7 +119,7 @@ type Topic = {
    * Its name is this key in `common`, which the menu reads too. Its
    * description is `description_<context>` in `workshop`.
    */
-  context: 'architecture' | 'design_system' | 'internationalisation';
+  context: 'architecture' | 'design_system' | 'internationalisation' | 'mcp';
   /** Drawn as a triangle on its card, the first on top. */
   icons: readonly [IconType, IconType, IconType];
   to: string;
@@ -140,6 +141,11 @@ const TOPICS: readonly Topic[] = [
     context: 'architecture',
     icons: [Tb.TbTopologyStar3, Tb.TbServer, Tb.TbPlug],
     to: `/${WORKSHOP_PATH}/${ARCHITECTURE}`,
+  },
+  {
+    context: 'mcp',
+    icons: [Tb.TbRobot, Tb.TbPlugConnected, Tb.TbTerminal2],
+    to: `/${WORKSHOP_PATH}/${MCP}`,
   },
 ];
 

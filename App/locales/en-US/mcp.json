@@ -1,0 +1,12 @@
+{
+  "intro": "I work with [Claude Code](https://claude.com/product/claude-code) most days. When the same problem keeps getting in the way, I build a small tool for it and document it here.",
+  "plugins": {
+    "title": "Plugins",
+    "intro": "A [plugin](https://code.claude.com/docs/en/plugins) adds to Claude Code itself: a row in its interface, a command, or a rule it follows in every session.",
+    "plan_progress": "Plan progress",
+    "plan_progress_description": "Adds one row under the prompt that shows how many steps of the session’s plan are done, and estimates how long the rest will take.",
+    "url_plan_progress": "https://github.com/kenilam/plan-progress",
+    "readme_unavailable": "The README didn’t load. It’s on [GitHub]($t(plugins.url_plan_progress)).",
+    "url_plan_progress_readme": "https://raw.githubusercontent.com/kenilam/plan-progress/main/README.md"
+  }
+}

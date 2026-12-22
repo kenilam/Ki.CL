@@ -11,6 +11,7 @@ import type home from '@/locales/en-US/home.json';
 import type imageAgent from '@/locales/en-US/image-agent.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
 import type kineticLight from '@/locales/en-US/kinetic-light.json';
+import type mcp from '@/locales/en-US/mcp.json';
 import type me from '@/locales/en-US/me.json';
 import type portfolio from '@/locales/en-US/portfolio.json';
 import type resume from '@/locales/en-US/resume.json';
@@ -44,6 +45,7 @@ declare module 'i18next' {
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
       'kinetic-light': typeof kineticLight;
+      mcp: typeof mcp;
       me: typeof me;
       'music-visualiser': {
         description: string;
