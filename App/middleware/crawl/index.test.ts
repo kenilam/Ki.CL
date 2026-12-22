@@ -125,6 +125,12 @@ describe('crawl', () => {
     );
   });
 
+  test('an address that is no page is titled as not found', () => {
+    const html = head(SHELL, '/nope', UNLOADED);
+
+    assert.ok(html.includes('<title>Page not found - Ki.CL</title>'));
+  });
+
   test('the home page is titled with the owner\u2019s name and role', () => {
     const html = head(SHELL, PAGES.home, UNLOADED);
 
