@@ -1,12 +1,12 @@
 import { FILE } from '@/views/resume/constants';
 import { EXPERIMENTS, PAGES, POSTS, TOPICS } from '@/views/routes';
 
-import { ORIGIN, type Source } from './constants';
+import { ORIGIN, toTwin, type Source } from './constants';
 import { preview } from './previews';
 import * as Words from './words';
 
 const link = (path: string, name: string, note?: string) => {
-  const target = `- [${name}](${ORIGIN}${path})`;
+  const target = `- [${name}](${ORIGIN}${toTwin(path)})`;
 
   return note ? `${target}: ${Words.fill(note)}` : target;
 };
@@ -20,7 +20,7 @@ const llms = ({ texts }: Pick<Source, 'texts'>) => {
     link(PAGES.home, Words.COMMON.home, Words.HOME.title),
     link(PAGES.about, Words.COMMON.about, Words.ABOUT.lead),
     link(PAGES.resume, Words.COMMON.resume, Words.RESUME.headline_master),
-    link(FILE, Words.fill(Words.RESUME.print_title)),
+    `- [${Words.fill(Words.RESUME.print_title)}](${ORIGIN}${FILE})`,
     '',
     `## ${Words.COMMON.experiments}`,
     '',

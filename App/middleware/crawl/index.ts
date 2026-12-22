@@ -1,9 +1,21 @@
 import type { Express } from 'express';
 
 import { card } from './card';
-import { CARD_PATH, type Path, type Source } from './constants';
+import type { ServerTexts } from '@/middleware/texts';
+
+import {
+  CARD_PATH,
+  TWIN,
+  toTwin,
+  type Path,
+  type Source,
+  type Texts,
+} from './constants';
+import { markdown } from './content';
 import { head } from './head';
 import { llms } from './llms';
+import { INDEXED } from './pages';
+import { previews } from './previews';
 import { robots } from './robots';
 import { sitemap } from './sitemap';
 import { status } from './status';
@@ -27,7 +39,41 @@ const crawl = (path: Path, source: Source) => {
   return { body: write(source), cache: CACHE, type };
 };
 
-const applyCrawl = (app: Express, source: Source): void => {
+/** A page's Markdown twin, or null for a path that is no indexed page's. */
+const twin = (path: string, texts: Texts) => {
+  const page = INDEXED.find(({ to }) => {
+    return toTwin(to) === path;
+  });
+
+  return page ? markdown(page.to, texts) : null;
+};
+
+const applyCrawl = (
+  app: Express,
+  source: Source & { texts: Pick<ServerTexts, 'speaking'> }
+): void => {
+  // Asks for every page's words once, so the first visitor's page has them.
+  previews(source.texts);
+
+  app.get(TWIN, (request, response) => {
+    const body = twin(
+      request.path,
+      source.texts.speaking(request.get('accept-language'))
+    );
+
+    if (!body) {
+      response.sendStatus(404);
+
+      return;
+    }
+
+    response
+      .setHeader('Cache-Control', CACHE)
+      .vary('Accept-Language')
+      .type('text/markdown')
+      .send(body);
+  });
+
   Object.entries(DOCUMENTS).forEach(([path, { type, write }]) => {
     app.get(path, (_request, response) => {
       response.setHeader('Cache-Control', CACHE).type(type).send(write(source));
@@ -47,4 +93,4 @@ const applyCrawl = (app: Express, source: Source): void => {
   });
 };
 
-export { applyCrawl, card, crawl, head, status };
+export { applyCrawl, card, crawl, head, status, twin };

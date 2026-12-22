@@ -6,7 +6,8 @@ import appRoot from 'app-root-path';
 import satori from 'satori';
 
 import { CARD, CARD_PATH } from '@/middleware/crawl/constants';
-import { preview, type Texts } from '@/middleware/crawl/previews';
+import type { Texts } from '@/middleware/crawl/constants';
+import { preview } from '@/middleware/crawl/previews';
 
 import { layout } from './layout';
 

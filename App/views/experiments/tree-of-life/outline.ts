@@ -1,0 +1,37 @@
+import type { Outline } from '@/views/outline';
+
+const OUTLINE: Outline<'tree-of-life'> = [
+  { is: 'h2', key: 'title_where_it_started' },
+  { is: 'p', key: 'article.where_it_started.p1' },
+  { is: 'p', key: 'article.where_it_started.p2' },
+  { is: 'h2', key: 'title_the_picture' },
+  { is: 'p', key: 'article.the_picture.p1' },
+  { is: 'p', key: 'article.the_picture.p2' },
+  { is: 'p', key: 'article.the_picture.caption' },
+  { is: 'h2', key: 'title_fifteen_attempts' },
+  { is: 'p', key: 'article.fifteen_attempts.webgl' },
+  { is: 'p', key: 'article.fifteen_attempts.html' },
+  { is: 'p', key: 'article.fifteen_attempts.caption_map' },
+  { is: 'h2', key: 'title_the_backend' },
+  { is: 'p', key: 'article.the_backend.p1' },
+  { is: 'p', key: 'article.the_backend.p2' },
+  { is: 'p', key: 'article.the_backend.p3' },
+  { is: 'h2', key: 'title_drawing_organisms' },
+  { is: 'p', key: 'article.drawing_organisms.p1' },
+  { is: 'p', key: 'article.drawing_organisms.caption' },
+  { is: 'p', key: 'article.drawing_organisms.p2' },
+  { is: 'h2', key: 'title_tuning_the_reviewer' },
+  { is: 'p', key: 'article.tuning_the_reviewer.p1' },
+  { is: 'p', key: 'article.tuning_the_reviewer.p2' },
+  { is: 'p', key: 'article.tuning_the_reviewer.p3' },
+  { is: 'p', key: 'article.tuning_the_reviewer.p4' },
+  { is: 'h2', key: 'title_quota' },
+  { is: 'p', key: 'article.quota.p1' },
+  { is: 'p', key: 'article.quota.p2' },
+  { is: 'p', key: 'article.quota.p3' },
+  { is: 'h2', key: 'title_what_i_gave_up' },
+  { is: 'p', key: 'article.what_i_gave_up.one_taxon' },
+  { is: 'p', key: 'article.what_i_gave_up.p2' },
+];
+
+export { OUTLINE };

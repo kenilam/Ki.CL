@@ -1,0 +1,64 @@
+import * as api from './api';
+import type { createStore } from './store';
+
+const TTL_MS = 60_000;
+
+/** How many `Accept-Language` headers are remembered before starting over. */
+const HEADERS = 200;
+
+/** Asks the API in the background, so a page is never held up for its words. */
+const createLoader = (
+  source: api.Source,
+  store: ReturnType<typeof createStore>
+) => {
+  const namespaces = new Set(store.namespaces.keys());
+  const asked = new Map<string, number>();
+
+  const load = async (accept = '') => {
+    asked.set(accept, Date.now());
+
+    const names = [...namespaces];
+
+    try {
+      store.hold({ accept, names, ...(await api.ask(source, names, accept)) });
+    } catch (error) {
+      console.warn(
+        'Texts: the API did not answer, so the last copy stands -',
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+  };
+
+  const refresh = (accept: string) => {
+    const now = Date.now();
+
+    if (now - (asked.get(accept) ?? 0) < TTL_MS) {
+      return;
+    }
+
+    if (now - store.loadedAt(accept) < TTL_MS) {
+      return;
+    }
+
+    if (asked.size > HEADERS) {
+      asked.clear();
+      store.forget();
+    }
+
+    void load(accept);
+  };
+
+  /** A namespace another repo owns is asked for from the first time a page reads it. */
+  const want = (namespace: string) => {
+    if (namespaces.has(namespace)) {
+      return;
+    }
+
+    namespaces.add(namespace);
+    asked.clear();
+  };
+
+  return { load, refresh, want };
+};
+
+export { createLoader };

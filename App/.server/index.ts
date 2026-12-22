@@ -20,7 +20,7 @@ import { createNavigation } from './navigation';
 import { precompressed } from './precompressed';
 import * as proxy from './proxy';
 import * as upgrade from './proxy/upgrade';
-import { createTexts, escapeJson } from '@/middleware/texts';
+import { createTexts, escape } from '@/middleware/texts';
 
 dotenv.config({ path: `${appRoot.path}/.env` });
 
@@ -121,9 +121,15 @@ async function Server() {
         responses
           .status(answer.status)
           .setHeader('Cache-Control', cacheControl(file))
+          .vary('Accept-Language')
           .type('html')
           .send(
-            texts.fill(head(fs.readFileSync(file, 'utf8'), request.path, texts))
+            // Filled first: a page's own words may hold braces of their own.
+            head(
+              texts.fill(fs.readFileSync(file, 'utf8')),
+              request.path,
+              texts.speaking(request.get('accept-language'))
+            )
           );
       },
     ];
@@ -138,7 +144,7 @@ async function Server() {
         .send(
           texts.fill(
             fs.readFileSync(`${baseurl}/site.webmanifest`, 'utf8'),
-            escapeJson
+            escape.json
           )
         );
     });

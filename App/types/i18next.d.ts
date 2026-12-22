@@ -19,7 +19,7 @@ import type workshop from '@/locales/en-US/workshop.json';
 
 /**
  * Keys are checked against the English files, which seed the database. A unit's namespace is its own, so only the
- * keys this repo reads from it are declared: its name and its one-line description.
+ * keys this repo reads from it are declared: its name, its one-line description and its summary.
  */
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -28,18 +28,26 @@ declare module 'i18next' {
       about: typeof about;
       'anchor-positioning': typeof anchorPositioning;
       architecture: typeof architecture;
-      arm: { experiment: string };
+      arm: { experiment: string; summary: string };
       blog: typeof blog;
-      'color-swatches': { description: string; experiment: string };
+      'color-swatches': {
+        description: string;
+        experiment: string;
+        summary: string;
+      };
       common: typeof common;
-      daylight: { description: string; experiment: string };
+      daylight: { description: string; experiment: string; summary: string };
       experiments: typeof experiments;
       home: typeof home;
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
       'kinetic-light': typeof kineticLight;
       me: typeof me;
-      'music-visualiser': { description: string; experiment: string };
+      'music-visualiser': {
+        description: string;
+        experiment: string;
+        summary: string;
+      };
       portfolio: typeof portfolio;
       resume: typeof resume;
       'spatial-css': typeof spatialCss;

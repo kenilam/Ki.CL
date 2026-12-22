@@ -4,7 +4,7 @@ import { describe, test } from 'node:test';
 
 import { EXPERIMENTS, PAGES, POSTS, TOPICS } from '@/views/routes';
 
-import { card, crawl, head, status } from '.';
+import { card, crawl, head, status, twin } from '.';
 import { preview, previews } from './previews';
 
 const SHELL = readFileSync(
@@ -167,6 +167,60 @@ describe('crawl', () => {
     });
     assert.deepEqual(status('/nothing'), { status: 404 });
     assert.deepEqual(status('/nothing/at/all'), { status: 404 });
+  });
+
+  test("the shell holds the page's words, its children and the menu", () => {
+    const html = head(SHELL, PAGES.blog, UNLOADED);
+    const [post] = POSTS;
+
+    assert.ok(!html.includes('{{page.'));
+    assert.match(html, /<html lang="en-US" dir="ltr">/);
+    assert.match(html, /<main class="kicl-first-paint-words">/);
+    assert.match(html, /<h1>[^<]+<\/h1><p>[^<]+<\/p><ul><li>/);
+    assert.ok(html.includes(`<a href="${post.to}">`));
+    assert.ok(html.includes(`<nav><ul><li><a href="${PAGES.home}">`));
+  });
+
+  test("an outlined page's words are written in the reader's language", () => {
+    const html = head(SHELL, PAGES.about, { ...LOADED, language: 'de' });
+
+    assert.match(html, /<html lang="de" dir="ltr">/);
+    assert.match(html, /<h2>about title_[a-z_]+<\/h2>/);
+  });
+
+  test('a language read from right to left sets the direction', () => {
+    const html = head(SHELL, PAGES.about, { ...LOADED, language: 'ar' });
+
+    assert.match(html, /<html lang="ar" dir="rtl">/);
+  });
+
+  test('a tag written in a line is shown as text', () => {
+    const texts = {
+      word: (namespace: string, key: string) => {
+        return key === 'lead_material'
+          ? 'a <dialog> and `<b>`'
+          : `${namespace} ${key}`;
+      },
+    };
+
+    assert.ok(
+      head(SHELL, PAGES.about, texts).includes(
+        '<p>a &lt;dialog> and <code>&lt;b&gt;</code></p>'
+      )
+    );
+  });
+
+  test('each indexed page has a Markdown twin with no unfilled words, and nothing else has', () => {
+    const body = twin(`${PAGES.resume}.md`, UNLOADED);
+
+    assert.match(body ?? '', /^# .+\n\n/);
+    assert.ok(!/\$t\(|\{\{/.test(body ?? ''), body ?? '');
+    assert.match(
+      twin('/index.md', UNLOADED) ?? '',
+      /\]\(https:\/\/ki-cl\.com\//
+    );
+    assert.equal(twin(`${PAGES.me}.md`, UNLOADED), null);
+    assert.equal(twin('/nothing.md', UNLOADED), null);
   });
 
   test('a card is drawn for each page and for nothing else', async () => {

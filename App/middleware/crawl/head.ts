@@ -1,19 +1,9 @@
-import { ORIGIN, toCard, toPage } from './constants';
+import { ORIGIN, toCard, toPage, toTwin } from './constants';
+import { html as content } from './content';
 import { data } from './data';
-import { preview, type Texts } from './previews';
-
-const HTML: Record<string, string> = {
-  '"': '&quot;',
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-};
-
-const escapeHtml = (text: string) => {
-  return text.replace(/[&<>"]/g, (character) => {
-    return HTML[character];
-  });
-};
+import type { Texts } from './constants';
+import { escape } from '@/middleware/texts';
+import { preview } from './previews';
 
 /** For JSON inside a script element, which a `<` could end. */
 const escapeScript = (json: string) => {
@@ -23,14 +13,19 @@ const escapeScript = (json: string) => {
 const head = (html: string, path: string, texts: Texts) => {
   const page = preview(toPage(path), texts);
   const { description, title, to, type = 'website' } = page;
+  const language = texts.language ?? 'en-US';
 
   const values: Record<string, string> = {
+    content: content(path, texts),
     data: escapeScript(JSON.stringify(data(page, texts))),
-    description: escapeHtml(description),
-    image: escapeHtml(`${ORIGIN}${toCard(to)}`),
-    title: escapeHtml(title),
+    description: escape.html(description),
+    direction: new Intl.Locale(language).getTextInfo().direction ?? 'auto',
+    image: escape.html(`${ORIGIN}${toCard(to)}`),
+    language: escape.html(language),
+    title: escape.html(title),
+    twin: escape.html(toTwin(to)),
     type,
-    url: escapeHtml(`${ORIGIN}${toPage(path)}`),
+    url: escape.html(`${ORIGIN}${toPage(path)}`),
   };
 
   return html.replace(/\{\{page\.(\w+)\}\}/g, (match, key: string) => {

@@ -1,6 +1,6 @@
-import type { ServerTexts } from '@/middleware/texts';
 import { EXPERIMENTS, PAGES, POSTS, TOPICS, type Post } from '@/views/routes';
 
+import type { Texts } from './constants';
 import * as Words from './words';
 
 type Preview = Partial<Pick<Post, 'published'>> & {
@@ -13,25 +13,27 @@ type Preview = Partial<Pick<Post, 'published'>> & {
   type?: 'article';
 };
 
-const HOME: Preview = {
-  description: Words.SERVER.document_description,
-  section: Words.COMMON.name,
-  title: Words.HOME.title,
-  to: PAGES.home,
+const home = (texts: Texts): Preview => {
+  return {
+    description: Words.read(texts, 'server', 'document_description'),
+    section: Words.read(texts, 'common', 'name'),
+    title: Words.read(texts, 'home', 'title'),
+    to: PAGES.home,
+  };
 };
-
-type Texts = Pick<ServerTexts, 'word'>;
 
 /** A page inside a section comes before the section, which would match it too. */
 const previews = (texts: Texts): readonly Preview[] => {
+  const name = Words.read(texts, 'common', 'name');
+
   return [
     ...POSTS.map(({ context, published, to }) => {
       return {
         article: 'BlogPosting' as const,
-        description: Words.BLOG[`description_${context}`],
+        description: Words.read(texts, 'blog', `description_${context}`),
         published,
-        section: Words.COMMON.blog,
-        title: Words.BLOG[`title_${context}`],
+        section: Words.read(texts, 'common', 'blog'),
+        title: Words.read(texts, 'blog', `title_${context}`),
         to,
         type: 'article' as const,
       };
@@ -43,53 +45,53 @@ const previews = (texts: Texts): readonly Preview[] => {
 
       return title && description
         ? {
-            description: Words.fill(description),
-            section: Words.COMMON.experiments,
+            description: Words.fill(description, texts, namespace),
+            section: Words.read(texts, 'common', 'experiments'),
             title,
             to,
           }
-        : { ...HOME, to };
+        : { ...home(texts), to };
     }),
     ...TOPICS.map(({ context, to }) => {
       return {
         article: 'TechArticle' as const,
-        description: Words.WORKSHOP[`description_${context}`],
-        section: Words.COMMON.workshop,
-        title: Words.COMMON[context],
+        description: Words.read(texts, 'workshop', `description_${context}`),
+        section: Words.read(texts, 'common', 'workshop'),
+        title: Words.read(texts, 'common', context),
         to,
       };
     }),
     {
-      description: Words.ABOUT.lead,
-      section: Words.COMMON.about,
-      title: Words.HOME.title_about,
+      description: Words.read(texts, 'about', 'lead'),
+      section: Words.read(texts, 'common', 'about'),
+      title: Words.read(texts, 'home', 'title_about'),
       to: PAGES.about,
     },
     {
-      description: Words.SERVER.document_description,
-      section: Words.COMMON.name,
-      title: Words.COMMON.blog,
+      description: Words.read(texts, 'server', 'document_description'),
+      section: name,
+      title: Words.read(texts, 'common', 'blog'),
       to: PAGES.blog,
     },
     {
-      description: Words.HOME.tagline,
-      section: Words.COMMON.name,
-      title: Words.COMMON.experiments,
+      description: Words.read(texts, 'home', 'tagline'),
+      section: name,
+      title: Words.read(texts, 'common', 'experiments'),
       to: PAGES.experiments,
     },
     {
-      description: Words.RESUME.headline_master,
-      section: Words.COMMON.resume,
-      title: Words.COMMON.name,
+      description: Words.read(texts, 'resume', 'headline_master'),
+      section: Words.read(texts, 'common', 'resume'),
+      title: name,
       to: PAGES.resume,
     },
     {
-      description: Words.HOME.workshop.replaceAll('**', ''),
-      section: Words.COMMON.name,
-      title: Words.COMMON.workshop,
+      description: Words.read(texts, 'home', 'workshop').replaceAll('**', ''),
+      section: name,
+      title: Words.read(texts, 'common', 'workshop'),
       to: PAGES.workshop,
     },
-    HOME,
+    home(texts),
   ];
 };
 
@@ -97,8 +99,8 @@ const preview = (path: string, texts: Texts) => {
   return (
     previews(texts).find(({ to }) => {
       return path === to || path.startsWith(`${to}/`);
-    }) ?? HOME
+    }) ?? home(texts)
   );
 };
 
-export { preview, previews, type Preview, type Texts };
+export { preview, previews, type Preview };
