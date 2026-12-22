@@ -8,13 +8,14 @@ import { GotProvider } from './context';
 
 // Partials
 import {
+  Bar,
   Caption,
   Figure,
   Stage,
 } from '@/views/blog/ai-optimization/home/article/context';
-import { Addresses } from './addresses';
 import { Answer } from './answer';
 import { Readers } from './readers';
+import { Status } from './status';
 
 const Demo: React.FunctionComponent = () => {
   const { t } = useTranslation('ai-optimization');
@@ -23,8 +24,10 @@ const Demo: React.FunctionComponent = () => {
     <GotProvider>
       <Figure>
         <Stage>
-          <Addresses />
-          <Readers />
+          <Bar>
+            <Status />
+            <Readers />
+          </Bar>
           <Answer />
         </Stage>
         <Caption>{t('article.got.demo.caption')}</Caption>

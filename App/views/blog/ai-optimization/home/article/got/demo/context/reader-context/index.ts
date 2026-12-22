@@ -6,7 +6,7 @@ import type { READERS } from '@/views/blog/ai-optimization/home/article/got/demo
 type Reader = (typeof READERS)[number];
 
 const useReaderContext = () => {
-  const [reader, setReader] = useState<Reader>('program');
+  const [reader, setReader] = useState<Reader>('browser');
 
   return { reader, setReader };
 };

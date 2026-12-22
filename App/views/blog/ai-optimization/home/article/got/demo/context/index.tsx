@@ -5,21 +5,16 @@ import React, {
 } from 'react';
 
 // Hooks
-import { useAddressContext } from './address-context';
 import { useReaderContext } from './reader-context';
 
-type ContextValue = ReturnType<typeof useAddressContext> &
-  ReturnType<typeof useReaderContext>;
+type ContextValue = ReturnType<typeof useReaderContext>;
 
 const Context = createContext<ContextValue | null>(null);
 
 const GotProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const address = useAddressContext();
-  const reader = useReaderContext();
-
-  const value = { ...address, ...reader };
+  const value = useReaderContext();
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 };

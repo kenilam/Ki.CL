@@ -4,7 +4,9 @@ const CLASS_NAME = `${ROOT}__why`;
 
 const STEPS = ['script', 'check', 'words'] as const;
 
-/** How many of the steps each reader gets through. */
-const READERS = { person: 3, headless: 1, plain: 0 } as const;
+const READERS = ['person', 'headless', 'plain'] as const;
 
-export { CLASS_NAME, READERS, STEPS };
+/** How many of the steps each reader gets through. */
+const PASSED = { headless: 1, person: 3, plain: 0 };
+
+export { CLASS_NAME, PASSED, READERS, STEPS };

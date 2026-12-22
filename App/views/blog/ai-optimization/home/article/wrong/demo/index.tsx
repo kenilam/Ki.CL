@@ -12,9 +12,7 @@ import {
   Figure,
   Stage,
 } from '@/views/blog/ai-optimization/home/article/context';
-import { Again } from './again';
-import { Cases } from './cases';
-import { Ends } from './ends';
+import { Case } from './case';
 import { Window } from './window';
 
 const Demo: React.FunctionComponent = () => {
@@ -24,10 +22,8 @@ const Demo: React.FunctionComponent = () => {
     <WrongProvider>
       <Figure>
         <Stage>
-          <Cases />
+          <Case />
           <Window />
-          <Ends />
-          <Again />
         </Stage>
         <Caption>{t('article.wrong.demo.caption')}</Caption>
       </Figure>

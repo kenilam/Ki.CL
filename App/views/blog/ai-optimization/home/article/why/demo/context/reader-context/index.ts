@@ -3,10 +3,10 @@ import { useState } from 'react';
 // Constants
 import type { READERS } from '@/views/blog/ai-optimization/home/article/why/demo/constants';
 
-type Reader = keyof typeof READERS;
+type Reader = (typeof READERS)[number];
 
 const useReaderContext = () => {
-  const [reader, setReader] = useState<Reader>('plain');
+  const [reader, setReader] = useState<Reader>('person');
 
   return { reader, setReader };
 };

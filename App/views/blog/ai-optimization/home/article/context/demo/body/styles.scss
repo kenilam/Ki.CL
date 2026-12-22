@@ -1,0 +1,5 @@
+// One height for every choice, so the page below never moves when the answer changes.
+.kicl--views--blog--ai-optimization__demo__body {
+  block-size: calc(var(--kicl-size-12x) * 2);
+  overflow: auto;
+}

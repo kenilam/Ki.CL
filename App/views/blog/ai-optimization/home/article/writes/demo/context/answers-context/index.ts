@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import * as server from './server';
 
@@ -6,23 +6,21 @@ type Answers = Awaited<ReturnType<typeof server.read>>;
 
 const useAnswersContext = () => {
   const [answers, setAnswers] = useState<Answers | null>(null);
-  const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const ask = async () => {
-    setAsking(true);
-    setFailed(false);
+  useEffect(() => {
+    const ask = async () => {
+      try {
+        setAnswers(await server.read());
+      } catch {
+        setFailed(true);
+      }
+    };
 
-    try {
-      setAnswers(await server.read());
-    } catch {
-      setFailed(true);
-    } finally {
-      setAsking(false);
-    }
-  };
+    void ask();
+  }, []);
 
-  return { answers, ask, asking, failed };
+  return { answers, failed };
 };
 
 export { useAnswersContext };

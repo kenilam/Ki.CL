@@ -8,12 +8,13 @@ import { WritesProvider } from './context';
 
 // Partials
 import {
+  Bar,
   Caption,
   Figure,
   Stage,
 } from '@/views/blog/ai-optimization/home/article/context';
 import { Answer } from './answer';
-import { Ask } from './ask';
+import { Status } from './status';
 import { Views } from './views';
 
 const Demo: React.FunctionComponent = () => {
@@ -23,8 +24,10 @@ const Demo: React.FunctionComponent = () => {
     <WritesProvider>
       <Figure>
         <Stage>
-          <Ask />
-          <Views />
+          <Bar>
+            <Status />
+            <Views />
+          </Bar>
           <Answer />
         </Stage>
         <Caption>{t('article.writes.demo.caption')}</Caption>

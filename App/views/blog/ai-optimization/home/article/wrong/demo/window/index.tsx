@@ -24,7 +24,7 @@ import './styles.scss';
 
 const Window: React.FunctionComponent = () => {
   const { t } = useTranslation('ai-optimization');
-  const { choice, run } = useWrongContext();
+  const { choice } = useWrongContext();
 
   return (
     <div
@@ -35,9 +35,8 @@ const Window: React.FunctionComponent = () => {
         'kicl-border-radius-md',
         'kicl-overflow-hidden'
       )}
-      key={`${choice}-${run}`}
+      key={choice}
     >
-      <div className={`${CLASS_NAME}__wait`} />
       <div className={`${CLASS_NAME}__busy`}>
         <Spinner position='inline' />
       </div>

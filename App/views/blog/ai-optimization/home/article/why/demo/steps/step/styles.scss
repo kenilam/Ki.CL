@@ -5,6 +5,10 @@
     border-color var(--kicl-transition-duration-fast),
     opacity var(--kicl-transition-duration-fast);
 
+  &--passed {
+    border-color: var(--kicl-color-confirm);
+  }
+
   &--stopped {
     border-color: var(--kicl-color-error);
   }

@@ -6,6 +6,9 @@ import { Segmented, SegmentedItem } from 'design/components';
 // Hooks
 import { useTranslation } from 'design/hooks';
 
+// Hooks
+import { useCycle } from '@/views/blog/ai-optimization/home/article/context';
+
 // Context
 import {
   useWritesContext,
@@ -17,18 +20,21 @@ import { VIEWS } from '@/views/blog/ai-optimization/home/article/writes/demo/con
 
 const Views: React.FunctionComponent = () => {
   const { t } = useTranslation('ai-optimization');
-  const { answers, setView, view } = useWritesContext();
-
-  if (!answers) {
-    return null;
-  }
+  const { view, setView } = useWritesContext();
+  const { hold, ref } = useCycle({
+    set: setView,
+    value: view,
+    values: VIEWS,
+  });
 
   return (
     <Segmented
       aria-label={t('article.writes.demo.view')}
       onValueChange={(value) => {
+        hold();
         setView(value as View);
       }}
+      ref={ref}
       value={view}
     >
       {VIEWS.map((item) => {

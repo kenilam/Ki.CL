@@ -12,8 +12,7 @@ import {
   Figure,
   Stage,
 } from '@/views/blog/ai-optimization/home/article/context';
-import { Ends } from './ends';
-import { Readers } from './readers';
+import { Reader } from './reader';
 import { Steps } from './steps';
 
 const Demo: React.FunctionComponent = () => {
@@ -23,9 +22,8 @@ const Demo: React.FunctionComponent = () => {
     <WhyProvider>
       <Figure>
         <Stage>
-          <Readers />
+          <Reader />
           <Steps />
-          <Ends />
         </Stage>
         <Caption>{t('article.why.demo.caption')}</Caption>
       </Figure>

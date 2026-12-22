@@ -15,7 +15,7 @@ import { useWhyContext } from '@/views/blog/ai-optimization/home/article/why/dem
 // Constants
 import {
   CLASS_NAME,
-  READERS,
+  PASSED,
   STEPS,
 } from '@/views/blog/ai-optimization/home/article/why/demo/constants';
 
@@ -35,7 +35,7 @@ const LEVELS = {
 const Step: React.FunctionComponent<Props> = ({ step }) => {
   const { t } = useTranslation('ai-optimization');
   const { reader } = useWhyContext();
-  const state = STATES[Math.sign(READERS[reader] - STEPS.indexOf(step)) + 1];
+  const state = STATES[Math.sign(PASSED[reader] - STEPS.indexOf(step)) + 1];
 
   return (
     <Layout
