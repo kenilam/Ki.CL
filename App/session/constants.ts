@@ -12,4 +12,14 @@ const SCRIPT_SRC =
 /** A fresh token is tried once more after a rejection, then the gate gives up. */
 const MAX_REJECTIONS = 2;
 
-export { ACTION, MAX_REJECTIONS, SCRIPT_SRC, SESSION_PATH, TOKEN_HEADER };
+/** The page's words in the shell, which the server writes beside the app. */
+const FIRST_PAINT_WORDS = 'kicl-first-paint-words';
+
+export {
+  ACTION,
+  FIRST_PAINT_WORDS,
+  MAX_REJECTIONS,
+  SCRIPT_SRC,
+  SESSION_PATH,
+  TOKEN_HEADER,
+};

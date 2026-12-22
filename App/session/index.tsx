@@ -12,6 +12,7 @@ import { useSessionContext } from './context';
 // Partials
 import { Challenge } from './challenge';
 import { Starting } from './starting';
+import { useFirstPaint } from './use-first-paint';
 
 /**
  * Renders its children once the session is ready.
@@ -24,6 +25,8 @@ const Session: React.FunctionComponent<React.PropsWithChildren> = ({
   children,
 }) => {
   const { live, stage } = useSessionContext();
+
+  useFirstPaint(live);
 
   const { t } = useTranslation();
 
