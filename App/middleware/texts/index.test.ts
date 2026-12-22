@@ -53,6 +53,33 @@ describe('texts', () => {
     assert.equal(texts.word('common', 'experiment', 'de'), 'common!');
   });
 
+  test('asks once for every namespace met in one pass', async () => {
+    const units = ['unit-a', 'unit-b', 'unit-c', 'unit-d'];
+    const fetched = mock.method(globalThis, 'fetch', async () => {
+      return answer({ data: { i18nTranslations: [] } });
+    });
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+
+    units.forEach((unit) => {
+      texts.word(unit, 'experiment');
+    });
+
+    assert.equal(fetched.mock.callCount(), 0);
+
+    await new Promise(setImmediate);
+
+    const names = asked(fetched.mock.calls).flat();
+
+    units.forEach((unit) => {
+      assert.equal(
+        names.filter((name) => {
+          return name === unit;
+        }).length,
+        1
+      );
+    });
+  });
+
   test('keeps a namespace when a load that began before it was added answers last', async () => {
     const waiting: (() => void)[] = [];
 
