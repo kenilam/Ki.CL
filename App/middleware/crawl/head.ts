@@ -1,4 +1,5 @@
-import { ORIGIN, toCard } from './constants';
+import { ORIGIN, toCard, toPage } from './constants';
+import { data } from './data';
 import { preview, type Texts } from './previews';
 
 const HTML: Record<string, string> = {
@@ -14,19 +15,26 @@ const escapeHtml = (text: string) => {
   });
 };
 
+/** For JSON inside a script element, which a `<` could end. */
+const escapeScript = (json: string) => {
+  return json.replaceAll('<', '\\u003c');
+};
+
 const head = (html: string, path: string, texts: Texts) => {
-  const { description, title, to, type = 'website' } = preview(path, texts);
+  const page = preview(toPage(path), texts);
+  const { description, title, to, type = 'website' } = page;
 
   const values: Record<string, string> = {
-    description,
-    image: `${ORIGIN}${toCard(to)}`,
-    title,
+    data: escapeScript(JSON.stringify(data(page, texts))),
+    description: escapeHtml(description),
+    image: escapeHtml(`${ORIGIN}${toCard(to)}`),
+    title: escapeHtml(title),
     type,
-    url: `${ORIGIN}${path}`,
+    url: escapeHtml(`${ORIGIN}${toPage(path)}`),
   };
 
   return html.replace(/\{\{page\.(\w+)\}\}/g, (match, key: string) => {
-    return escapeHtml(values[key] ?? match);
+    return values[key] ?? match;
   });
 };
 

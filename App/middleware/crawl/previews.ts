@@ -1,9 +1,11 @@
 import type { ServerTexts } from '@/middleware/texts';
-import { EXPERIMENTS, PAGES, POSTS, TOPICS } from '@/views/routes';
+import { EXPERIMENTS, PAGES, POSTS, TOPICS, type Post } from '@/views/routes';
 
 import * as Words from './words';
 
-type Preview = {
+type Preview = Partial<Pick<Post, 'published'>> & {
+  /** The schema.org type of a page that is an article. */
+  article?: 'BlogPosting' | 'TechArticle';
   description: string;
   section: string;
   title: string;
@@ -23,9 +25,11 @@ type Texts = Pick<ServerTexts, 'word'>;
 /** A page inside a section comes before the section, which would match it too. */
 const previews = (texts: Texts): readonly Preview[] => {
   return [
-    ...POSTS.map(({ context, to }) => {
+    ...POSTS.map(({ context, published, to }) => {
       return {
+        article: 'BlogPosting' as const,
         description: Words.BLOG[`description_${context}`],
+        published,
         section: Words.COMMON.blog,
         title: Words.BLOG[`title_${context}`],
         to,
@@ -48,6 +52,7 @@ const previews = (texts: Texts): readonly Preview[] => {
     }),
     ...TOPICS.map(({ context, to }) => {
       return {
+        article: 'TechArticle' as const,
         description: Words.WORKSHOP[`description_${context}`],
         section: Words.COMMON.workshop,
         title: Words.COMMON[context],

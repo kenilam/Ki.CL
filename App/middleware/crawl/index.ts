@@ -6,6 +6,7 @@ import { head } from './head';
 import { llms } from './llms';
 import { robots } from './robots';
 import { sitemap } from './sitemap';
+import { status } from './status';
 
 const TEXT = 'text/plain; charset=utf-8';
 
@@ -46,4 +47,4 @@ const applyCrawl = (app: Express, source: Source): void => {
   });
 };
 
-export { applyCrawl, card, crawl, head };
+export { applyCrawl, card, crawl, head, status };

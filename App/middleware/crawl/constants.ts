@@ -17,6 +17,11 @@ const CARD = { height: 630, width: 1200 };
 
 const CARD_PATH = /^\/og(\/[\w/-]+)?\.png$/;
 
+/** A path as its page is addressed: `/about/` is `/about`. */
+const toPage = (path: string) => {
+  return path.replace(/\/+$/, '') || '/';
+};
+
 const toCard = (to: string) => {
   return `/og${to === '/' ? '' : to}.png`;
 };
@@ -31,6 +36,7 @@ export {
   PATHS,
   isPath,
   toCard,
+  toPage,
   type Path,
   type Source,
 };
