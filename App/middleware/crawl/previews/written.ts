@@ -1,3 +1,5 @@
+import { PATH as PORTFOLIO } from '@/views/portfolio/constants';
+import { PATH as MOONSHOT } from '@/views/portfolio/moonshot/constants';
 import { PAGES } from '@/views/routes';
 
 import type { Texts } from '@/middleware/crawl/constants';
@@ -52,6 +54,12 @@ const written = (texts: Texts): readonly Preview[] => {
       section: name,
       title: Words.read(texts, 'common', 'workshop'),
       to: PAGES.workshop,
+    },
+    {
+      description: Words.read(texts, 'server', 'document_description'),
+      section: name,
+      title: Words.read(texts, 'portfolio', 'title'),
+      to: `/${PORTFOLIO}/${MOONSHOT}`,
     },
     home(texts),
   ];

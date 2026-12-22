@@ -2,6 +2,7 @@ import ABOUT from '@/locales/en-US/about.json';
 import BLOG from '@/locales/en-US/blog.json';
 import COMMON from '@/locales/en-US/common.json';
 import HOME from '@/locales/en-US/home.json';
+import PORTFOLIO from '@/locales/en-US/portfolio.json';
 import RESUME from '@/locales/en-US/resume.json';
 import SERVER from '@/locales/en-US/server.json';
 import WORKSHOP from '@/locales/en-US/workshop.json';
@@ -13,6 +14,7 @@ const BUNDLED = {
   blog: BLOG,
   common: COMMON,
   home: HOME,
+  portfolio: PORTFOLIO,
   resume: RESUME,
   server: SERVER,
   workshop: WORKSHOP,

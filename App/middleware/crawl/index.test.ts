@@ -139,6 +139,12 @@ describe('crawl', () => {
     );
   });
 
+  test('the private portfolio is titled as its page titles itself', () => {
+    const html = head(SHELL, '/portfolio/moonshot', UNLOADED);
+
+    assert.ok(html.includes('<title>Private portfolio - Ki.CL</title>'));
+  });
+
   test('a post states that it is an article, who wrote it and when', () => {
     const [post] = POSTS;
     const [, json] =
