@@ -102,7 +102,7 @@
         "outages": "Reduced system outages from more than 20 per week to near zero. Identified and resolved a platform-wide reliability issue caused by generated code opening a database connection pool on every request.",
         "outages_manager": "Reduced system outages from more than 20 per week to near zero. Led the diagnosis of a platform-wide failure, added request tracing with DevOps, and set up a formal on-call rotation and an incident taxonomy.",
         "outages_react_native": "Reduced system outages from more than 20 per week to near zero.",
-        "standards": "Established front-end architecture standards and drove [TypeScript](https://www.typescriptlang.org/) adoption across the organization.",
+        "standards": "Set the front-end architecture standards, and planned and led the move to [TypeScript](https://www.typescriptlang.org/): migrated the monorepo, required it for new code, wrote the shared config and lint rules, and taught the other teams.",
         "won_adoption_manager": "Won adoption of a [GraphQL](https://graphql.org/) federation layer across teams I did not manage, by migrating one team first and letting the others opt in."
       },
       "title": "Staff Software Engineer"
