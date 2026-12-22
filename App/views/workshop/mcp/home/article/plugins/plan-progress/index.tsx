@@ -19,6 +19,11 @@ import {
 // Hooks
 import { useTranslation } from 'design/hooks';
 
+// Constants
+import { PATH as WORKSHOP } from '@/views/workshop/constants';
+import { PATH as MCP } from '@/views/workshop/mcp/constants';
+import { PATH } from '@/views/workshop/mcp/plan-progress/constants';
+
 const PlanProgress: React.FunctionComponent = () => {
   const { t } = useTranslation('mcp');
 
@@ -40,7 +45,7 @@ const PlanProgress: React.FunctionComponent = () => {
       </Layout>
       <CardHeader>
         <CardTitle is='h3'>
-          <HyperLink to={t('plugins.url_plan_progress')}>
+          <HyperLink to={`/${WORKSHOP}/${MCP}/${PATH}`}>
             {t('plugins.plan_progress')}
           </HyperLink>
         </CardTitle>
