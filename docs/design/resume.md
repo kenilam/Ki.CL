@@ -72,7 +72,7 @@ The numbers force nothing. They rule things out: no CDN change, no render servic
 | --- | --- | --- |
 | `GET /resume` | The shell, then the master version | `no-cache` on the shell |
 | `GET /resume/:version` | One of `manager`, `frontend-ai`, `react-native`, `architecture`. Anything else renders the 404 page | as above, and `noindex` |
-| `GET /assets/static/resume/keni-lam-resume.pdf` | The master PDF, streamed from the static bucket by the API | `public, max-age=0, must-revalidate`, with `ETag` |
+| `GET /assets/static/resume/keni-lam-resume.pdf` | The master PDF, streamed from the static bucket by core | `public, max-age=0, must-revalidate`, with `ETag` |
 | `POST /api`, `kicl_mentorship` | The review count, the average and the latest reviews for the Mentoring section. The API reads them from the ADPList profile and keeps them a week | Apollo's cache, for the visit |
 | `POST /collect` | Existing analytics. Views by path, the PDF and print controls by `data-track` | n/a |
 
@@ -141,7 +141,7 @@ See `resume.html` beside this file for the diagram.
 | Content modules, `App/views/resume/content` | The single source of which lines a version has and in what order. The view and the export script read the same thing. |
 | Resume view, `App/views/resume` | Renders one version from `design/components`, on the stage and footer the About page uses. Requirement 1 and 3. |
 | Print styles, in the design system and the view | Paper is the second output of the same markup. Requirement 2. |
-| Static PDF, in the static bucket | A real file at `/assets/static/resume`, streamed by the API. Not in git or the host image, so the address in it is in neither. |
+| Static PDF, in the static bucket | A real file at `/assets/static/resume`, streamed by core. Not in git or the host image, so the address in it is in neither. |
 | Fingerprint check, in the view | Labels a file that doesn't match the page. Freshness target. |
 | Mentorship query, in the API | The reviews and rating in the Mentoring section. The page works without it. |
 | Export script, `App/views/resume/export` | Drives the installed Chrome over the DevTools protocol. Requirement 4 and the two-page limit. |
@@ -171,7 +171,7 @@ The content has no store of its own. Its structure is TypeScript and its English
 | 2 | Content as typed data in git, not in MongoDB | Review, history and rollback come free. No runtime dependency, no admin UI | No edit without a deploy. Not editable from a phone | Edits become weekly, or someone who does not use git has to edit |
 | 3 | Versions composed from shared constants, not five documents and not flags on each line | A shared line is fixed once. A version reads top to bottom as the document it is | A line that differs slightly between versions is a separate constant, so near-duplicates can drift | Versions pass about ten. Then lines get ids and a version becomes a list of ids with overrides |
 | 4 | PDFs printed from the page by a local script, not rendered on the server, in CI, or by a second renderer | One renderer, so the PDF is the page. No Chromium in an image, no service | The export needs the local stack, and only the owner can run it. Layout changes do not change the fingerprint | PDFs are needed without a laptop, or the matrix passes about 100 files. Then a Cloud Run job |
-| 5 | The public PDF in the static bucket, behind the API's `/assets/static`, not in the host image | The file carries the email address, which is no longer published on the site, so it stays out of a public repository. Binaries live in the bucket | The PDF needs the API as well as the host. It no longer ships or rolls back with a release: a rollback keeps the newest PDF, and the fingerprint hides the link when they disagree | More than one file is published, or rollbacks matter. Then fingerprinted names |
+| 5 | The public PDF in the static bucket, behind core's `/assets/static`, not in the host image | The file carries the email address, which is no longer published on the site, so it stays out of a public repository. Binaries live in the bucket | The PDF needs core as well as the host. It no longer ships or rolls back with a release: a rollback keeps the newest PDF, and the fingerprint hides the link when they disagree | More than one file is published, or rollbacks matter. Then fingerprinted names |
 | 6 | A stale file is labelled by the page, not blocked in CI | Nothing can ship a file that claims to be the page when it isn't. No check to keep green, no stack needed to commit a typo fix | Until the next export an English reader is offered "Download in English" for a file that is one edit behind. The fingerprint is not secure, only a change detector | The download matters enough that losing it for a day is a problem. Then the export runs in the release |
 | 7 | The phone number supplied at export from the local environment | It is in no commit of a public repository and in no bundle | Private PDFs can only be made on a machine that has the variable. One more thing in `.env` | The repository goes private, or the number should be public |
 | 8 | Tailored versions unlisted and `noindex`, not behind the portfolio sign-in | A link can be sent to a recruiter and it opens. No account needed | Anyone with the URL, or the source, can read all five | A version says something that must not be public. Then it leaves the repository |
