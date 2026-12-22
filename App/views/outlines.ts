@@ -5,6 +5,7 @@ import { PATH as TREE_OF_LIFE_PATH } from '@/views/experiments/tree-of-life/cons
 import { PATH as WORKSHOP_PATH } from '@/views/workshop/constants';
 import { PATH as ARCHITECTURE_PATH } from '@/views/workshop/architecture/constants';
 import { PATH as I18N_PATH } from '@/views/workshop/i18n/constants';
+import { PATH as MCP_PATH } from '@/views/workshop/mcp/constants';
 
 import { OUTLINE as ABOUT } from './about/outline';
 import { TO as AI_OPTIMIZATION_TO } from './blog/ai-optimization/constants';
@@ -21,6 +22,7 @@ import { OUTLINE as RESUME } from './resume/outline';
 import { PAGES } from './routes';
 import { OUTLINE as ARCHITECTURE } from './workshop/architecture/outline';
 import { OUTLINE as I18N } from './workshop/i18n/outline';
+import { OUTLINE as MCP } from './workshop/mcp/outline';
 
 type Line = Pick<Outline<'common'>[number], 'is'> & { key: string };
 
@@ -48,6 +50,7 @@ const OUTLINES = new Map<
     `/${WORKSHOP_PATH}/${I18N_PATH}`,
     { namespace: 'internationalisation', outline: I18N },
   ],
+  [`/${WORKSHOP_PATH}/${MCP_PATH}`, { namespace: 'mcp', outline: MCP }],
   [
     `/${EXPERIMENTS_PATH}/${TREE_OF_LIFE_PATH}`,
     { namespace: 'tree-of-life', outline: TREE_OF_LIFE },

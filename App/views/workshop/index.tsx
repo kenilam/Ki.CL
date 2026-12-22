@@ -8,6 +8,7 @@ import { Architecture } from './architecture';
 import { DesignSystem } from './design-system';
 import { Home } from './home';
 import { I18n } from './i18n';
+import { Mcp } from './mcp';
 
 // Constants
 import { PATH } from './constants';
@@ -19,6 +20,7 @@ const Workshop = (
     {DesignSystem}
     {I18n}
     {Architecture}
+    {Mcp}
     <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
