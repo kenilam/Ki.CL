@@ -32,25 +32,24 @@ This repo imports those hooks from `api/client`, never from
 
 ## Resolved: TypeScript 7, by moving to Oxlint
 
-This repo runs TypeScript 7. This was blocked while ESLint was in use -
-`typescript-eslint` refuses TS 7 by explicit version check, throwing before any
-linting starts, and the documented side-by-side workaround does not work with
-this layout: `typescript` is a *peer* dependency of the typescript-eslint
-packages, so under Yarn's node-modules linker it resolves to the hoisted root
-copy and `resolutions` targeting `@typescript-eslint/*/typescript` are ignored.
-Verified, not assumed.
+This repo runs TypeScript 7. ESLint blocked that. `typescript-eslint` checks the
+TypeScript version and throws on 7 before it lints anything. The documented
+side-by-side workaround doesn't work with this layout: `typescript` is a peer
+dependency of the typescript-eslint packages, so under Yarn's node-modules
+linker it resolves to the hoisted root copy, and `resolutions` targeting
+`@typescript-eslint/*/typescript` are ignored.
 
 Oxlint does not use the TypeScript compiler API, so the constraint disappears.
 The migration was cheap because neither repo used type-aware rules - both
 configs were on the plain `recommended` sets, and the only hand-configured
 rules were `no-unused-vars` options and `no-namespace: allowDeclarations`.
 
-**What Oxlint does not do:** type-aware rules such as `no-floating-promises`.
+Oxlint has no type-aware rules such as `no-floating-promises`.
 `oxlint-tsgolint` is the upstream work for that and is still early. If a
 type-aware rule is ever needed, the options are to wait for it or to reintroduce
 ESLint for a type-checked subset - which would reintroduce the TS 7 conflict.
 
-**Two rules are deliberately relaxed** in `.oxlintrc.json`:
+Two rules are relaxed in `.oxlintrc.json`:
 
 - `jsx-a11y/prefer-tag-over-role` is off. It wants native elements instead of
   ARIA roles, which is wrong for headless components - Select, Checkbox,
@@ -72,7 +71,7 @@ together the second one's size wins: Kinetic Light's home preview took the hero
 mark's 308 by 308 and stayed cropped. The patch reads the size again inside the
 effect.
 
-**Re-check:** 3.2.2 had the same code on 2026-11-28. Drop the patch when a release reads the
+Re-check: 3.2.2 had the same code on 2026-11-28. Drop the patch when a release reads the
 size inside the effect.
 
 ---
@@ -97,6 +96,6 @@ the running Node does not have, so a call that typechecks can still be
 `undefined` at runtime. Nothing in this repo currently uses anything that new,
 which is why it typechecks clean.
 
-**Re-check:** either move the runtime to Node 26 and update `.nvmrc`/`engines`
+Re-check: either move the runtime to Node 26 and update `.nvmrc`/`engines`
 together, or pin the types back to `^24` to match. Whichever, the two should
 agree - this is the one place in the sweep where latest and correct differ.
