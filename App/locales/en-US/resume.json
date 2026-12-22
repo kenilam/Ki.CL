@@ -34,7 +34,7 @@
         "lead_manager": "Lead design and engineering for [Apple](https://www.apple.com/) University’s platform, working with product, design and engineering teams in the US, EMEA and JAPAC.",
         "mcp": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
         "mcp_manager": "Built an [MCP](https://modelcontextprotocol.io/) server that gives a model the component library and the [GraphQL](https://graphql.org/) gateway schemas, so product owners who don’t code can prototype an app and deploy it to an isolated sandbox.",
-        "messaging": "Designed asynchronous processing infrastructure using [RabbitMQ](https://www.rabbitmq.com/) for translation, scheduling, [Workday](https://www.workday.com/) and bulk-email workflows, and built the supporting email service.",
+        "messaging": "Designed the [RabbitMQ](https://www.rabbitmq.com/) queues behind translation, scheduling, the sync of employee records with [Workday](https://www.workday.com/) and bulk email, and built the email service.",
         "modernised": "Moved the internal course-scheduling and orientation platforms from [Ember.js](https://emberjs.com/) to [React](https://react.dev/). The PHP services became a subgraph that is being phased out, replaced by [gRPC](https://grpc.io/) services in [Swift](https://www.swift.org/), one subgraph per business unit.",
         "modernised_across_teams": "$t(experience.apple.points.modernised) Worked with teams in the US, EMEA and JAPAC."
       },
