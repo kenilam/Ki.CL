@@ -4,7 +4,7 @@ import React from 'react';
 import * as Tb from 'react-icons/tb';
 
 // Components
-import { Heading, HyperLink, Layout, Text } from 'design/components';
+import { Heading, HyperLink, Layout, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -42,7 +42,7 @@ const Header: React.FunctionComponent = () => {
           {translations.workshop.t('description', { context: 'architecture' })}
         </Text>
         <Text className='kicl-max-inline-size-columns-8'>
-          {translations.architecture.t('article.intro')}
+          <Markdown>{translations.architecture.t('article.intro')}</Markdown>
         </Text>
       </header>
     </Layout>

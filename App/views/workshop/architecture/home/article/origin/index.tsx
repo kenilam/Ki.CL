@@ -21,7 +21,9 @@ const Origin: React.FunctionComponent = () => {
       <Text is='p'>{t('article.origin.decision')}</Text>
       <Text is='p'>{t('article.origin.control')}</Text>
       <Reasons />
-      <Text is='p'>{t('article.origin.effect_origin')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.origin.effect_origin')}</Markdown>
+      </Text>
       <Text is='p'>{t('article.origin.effect_move')}</Text>
       <Text is='p'>
         <Markdown>{t('article.origin.production')}</Markdown>
