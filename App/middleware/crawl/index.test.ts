@@ -183,6 +183,12 @@ describe('crawl', () => {
       status: 302,
       to: PAGES.blog,
     });
+    assert.deepEqual(status('/portfolio'), { status: 200 });
+    assert.deepEqual(status('/portfolio/moonshot/anything'), { status: 200 });
+    assert.deepEqual(status('/portfolio/nothing'), {
+      status: 302,
+      to: '/portfolio',
+    });
     assert.deepEqual(status('/nothing'), { status: 404 });
     assert.deepEqual(status('/nothing/at/all'), { status: 404 });
   });
