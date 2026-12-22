@@ -20,6 +20,7 @@ const createStore = () => {
   const english = { loadedAt: 0, words: seed() };
   const stores = new Map([[ENGLISH, english]]);
   const languages = new Map([['', ENGLISH]]);
+  const unanswered = new Set<string>();
 
   const language = (accept = '') => {
     return languages.get(accept) ?? ENGLISH;
@@ -35,6 +36,7 @@ const createStore = () => {
     const held = stores.get(answered)?.words ?? [];
 
     languages.set(accept, answered);
+    unanswered.delete(accept);
     stores.set(answered, {
       loadedAt: Date.now(),
       words: new Map([
@@ -71,21 +73,18 @@ const createStore = () => {
 
   /** Whether the API has answered this header, or was asked and didn't. */
   const knows = (accept: string) => {
-    return languages.has(accept);
+    return languages.has(accept) || unanswered.has(accept);
   };
 
-  /** A header the API didn't answer reads English until a later load answers it. */
+  /** A header the API didn't answer reads English, and isn't waited for, until a later load answers it. */
   const assume = (accept: string) => {
-    if (languages.has(accept)) {
-      return;
-    }
-
-    languages.set(accept, ENGLISH);
+    unanswered.add(accept);
   };
 
   const forget = () => {
     languages.clear();
     languages.set('', ENGLISH);
+    unanswered.clear();
   };
 
   return {

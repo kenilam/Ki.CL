@@ -232,6 +232,42 @@ describe('texts', () => {
     assert.equal(fetched.mock.callCount(), asks);
   });
 
+  test('asks again for a language that did not come, a minute later', async () => {
+    mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+    mock.method(console, 'warn', () => {});
+
+    const down = { ja: true };
+
+    mock.method(globalThis, 'fetch', async (_, init) => {
+      const language = new Headers(init?.headers).get('accept-language');
+
+      if (language && down.ja) {
+        throw new Error('cold');
+      }
+
+      return new Response(JSON.stringify({ data: { i18nTranslations: [] } }), {
+        headers: { 'content-language': language ?? 'en-US' },
+      });
+    });
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+
+    await texts.written('ja', ({ word }) => {
+      return word('common', 'name');
+    });
+    down.ja = false;
+    mock.timers.tick(61_000);
+    await texts.load();
+    texts.word('common', 'name', 'ja');
+    await new Promise((resolve) => {
+      setImmediate(resolve);
+    });
+
+    assert.equal(texts.speaking('ja').language, 'ja');
+
+    mock.timers.reset();
+  });
+
   test("doesn't wait for a page that reads only this repo's words", async () => {
     const fetched = mock.method(globalThis, 'fetch', async () => {
       return new Promise<Response>(() => {});
