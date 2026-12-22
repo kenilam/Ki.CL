@@ -78,8 +78,10 @@ Clicks on links, buttons and `summary` are recorded by their text. Add `data-tra
 To read the events from the logs:
 ```BASH
 make gcp.analytics                        # the last day's page views
-make gcp.analytics TYPE=click SINCE=7d    # pageview, click, scroll or duration
+make gcp.analytics TYPE=click SINCE=7d    # pageview, click, scroll, duration or read
 ```
+
+A crawler or an assistant's fetcher runs no script, so it never sends a batch. The server writes a `read` row itself when it answers one (`App/middleware/readers`): a page, a Markdown twin, `/llms.txt`, `/robots.txt` or `/sitemap.xml`. The row holds the reader's name, the path, the form (`page`, `twin` or `document`) and the status, and nothing about where the request came from. A reader on the list in `agents.ts` is filed under its name. A user agent that isn't on the list and still reads like a program is filed as sent, so a new reader shows up before anyone adds it. That second test is a guess: it misses a program that sends a browser's user agent, and now and then it matches a person.
 
 To keep the events in BigQuery, set a salt so every instance hashes visitors the same way, then send the logs to a dataset:
 ```BASH

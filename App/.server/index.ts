@@ -14,6 +14,7 @@ import { UNITS } from '@/units';
 
 import { applyCollect } from '@/middleware/collect';
 import { applyCrawl, head, keep, status } from '@/middleware/crawl';
+import { noted } from '@/middleware/readers';
 import { createGate } from './gate';
 import { applyHeaders } from './headers';
 import { createNavigation } from './navigation';
@@ -107,6 +108,7 @@ async function Server() {
      * by `{{key}}`, so neither is sent as the file it is on disk.
      */
     const shell: RequestHandler[] = [
+      noted('page'),
       createGate({ password, texts }),
       async (request, responses) => {
         const file = `${baseurl}/index.html`;
