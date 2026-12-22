@@ -33,7 +33,7 @@
     "build": {
       "title": "What a build leaves behind",
       "intro": "Building a remote leaves five kinds of file, and each has its own job:",
-      "file_entry": "**`remoteEntry.js`** – the remote entry. Its name stays the same from one release to the next, so the server sends it with `Cache-Control: no-cache` and the browser checks it on every visit.",
+      "file_entry": "**`remoteEntry.js`** – the remote entry. Its name stays the same from one release to the next, so the server sends it with [`Cache-Control: no-cache`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) and the browser checks it on every visit.",
       "file_manifest": "**`mf-manifest.json`** – the manifest, which the host registers the remote by. It keeps its name too, so it's sent the same way.",
       "file_stats": "**`mf-stats.json`** – the manifest with more detail about the build, for Module Federation's [Chrome devtools](https://module-federation.io/guide/debug/chrome-devtool). Nothing on the site reads it.",
       "file_assets": "**`assets/`** – the code of the exposed modules, split into chunks named after a hash of their content. A new release means new names, so browsers can keep these for a year.",
@@ -50,7 +50,7 @@
       "step_remotes": "The runtime loaded every remote module the host imports with a static `import`, such as `design/components`. For each remote, it read the manifest, fetched all of the module's files at once, called `init` with the host's share scope, then `get` for each module.",
       "step_shared": "When the design system asked for React, the runtime found the host's copy in the share scope and gave it that one, so there's only one React on the page.",
       "step_render": "The app replaced the spinner once its first words had arrived from the API.",
-      "step_feature": "Nothing about features happened yet. A feature remote is imported with `import()`, so it loads only when you open a page that uses it, and it goes through the same `init` and `get` then."
+      "step_feature": "Nothing about features happened yet. A feature remote is imported with [`import()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import), so it loads only when you open a page that uses it, and it goes through the same `init` and `get` then."
     },
     "under": {
       "title": "What the plugin does to the code",
@@ -58,7 +58,7 @@
       "boot": "The page's own script gets the same treatment. It's wrapped so the host's runtime starts first, and only then is `index.tsx` imported.",
       "state_intro": "You can check the result yourself. The runtime keeps its state on `globalThis.__FEDERATION__`, so the browser console on this page will tell you:",
       "state_explain": "One instance for each app that has loaded, the host named `kicl` and the two remotes, and one React, supplied by the host.",
-      "version": "The runtime is forgiving about versions, which is convenient and a little risky. Each app states the range it accepts. If the shared copy falls outside a remote's range, the runtime logs a warning and uses it anyway, because none of the apps sets `strictVersion`. Nothing breaks, so a mismatch is easy to miss. The repositories install the same versions, and the host's Renovate config updates them together so they don't drift apart."
+      "version": "The runtime is forgiving about versions, which is convenient and a little risky. Each app states the range it accepts. If the shared copy falls outside a remote's range, the runtime logs a warning and uses it anyway, because none of the apps sets [`strictVersion`](https://module-federation.io/configure/shared.html). Nothing breaks, so a mismatch is easy to miss. The repositories install the same versions, and the host's [Renovate](https://docs.renovatebot.com/) config updates them together so they don't drift apart."
     },
     "origin": {
       "title": "Why the host proxies the remotes",
@@ -67,11 +67,11 @@
       "decision": "So the host's server stands in front of every remote. That's why the entries in the config are relative paths: the browser asks ki-cl.com for each one, and the server forwards the request to the remote.",
       "control": "That puts one place in charge of what and who:",
       "reason_paths": "It forwards only the path prefixes it lists, such as `/design` and `/api`, so those are the only parts of a remote anyone can reach.",
-      "reason_private": "Only the host's server can call a remote. The remotes are private Cloud Run services that only accept requests signed with a Google identity token, and the server signs each one it forwards.",
+      "reason_private": "Only the host's server can call a remote. The remotes are private [Cloud Run](https://cloud.google.com/run) services that only accept requests signed with a [Google identity token](https://cloud.google.com/run/docs/authenticating/service-to-service), and the server signs each one it forwards.",
       "reason_gate": "On a dev deployment, the server asks for a password before it sends the page. A trusted client from outside, such as a feature remote running on a developer's machine, gets past that prompt with a signed token that its own dev server adds to each request. The host's server holds only the public key, so a leaked setting can't be used to issue new tokens.",
       "effect_origin": "Two other things follow from routing everything through ki-cl.com. The page and every remote share one origin, so there are no CORS rules to maintain, and the session cookie reaches the API from every part of the page.",
       "effect_move": "A remote can also move without a rebuild. The built page only knows the relative path, and the server reads where to forward it from its settings when it starts.",
-      "production": "The server itself is a small Express app in front of the built site. It sends `/design` to the design system, `/api` to the API, including the WebSocket that GraphQL subscriptions use, and a feature remote's requests to its own server. The API's client remote lives under `/api/client`, so everything the API serves shares one prefix."
+      "production": "The server itself is a small [Express](https://expressjs.com/) app in front of the built site. It sends `/design` to the design system, `/api` to the API, including the [WebSocket](https://developer.mozilla.org/docs/Web/API/WebSockets_API) that [GraphQL](https://graphql.org/) subscriptions use, and a feature remote's requests to its own server. The API's client remote lives under `/api/client`, so everything the API serves shares one prefix."
     },
     "types": {
       "title": "Types across repositories",
