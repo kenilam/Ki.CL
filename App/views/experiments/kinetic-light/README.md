@@ -169,25 +169,9 @@ along, on an acoustic kit or a drum machine, or not at all.
     1.6 seconds of real time, so it pulls back into the ball while the music
     is paused and grows again as it moves, a faint copy of the trail under the floor and a soft vertical streak
     beneath it for the reflection.
-  - The loop has no seam on screen. The next copy of the score lies a few bars'
-    width of empty floor after this one's last barline (`widthOf`). A round in
-    `context/stage-context/playhead.ts` is the 1.2 second lead, the song and the five-second
-    hold. During the hold each ball rises off its last note toward a point in
-    the air halfway across the gap, short of the next round's first note, and
-    the camera moves forward with it. While "Play again?" is up the Transport is
-    paused, so the balls drift in the air on the page's own clock. Pausing
-    mid-song doesn't freeze them: `ease` keeps the scene's time running at a
-    speed that dies away over about a third of a second, so the balls slow to a
-    stop along their paths. Once they're down to half speed, a gentle drift a
-    little above their notes fades in. On resume they speed up again while the music catches up to them, and the
-    Transport pauses the hold early by the same amount so the slowdown ends
-    before the next round. On replay they
-    swoop forward and down onto their first notes on an eased curve as the music
-    starts. `unwrap` keeps the clock counting through each round, and a jump
-    back to the lead-in, from a stop or a new arrangement, starts again from the
-    first round. The sheet draws this round's copy and the one before it. The
-    next copy stays hidden while the balls fly toward it, and fades in under
-    them as the next round starts.
+  - The loop has no seam on screen. The next copy of the score lies a few bars' width of empty floor after this one's last barline (`widthOf`). A round in `context/stage-context/playhead.ts` is the 1.2 second lead, the song and the five-second hold. During the hold each ball rises off its last note toward a point in the air halfway across the gap, short of the next round's first note, and the camera moves forward with it. While "Play again?" is up the Transport is paused, so the balls drift in the air on the page's own clock. `unwrap` keeps the clock counting through each round, and a jump back to the lead-in, from a stop or a new arrangement, starts again from the first round. The sheet draws this round's copy and the one before it. The next copy stays hidden while the balls fly toward it, and fades in under them as the next round starts.
+  - Pausing mid-song doesn't freeze the balls: `ease` keeps the scene's time running at a speed that dies away over about a third of a second, so the balls slow to a stop along their paths. Once they're down to half speed, a gentle drift a little above their notes fades in. On resume they speed up again while the music catches up to them, and the Transport pauses the hold early by the same amount so the slowdown ends before the next round.
+  - On replay the balls swoop forward and down onto their first notes on an eased curve as the music starts.
   - `camera/shots.ts` picks a shot from the time: from above the staves, a
     sweep from the front, low along the floor, or down the staff lines. It
     changes at each of the arrangement's sections, or every eight bars
