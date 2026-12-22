@@ -30,6 +30,8 @@ jobs:
       # No --fix here: CI reports, it does not rewrite.
       - run: yarn oxlint
 
+      - run: node scripts/structure.mjs
+
       # Type checking is left out. `api/*` types come from App/@mf-types, which
       # is generated from a running Backend and is not committed.
       - run: yarn build:client
