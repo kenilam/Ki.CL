@@ -30,10 +30,14 @@ const Limits: React.FunctionComponent = () => {
         {t('article.limits.title', { context: 'person' })}
       </Heading>
       <Text is='p'>{t('article.limits.session')}</Text>
-      <Text is='p'>{t('article.limits.token')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.limits.token')}</Markdown>
+      </Text>
       <Text is='p'>{t('article.limits.turnstile')}</Text>
       <Text is='p'>{t('article.limits.network')}</Text>
-      <Text is='p'>{t('article.limits.counts')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.limits.counts')}</Markdown>
+      </Text>
       <Text is='p'>
         <Markdown>{t('article.limits.refused')}</Markdown>
       </Text>

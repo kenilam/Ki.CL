@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Components
-import { Heading, Text } from 'design/components';
+import { Heading, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -15,7 +15,9 @@ const PubSub: React.FunctionComponent = () => {
         {t('article.sending.title', { context: 'pub_sub' })}
       </Heading>
       <Text is='p'>{t('article.sending.pub_sub')}</Text>
-      <Text is='p'>{t('article.sending.broker')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.sending.broker')}</Markdown>
+      </Text>
     </>
   );
 };
