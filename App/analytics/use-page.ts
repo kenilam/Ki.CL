@@ -8,6 +8,20 @@ const MIN_ENGAGED_MS = 500;
 let previousPath: string | undefined;
 
 /**
+ * Where a visit came from: the page the browser names, and the `utm_source` tag
+ * an assistant or a newsletter puts on its links, which survives where an app
+ * sends no referrer. The rest of the query string is never kept.
+ */
+const arrival = () => {
+  const { search } = window.location;
+
+  return {
+    referrer: document.referrer || undefined,
+    source: new URLSearchParams(search).get('utm_source') ?? undefined,
+  };
+};
+
+/**
  * One page view per path, with the time the page was visible and how far down
  * it was read, in quarters. Both are sent whenever the tab is hidden, since
  * that may be the last chance, and again when the route changes. A page can
@@ -24,7 +38,7 @@ function usePage(path: string | null) {
       enqueue({
         type: 'pageview',
         path,
-        referrer: previousPath ?? (document.referrer || undefined),
+        ...(previousPath ? { referrer: previousPath } : arrival()),
       });
 
       previousPath = path;

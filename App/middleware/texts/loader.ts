@@ -35,6 +35,13 @@ const createLoader = (
     }
   };
 
+  /**
+   * The headers a question is about to go out for. It leaves once the code
+   * that is running has finished, so every namespace met in one pass, such as
+   * the walk over the pages at startup, goes in one question.
+   */
+  const due = new Set<string>();
+
   const refresh = (accept: string) => {
     const now = Date.now();
 
@@ -51,7 +58,16 @@ const createLoader = (
       store.forget();
     }
 
-    void load(accept);
+    if (due.has(accept)) {
+      return;
+    }
+
+    due.add(accept);
+
+    queueMicrotask(() => {
+      due.delete(accept);
+      void load(accept);
+    });
   };
 
   /** A namespace another repo owns is asked for from the first time a page reads it. */

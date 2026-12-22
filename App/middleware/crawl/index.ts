@@ -1,6 +1,7 @@
 import type { Express, Response } from 'express';
 
 import { card } from './card';
+import { noted } from '@/middleware/readers';
 import type { ServerTexts } from '@/middleware/texts';
 
 import {
@@ -71,7 +72,7 @@ const applyCrawl = (
   // Asks for every page's words once, so the first visitor's page has them.
   previews(source.texts);
 
-  app.get(TWIN, async (request, response) => {
+  app.get(TWIN, noted('twin'), async (request, response) => {
     const { body, complete } = await source.texts.written(
       request.get('accept-language'),
       (texts) => {
@@ -92,7 +93,7 @@ const applyCrawl = (
   });
 
   Object.entries(DOCUMENTS).forEach(([path, { type, write }]) => {
-    app.get(path, async (_request, response) => {
+    app.get(path, noted('document'), async (_request, response) => {
       const { body, complete } = await source.texts.written('', (texts) => {
         return write({ ...source, texts });
       });
