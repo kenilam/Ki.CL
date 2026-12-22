@@ -24,7 +24,7 @@
       "dates": "Mar 2023 – Present",
       "points": {
         "ai_workflows": "Built end-to-end test workflows on internal [LLMs](https://en.wikipedia.org/wiki/Large_language_model) and [Playwright](https://playwright.dev/) [MCP](https://modelcontextprotocol.io/): QA agents test applications through headless [Chromium](https://www.chromium.org/) and the automated deployment pipelines.",
-        "design_system": "Designed the shared design systems that multiple products build on.",
+        "design_system": "Designed the shared design systems that more than 10 products build on.",
         "design_systems": "$t(experience.apple.points.design_system) Also built marketing and enterprise design systems.",
         "federation": "Designed a federated platform that replaced a PHP system: a [Module Federation](https://module-federation.io/) front end and an [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ [Node.js](https://nodejs.org/), [PHP](https://www.php.net/) and [Swift](https://www.swift.org/) subgraphs. More than 10 mini-apps use the shared component library and the graph.",
         "federation_manager": "Designed a federated platform: a [Module Federation](https://module-federation.io/) front end and an [Apollo Federation](https://www.apollographql.com/docs/federation/) gateway across 20+ subgraphs. More than 10 mini-apps use the shared component library and the graph.",
