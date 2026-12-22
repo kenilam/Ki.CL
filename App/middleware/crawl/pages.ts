@@ -10,7 +10,7 @@ import {
 } from '@/views/routes';
 
 const INDEXED: readonly (Pick<Post, 'to'> &
-  Partial<Pick<Post, 'published'>>)[] = [
+  Partial<Pick<Post, 'modified' | 'published'>>)[] = [
   { to: PAGES.home },
   ...ROUTES,
   ...EXPERIMENTS,

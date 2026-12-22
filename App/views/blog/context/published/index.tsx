@@ -1,10 +1,12 @@
 import React from 'react';
 
+import * as Tb from 'react-icons/tb';
+
 // Components
-import { Text } from 'design/components';
+import { Badge, Layout } from 'design/components';
 
 // Hooks
-import { useTranslation } from 'design/hooks';
+import { useResponsive, useTranslation } from 'design/hooks';
 
 // Constants
 import { POSTS, type Post } from '@/views/routes';
@@ -12,7 +14,8 @@ import { POSTS, type Post } from '@/views/routes';
 type Props = Pick<Post, 'to'>;
 
 const Published: React.FunctionComponent<Props> = ({ to }) => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation('blog');
+  const { isNarrow } = useResponsive();
   const post = POSTS.find((each) => {
     return each.to === to;
   });
@@ -21,19 +24,44 @@ const Published: React.FunctionComponent<Props> = ({ to }) => {
     return null;
   }
 
+  const { format } = new Intl.DateTimeFormat(i18n.language, {
+    day: 'numeric',
+    month: isNarrow ? 'short' : 'long',
+    timeZone: 'UTC',
+    year: 'numeric',
+  });
+
   return (
-    <Text
-      className='kicl-font-family-mono'
-      dateTime={post.published}
-      dense
-      is='time'
-      variant='secondary'
+    <Layout
+      alignItems='center'
+      display='flex'
+      gap='narrow'
+      justifyContent='start'
+      wrap
     >
-      {new Intl.DateTimeFormat(i18n.language, {
-        dateStyle: 'long',
-        timeZone: 'UTC',
-      }).format(new Date(post.published))}
-    </Text>
+      <span>
+        <Badge
+          dateTime={post.published}
+          is='time'
+          size='small'
+          variant='secondary'
+        >
+          <Tb.TbClock title={t('published')} />
+          {format(new Date(post.published))}
+        </Badge>
+        {post.modified ? (
+          <Badge
+            dateTime={post.modified}
+            is='time'
+            size='small'
+            variant='secondary'
+          >
+            <Tb.TbEdit title={t('updated')} />
+            {format(new Date(post.modified))}
+          </Badge>
+        ) : null}
+      </span>
+    </Layout>
   );
 };
 
