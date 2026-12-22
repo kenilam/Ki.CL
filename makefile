@@ -83,6 +83,15 @@ gcp.analytics:
 		--freshness="$(or $(SINCE),1d)" --limit="$(or $(LIMIT),200)" \
 		--format='table(timestamp.date(tz=LOCAL):label=TIME, jsonPayload.analytics.region:label=FROM, jsonPayload.analytics.city:label=CITY, jsonPayload.analytics.path:label=PATH, jsonPayload.analytics.target:label=TARGET, jsonPayload.analytics.value:label=VALUE, jsonPayload.analytics.referrer:label=REFERRER, jsonPayload.analytics.source:label=SOURCE, jsonPayload.analytics.reader:label=READER, jsonPayload.analytics.form:label=FORM, jsonPayload.analytics.status:label=STATUS, jsonPayload.analytics.session:label=SESSION)'
 
+# The page views an assistant sent: a visit's first page view whose referrer or utm_source names one.
+# `make gcp.analytics.assistants SINCE=30d`. It is a floor: an assistant that sends neither can't be told from a typed address.
+# A new assistant is added to ASSISTANTS, a regular expression over both fields.
+ASSISTANTS := chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|chat\.mistral\.ai|chat\.deepseek\.com|grok\.com
+gcp.analytics.assistants:
+	@gcloud logging read 'resource.type="cloud_run_revision" AND jsonPayload.analytics.type="pageview" AND (jsonPayload.analytics.referrer=~"$(ASSISTANTS)" OR jsonPayload.analytics.source=~"$(ASSISTANTS)")' \
+		--freshness="$(or $(SINCE),7d)" --limit="$(or $(LIMIT),200)" \
+		--format='table(timestamp.date(tz=LOCAL):label=TIME, jsonPayload.analytics.region:label=FROM, jsonPayload.analytics.path:label=PATH, jsonPayload.analytics.referrer:label=REFERRER, jsonPayload.analytics.source:label=SOURCE)'
+
 # This repo's English, sent to KICL_I18N_URL in .env the way each deploy's Words step sends it. A release later, words.prune also removes the keys the files no longer have.
 words:
 	@node --env-file-if-exists=.env scripts/words.mjs App/locales
