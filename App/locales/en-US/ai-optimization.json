@@ -1,0 +1,141 @@
+{
+  "article": {
+    "apart": {
+      "data": "The head also carries [JSON-LD](https://json-ld.org/), which states in a form a machine can read that the site is one person’s, who that person is, and that a post is a [`BlogPosting`](https://schema.org/BlogPosting) with an author and a date.",
+      "language": "The site speaks several languages at one address, chosen by the `Accept-Language` header. The server-written words follow that header too, and the response says so with [`Vary: Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary). A crawler that sends no language gets English.",
+      "missing": "An address that is no page answers `404`. The server works this out the way the app’s router does, so the two agree.",
+      "own": "Each page now has its own title, such as “Tree of Life - Ki.CL”, and names its one address with [`rel=canonical`](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).",
+      "title": "Telling one page from another"
+    },
+    "changed": {
+      "markdown": "The Markdown addresses went from `404` to `200`.",
+      "rich": "Google’s [Rich Results Test](https://search.google.com/test/rich-results) read one post after the release and found two valid items in it, an article and its breadcrumbs. I didn’t run it before the release, and I tested only that page.",
+      "title": "What changed, and what I don’t know yet",
+      "unknown": "I don’t know yet whether any of this changes where the site shows up, in search or in an assistant’s answer.",
+      "words": "Before, the HTML of all twelve pages I measured had no words in its main content. After, they had between 87 and 2,853, depending on the page."
+    },
+    "got": {
+      "asked": "I asked my own site for its [About page](/about) the way a program would, with `curl`, and read what came back.",
+      "demo": {
+        "address": "Address",
+        "browser": "A browser",
+        "caption": "This replays what the site answered on December 21, before the fix. Pick an address, then switch who is reading.",
+        "drew": "What a browser drew from it",
+        "held": "What a program was left holding",
+        "nowhere": "No page lives at this address, so the app took a person to the home page. A program never found that out.",
+        "program": "A program",
+        "reader": "Reader"
+      },
+      "person": "A person never saw any of this. In a browser the site loads, checks that you’re a person, fetches its words and draws the page. It had worked that way for months, and I had only ever looked at it in a browser.",
+      "spinner": "It was a head, a loading spinner and one line telling me to turn on JavaScript. None of the page’s words were in it. The same was true of every page: the resume, each experiment, both blog posts.",
+      "status": "Every address also answered `200 OK` with the title “Ki.CL”. That included addresses that don’t exist. `/no-such-page` was, as far as a program could tell, a real page with the same name as all the others.",
+      "title": "The page a crawler got"
+    },
+    "readers": {
+      "all": "AIO, AI optimization, is the name I’ve seen for the last two together. On this site it came down to putting each page’s words where a program that runs no script can read them.",
+      "assistant": "AEO, answer engine optimization, is for an assistant fetching one page because someone asked it a question about me or my work. From my site it wanted the words with as little markup around them as possible.",
+      "found": "In December I found out what my site was giving all three.",
+      "model": "GEO, generative engine optimization, is for a crawler that collects text for an AI model. The ones I’m aware of fetch the HTML and don’t run JavaScript. I haven’t measured which crawlers run script; that is general knowledge, not something I tested. From my site it got whatever was in the HTML and nothing else.",
+      "names": "It has been joined by newer names: GEO, AEO and AIO. People use them loosely, and I haven’t measured how any answer engine picks its sources. So I’ll define each one by the reader behind it and what that reader asked my site for.",
+      "only": "For years the only program I thought about reading my site was a search crawler, and the work of helping it was called SEO, search engine optimization.",
+      "search": "SEO is for a search crawler. It fetches a page, may run its JavaScript, and indexes what it finds. From my site it wanted a title, a description, one address per page, and an honest status code.",
+      "title": "Three readers that aren’t people"
+    },
+    "references": {
+      "blog_posting": "[BlogPosting](https://schema.org/BlogPosting) on Schema.org",
+      "canonical": "[How to specify a canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), in Google Search Central",
+      "json_ld": "[JSON-LD](https://json-ld.org/), the format the head’s data is written in",
+      "llms": "[The /llms.txt file](https://llmstxt.org/), the proposal `/llms.txt` follows",
+      "rich_results": "[Rich Results Test](https://search.google.com/test/rich-results), by Google",
+      "spam": "[Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies), which cover cloaking",
+      "title": "Further reading",
+      "turnstile": "[Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), the session check",
+      "vary": "[Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) on MDN"
+    },
+    "ruled": {
+      "cloaking": "Serving different pages to bots is cloaking, which Google’s [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) forbid. Whatever a crawler gets, a person has to be able to get too.",
+      "copy": "Writing a second, static copy of each page for crawlers would go stale the first time I edited a page.",
+      "headless": "Printing each page with a headless browser fails for the same reason crawlers do: the session check stops it.",
+      "server": "Rendering the React pages on the server was the obvious answer. For this site it meant running every remote app, the data client and the session on the server too. That is a second build of the whole site.",
+      "title": "What I ruled out"
+    },
+    "tab": {
+      "crawler": "A crawler that runs script would have indexed the second one.",
+      "replaced": "One more thing surfaced while I was in there. The server now sent “Tree of Life - Ki.CL”, and then the app replaced it with a title built from the address: “Ki.CL | experiments | tree-of-life”.",
+      "same": "Each page now writes its own title from the same words as its main heading, in the same shape the server uses. The shape is one translated pattern that both read, so the two can’t disagree.",
+      "title": "The tab title"
+    },
+    "why": {
+      "app": "The site is a React app. Its pages come from several small apps loaded at runtime, and its words come from an API in the reader’s language.",
+      "check": "The API sits behind a session check. Before it answers anything, the browser has to pass [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), which exists to tell people from programs.",
+      "demo": {
+        "caption": "Pick a reader to see how far it gets.",
+        "ends": {
+          "headless": "It ends with a spinner.",
+          "person": "It ends with the page.",
+          "plain": "It ends with the HTML it was sent: a head and a spinner."
+        },
+        "headless": "A headless browser",
+        "person": "A person’s browser",
+        "plain": "A crawler that runs no script",
+        "reader": "Reader",
+        "states": {
+          "passed": "Passed",
+          "stopped": "Stopped here",
+          "unreached": "Never reached"
+        },
+        "steps": {
+          "check": "The check passes",
+          "script": "The script starts",
+          "words": "The API answers with the words"
+        }
+      },
+      "gate": "I had built a gate against bots in front of the only place my content lived, and then wondered why bots couldn’t read it.",
+      "google": "I didn’t know whether Google’s renderer passes that check on my site, so I decided not to depend on it. I measured it after the fix, with Search Console’s URL inspection: the renderer couldn’t load Turnstile’s script, the rendered HTML held the spinner, and the screenshot was blank.",
+      "steps": "So a page’s words arrived in three steps: the script starts, the check passes, the API answers. A reader that runs no script never reaches the first step. A headless browser reaches the second and stops there, because failing that check is what the check is for.",
+      "title": "Why the words weren’t there"
+    },
+    "writes": {
+      "demo": {
+        "ask": "Ask for this page as a program",
+        "caption": "This asks the server for the page you’re reading, the way a program would, and shows the words it sends back in your language. Line breaks are added so the HTML is easier to read.",
+        "failed": "The server didn’t answer. Try again in a moment.",
+        "html": "The HTML",
+        "markdown": "The Markdown",
+        "none": "This answer held no words.",
+        "view": "Form",
+        "words_one": "{{count}} word",
+        "words_other": "{{count}} words"
+      },
+      "head": "The server already filled in each page’s head on every request. I taught it to write the page’s words as well.",
+      "markdown": "The same words are also served as Markdown. `/about.md` is the About page with nothing but its text, and [`/llms.txt`](https://llmstxt.org/) lists every page with a line about each and a link to its Markdown.",
+      "one": "There is one copy of the words. The page a person sees and the HTML a crawler reads come from the same keys, so they can’t drift apart.",
+      "outline": "Each page has a small outline beside it: a list of its content keys in reading order, saying which is a heading, which a paragraph, which a list item. The server reads those words from the same API the browser uses, with its own key instead of a session, and writes them into the HTML as plain headings, paragraphs and links.",
+      "title": "What the server writes now"
+    },
+    "wrong": {
+      "beside": "The words now sit beside the app’s root, where React leaves them alone, and they start hidden. A visitor sees the spinner. Once the session check passes, the app removes the words.",
+      "demo": {
+        "again": "Play it again",
+        "caption": "Pick what happens to the session check and watch what a visitor sees. The plain text is the words the server wrote.",
+        "case": "The session check",
+        "ends": {
+          "fails": "The app shows its error. Three seconds in, the CSS rule shows the words under it.",
+          "passes": "The app draws the page and removes the words. Nobody sees them.",
+          "script": "With no script there is no spinner and no wait. The words show at once."
+        },
+        "error": "Could not load the site",
+        "fails": "It fails",
+        "passes": "It passes",
+        "script": "JavaScript is off"
+      },
+      "everyone": "The first version showed those words to everyone. For the second before the app drew the page, a visitor saw the whole article as unstyled text in a narrow column, and then it was replaced. It looked broken.",
+      "replaced": "It was also less useful than I thought. React replaces everything inside its root element when it starts. A reader that ran the script and then failed the session check ended up with an error page and no words at all.",
+      "three": "If nothing removes them, a CSS rule shows them after three seconds. That covers a failed check and a script that never arrives. A reader with JavaScript turned off sees them at once.",
+      "title": "The part I got wrong"
+    }
+  },
+  "demo": {
+    "label": "A demo for this section"
+  }
+}

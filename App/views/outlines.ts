@@ -7,6 +7,8 @@ import { PATH as ARCHITECTURE_PATH } from '@/views/workshop/architecture/constan
 import { PATH as I18N_PATH } from '@/views/workshop/i18n/constants';
 
 import { OUTLINE as ABOUT } from './about/outline';
+import { TO as AI_OPTIMIZATION_TO } from './blog/ai-optimization/constants';
+import { OUTLINE as AI_OPTIMIZATION } from './blog/ai-optimization/outline';
 import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/constants';
 import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
 import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
@@ -29,6 +31,10 @@ const OUTLINES = new Map<
 >([
   [PAGES.about, { namespace: 'about', outline: ABOUT }],
   [PAGES.resume, { namespace: 'resume', outline: RESUME }],
+  [
+    AI_OPTIMIZATION_TO,
+    { namespace: 'ai-optimization', outline: AI_OPTIMIZATION },
+  ],
   [
     ANCHOR_POSITIONING_TO,
     { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },

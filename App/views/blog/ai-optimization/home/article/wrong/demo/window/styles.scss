@@ -1,0 +1,87 @@
+.kicl--views--blog--ai-optimization__wrong {
+  &__window {
+    --kicl--views--blog--ai-optimization__wrong--check: 1.2s;
+    --kicl--views--blog--ai-optimization__wrong--wait: 3s;
+
+    background-color: var(--kicl-surface-color);
+    border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+    min-block-size: var(--kicl-size-12x);
+  }
+
+  &__busy,
+  &__page,
+  &__fault,
+  &__words {
+    padding: var(--kicl-gutter);
+  }
+
+  &__busy {
+    animation: kicl--views--blog--ai-optimization__wrong--leave 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--check) forwards;
+  }
+
+  &__page,
+  &__fault {
+    animation: kicl--views--blog--ai-optimization__wrong--appear 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--check) backwards;
+  }
+
+  // The rule the page itself uses: hidden until the wait is over, unless something removes the words first.
+  &__words {
+    animation: kicl--views--blog--ai-optimization__wrong--appear 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--wait) backwards;
+    font:
+      1rem/1.6 system-ui,
+      sans-serif;
+  }
+
+  &__wait {
+    animation: kicl--views--blog--ai-optimization__wrong--wait
+      var(--kicl--views--blog--ai-optimization__wrong--wait) linear forwards;
+    background-color: var(--kicl-color-info);
+    block-size: var(--kicl-size-2px);
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  &__window--passes &__fault,
+  &__window--passes &__words,
+  &__window--passes &__wait,
+  &__window--fails &__page,
+  &__window--script &__busy,
+  &__window--script &__page,
+  &__window--script &__fault,
+  &__window--script &__wait {
+    display: none;
+  }
+
+  &__window--script &__words {
+    animation: none;
+  }
+}
+
+@keyframes kicl--views--blog--ai-optimization__wrong--appear {
+  from {
+    block-size: 0;
+    overflow: hidden;
+    padding-block: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kicl--views--blog--ai-optimization__wrong--leave {
+  to {
+    block-size: 0;
+    overflow: hidden;
+    padding-block: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kicl--views--blog--ai-optimization__wrong--wait {
+  from {
+    inline-size: 0;
+  }
+}
