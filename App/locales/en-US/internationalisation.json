@@ -1,8 +1,8 @@
 {
   "full_name": "Internationalization",
   "article": {
-    "intro": "All the original text lives in English files alongside the code that uses it. Translations are generated automatically and stored separately. The same system handles everything from page content and validation errors to API responses and emails. There's no manual translation workflow and no language-specific logic in individual components.",
-    "switcher_caption": "The language switcher, with each language's current status. Picking a language here loads the greeting in that language without changing the rest of the page.",
+    "intro": "All the original text lives in English files alongside the code that uses it. Translations are generated automatically and stored separately. The same system handles everything from page content and validation errors to API responses and emails. There’s no manual translation workflow and no language-specific logic in individual components.",
+    "switcher_caption": "The language switcher, with each language’s current status. Picking a language here loads the greeting in that language without changing the rest of the page.",
     "switcher_preview": "Hello, world!",
     "why": {
       "title": "Why I built it",
@@ -10,9 +10,9 @@
       "intro": "That meant setting a few rules before writing the code:",
       "source": "English is the source of truth. Every string lives in an English locale file and is referenced by key.",
       "backend": "The same translation system handles frontend content and backend messages, including validation errors, API responses and emails.",
-      "platform": "Language negotiation uses the browser's [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header. There's no need for a separate cookie, query parameter or custom header to maintain the same information.",
-      "complete": "A page uses one language. If a translation isn't complete, the system falls back to the next language in the reader's preferences rather than mixing languages.",
-      "no_code": "Adding a language or changing a string shouldn't require changes to application components."
+      "platform": "Language negotiation uses the browser’s [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header. There’s no need for a separate cookie, query parameter or custom header to maintain the same information.",
+      "complete": "A page uses one language. If a translation isn’t complete, the system falls back to the next language in the reader’s preferences rather than mixing languages.",
+      "no_code": "Adding a language or changing a string shouldn’t require changes to application components."
     },
     "how": {
       "title": "How it works",
@@ -47,71 +47,71 @@
       "result_script": "Traditional Chinese",
       "preference_excluded": "`de;q=0.9, fr;q=0`, with German incomplete",
       "result_excluded": "English",
-      "note": "In the last example French isn't considered, because `q=0` excludes it."
+      "note": "In the last example French isn’t considered, because `q=0` excludes it."
     },
     "serving": {
       "title": "Serving the selected language",
       "once": "The API works out the language list once per request, in a middleware, and stores it in an [`AsyncLocalStorage`](https://nodejs.org/api/async_context.html) for the rest of that request. Any code that runs while the request is handled can read it without the list being passed through every function call.",
-      "backend": "This is what lets the backend translate its own messages. A resolver can throw `translate('api', 'error_user_not_found')` without knowing which language the reader prefers. Validation errors, the [Image Agent](/experiments/image-agent)'s fixed replies and emails work the same way. Work that carries on after the request returns, such as the Image Agent drawing a picture, keeps the language list of the request that started it.",
+      "backend": "This is what lets the backend translate its own messages. A resolver can throw `translate('api', 'error_user_not_found')` without knowing which language the reader prefers. Validation errors, the [Image Agent](/experiments/image-agent)’s fixed replies and emails work the same way. Work that carries on after the request returns, such as the Image Agent drawing a picture, keeps the language list of the request that started it.",
       "query": "The `Translations` query returns every string for the namespaces a page asks for, in the first eligible language, and names that language in the `Content-Language` response header. The page starts in the language the API selected, so the language switcher always shows the language being displayed.",
-      "header_only": "The language is never sent in a request body. The API client sets the `Accept-Language` header itself, with the page's current language first and the browser's preferences after it. Choosing a language in the switcher changes that header and nothing else."
+      "header_only": "The language is never sent in a request body. The API client sets the `Accept-Language` header itself, with the page’s current language first and the browser’s preferences after it. Choosing a language in the switcher changes that header and nothing else."
     },
     "translating": {
       "title": "Translation",
       "job": "Translations are generated by a script, `make translations.translate`, which a GitHub workflow runs every day. It works through each language and namespace and only sends strings that are missing or whose English source has changed.",
-      "prompt": "The model receives one namespace's strings as JSON in a single request, along with the namespace and each string's key. The keys carry useful context: `action_send` is a button label and `error_user_not_found` is an error message. The prompt asks for a plain tone and a length close to the English.",
+      "prompt": "The model receives one namespace’s strings as JSON in a single request, along with the namespace and each string’s key. The keys carry useful context: `action_send` is a button label and `error_user_not_found` is an error message. The prompt asks for a plain tone and a length close to the English.",
       "tokens": "Some parts of a string have to come back exactly as they were sent:",
       "token_placeholders": "placeholders, such as `{{count}}`",
       "token_references": "references to other strings, such as `$t(links.github)`",
       "token_code": "inline code and link targets",
       "token_markdown": "Markdown formatting",
-      "checks": "The job checks every response. If a string doesn't match, it retries that string once, then leaves it out if it still fails. Those strings are tried again on the next run.",
-      "size": "A whole namespace fits in one request because the limit that matters is the reply, not the request. Gemini accepts about a million tokens but returns at most 65,536, and a translation usually runs longer than the English. The largest namespace is about 36,000 tokens in English, and the languages I measured came back up to 27% longer. If a reply is cut off anyway, it can't be parsed as JSON, so the job splits those strings in half and sends each half again.",
+      "checks": "The job checks every response. If a string doesn’t match, it retries that string once, then leaves it out if it still fails. Those strings are tried again on the next run.",
+      "size": "A whole namespace fits in one request because the limit that matters is the reply, not the request. Gemini accepts about a million tokens but returns at most 65,536, and a translation usually runs longer than the English. The largest namespace is about 36,000 tokens in English, and the languages I measured came back up to 27% longer. If a reply is cut off anyway, it can’t be parsed as JSON, so the job splits those strings in half and sends each half again.",
       "plurals": "Plural rules also differ between languages. English has two plural forms, Japanese has one and Arabic has six. The job asks for the forms each language needs, using the plural categories [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) reports for it, and the API uses the same rules to choose between them.",
-      "notes": "A language's name doesn't always say how it should be written. Traditional Chinese on this site follows the standard written Chinese used in Hong Kong rather than spoken Cantonese, so its record in `locales` carries a note that the prompt includes.",
-      "providers": "Requests go to Gemini first, then OpenAI, then Groq, using the same failover as the Image Agent. What happens when one refuses depends on the limit it reports. A per-minute limit refills on its own, so that model is skipped until it does, and if every model is waiting, the job waits too. A daily limit passes the work to the next model. When every model is out for the day, the run stops and the next one continues where it left off. Running out of quota isn't treated as a failure."
+      "notes": "A language’s name doesn’t always say how it should be written. Traditional Chinese on this site follows the standard written Chinese used in Hong Kong rather than spoken Cantonese, so its record in `locales` carries a note that the prompt includes.",
+      "providers": "Requests go to Gemini first, then OpenAI, then Groq, using the same failover as the Image Agent. What happens when one refuses depends on the limit it reports. A per-minute limit refills on its own, so that model is skipped until it does, and if every model is waiting, the job waits too. A daily limit passes the work to the next model. When every model is out for the day, the run stops and the next one continues where it left off. Running out of quota isn’t treated as a failure."
     },
     "availability": {
       "title": "Language availability",
       "complete": "A language becomes available only when it has a translation for every string. The check compares it with the English source and ignores plural suffixes, because Chinese uses one plural form where English uses two.",
-      "run": "While the job is translating a language, it keeps a record of the run in MongoDB and updates it before each namespace. A record that hasn't been updated for five minutes is treated as a run that stopped without cleaning up.",
-      "switcher": "The language switcher subscribes to the status of every language. Complete languages can be selected. Incomplete ones are disabled and show a warning icon, or a spinner while they're being translated. A language becomes available within about a minute of its last string being written.",
-      "adding": "Adding a language is a data change. `make locales.add TAG=it-CH` adds a record to the `locales` collection, the next translation run fills in every string, and the language becomes available once it's complete. Its name in the switcher comes from [`Intl.DisplayNames`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames), so nothing else has to be written.",
+      "run": "While the job is translating a language, it keeps a record of the run in MongoDB and updates it before each namespace. A record that hasn’t been updated for five minutes is treated as a run that stopped without cleaning up.",
+      "switcher": "The language switcher subscribes to the status of every language. Complete languages can be selected. Incomplete ones are disabled and show a warning icon, or a spinner while they’re being translated. A language becomes available within about a minute of its last string being written.",
+      "adding": "Adding a language is a data change. `make locales.add TAG=it-CH` adds a record to the `locales` collection, the next translation run fills in every string, and the language becomes available once it’s complete. Its name in the switcher comes from [`Intl.DisplayNames`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames), so nothing else has to be written.",
       "batch": "The completeness rule makes large additions awkward. Adding hundreds of English strings to production would make every available language incomplete until they were translated, and readers would get English in the meantime.",
       "batch_order": "So a large batch goes through a development database first. The strings are seeded and translated there, and the translations are copied to production before the English. By the time production counts the new strings, the translations are already in place, so no language drops out. Only the languages that are already available have to be ready, because the others are hidden anyway."
     },
     "rtl": {
       "title": "Right-to-left languages",
-      "intro": "Arabic reads from right to left, so translating its words isn't enough. The page has to mirror too.",
+      "intro": "Arabic reads from right to left, so translating its words isn’t enough. The page has to mirror too.",
       "dir": "Most of that comes from the browser. When the language changes, the site sets [`dir`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir) on the `<html>` element. The design system writes spacing and position with [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values) such as `margin-inline-start` rather than `left` or `right`, so rows reverse and text moves to the other edge without any code written for Arabic.",
       "gaps": "That covers the layout, but not everything on the page. When I went through the site in Arabic, a few things were still wrong.",
       "title_arrows": "Arrows",
-      "arrows": "`dir` changes the order of things, but it doesn't redraw an icon. Arrows kept pointing right, so the breadcrumb pointed backwards.",
-      "arrows_fix": "Icons that point along the reading direction now use a `kicl-rtl-mirror` class, which flips them on right-to-left pages. Media controls stay as they are, because playback doesn't follow reading direction.",
+      "arrows": "`dir` changes the order of things, but it doesn’t redraw an icon. Arrows kept pointing right, so the breadcrumb pointed backwards.",
+      "arrows_fix": "Icons that point along the reading direction now use a `kicl-rtl-mirror` class, which flips them on right-to-left pages. Media controls stay as they are, because playback doesn’t follow reading direction.",
       "title_switch": "The switch",
-      "switch": "The switch moved its thumb with `translate`, which only knows left and right, so in Arabic the thumb slid out of its track. It now moves with `margin-inline-start`, which follows the page's direction.",
+      "switch": "The switch moved its thumb with `translate`, which only knows left and right, so in Arabic the thumb slid out of its track. It now moves with `margin-inline-start`, which follows the page’s direction.",
       "title_code": "Code",
-      "code": "Code reads left to right in every language, but it was inheriting the page's direction. Punctuation ended up at the wrong end of each line, so `pre` and `code` now always run left to right.",
+      "code": "Code reads left to right in every language, but it was inheriting the page’s direction. Punctuation ended up at the wrong end of each line, so `pre` and `code` now always run left to right.",
       "title_flags": "Flags in the language menu",
-      "flags": "A flag emoji counts as a left-to-right character. In the language menu, that put Arabic's flag on the opposite side from every other row. Putting each name in a [`bdi`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi) element keeps it separate from the flag, so the flag lands on the same side in every row.",
+      "flags": "A flag emoji counts as a left-to-right character. In the language menu, that put Arabic’s flag on the opposite side from every other row. Putting each name in a [`bdi`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi) element keeps it separate from the flag, so the flag lands on the same side in every row.",
       "title_calendar": "The calendar",
-      "calendar": "The calendar's grid mirrored on its own, but its arrow keys didn't, so pressing Left moved to the day on the right. The keys now check the page's direction first.",
-      "calendar_language": "Its month and weekday names came from the browser's language, so an Arabic page could show English months. They now use the page's language.",
+      "calendar": "The calendar’s grid mirrored on its own, but its arrow keys didn’t, so pressing Left moved to the day on the right. The keys now check the page’s direction first.",
+      "calendar_language": "Its month and weekday names came from the browser’s language, so an Arabic page could show English months. They now use the page’s language.",
       "title_english": "English on an Arabic page",
-      "english": "The design system's docs were written in [MDX](https://mdxjs.com/) files that the translation job never read, so the Arabic pages showed English sentences with their periods at the wrong end. That text now lives in the database and is translated like everything else."
+      "english": "The design system’s docs were written in [MDX](https://mdxjs.com/) files that the translation job never read, so the Arabic pages showed English sentences with their periods at the wrong end. That text now lives in the database and is translated like everything else."
     },
     "implementation": {
       "title": "See the implementation",
-      "code": "The API, the translations in MongoDB and the translation job live in [Ki.CL-core](https://github.com/kenilam/Ki.CL-core). The frontend side, which loads each page's strings and follows `Content-Language`, lives in [Ki.CL]($t(common:url_host))."
+      "code": "The API, the translations in MongoDB and the translation job live in [Ki.CL-core](https://github.com/kenilam/Ki.CL-core). The frontend side, which loads each page’s strings and follows `Content-Language`, lives in [Ki.CL]($t(common:url_host))."
     },
     "limits": {
       "title": "Limits",
       "review": "Every translation is generated by a model and published without human review. A wrong translation can be fixed by editing its record, and the fix stays until the English source changes.",
       "variants": "Each regional variant, such as Canadian French, needs a complete translation of its own.",
-      "switching": "The page selects its language when it loads. If a preferred language becomes available while you're reading, the page switches to it on the next load.",
+      "switching": "The page selects its language when it loads. If a preferred language becomes available while you’re reading, the page switches to it on the next load.",
       "html": "The page title and description in the HTML, which search engines and link previews read, are always in English. The server fills them in the same way for every visitor.",
-      "rtl": "Arabic is the only right-to-left language on the site, so it's the only one I've tested.",
-      "examples": "Text inside the design system's live examples stays in English, because it has to match the code shown under it."
+      "rtl": "Arabic is the only right-to-left language on the site, so it’s the only one I’ve tested.",
+      "examples": "Text inside the design system’s live examples stays in English, because it has to match the code shown under it."
     }
   },
   "diagram": {
@@ -133,7 +133,7 @@
       "line_mongodb": "One row per string and language",
       "line_files": "locales/en-US in each repo",
       "line_models": "Gemini, OpenAI, Groq",
-      "line_job": "Daily, only what's missing",
+      "line_job": "Daily, only what’s missing",
       "edge_accept": "Accept-Language",
       "edge_content": "Content-Language",
       "edge_read": "read into memory",
@@ -142,8 +142,8 @@
       "edge_translate": "translate"
     },
     "direction": {
-      "title": "What dir does and doesn't cover",
-      "description": "Setting dir on the html element makes the browser mirror rows and columns, text alignment and logical spacing. It doesn't reach arrows, the switch's thumb, code, flags in the language menu or the calendar's arrow keys, which the site had to fix itself.",
+      "title": "What dir does and doesn’t cover",
+      "description": "Setting dir on the html element makes the browser mirror rows and columns, text alignment and logical spacing. It doesn’t reach arrows, the switch’s thumb, code, flags in the language menu or the calendar’s arrow keys, which the site had to fix itself.",
       "node_dir": "dir on <html>",
       "node_browser": "The browser mirrors",
       "node_site": "The site had to fix",
@@ -152,16 +152,16 @@
       "line_browser_text": "Text alignment",
       "line_browser_spacing": "Logical spacing",
       "line_site_arrows": "Arrows",
-      "line_site_switch": "The switch's thumb",
+      "line_site_switch": "The switch’s thumb",
       "line_site_code": "Code",
       "line_site_flags": "Flags in the language menu",
-      "line_site_calendar": "The calendar's arrow keys",
+      "line_site_calendar": "The calendar’s arrow keys",
       "edge_covers": "covers",
-      "edge_misses": "doesn't reach"
+      "edge_misses": "doesn’t reach"
     },
     "limits": {
       "title": "What happens to a request",
-      "description": "The translate job sends one namespace to the models, tried in order. A complete reply is checked and stored. A reply that's cut off is split in half and sent again. A per-minute limit skips that model until it refills, and the job waits if every model is waiting. A daily limit moves on to the next model, and the run stops when every model is out.",
+      "description": "The translate job sends one namespace to the models, tried in order. A complete reply is checked and stored. A reply that’s cut off is split in half and sent again. A per-minute limit skips that model until it refills, and the job waits if every model is waiting. A daily limit moves on to the next model, and the run stops when every model is out.",
       "node_job": "Translate job",
       "node_models": "Models",
       "node_complete": "Complete reply",

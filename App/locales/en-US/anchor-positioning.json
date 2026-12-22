@@ -1,16 +1,16 @@
 {
   "article": {
     "anchors": {
-      "ignored": "My first attempt at the second anchor didn't work. The back link was fixed to the viewport, outside the frame and further down the page. The browser wouldn't accept it as an anchor.",
+      "ignored": "My first attempt at the second anchor didn’t work. The back link was fixed to the viewport, outside the frame and further down the page. The browser wouldn’t accept it as an anchor.",
       "rule": "The spec calls these [acceptable anchor elements](https://drafts.csswg.org/css-anchor-position-1/#acceptable-anchor-element). In short, the anchor needs to be laid out before the element positioned against it. If the anchor is absolutely positioned too, it also needs to come first in the page. I moved the link inside the frame, positioned it absolutely in the same spot, and placed it before the dropdown. That did the trick.",
       "title": "Not everything can be an anchor"
     },
     "beyond": {
-      "demo": "Here's the design system's segmented control. Pick another animal and watch the highlight slide over to it.",
-      "has": "There's no JavaScript tracking which option is checked. [:has()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has) lets CSS give the checked option the anchor name. When you select another animal, the anchor moves with it, and a transition on `inset` makes the highlight slide across.",
+      "demo": "Here’s the design system’s segmented control. Pick another animal and watch the highlight slide over to it.",
+      "has": "There’s no JavaScript tracking which option is checked. [:has()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has) lets CSS give the checked option the anchor name. When you select another animal, the anchor moves with it, and a transition on `inset` makes the highlight slide across.",
       "label": "Animals",
-      "scope": "[anchor-scope](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/anchor-scope) keeps an anchor name within an element and everything inside it. Without it, two segmented controls on the same page would both highlight the second control's checked option, because the last element with that name wins.",
-      "thumb": "An anchored element doesn't have to be a panel. In the design system's segmented control, a pseudo-element draws the highlight, using `anchor()` for all four insets to follow the edges of the checked option.",
+      "scope": "[anchor-scope](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/anchor-scope) keeps an anchor name within an element and everything inside it. Without it, two segmented controls on the same page would both highlight the second control’s checked option, because the last element with that name wins.",
+      "thumb": "An anchored element doesn’t have to be a panel. In the design system’s segmented control, a pseudo-element draws the highlight, using `anchor()` for all four insets to follow the edges of the checked option.",
       "title": "Beyond dropdowns"
     },
     "browsers": {
@@ -18,38 +18,38 @@
       "versions": "Chrome has supported anchor positioning since version 125, Safari since 26 and Firefox since 147. I tested the version switcher in Chrome, Firefox 162 and Safari 26.6, in both left-to-right and right-to-left layouts."
     },
     "fallback": {
-      "back_up": "Try dragging the button to the bottom of the stage, then back up again. The dropdown stays above the button until there's no room above it.",
-      "order": "When the dropdown doesn't fit, the browser tries the options in [position-try-fallbacks](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-try-fallbacks) in order and picks the first one that works. For simpler cases, you don't need a custom rule: `flip-block`, `flip-inline` and `flip-start` can mirror the position you've already defined. Here, `flip-block` does the same as `--above`, while `flip-inline` moves the dropdown away from the end of the stage.",
-      "remembered": "Once the browser finds a position that works, it sticks with it until the dropdown overflows again. Even if the original position would fit now, it won't switch back. This is intentional: it stops the dropdown from jumping between positions as the available space changes.",
+      "back_up": "Try dragging the button to the bottom of the stage, then back up again. The dropdown stays above the button until there’s no room above it.",
+      "order": "When the dropdown doesn’t fit, the browser tries the options in [position-try-fallbacks](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-try-fallbacks) in order and picks the first one that works. For simpler cases, you don’t need a custom rule: `flip-block`, `flip-inline` and `flip-start` can mirror the position you’ve already defined. Here, `flip-block` does the same as `--above`, while `flip-inline` moves the dropdown away from the end of the stage.",
+      "remembered": "Once the browser finds a position that works, it sticks with it until the dropdown overflows again. Even if the original position would fit now, it won’t switch back. This is intentional: it stops the dropdown from jumping between positions as the available space changes.",
       "rule": "[`@position-try`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@position-try) lets you define another position for the browser to try. It only accepts certain properties: insets, margins, sizes, self-alignment, position-anchor and position-area.",
-      "site": "I use the same fallback strategy for every popover in the design system. It first tries the opposite side of the trigger, then tries centering the popover on either side. If there's still not enough room, it makes the popover smaller to fit whichever side has more space. That way, a popover near the edge of a phone screen can still find somewhere to open.",
-      "title": "When the first position doesn't fit"
+      "site": "I use the same fallback strategy for every popover in the design system. It first tries the opposite side of the trigger, then tries centering the popover on either side. If there’s still not enough room, it makes the popover smaller to fit whichever side has more space. That way, a popover near the edge of a phone screen can still find somewhere to open.",
+      "title": "When the first position doesn’t fit"
     },
     "fits": {
-      "above": "`flip-block` would mirror the new inset too, putting the dropdown in the wrong place. That's why I needed a custom option here. `--above` moves the dropdown above the button and resets the inset and alignment from the original position.",
-      "check": "When trying a fallback, the browser checks whether the dropdown fits inside its inset-modified containing block: the containing block reduced by the dropdown's insets. In these demos, that's the stage.",
-      "crop": "By default, the browser puts the dropdown where its CSS says, even when there's not enough room. If it extends beyond a container with `overflow: hidden`, the extra part gets clipped. That's where `position-try-fallbacks` comes in. You can give the browser other positions to try, such as above the button. It checks them in order and uses the first one where the dropdown fits. The demo below has no fallback yet. The button starts at the bottom of the stage, so the dropdown gets clipped.",
-      "ends": "The dropdown's area now ends where the back link starts, with `align-self: start` keeping it aligned with the button. When the dropdown is taller than the available space, it overflows its position area and moves above. If there's no back link on the page, `anchor()` falls back to `0px`, so the area ends at the edge of the containing block.",
-      "fixed": "The demo below runs this CSS, with the $t(arm:experiment)'s back link at the bottom of the stage. The dashed line marks the top of the link, where the dropdown's area now ends. The dropdown would fit below the button inside the stage, but not above the line, so `--above` moves it above the button. Drag the button to the top of the stage, and the dropdown goes back below it.",
-      "overlap": "There's another catch: the browser doesn't check whether the dropdown overlaps other elements. The $t(arm:experiment)'s version switcher sits beside a row of buttons, with a back link in the opposite corner. On a phone, the dropdown had enough room according to the browser, but ended up covering the back link.",
-      "second": "I fixed that by adding a second anchor. `anchor()` can refer to a different anchor by name, and you can give it a fallback value for when that anchor isn't there.",
+      "above": "`flip-block` would mirror the new inset too, putting the dropdown in the wrong place. That’s why I needed a custom option here. `--above` moves the dropdown above the button and resets the inset and alignment from the original position.",
+      "check": "When trying a fallback, the browser checks whether the dropdown fits inside its inset-modified containing block: the containing block reduced by the dropdown’s insets. In these demos, that’s the stage.",
+      "crop": "By default, the browser puts the dropdown where its CSS says, even when there’s not enough room. If it extends beyond a container with `overflow: hidden`, the extra part gets clipped. That’s where `position-try-fallbacks` comes in. You can give the browser other positions to try, such as above the button. It checks them in order and uses the first one where the dropdown fits. The demo below has no fallback yet. The button starts at the bottom of the stage, so the dropdown gets clipped.",
+      "ends": "The dropdown’s area now ends where the back link starts, with `align-self: start` keeping it aligned with the button. When the dropdown is taller than the available space, it overflows its position area and moves above. If there’s no back link on the page, `anchor()` falls back to `0px`, so the area ends at the edge of the containing block.",
+      "fixed": "The demo below runs this CSS, with the $t(arm:experiment)’s back link at the bottom of the stage. The dashed line marks the top of the link, where the dropdown’s area now ends. The dropdown would fit below the button inside the stage, but not above the line, so `--above` moves it above the button. Drag the button to the top of the stage, and the dropdown goes back below it.",
+      "overlap": "There’s another catch: the browser doesn’t check whether the dropdown overlaps other elements. The $t(arm:experiment)’s version switcher sits beside a row of buttons, with a back link in the opposite corner. On a phone, the dropdown had enough room according to the browser, but ended up covering the back link.",
+      "second": "I fixed that by adding a second anchor. `anchor()` can refer to a different anchor by name, and you can give it a fallback value for when that anchor isn’t there.",
       "title": "What counts as a fit?"
     },
     "keyboard": {
-      "order": "The button is absolutely positioned too, so it needs to come before the dropdown in the HTML. As a result, keyboard navigation reaches the dropdown after the button, even when the dropdown appears above it visually. That's a trade-off I'm happy with here.",
+      "order": "The button is absolutely positioned too, so it needs to come before the dropdown in the HTML. As a result, keyboard navigation reaches the dropdown after the button, even when the dropdown appears above it visually. That’s a trade-off I’m happy with here.",
       "title": "A note about keyboard navigation"
     },
     "name": {
-      "anchor_name": "[anchor-name](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/anchor-name) gives the button a name. Anchor names look like CSS custom properties, starting with two dashes, but you can't read them with `var()`.",
-      "last": "If two elements share the same anchor name, the last one in the page wins. This matters when a component appears more than once, as it does in these demos. Each demo's stage is the dropdown's containing block, and the browser only accepts anchors inside it. That keeps one demo from picking up another demo's button.",
-      "position_anchor": "[position-anchor](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-anchor) connects an absolutely or fixed-positioned element to that name. On its own, it doesn't move the dropdown yet.",
+      "anchor_name": "[anchor-name](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/anchor-name) gives the button a name. Anchor names look like CSS custom properties, starting with two dashes, but you can’t read them with `var()`.",
+      "last": "If two elements share the same anchor name, the last one in the page wins. This matters when a component appears more than once, as it does in these demos. Each demo’s stage is the dropdown’s containing block, and the browser only accepts anchors inside it. That keeps one demo from picking up another demo’s button.",
+      "position_anchor": "[position-anchor](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-anchor) connects an absolutely or fixed-positioned element to that name. On its own, it doesn’t move the dropdown yet.",
       "title": "Give the anchor a name"
     },
     "place": {
-      "area": "[position-area](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area) places the dropdown on a 3×3 grid with the anchor in the middle cell. `block-end` puts it below the button, while `span-inline-end` lets it start at the button's start edge and extend toward the end.",
-      "edges": "[anchor()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor) lets you position an element using one of its anchor's edges, and can only be used in inset properties. Here, the dropdown's top lines up with the button's bottom edge, and its start edge lines up with the button's start edge. Using logical sides like `start` and `end` means the same CSS works in both left-to-right and right-to-left layouts.",
-      "narrow": "Drag the button toward the bottom or end of the stage, and the dropdown runs past the edge. It doesn't have anywhere else to go yet.",
-      "site": "The design system's popovers can open on any of the four sides of their trigger, aligned to its start, center or end. They use `position-area` to choose a side, `anchor()` to line up an edge, and `anchor-center` to center the popover on its trigger.",
+      "area": "[position-area](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area) places the dropdown on a 3×3 grid with the anchor in the middle cell. `block-end` puts it below the button, while `span-inline-end` lets it start at the button’s start edge and extend toward the end.",
+      "edges": "[anchor()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor) lets you position an element using one of its anchor’s edges, and can only be used in inset properties. Here, the dropdown’s top lines up with the button’s bottom edge, and its start edge lines up with the button’s start edge. Using logical sides like `start` and `end` means the same CSS works in both left-to-right and right-to-left layouts.",
+      "narrow": "Drag the button toward the bottom or end of the stage, and the dropdown runs past the edge. It doesn’t have anywhere else to go yet.",
+      "site": "The design system’s popovers can open on any of the four sides of their trigger, aligned to its start, center or end. They use `position-area` to choose a side, `anchor()` to line up an edge, and `anchor-center` to center the popover on its trigger.",
       "title": "Position it next to the button"
     },
     "quick": {
@@ -59,18 +59,18 @@
       "chrome": "[Introducing the CSS anchor positioning API](https://developer.chrome.com/blog/anchor-positioning-api), by Una Kravets on Chrome for Developers",
       "comeau": "[Getting Started with Anchor Positioning](https://www.joshwcomeau.com/css/anchor-positioning/), by Josh W. Comeau",
       "css_tricks": "[CSS Anchor Positioning Guide](https://css-tricks.com/css-anchor-positioning-guide/), by Juan Diego Rodríguez on CSS-Tricks",
-      "mdn": "[Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using), MDN's guide",
+      "mdn": "[Using CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using), MDN’s guide",
       "position_anchor": "[position-anchor](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-anchor) on MDN",
       "spec": "[CSS Anchor Positioning Module Level 1](https://drafts.csswg.org/css-anchor-position-1/), the W3C working draft",
       "title": "Further reading",
-      "utilitybend": "[Let's hang! An intro to CSS Anchor Positioning with basic examples](https://utilitybend.com/blog/lets-hang-an-intro-to-css-anchor-positioning-with-basic-examples/), by Brecht De Ruyte on utilitybend"
+      "utilitybend": "[Let’s hang! An intro to CSS Anchor Positioning with basic examples](https://utilitybend.com/blog/lets-hang-an-intro-to-css-anchor-positioning-with-basic-examples/), by Brecht De Ruyte on utilitybend"
     },
     "size": {
-      "anchor_size": "[anchor-size()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor-size) lets you use an anchor's width or height in a sizing property. Here, it sets the dropdown's minimum width to match the button.",
-      "list": "A list that opens from a field usually looks best when it's at least as wide as the field itself.",
+      "anchor_size": "[anchor-size()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor-size) lets you use an anchor’s width or height in a sizing property. Here, it sets the dropdown’s minimum width to match the button.",
+      "list": "A list that opens from a field usually looks best when it’s at least as wide as the field itself.",
       "match": "Pick an animal and the button updates to show your choice. When the name is short, the button is narrower than the longest name in the list, so the dropdown keeps its natural width. Pick a longer name and the button grows. The dropdown grows with it, because `anchor-size()` sets its minimum width.",
-      "site": "I use this in a few places across the design system. A combobox's list matches the width of its field, a date picker's panel is at least as wide as its field, and a file input's list of files matches the width of its drop zone.",
-      "title": "Match the anchor's width"
+      "site": "I use this in a few places across the design system. A combobox’s list matches the width of its field, a date picker’s panel is at least as wide as its field, and a file input’s list of files matches the width of its drop zone.",
+      "title": "Match the anchor’s width"
     },
     "support": {
       "label": "Anchor positioning",
@@ -79,12 +79,12 @@
     },
     "supports": {
       "fallback": "All major browsers support anchor positioning now, but older browsers still need a way to show the dropdown. `@supports` lets me keep the anchored styles separate. Browsers without support get a simpler fallback: the dropdown stays in the page flow, just below the button.",
-      "site": "Every anchored rule in the design system sits behind `@supports`. Without anchor positioning, a popover stays centered on the screen. It's a simpler fallback, but at least it never goes off-screen. The segmented control also falls back to coloring the checked option's background instead of sliding a highlight across it.",
+      "site": "Every anchored rule in the design system sits behind `@supports`. Without anchor positioning, a popover stays centered on the screen. It’s a simpler fallback, but at least it never goes off-screen. The segmented control also falls back to coloring the checked option’s background instead of sliding a highlight across it.",
       "title": "What about browsers without support?"
     },
     "why": {
       "demos": "The demos below rebuild one of those dropdowns from scratch, starting with a single button. Each demo runs the CSS from its section. Drag the button, or focus it and use the arrow keys, to see how the dropdown responds.",
-      "flex": "This has traditionally taken JavaScript. A script measures the trigger, works out where the panel should go, and recalculates whenever the page scrolls or the window resizes. Libraries like [Floating UI](https://floating-ui.com/) make this much easier, and still work in browsers that don't support anchor positioning. Now CSS lets the browser handle much of that work natively. Give one element an anchor name, position another against it, and the browser takes care of keeping them together.",
+      "flex": "This has traditionally taken JavaScript. A script measures the trigger, works out where the panel should go, and recalculates whenever the page scrolls or the window resizes. Libraries like [Floating UI](https://floating-ui.com/) make this much easier, and still work in browsers that don’t support anchor positioning. Now CSS lets the browser handle much of that work natively. Give one element an anchor name, position another against it, and the browser takes care of keeping them together.",
       "row": "Quite a few things in this interface open from another element: popovers, select lists, hints and more. They all need to stay next to the thing that opened them, even when the page scrolls or the window gets narrower.",
       "site": "I use anchor positioning across this site. In the [design system](/workshop/design-system), it places popovers next to their triggers and sizes dropdown lists to match their fields. In the [$t(arm:experiment)](/experiments/factory-arm), it keeps the version switcher beside its row of buttons.",
       "title": "When one element opens another"
@@ -99,7 +99,7 @@
     },
     "button": "Pick an animal",
     "hint": "Drag the button, or focus it and press the arrow keys.",
-    "label": "A live demo of this section's CSS",
+    "label": "A live demo of this section’s CSS",
     "picked": "Animal: {{animal}}"
   }
 }
