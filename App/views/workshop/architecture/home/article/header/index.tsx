@@ -12,6 +12,9 @@ import { useTranslation } from 'design/hooks';
 // Constants
 import { TITLE_ID } from '@/views/workshop/architecture/constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Header: React.FunctionComponent = () => {
   const translations = {
     architecture: useTranslation('architecture'),
@@ -23,6 +26,7 @@ const Header: React.FunctionComponent = () => {
     <Layout gap='normal'>
       <header>
         <hgroup>
+          <DocumentTitle>{translations.common.t('architecture')}</DocumentTitle>
           <Heading id={TITLE_ID} lookLike='display'>
             {translations.common.t('architecture')}
           </Heading>

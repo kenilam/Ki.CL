@@ -37,10 +37,12 @@ const useViewsContext = () => {
 
 export { ViewsProvider, useViewsContext };
 
+export { DocumentTitle } from './document-title';
 export { Footer } from './footer';
 export { Language } from './language';
 export { Effects, Pause, Studio, Voxels, useInk } from './mark';
 export { Menu } from './menu';
+export { NotFound } from './not-found';
 export { SignOut } from './sign-out';
 export { Stage } from './stage';
 export { Top } from './top';

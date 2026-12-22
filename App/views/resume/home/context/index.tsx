@@ -4,8 +4,8 @@ import React, {
   type PropsWithChildren,
 } from 'react';
 
-// Status
-import { Status404 } from 'design/status';
+// Views
+import { NotFound } from '@/views/context';
 
 // Hooks
 import { useVersionContext } from './version-context';
@@ -21,7 +21,7 @@ const ResumeHomeProvider: React.FunctionComponent<PropsWithChildren> = ({
   const version = useVersionContext();
 
   if (!version) {
-    return <Status404 />;
+    return <NotFound />;
   }
 
   const value = { ...version };

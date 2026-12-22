@@ -11,6 +11,7 @@ import { ErrorElement } from 'design/status';
 
 // Partials
 import { Back } from './back';
+import { Title } from './title';
 
 // Constants
 import { PATH } from './constants';
@@ -35,6 +36,7 @@ const MusicVisualiser = (
     errorElement={<ErrorElement />}
     element={
       <Suspense fallback={<Spinner position='inline' />}>
+        <Title />
         <Contents />
       </Suspense>
     }

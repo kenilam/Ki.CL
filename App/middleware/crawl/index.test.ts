@@ -117,11 +117,19 @@ describe('crawl', () => {
   test('each page has its own title and names its one address', () => {
     const html = head(SHELL, `${PAGES.about}/`, UNLOADED);
 
-    assert.match(html, /<title>.+ - \{\{document_title\}\}<\/title>/);
+    assert.match(html, /<title>[^<{]+ - Ki\.CL<\/title>/);
     assert.ok(
       html.includes(
         `<link rel="canonical" href="https://ki-cl.com${PAGES.about}" />`
       )
+    );
+  });
+
+  test('the home page is titled with the owner\u2019s name and role', () => {
+    const html = head(SHELL, PAGES.home, UNLOADED);
+
+    assert.ok(
+      html.includes('<title>Keni Lam, design technologist - Ki.CL</title>')
     );
   });
 

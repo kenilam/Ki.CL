@@ -11,9 +11,6 @@ import type { Piece } from '@/views/experiments/kinetic-light/context';
 // Song
 import type { useReadingContext } from '@/views/experiments/kinetic-light/song/context';
 
-// Hooks
-import { useTitle } from './use-title';
-
 const EMPTY: Pick<
   NonNullable<ReturnType<typeof useReadingContext>['song']>,
   | 'beatsPerBar'
@@ -65,8 +62,6 @@ function usePieceContext({
 
     return { piece: readSong(read), score: readScore(read) };
   }, [beatsPerBar, chords, midi, musicxml, source, status, tempo, title]);
-
-  useTitle(piece);
 
   return useMemo(() => {
     return { piece: piece ?? SILENCE, playable: Boolean(piece), score };

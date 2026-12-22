@@ -6,7 +6,7 @@ import { Animated } from 'design/components';
 import { useResponsive, useTranslation } from 'design/hooks';
 import { Background } from 'design/widgets';
 
-import { useStageContext } from '@/views/context';
+import { DocumentTitle, useStageContext } from '@/views/context';
 
 import { TITLE_ID } from '@/views/about/home/intro/constants';
 import { useInverse } from '@/views/use-inverse';
@@ -23,25 +23,28 @@ const Title: React.FunctionComponent = () => {
   const inverse = useInverse();
 
   return (
-    <Animated.Heading
-      className={classNames(
-        COLUMNS[String(isWider)],
-        'kicl-align-self-center',
-        'kicl-overflow-wrap-break-word',
-        'kicl-scroll-leave-far',
-        { 'kicl-hyphens-auto': isNarrow }
-      )}
-      easing='ease-expo-out'
-      hold
-      id={TITLE_ID}
-      in={ready || prefersReducedMotion}
-      is='h1'
-      lookLike='display'
-      media={<Background className={inverse} />}
-      stagger={60}
-    >
-      {t('title', { context: 'about' })}
-    </Animated.Heading>
+    <>
+      <DocumentTitle>{t('title', { context: 'about' })}</DocumentTitle>
+      <Animated.Heading
+        className={classNames(
+          COLUMNS[String(isWider)],
+          'kicl-align-self-center',
+          'kicl-overflow-wrap-break-word',
+          'kicl-scroll-leave-far',
+          { 'kicl-hyphens-auto': isNarrow }
+        )}
+        easing='ease-expo-out'
+        hold
+        id={TITLE_ID}
+        in={ready || prefersReducedMotion}
+        is='h1'
+        lookLike='display'
+        media={<Background className={inverse} />}
+        stagger={60}
+      >
+        {t('title', { context: 'about' })}
+      </Animated.Heading>
+    </>
   );
 };
 

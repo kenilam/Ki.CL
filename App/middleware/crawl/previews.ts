@@ -7,6 +7,8 @@ type Preview = Partial<Pick<Post, 'published'>> & {
   /** The schema.org type of a page that is an article. */
   article?: 'BlogPosting' | 'TechArticle';
   description: string;
+  /** The tab's title, on the one page where it isn't the main heading. */
+  documentTitle?: string;
   section: string;
   title: string;
   to: string;
@@ -16,6 +18,11 @@ type Preview = Partial<Pick<Post, 'published'>> & {
 const home = (texts: Texts): Preview => {
   return {
     description: Words.read(texts, 'server', 'document_description'),
+    documentTitle: Words.fill(
+      Words.read(texts, 'home', 'title_document'),
+      texts,
+      'home'
+    ),
     section: Words.read(texts, 'common', 'name'),
     title: Words.read(texts, 'home', 'title'),
     to: PAGES.home,

@@ -5,8 +5,8 @@ import { useTranslation } from 'design/hooks';
 
 /**
  * Names the document while it prints. A browser offers the title as the file
- * name when it saves a PDF, and the PDF keeps it as its own title. The usual
- * title, which is the route, goes back afterwards.
+ * name when it saves a PDF, and the PDF keeps it as its own title. The page's
+ * own title goes back afterwards.
  */
 const usePrintTitle = () => {
   const translations = {

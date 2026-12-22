@@ -12,6 +12,9 @@ import { useTranslation } from 'design/hooks';
 // Constants
 import { TITLE_ID } from '@/views/workshop/i18n/constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Header: React.FunctionComponent = () => {
   const translations = {
     common: useTranslation(),
@@ -23,6 +26,9 @@ const Header: React.FunctionComponent = () => {
     <Layout gap='normal'>
       <header>
         <hgroup>
+          <DocumentTitle>
+            {translations.common.t('internationalisation')}
+          </DocumentTitle>
           <Heading id={TITLE_ID} lookLike='display'>
             {translations.common.t('internationalisation')}
           </Heading>

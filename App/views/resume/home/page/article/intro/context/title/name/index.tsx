@@ -4,7 +4,7 @@ import { Animated } from 'design/components';
 import { useTranslation } from 'design/hooks';
 import { Background } from 'design/widgets';
 
-import { useStageContext } from '@/views/context';
+import { DocumentTitle, useStageContext } from '@/views/context';
 import { useInverse } from '@/views/use-inverse';
 
 import { useShown } from '@/views/resume/home/page/article/intro/use-shown';
@@ -18,20 +18,23 @@ const Name: React.FunctionComponent = () => {
   const { anchor } = useStageContext();
 
   return (
-    <Animated.Heading
-      dense
-      easing='ease-expo-out'
-      hold
-      id={NAME_ID}
-      in={shown}
-      is='h1'
-      lookLike='display'
-      media={<Background className={inverse} />}
-      ref={anchor}
-      stagger={60}
-    >
-      {t('name')}
-    </Animated.Heading>
+    <>
+      <DocumentTitle>{t('name')}</DocumentTitle>
+      <Animated.Heading
+        dense
+        easing='ease-expo-out'
+        hold
+        id={NAME_ID}
+        in={shown}
+        is='h1'
+        lookLike='display'
+        media={<Background className={inverse} />}
+        ref={anchor}
+        stagger={60}
+      >
+        {t('name')}
+      </Animated.Heading>
+    </>
   );
 };
 

@@ -11,6 +11,9 @@ import { useInverse } from '@/views/use-inverse';
 
 import { useAdvance } from './use-advance';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Title: React.FunctionComponent = () => {
   const { t } = useTranslation('home');
   const { header, heading } = useAdvance();
@@ -26,6 +29,7 @@ const Title: React.FunctionComponent = () => {
         )}
         ref={header}
       >
+        <DocumentTitle>{t('title', { context: 'document' })}</DocumentTitle>
         <Animated.Heading
           className={classNames(
             'kicl-margin-inline-auto',

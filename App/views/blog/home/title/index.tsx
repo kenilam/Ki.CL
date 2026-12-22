@@ -9,13 +9,19 @@ import { useTranslation } from 'design/hooks';
 // Constants
 import { TITLE_ID } from '@/views/blog/home/constants';
 
+// Context
+import { DocumentTitle } from '@/views/context';
+
 const Title: React.FunctionComponent = () => {
   const { t } = useTranslation();
 
   return (
-    <Heading id={TITLE_ID} lookLike='display'>
-      {t('blog')}
-    </Heading>
+    <>
+      <DocumentTitle>{t('blog')}</DocumentTitle>
+      <Heading id={TITLE_ID} lookLike='display'>
+        {t('blog')}
+      </Heading>
+    </>
   );
 };
 
