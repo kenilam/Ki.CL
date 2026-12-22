@@ -13,7 +13,7 @@ import * as env from '@/env';
 import { UNITS } from '@/units';
 
 import { applyCollect } from '@/middleware/collect';
-import { applyCrawl, head } from '@/middleware/crawl';
+import { applyCrawl, head, status } from '@/middleware/crawl';
 import { createGate } from './gate';
 import { applyHeaders } from './headers';
 import { createNavigation } from './navigation';
@@ -110,8 +110,16 @@ async function Server() {
       createGate({ password, texts }),
       (request, responses) => {
         const file = `${baseurl}/index.html`;
+        const answer = status(request.path);
+
+        if ('to' in answer) {
+          responses.redirect(answer.status, answer.to);
+
+          return;
+        }
 
         responses
+          .status(answer.status)
           .setHeader('Cache-Control', cacheControl(file))
           .type('html')
           .send(

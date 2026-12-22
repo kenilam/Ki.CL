@@ -4,7 +4,7 @@ import { describe, test } from 'node:test';
 
 import { EXPERIMENTS, PAGES, POSTS, TOPICS } from '@/views/routes';
 
-import { card, crawl, head } from '.';
+import { card, crawl, head, status } from '.';
 import { preview, previews } from './previews';
 
 const SHELL = readFileSync(
@@ -112,6 +112,61 @@ describe('crawl', () => {
       html.includes(`content="https://ki-cl.com/og${experiment.to}.png"`)
     );
     assert.match(html, /property="og:type" content="website"/);
+  });
+
+  test('each page has its own title and names its one address', () => {
+    const html = head(SHELL, `${PAGES.about}/`, UNLOADED);
+
+    assert.match(html, /<title>.+ - \{\{document_title\}\}<\/title>/);
+    assert.ok(
+      html.includes(
+        `<link rel="canonical" href="https://ki-cl.com${PAGES.about}" />`
+      )
+    );
+  });
+
+  test('a post states that it is an article, who wrote it and when', () => {
+    const [post] = POSTS;
+    const [, json] =
+      head(SHELL, post.to, UNLOADED).match(
+        /<script type="application\/ld\+json">([^<]+)<\/script>/
+      ) ?? [];
+    const graph: { '@type': string; datePublished?: string }[] =
+      JSON.parse(json)['@graph'];
+
+    assert.deepEqual(
+      graph.map((node) => {
+        return node['@type'];
+      }),
+      ['BlogPosting', 'BreadcrumbList']
+    );
+    assert.equal(graph[0].datePublished, post.published);
+  });
+
+  test('sitemap.xml dates a post by the day it was published', () => {
+    const [post] = POSTS;
+    const { body } = crawl('/sitemap.xml', { gated: false, texts: UNLOADED });
+
+    assert.ok(
+      body.includes(
+        `<loc>https://ki-cl.com${post.to}</loc><lastmod>${post.published}</lastmod>`
+      )
+    );
+  });
+
+  test('a path is answered as the client routes it', () => {
+    const [experiment] = EXPERIMENTS;
+
+    assert.deepEqual(status(PAGES.home), { status: 200 });
+    assert.deepEqual(status(`${PAGES.about}/`), { status: 200 });
+    assert.deepEqual(status(`${experiment.to}/anything`), { status: 200 });
+    assert.deepEqual(status(`${PAGES.me}/password`), { status: 200 });
+    assert.deepEqual(status(`${PAGES.blog}/nothing`), {
+      status: 302,
+      to: PAGES.blog,
+    });
+    assert.deepEqual(status('/nothing'), { status: 404 });
+    assert.deepEqual(status('/nothing/at/all'), { status: 404 });
   });
 
   test('a card is drawn for each page and for nothing else', async () => {

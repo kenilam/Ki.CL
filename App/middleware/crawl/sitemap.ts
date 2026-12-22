@@ -5,8 +5,10 @@ const sitemap = () => {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...INDEXED.map((path) => {
-      return `  <url><loc>${ORIGIN}${path}</loc></url>`;
+    ...INDEXED.map(({ published, to }) => {
+      const modified = published ? `<lastmod>${published}</lastmod>` : '';
+
+      return `  <url><loc>${ORIGIN}${to}</loc>${modified}</url>`;
     }),
     '</urlset>',
     '',
