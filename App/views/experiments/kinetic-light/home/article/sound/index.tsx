@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Text } from 'design/components';
+import { Details, Diagram, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -23,7 +23,9 @@ const Sound: React.FunctionComponent = () => {
 
   return (
     <Details heading='h3' summary={t('article.sound.title')}>
-      <Text is='p'>{t('article.sound.voices')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.sound.voices')}</Markdown>
+      </Text>
       <Voices />
       <Text is='p'>{t('article.sound.drums')}</Text>
       <Beats />

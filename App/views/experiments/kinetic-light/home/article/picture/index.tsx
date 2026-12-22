@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Text } from 'design/components';
+import { Details, Diagram, Markdown, Text } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -22,8 +22,12 @@ const Picture: React.FunctionComponent = () => {
     <Details heading='h3' summary={t('article.picture.title')}>
       <Text is='p'>{t('article.picture.source')}</Text>
       <Sources />
-      <Text is='p'>{t('article.picture.engrave')}</Text>
-      <Text is='p'>{t('article.picture.floor')}</Text>
+      <Text is='p'>
+        <Markdown>{t('article.picture.engrave')}</Markdown>
+      </Text>
+      <Text is='p'>
+        <Markdown>{t('article.picture.floor')}</Markdown>
+      </Text>
       <Text is='p'>{t('article.picture.line')}</Text>
       <Text is='p'>{t('article.picture.balls')}</Text>
       <Text is='p'>{t('article.picture.clock')}</Text>
