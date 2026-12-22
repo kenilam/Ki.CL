@@ -145,8 +145,11 @@ describe('crawl', () => {
       head(SHELL, post.to, UNLOADED).match(
         /<script type="application\/ld\+json">([^<]+)<\/script>/
       ) ?? [];
-    const graph: { '@type': string; datePublished?: string }[] =
-      JSON.parse(json)['@graph'];
+    const graph: {
+      '@type': string;
+      dateModified?: string;
+      datePublished?: string;
+    }[] = JSON.parse(json)['@graph'];
 
     assert.deepEqual(
       graph.map((node) => {
@@ -155,15 +158,16 @@ describe('crawl', () => {
       ['BlogPosting', 'BreadcrumbList']
     );
     assert.equal(graph[0].datePublished, post.published);
+    assert.equal(graph[0].dateModified, post.modified ?? post.published);
   });
 
-  test('sitemap.xml dates a post by the day it was published', () => {
+  test('sitemap.xml dates a post by the day it last changed', () => {
     const [post] = POSTS;
     const { body } = crawl('/sitemap.xml', { gated: false, texts: UNLOADED });
 
     assert.ok(
       body.includes(
-        `<loc>https://ki-cl.com${post.to}</loc><lastmod>${post.published}</lastmod>`
+        `<loc>https://ki-cl.com${post.to}</loc><lastmod>${post.modified ?? post.published}</lastmod>`
       )
     );
   });

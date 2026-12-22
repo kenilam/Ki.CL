@@ -145,6 +145,8 @@ const TOPICS: readonly Topic[] = [
 type Post = {
   /** Its title is `title_<context>` in `blog`, and its description `description_<context>`. */
   context: 'anchor_positioning' | 'spatial_css';
+  /** The day of its last change a reader would notice, as `YYYY-MM-DD`. Written by hand with that change, and left out until there is one. */
+  modified?: string;
   /** The day it was published, as `YYYY-MM-DD`. */
   published: string;
   to: string;

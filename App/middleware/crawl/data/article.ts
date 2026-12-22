@@ -3,10 +3,18 @@ import type { Preview } from '@/middleware/crawl/previews';
 
 import { AUTHOR } from './stated';
 
-const article = ({ article, description, published, title, to }: Preview) => {
+const article = ({
+  article,
+  description,
+  modified,
+  published,
+  title,
+  to,
+}: Preview) => {
   return {
     '@type': article,
     author: AUTHOR,
+    dateModified: modified ?? published,
     datePublished: published,
     description,
     headline: title,
