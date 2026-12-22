@@ -75,7 +75,7 @@
       "presence": "It plays the notes, and it shows them too.",
       "start": "That’s where Kinetic Light started.",
       "summary": "You can give it a [MIDI](https://midi.org/) or [MusicXML](https://www.musicxml.com/) file, or upload a photo or PDF of sheet music. It reads the music, plays it on a piano with a drum beat, and projects the score onto a dark floor. As the music plays, balls of light move from note to note, following the melody and chords.",
-      "three": "The idea was to bring together three things: reading music, making music, and visualising it."
+      "three": "The idea was to bring together three things: reading music, making music, and visualizing it."
     }
   },
   "beat_kit": "Drum kit",

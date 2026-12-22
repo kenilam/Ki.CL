@@ -24,13 +24,13 @@
     "portal": {
       "title": "One space for several models",
       "property": "Spatial CSS adds a `spatial` property. Setting `spatial: portal` on an element that can hold children, such as a `<div>` or a `<figure>`, turns it into a portal: a window into one 3D space that all its children share.",
-      "transform": "Inside a portal, `transform` means something new. On a flat page it moves or turns a flat box. Inside a portal it moves the model itself through the shared space, and WebKit’s examples write the distances in centimetres, the same unit as the model files.",
+      "transform": "Inside a portal, `transform` means something new. On a flat page it moves or turns a flat box. Inside a portal it moves the model itself through the shared space, and WebKit’s examples write the distances in centimeters, the same unit as the model files.",
       "perspective": "The draft specification also says a portal ignores `perspective`. On a flat page, `perspective` sets how strongly depth is faked. In a portal, depth comes from where the visitor is actually standing."
     },
     "anchor": {
       "title": "Placing one model on another",
       "nesting": "On a page, one box is usually placed inside another by nesting it. Models can’t be nested, so Spatial CSS borrows [CSS anchor positioning](https://developer.mozilla.org/docs/Web/CSS/Guides/Anchor_positioning) instead, the same idea that lets a tooltip follow the button it belongs to.",
-      "point": "The desk takes an anchor name. The lamp names that anchor, followed by `#` and a point inside the desk’s file, `lamp-spot`. These points are empty objects that the artist places in the 3D modelling tool, often called nulls or empties.",
+      "point": "The desk takes an anchor name. The lamp names that anchor, followed by `#` and a point inside the desk’s file, `lamp-spot`. These points are empty objects that the artist places in the 3D modeling tool, often called nulls or empties.",
       "context": "`position-context: anchor` makes the lamp move, turn and scale with the desk, so turning the desk carries the lamp with it. WebKit says the anchor points can be animated too."
     },
     "lighting": {
@@ -55,14 +55,14 @@
     "css": {
       "title": "Working with the rest of CSS",
       "animation": "Since the scene is described in CSS, it follows the same rules as the rest of the page. WebKit says the numbers in these properties can be transitioned and animated like any other CSS value, so a model can slide along the desk with a `transition` on its `transform`.",
-      "queries": "Media queries apply too. WebKit names aspect ratio, colour theme and reduced motion as preferences a scene can respond to, the same way the rest of the page does.",
+      "queries": "Media queries apply too. WebKit names aspect ratio, color theme and reduced motion as preferences a scene can respond to, the same way the rest of the page does.",
       "accessibility": "The draft specification keeps content in a portal interactive and in the [accessibility tree](https://developer.mozilla.org/docs/Glossary/Accessibility_tree), which screen readers read the page from. WebKit’s explainer adds that placing content in depth doesn’t change the reading order, and asks authors to respect [reduced motion](/workshop/design-system/tokens/accessibility/reduced-motion) and keep focus indicators visible on raised content.",
       "privacy": "The page isn’t told where the visitor is looking or where they’re standing. The only thing it can ask about the space is how far forward content may come, through the `front-limit` media query."
     },
     "fallback": {
       "title": "Pages without spatial CSS",
       "most": "Most visitors won’t have a Vision Pro, so a page that uses Spatial CSS should still work without it.",
-      "ignored": "CSS handles part of that already. A browser ignores properties and at-rules it doesn’t recognise, so `spatial: portal` and `@environment-map` do nothing elsewhere, and the rest of the stylesheet still applies.",
+      "ignored": "CSS handles part of that already. A browser ignores properties and at-rules it doesn’t recognize, so `spatial: portal` and `@environment-map` do nothing elsewhere, and the rest of the stylesheet still applies.",
       "children": "For the models, `<model>` shows its children in browsers that don’t support it. That can be an image, or a 3D viewer such as [model-viewer](https://modelviewer.dev/) or three.js, so visitors can still turn the object.",
       "detect": "When a script needs to know, Apple’s advice is to check for the feature, not the device: test for `window.HTMLModelElement` rather than looking for visionOS in the browser’s user agent string. WebKit’s post doesn’t say how to detect the spatial properties themselves."
     },
