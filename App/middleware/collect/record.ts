@@ -15,6 +15,7 @@ type Event = {
   type: (typeof TYPES)[number];
   path: string;
   referrer?: string;
+  source?: string;
   target?: string;
   href?: string;
   value?: number;
@@ -58,6 +59,7 @@ function parse(value: unknown): Event | null {
     type,
     path,
     referrer,
+    source,
     target,
     href,
     value: amount,
@@ -71,6 +73,7 @@ function parse(value: unknown): Event | null {
     type: type as Event['type'],
     path: path.slice(0, MAX_TEXT),
     referrer: text(referrer),
+    source: text(source),
     target: text(target),
     href: text(href),
     value:

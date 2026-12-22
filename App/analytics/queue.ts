@@ -6,6 +6,7 @@ type Event = {
   type: 'pageview' | 'click' | 'scroll' | 'duration' | 'timing';
   path: string;
   referrer?: string;
+  source?: string;
   target?: string;
   href?: string;
   value?: number;
