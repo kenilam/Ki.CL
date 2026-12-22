@@ -331,6 +331,7 @@
   "scored_fail": "Scored {{overall}}/10, failed",
   "scored_pass": "Scored {{overall}}/10, passed",
   "status_reading": "Reading your message.",
+  "summary": "Image Agent is a chat that draws the picture you describe. Every message passes limits, rules, moderation and a classifier before a clarifier decides whether there is enough detail to draw. It asks up to three questions, then writes a short brief. A prompt is written from the brief, an image model draws it and a vision model scores it, with one more attempt when the score falls short. Text, images and review each run through their own chain of providers, so a provider that runs out of quota or credit is skipped.",
   "title_failure": "Did not finish",
   "title_limited": "Slow down",
   "title_past": "Past conversations",

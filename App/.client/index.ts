@@ -27,9 +27,10 @@ import * as env from '../env';
 import { createCollect } from '../middleware/collect';
 import {
   CARD_PATH,
+  TWIN,
   isPath as isCrawlPath,
 } from '../middleware/crawl/constants';
-import { createTexts, escapeJson } from '../middleware/texts';
+import { createTexts, escape } from '../middleware/texts';
 
 import configJSON from '../app.config.json';
 import { UNITS } from '../units';
@@ -513,7 +514,7 @@ const getConfig = ({
                     `${appRoot.path}/App/public/site.webmanifest`,
                     'utf8'
                   ),
-                  escapeJson
+                  escape.json
                 )
               );
             });
@@ -528,6 +529,22 @@ const getConfig = ({
           configureServer(server) {
             server.middlewares.use(async (request, response, next) => {
               const path = request.url?.split('?')[0] ?? '';
+
+              if (TWIN.test(path)) {
+                const { twin } = await server.ssrLoadModule(
+                  '/middleware/crawl/index.ts'
+                );
+                const body = twin(path, texts);
+
+                if (!body) {
+                  return next();
+                }
+
+                response.setHeader('Content-Type', 'text/markdown');
+                response.end(body);
+
+                return;
+              }
 
               if (!isCrawlPath(path)) {
                 return next();

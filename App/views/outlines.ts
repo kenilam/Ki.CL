@@ -1,0 +1,56 @@
+import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
+import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
+import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
+import { PATH as TREE_OF_LIFE_PATH } from '@/views/experiments/tree-of-life/constants';
+import { PATH as WORKSHOP_PATH } from '@/views/workshop/constants';
+import { PATH as ARCHITECTURE_PATH } from '@/views/workshop/architecture/constants';
+import { PATH as I18N_PATH } from '@/views/workshop/i18n/constants';
+
+import { OUTLINE as ABOUT } from './about/outline';
+import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/constants';
+import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
+import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
+import { OUTLINE as SPATIAL_CSS } from './blog/spatial-css-on-visionos/outline';
+import { OUTLINE as IMAGE_AGENT } from './experiments/image-agent/outline';
+import { OUTLINE as KINETIC_LIGHT } from './experiments/kinetic-light/outline';
+import { OUTLINE as TREE_OF_LIFE } from './experiments/tree-of-life/outline';
+import type { Outline } from './outline';
+import { OUTLINE as RESUME } from './resume/outline';
+import { PAGES } from './routes';
+import { OUTLINE as ARCHITECTURE } from './workshop/architecture/outline';
+import { OUTLINE as I18N } from './workshop/i18n/outline';
+
+type Line = Pick<Outline<'common'>[number], 'is'> & { key: string };
+
+/** Each page that has words of its own to list, by its address. `App/middleware/crawl` writes them out. */
+const OUTLINES = new Map<
+  string,
+  { namespace: string; outline: readonly Line[] }
+>([
+  [PAGES.about, { namespace: 'about', outline: ABOUT }],
+  [PAGES.resume, { namespace: 'resume', outline: RESUME }],
+  [
+    ANCHOR_POSITIONING_TO,
+    { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },
+  ],
+  [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],
+  [
+    `/${WORKSHOP_PATH}/${ARCHITECTURE_PATH}`,
+    { namespace: 'architecture', outline: ARCHITECTURE },
+  ],
+  [
+    `/${WORKSHOP_PATH}/${I18N_PATH}`,
+    { namespace: 'internationalisation', outline: I18N },
+  ],
+  [
+    `/${EXPERIMENTS_PATH}/${TREE_OF_LIFE_PATH}`,
+    { namespace: 'tree-of-life', outline: TREE_OF_LIFE },
+  ],
+  [toImageAgentPath(), { namespace: 'image-agent', outline: IMAGE_AGENT }],
+  [
+    toKineticLightPath(),
+    { namespace: 'kinetic-light', outline: KINETIC_LIGHT },
+  ],
+]);
+
+export { OUTLINES };

@@ -1,7 +1,8 @@
 import { PAGES } from '@/views/routes';
 
 import { ORIGIN, toCard } from './constants';
-import { previews, type Preview, type Texts } from './previews';
+import type { Texts } from './constants';
+import { previews, type Preview } from './previews';
 import * as Words from './words';
 
 const PERSON = {

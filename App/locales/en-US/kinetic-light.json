@@ -227,6 +227,7 @@
   "status_loading": "Tuning the piano…",
   "status_reading": "Turning ink into music… You can leave this page. We’ll let you know when it’s ready.",
   "status_waiting": "Still turning ink into music… Try this link again in a minute.",
+  "summary": "Kinetic Light reads sheet music and performs it. The browser reads a MIDI or MusicXML file itself. A photo or PDF is read by [homr](https://github.com/liebharc/homr), an optical music recognition system, and Gemini adds the chords, the title and the tempo. Tone.js plays the notes on a piano with a drum beat written from the song’s own rhythm. OpenSheetMusicDisplay lays out the score, which becomes 3D geometry on a dark floor in three.js, and a ball of light lands on each note as it sounds. A song is kept for 30 days and needs no account.",
   "title_examples": "Examples",
   "title_privacy": "What I keep from your upload",
   "title_songs": "Your songs",

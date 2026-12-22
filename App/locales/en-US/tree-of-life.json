@@ -77,6 +77,7 @@
   "status_on_screen": "{{count}} on screen",
   "status_searching": "Searching…",
   "status_unmatched": "No taxon by that name. Showing {{count}} on screen.",
+  "summary": "Tree of Life shows one taxon at a time from the roughly 2.3 million tips of the [Open Tree of Life](https://tree.opentreeoflife.org/), with its lineage back to the origin of life and a sample of its neighbors. The taxon in the URL decides what is on screen. Each taxon gets a plate in the style of a 19th-century hand-colored lithograph, generated on demand, scored by a vision model and marked as AI-generated. The tree is read from Open Tree’s public API as you explore and cached in MongoDB.",
   "terminal": "tip",
   "this_taxon": "this taxon",
   "title_drawing_organisms": "Drawing organisms nobody photographed",

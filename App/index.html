@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="{{page.language}}" dir="{{page.direction}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -19,6 +19,7 @@
     <meta name="author" content="{{document_author}}" />
     <meta name="description" content="{{page.description}}" />
     <link rel="canonical" href="{{page.url}}" />
+    <link rel="alternate" type="text/markdown" href="{{page.twin}}" />
     <meta property="og:site_name" content="{{document_title}}" />
     <meta property="og:type" content="{{page.type}}" />
     <meta property="og:url" content="{{page.url}}" />
@@ -46,10 +47,24 @@
     </script>
     <style>
       /* Painted before the site's code arrives, and replaced by React's first render. The icon and spin are the design system's spinner. */
-      app-root:has(> .kicl-first-paint) {
+      app-root:has(> .kicl-first-paint:only-child) {
         display: grid;
         min-block-size: 100dvh;
         place-items: center;
+      }
+
+      /* The page's words, shown until the site's code has drawn the page. Plain rules, since no token has loaded yet. */
+      .kicl-first-paint-words {
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+        margin-inline: auto;
+        max-inline-size: 65ch;
+        padding: 2rem 1.5rem;
+      }
+
+      .kicl-first-paint:not(:only-child) {
+        display: none;
       }
 
       .kicl-first-paint {
@@ -88,6 +103,7 @@
         />
         <path d="M20 4v5h-5" />
       </svg>
+      {{page.content}}
     </app-root>
     <noscript>{{document_noscript}}</noscript>
     <script type="module" src="./index.tsx"></script>
