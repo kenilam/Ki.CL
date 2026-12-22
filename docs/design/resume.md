@@ -60,7 +60,7 @@ These carry weight. If one is wrong, the section named after it changes.
 | PDF in the static bucket | 94 KB, one object, overwritten by each export | nothing in git |
 | Export run | 5 versions × 2 papers. Measured after the rebuild, where each page waits for its lazy parts | 3 min 40 s on a laptop, 31 s before |
 
-One Node process serving files does hundreds of requests a second, and the site already runs in two regions, so the peak sits two orders of magnitude under capacity. A single MongoDB primary takes about 1,000 simple writes a second, three orders above the session load.
+One Node process serving files does hundreds of requests a second, so the peak sits two orders of magnitude under capacity. A single MongoDB primary takes about 1,000 simple writes a second, three orders above the session load.
 
 The numbers force nothing. They rule things out: no CDN change, no render service, no queue, no database for content. What shapes the design is keeping the page and the PDF in step, what the page depends on, the phone number, and how much work an edit takes.
 
@@ -183,12 +183,12 @@ The breaking point of the whole design is decision 1. The page is a route in a s
 
 ## 7. Failure modes and degradation
 
-Availability in series multiplies. If the host, the design remote and the API were each 99.9%, the page would be about 99.7%, which is over two hours a month. The file depends on one of them.
+Availability in series multiplies. If the host, the design remote and the API were each 99.9%, the page would be about 99.7%, which is over two hours a month. The file needs the host, the API and the bucket, but no session and no design remote.
 
 | What fails | What the reader sees | What limits the damage |
 | --- | --- | --- |
-| The API, or the session exchange | The site's 500 page. No resume | The PDF URL answers while the API is up, without a session. Applications carry the PDF itself |
-| The primary database region | The same in both regions, since sessions are written to the primary | As above. The file is served by the surviving region's host |
+| The API, or the session exchange | The site's 500 page. No resume | When only the session exchange fails, the PDF URL still answers, since it needs no session. When the API is down, nothing on the site does. Applications carry the PDF itself |
+| The database | The same, since a session can't be written | As above |
 | The design remote | No page. Components come from it | As above |
 | Turnstile turns a real visitor away | The 403 page | As above. This is the case most likely to hit a recruiter behind a corporate proxy |
 | A font file blocked or slow | The page in the fallback sans-serif, same layout | Nothing breaks. The export refuses to write a PDF in the fallback face |
