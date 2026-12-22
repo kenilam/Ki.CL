@@ -72,28 +72,11 @@ along, on an acoustic kit or a drum machine, or not at all.
   - A MIDI file's own drum part plays instead, on any drum sound and even
     after the song is arranged: `context/midi.ts` keeps it and plays each
     General MIDI drum on the closest sample.
-- **The model's arrangement.** Generate arranges a song before it's
-  ready: a MIDI or MusicXML file right after it's saved, and a sheet once its
-  read finishes, while the home page says "Choosing the sound and the beat…".
-  The home page moves to the song when it's done. In the player's title menu
-  the file input stays on screen but disabled, its hint gives way to each
-  step as it streams in, and when the song is ready the form is replaced by
-  a link to it, so the song playing isn't interrupted. The generate slice,
-  `context/generate-context/`, holds the new song as `generated` and each page decides what to do with
-  it. A sheet whose read finished
-  after the visitor left, or a song made before arrangements, gets one the
-  first time its owner opens it, and Play waits until it comes. `context/generate-context/use-arrange.ts` asks once for each song, whichever of these
-  gets there first. `context/outline.ts` turns the piece into an outline: the
-  title, tempo, beats per bar, and for each bar where notes start on the
-  beat's grid, with `b` for a bass note. `use-arrange.ts` sends it with
-  `kineticLightArrange`, and the API asks a text model to choose the piano,
-  the drums, zoom, colour and glow, and to write the drums in sections, each
-  with a one-bar pattern, a fill on its last bar and a crash. The song keeps
-  it, so a song is arranged once, and anyone with the link gets it.
-  `context/arrangement.ts` plays the sections instead of the fixed beat, in
-  any drum style. When an older song's arrangement
-  arrives, the player starts again from it. Changing a setting afterwards
-  only changes the page that's open.
+- **The model's arrangement.** Every song is arranged once by a text model, and the song keeps the result, so anyone with the link gets it. `context/arrangement.ts` plays the arrangement's sections instead of the fixed beat, in any drum style.
+  - Generate arranges a song before it's ready: a MIDI or MusicXML file right after it's saved, and a sheet once its read finishes. A sheet whose read finished after the visitor left, or a song made before arrangements, gets one the first time its owner opens it, and Play waits until it comes. `context/generate-context/use-arrange.ts` asks once for each song, whichever of these gets there first.
+  - While a song is being arranged, the home page says "Choosing the sound and the beat…", and moves to the song when it's done. In the player's title menu the file input stays on screen but disabled, its hint gives way to each step as it streams in, and when the song is ready the form is replaced by a link to it, so the song playing isn't interrupted. The generate slice, `context/generate-context/`, holds the new song as `generated` and each page decides what to do with it.
+  - `context/outline.ts` turns the piece into an outline: the title, tempo, beats per bar, and for each bar where notes start on the beat's grid, with `b` for a bass note. `use-arrange.ts` sends it with `kineticLightArrange`, and the API asks a text model to choose the piano, the drums, zoom, colour and glow, and to write the drums in sections, each with a one-bar pattern, a fill on its last bar and a crash.
+  - When an older song's arrangement arrives, the player starts again from it. Changing a setting afterwards only changes the page that's open.
 - **`context/generate-context/use-readings.ts`** asks the API for the visitor's sheets still being
   read, and subscribes to `kineticLightReadingUpdated` while one is. The home
   form shows its progress through `status/`: the notes, then the bar and
