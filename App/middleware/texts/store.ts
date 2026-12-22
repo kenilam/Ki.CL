@@ -62,11 +62,26 @@ const createStore = () => {
     );
   };
 
+  /** Whether a namespace's words are here at all, from this repo's English or from the API. */
+  const holds = (namespace: string) => {
+    return (
+      Object.keys(stores.get(ENGLISH)?.words.get(namespace) ?? {}).length > 0
+    );
+  };
+
   const forget = () => {
     languages.clear();
   };
 
-  return { forget, hold, language, loadedAt, namespaces: english.words, read };
+  return {
+    forget,
+    hold,
+    holds,
+    language,
+    loadedAt,
+    namespaces: english.words,
+    read,
+  };
 };
 
 export { createStore };

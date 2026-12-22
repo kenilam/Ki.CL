@@ -117,4 +117,58 @@ describe('texts', () => {
     assert.ok(warned.mock.callCount() > 0);
     assert.equal(texts.word('common', 'name', 'de'), before);
   });
+
+  test("writes again once a unit's words arrive, and says the page is complete", async () => {
+    mock.method(globalThis, 'fetch', async (_, init) => {
+      const { variables }: Asked = JSON.parse(String(init?.body));
+
+      return new Response(
+        JSON.stringify({
+          data: {
+            i18nTranslations: variables.namespaces.map((namespace) => {
+              return { field: 'experiment', namespace, value: `${namespace}!` };
+            }),
+          },
+        }),
+        { headers: { 'content-language': 'en-US' } }
+      );
+    });
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+    const { body, complete } = await texts.written('', ({ word }) => {
+      return word('a-unit', 'experiment');
+    });
+
+    assert.equal(body, 'a-unit!');
+    assert.ok(complete);
+  });
+
+  test("says a page is incomplete when a unit's words don't come", async () => {
+    mock.method(globalThis, 'fetch', async () => {
+      throw new Error('cold');
+    });
+    mock.method(console, 'warn', () => {});
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+    const { body, complete } = await texts.written('', ({ word }) => {
+      return word('a-unit', 'experiment') ?? 'home';
+    });
+
+    assert.equal(body, 'home');
+    assert.ok(!complete);
+  });
+
+  test("doesn't wait for a page that reads only this repo's words", async () => {
+    const fetched = mock.method(globalThis, 'fetch', async () => {
+      return new Promise<Response>(() => {});
+    });
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+    const { complete } = await texts.written('', ({ word }) => {
+      return word('common', 'name');
+    });
+
+    assert.ok(complete);
+    assert.ok(fetched.mock.callCount() > 0);
+  });
 });
