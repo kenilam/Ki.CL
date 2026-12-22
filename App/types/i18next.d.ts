@@ -13,6 +13,7 @@ import type internationalisation from '@/locales/en-US/internationalisation.json
 import type kineticLight from '@/locales/en-US/kinetic-light.json';
 import type mcp from '@/locales/en-US/mcp.json';
 import type me from '@/locales/en-US/me.json';
+import type planProgress from '@/locales/en-US/plan-progress.json';
 import type portfolio from '@/locales/en-US/portfolio.json';
 import type resume from '@/locales/en-US/resume.json';
 import type spatialCss from '@/locales/en-US/spatial-css.json';
@@ -52,6 +53,7 @@ declare module 'i18next' {
         experiment: string;
         summary: string;
       };
+      'plan-progress': typeof planProgress;
       portfolio: typeof portfolio;
       resume: typeof resume;
       'spatial-css': typeof spatialCss;
