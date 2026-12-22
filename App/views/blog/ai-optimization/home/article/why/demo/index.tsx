@@ -8,10 +8,12 @@ import { WhyProvider } from './context';
 
 // Partials
 import {
+  Bar,
   Caption,
   Figure,
   Stage,
 } from '@/views/blog/ai-optimization/home/article/context';
+import { Pause } from './pause';
 import { Reader } from './reader';
 import { Steps } from './steps';
 
@@ -22,7 +24,10 @@ const Demo: React.FunctionComponent = () => {
     <WhyProvider>
       <Figure>
         <Stage>
-          <Reader />
+          <Bar>
+            <Reader />
+            <Pause />
+          </Bar>
           <Steps />
         </Stage>
         <Caption>{t('article.why.demo.caption')}</Caption>

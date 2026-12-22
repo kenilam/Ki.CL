@@ -18,8 +18,9 @@ const PERIOD = 5500;
 
 const Case: React.FunctionComponent = () => {
   const { t } = useTranslation('ai-optimization');
-  const { choice, setChoice } = useWrongContext();
+  const { paused, choice, setChoice } = useWrongContext();
   const { ref } = useCycle<typeof choice, HTMLElement>({
+    paused,
     period: PERIOD,
     set: setChoice,
     value: choice,

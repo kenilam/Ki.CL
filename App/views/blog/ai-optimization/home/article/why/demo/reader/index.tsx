@@ -15,8 +15,9 @@ import { READERS } from '@/views/blog/ai-optimization/home/article/why/demo/cons
 
 const Reader: React.FunctionComponent = () => {
   const { t } = useTranslation('ai-optimization');
-  const { reader, setReader } = useWhyContext();
+  const { paused, reader, setReader } = useWhyContext();
   const { ref } = useCycle<typeof reader, HTMLElement>({
+    paused,
     set: setReader,
     value: reader,
     values: READERS,

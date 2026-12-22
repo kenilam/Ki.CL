@@ -6,15 +6,17 @@ import React, {
 
 // Hooks
 import { useReaderContext } from './reader-context';
+import { usePlayContext } from './play-context';
 
-type ContextValue = ReturnType<typeof useReaderContext>;
+type ContextValue = ReturnType<typeof useReaderContext> &
+  ReturnType<typeof usePlayContext>;
 
 const Context = createContext<ContextValue | null>(null);
 
 const WhyProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
-  const value = useReaderContext();
+  const value = { ...useReaderContext(), ...usePlayContext() };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 };

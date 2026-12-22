@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useInView, useResponsive } from 'design/hooks';
 
 type Props<Value> = {
+  /** Given by a demo with a pause button, which then decides alone whether it plays. */
+  paused?: boolean;
   period?: number;
   set: (value: Value) => void;
   value: Value;
@@ -14,6 +16,7 @@ const PERIOD = 4000;
 
 /** Steps through a demo's states while it is on screen, until the reader picks one where the demo has a control. */
 const useCycle = <Value, Element extends HTMLElement = HTMLFieldSetElement>({
+  paused,
   period = PERIOD,
   set,
   value,
@@ -22,9 +25,10 @@ const useCycle = <Value, Element extends HTMLElement = HTMLFieldSetElement>({
   const { prefersReducedMotion: still } = useResponsive();
   const { inView, ref } = useInView<Element>();
   const [held, setHeld] = useState(false);
+  const stopped = paused ?? (held || still);
 
   useEffect(() => {
-    if (held || still || !inView) {
+    if (stopped || !inView) {
       return;
     }
 
@@ -35,7 +39,7 @@ const useCycle = <Value, Element extends HTMLElement = HTMLFieldSetElement>({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [held, inView, period, set, still, value, values]);
+  }, [inView, period, set, stopped, value, values]);
 
   const hold = () => {
     setHeld(true);
