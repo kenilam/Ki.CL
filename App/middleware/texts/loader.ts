@@ -31,6 +31,7 @@ const createLoader = (
         'Texts: the API did not answer, so the last copy stands -',
         error instanceof Error ? error.message : String(error)
       );
+      store.assume(accept);
     }
   };
 
@@ -63,18 +64,23 @@ const createLoader = (
     asked.clear();
   };
 
-  let settling: Promise<void> | undefined;
+  const settling = new Map<string, Promise<void>>();
 
   /**
-   * Waits for the API's English, which every language falls back to, for at
-   * most `WAIT_MS`. Requests that wait together share one question.
+   * Waits for the API's answer to one header, for at most `WAIT_MS`. No header
+   * is the API's English, which every language falls back to. Requests that
+   * wait for the same header share one question.
    */
-  const settle = async () => {
-    settling ??= load().finally(() => {
-      settling = undefined;
-    });
+  const settle = async (accept = '') => {
+    const loading =
+      settling.get(accept) ??
+      load(accept).finally(() => {
+        settling.delete(accept);
+      });
 
-    await Promise.race([settling, wait(WAIT_MS, undefined, { ref: false })]);
+    settling.set(accept, loading);
+
+    await Promise.race([loading, wait(WAIT_MS, undefined, { ref: false })]);
   };
 
   return { load, refresh, settle, want };

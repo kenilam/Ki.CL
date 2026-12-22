@@ -12,9 +12,9 @@ import { createStore } from './store';
  *
  * The copy in memory answers, refreshed in the background. Until the API has
  * answered once it is this repo's English, or nothing for a unit's namespace,
- * which another repo owns, and a language the API hasn't answered in yet is
- * English too. `written` is how a page that reads a unit's words waits for
- * them.
+ * which another repo owns. `written` is how a page waits for a unit's words
+ * and for a language the API hasn't answered in yet; a language that doesn't
+ * come in time is written in English.
  */
 const createTexts = (source: Source) => {
   const store = createStore();
@@ -75,20 +75,30 @@ const createTexts = (source: Source) => {
 
   /**
    * What `write` makes of the words as one visitor reads them. When it read a
-   * namespace the server doesn't hold, this waits for the API and writes
-   * again, and `complete` is false when the words still aren't there.
+   * namespace the server doesn't hold, or the API hasn't answered this
+   * visitor's header yet, this waits for the API and writes again. `complete`
+   * is false when a namespace's words still aren't there.
    */
   const written = async <Body>(
     header: string | undefined,
     write: (reader: Reader) => Body | Promise<Body>
   ) => {
+    const accept = header?.toLowerCase() ?? '';
     const first = await attempt(header, write);
+    const missing = [
+      ...(first.complete ? [] : ['']),
+      ...(store.knows(accept) ? [] : [accept]),
+    ];
 
-    if (first.complete) {
+    if (missing.length === 0) {
       return first;
     }
 
-    await loader.settle();
+    await Promise.all(
+      missing.map((asked) => {
+        return loader.settle(asked);
+      })
+    );
 
     return attempt(header, write);
   };
