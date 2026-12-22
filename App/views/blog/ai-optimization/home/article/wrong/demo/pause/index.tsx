@@ -28,7 +28,7 @@ const Pause: React.FunctionComponent = () => {
       onClick={() => {
         setPaused(!paused);
       }}
-      size='small'
+      size='large'
       variant='ghost'
     >
       {ICONS[action]}
