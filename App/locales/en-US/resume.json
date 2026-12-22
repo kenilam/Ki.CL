@@ -197,17 +197,17 @@
     "front_frontend_ai": "**$t(skills.labels.front):** [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [Next.js](https://nextjs.org/), [Vue](https://vuejs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/), [WebGL](https://www.khronos.org/webgl/), [Sass](https://sass-lang.com/), [Tailwind](https://tailwindcss.com/), [React Native](https://reactnative.dev/) ([Expo](https://expo.dev/)).",
     "front_master": "**$t(skills.labels.front):** [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [React Native](https://reactnative.dev/) ([Expo](https://expo.dev/)), [Next.js](https://nextjs.org/), [Vue](https://vuejs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/), [WebGL](https://www.khronos.org/webgl/), [Sass](https://sass-lang.com/), [Tailwind](https://tailwindcss.com/).",
     "labels": {
-      "ai": "AI & Agentic Systems",
+      "ai": "AI & agentic systems",
       "architecture": "Architecture",
-      "back": "Backend & Distributed Systems",
-      "design": "Design & Accessibility",
+      "back": "Backend & distributed systems",
+      "design": "Design & accessibility",
       "engineering": "Engineering",
-      "front": "Frontend & Architecture",
+      "front": "Frontend & architecture",
       "frontend": "Frontend",
       "leadership": "Leadership",
-      "mobile": "Mobile & Frontend",
+      "mobile": "Mobile & frontend",
       "native": "Native iOS, earlier work",
-      "platform": "Cloud & Platform Engineering"
+      "platform": "Cloud & platform engineering"
     },
     "leadership_manager": "**$t(skills.labels.leadership):** People management, hiring, quarterly performance reviews and calibration, mentoring, on-call and incident process, stakeholder management, cross-team architecture.",
     "mobile_react_native": "**$t(skills.labels.mobile):** [React Native](https://reactnative.dev/), [Expo](https://expo.dev/), [Tamagui](https://tamagui.dev/), [TypeScript](https://www.typescriptlang.org/), [React](https://react.dev/), [Next.js](https://nextjs.org/), [Vite](https://vite.dev/), [Webpack](https://webpack.js.org/), [Module Federation](/workshop/architecture), [Three.js](https://threejs.org/).",
@@ -228,6 +228,6 @@
   "title_projects": "Projects",
   "title_recognition": "Community recognition",
   "title_sections": "Sections",
-  "title_skills": "Technical Skills",
+  "title_skills": "Technical skills",
   "title_summary": "Summary"
 }
