@@ -3,9 +3,6 @@ import React from 'react';
 // Routes
 import { Router, Route } from 'design/router';
 
-// Status
-import { ErrorElement } from 'design/status';
-
 // Views
 import { About } from './about';
 import { Blog } from './blog';
@@ -17,13 +14,13 @@ import { Resume } from './resume';
 import { Workshop } from './workshop';
 
 // Partials
-import { NotFound } from './context';
+import { ErrorPage, NotFound } from './context';
 import { Element } from './element';
 
 const Views: React.FunctionComponent = () => {
   return (
     <Router>
-      <Route path='/' errorElement={<ErrorElement />} element={<Element />}>
+      <Route path='/' errorElement={<ErrorPage />} element={<Element />}>
         {Home}
         {About}
         {Blog}

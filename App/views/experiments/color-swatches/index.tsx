@@ -6,8 +6,8 @@ import { Route } from 'design/router';
 // Components
 import { Spinner } from 'design/components';
 
-// Status
-import { ErrorElement } from 'design/status';
+// Context
+import { ErrorPage } from '@/views/context';
 
 // Partials
 import { Back } from './back';
@@ -33,7 +33,7 @@ const ColorSwatches = (
         return <Back className={className} />;
       },
     }}
-    errorElement={<ErrorElement />}
+    errorElement={<ErrorPage />}
     element={
       <Suspense fallback={<Spinner position='inline' />}>
         <Title />

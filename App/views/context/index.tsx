@@ -38,6 +38,7 @@ const useViewsContext = () => {
 export { ViewsProvider, useViewsContext };
 
 export { DocumentTitle } from './document-title';
+export { ErrorPage } from './error-page';
 export { Footer } from './footer';
 export { Language } from './language';
 export { Effects, Pause, Studio, Voxels, useInk } from './mark';
