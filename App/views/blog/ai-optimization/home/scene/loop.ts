@@ -1,6 +1,9 @@
 // Three
 import { THREE } from '@/three';
 
+// Constants
+import { SCAN } from './constants';
+
 const LENGTH = 6.4;
 
 const HELD = 4.5;
@@ -13,8 +16,9 @@ const at = ({ still, time }: { still: boolean; time: number }) => {
   const now = still ? HELD : time % LENGTH;
 
   return {
-    fill: ease(now, 2.3, 3.7) - ease(now, 5.5, 5.9),
-    wait: 1 - ease(now, 2, 2.4) + ease(now, 5.9, 6.3),
+    kept: 1 - ease(now, 5.4, 6),
+    scan: THREE.MathUtils.lerp(SCAN.from, SCAN.to, ease(now, 0.6, 3.6)),
+    shown: ease(now, 0.4, 0.7) - ease(now, 3.5, 3.8),
   };
 };
 

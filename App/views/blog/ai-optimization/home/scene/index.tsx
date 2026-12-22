@@ -4,16 +4,20 @@ import React from 'react';
 import { usePlace } from './use-place';
 
 // Partials
-import { Person } from './person';
-import { Program } from './program';
+import { Picture } from './picture';
+import { Scan } from './scan';
+import { Sheet } from './sheet';
+import { Words } from './words';
 
 const Scene: React.FunctionComponent = () => {
   const node = usePlace();
 
   return (
     <group ref={node}>
-      <Person />
-      <Program />
+      <Sheet />
+      <Picture />
+      <Words />
+      <Scan />
     </group>
   );
 };

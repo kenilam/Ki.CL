@@ -6,12 +6,14 @@ const EDGE = -SHEET.width / 2 + 0.3;
 
 const FRONT = SHEET.depth / 2 + 0.03;
 
-/** One page's words, and where each line sits on a person's copy and on a program's. */
 const WORDS = [
-  { person: 1.1, program: 1.1, width: 1.1 },
-  { person: -0.3, program: 0.7, width: 1.6 },
-  { person: -0.65, program: 0.35, width: 1.3 },
-  { person: -1, program: 0, width: 1.45 },
+  { width: 1.1, y: 1.1 },
+  { width: 1.6, y: -0.3 },
+  { width: 1.3, y: -0.65 },
+  { width: 1.45, y: -1 },
 ];
 
-export { EDGE, FRONT, ROW, SHEET, WORDS };
+/** Where the scan line starts and ends, just past the sheet's edges. */
+const SCAN = { from: SHEET.height / 2 - 0.1, to: -SHEET.height / 2 + 0.1 };
+
+export { EDGE, FRONT, ROW, SCAN, SHEET, WORDS };

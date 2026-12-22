@@ -12,7 +12,7 @@ import { Fiber, THREE } from '@/three';
 // Constants
 import { LOOK } from '@/views/blog/ai-optimization/constants';
 
-const SIZE = { height: 4, width: 5.4 };
+const SIZE = { height: 3.6, width: 3 };
 
 const usePlace = () => {
   const node = useRef<THREE.Group>(null);

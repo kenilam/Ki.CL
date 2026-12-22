@@ -15,7 +15,7 @@ import {
 
 type Props = {
   height?: number;
-  ref?: React.Ref<THREE.Group>;
+  ref?: React.Ref<THREE.MeshPhysicalMaterial>;
   width: number;
   y: number;
 };
@@ -27,14 +27,18 @@ const Row: React.FunctionComponent<Props> = ({
   y,
 }) => {
   const geometry = usePlate({ ...ROW, height, width });
-  const { ink } = useColours();
+  const { accent, ink } = useColours();
 
   return (
-    <group position={[EDGE, y, FRONT]} ref={ref}>
-      <mesh geometry={geometry} position={[width / 2, 0, 0]}>
-        <meshPhysicalMaterial {...GLOSS} color={ink} />
-      </mesh>
-    </group>
+    <mesh geometry={geometry} position={[EDGE + width / 2, y, FRONT]}>
+      <meshPhysicalMaterial
+        {...GLOSS}
+        color={ink}
+        emissive={accent}
+        emissiveIntensity={0}
+        ref={ref}
+      />
+    </mesh>
   );
 };
 

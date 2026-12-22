@@ -11,9 +11,7 @@ import * as loop from '@/views/blog/ai-optimization/home/scene/loop';
 
 const HIDDEN = 0.001;
 
-const SPEED = 4;
-
-const useSpin = () => {
+const useSweep = () => {
   const node = useRef<THREE.Mesh>(null);
   const { prefersReducedMotion: still } = useResponsive();
 
@@ -22,14 +20,14 @@ const useSpin = () => {
       return;
     }
 
-    const { wait } = loop.at({ still, time: clock.elapsedTime });
+    const { scan, shown } = loop.at({ still, time: clock.elapsedTime });
 
-    node.current.rotation.z = -clock.elapsedTime * SPEED;
-    node.current.scale.setScalar(Math.max(HIDDEN, wait));
-    node.current.visible = wait > HIDDEN;
+    node.current.position.y = scan;
+    node.current.scale.x = Math.max(HIDDEN, shown);
+    node.current.visible = shown > HIDDEN;
   });
 
   return node;
 };
 
-export { useSpin };
+export { useSweep };
