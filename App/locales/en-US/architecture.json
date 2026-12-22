@@ -25,7 +25,7 @@
     "config": {
       "title": "What each app declares",
       "host_intro": "Each app describes its side of the arrangement in its build config. The host lists the remotes it expects, each by its manifest, and the libraries it’s willing to share. With the default entries, it looks like this:",
-      "host_note": "The entries are relative paths on purpose, and the reason comes up again when we get to the proxy. `loaded-first` loads a remote when a page first uses it, not at startup. `eager` puts a shared library in the host’s first chunk, which the HTML already loads, so nothing waits on a separate request for React or the router.",
+      "host_note": "The entries are relative paths on purpose, and the proxy section below gives the reason. `loaded-first` loads a remote when a page first uses it, not at startup. `eager` puts a shared library in the host’s first chunk, which the HTML already loads, so nothing waits on a separate request for React or the router.",
       "design_intro": "The design system’s config is the other side. It names itself, says where its entry goes, publishes a manifest beside it, and lists everything it’s willing to hand out:",
       "api_intro": "The API’s client hands out a single module, the provider every query goes through:",
       "remote_note": "Neither remote marks its shared libraries `eager`. They expect the host to bring React and the rest, and only if nothing on the page offered a copy would they load the one they were built with. A feature remote’s config looks like the design system’s, with its own name and modules."
