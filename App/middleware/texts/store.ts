@@ -69,14 +69,31 @@ const createStore = () => {
     );
   };
 
+  /** Whether the API has answered this header, or was asked and didn't. */
+  const knows = (accept: string) => {
+    return languages.has(accept);
+  };
+
+  /** A header the API didn't answer reads English until a later load answers it. */
+  const assume = (accept: string) => {
+    if (languages.has(accept)) {
+      return;
+    }
+
+    languages.set(accept, ENGLISH);
+  };
+
   const forget = () => {
     languages.clear();
+    languages.set('', ENGLISH);
   };
 
   return {
+    assume,
     forget,
     hold,
     holds,
+    knows,
     language,
     loadedAt,
     namespaces: english.words,

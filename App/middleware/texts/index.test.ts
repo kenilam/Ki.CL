@@ -158,6 +158,53 @@ describe('texts', () => {
     assert.ok(!complete);
   });
 
+  test('waits for a language the API has not answered in yet', async () => {
+    mock.method(globalThis, 'fetch', async () => {
+      return new Response(
+        JSON.stringify({
+          data: {
+            i18nTranslations: [
+              { field: 'name', namespace: 'common', value: '名前' },
+            ],
+          },
+        }),
+        { headers: { 'content-language': 'ja' } }
+      );
+    });
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+    const { body, complete } = await texts.written(
+      'ja',
+      ({ language, word }) => {
+        return `${language} ${word('common', 'name')}`;
+      }
+    );
+
+    assert.equal(body, 'ja 名前');
+    assert.ok(complete);
+  });
+
+  test('writes English when a language does not come, and waits for it once', async () => {
+    const fetched = mock.method(globalThis, 'fetch', async () => {
+      throw new Error('cold');
+    });
+    mock.method(console, 'warn', () => {});
+
+    const texts = createTexts({ key: 'key', url: 'http://api.test' });
+    const english = texts.word('common', 'name');
+    const write = ({ word }: { word: typeof texts.word }) => {
+      return word('common', 'name');
+    };
+    const first = await texts.written('ja', write);
+    const asks = fetched.mock.callCount();
+    const second = await texts.written('ja', write);
+
+    assert.equal(first.body, english);
+    assert.ok(first.complete);
+    assert.equal(second.body, english);
+    assert.equal(fetched.mock.callCount(), asks);
+  });
+
   test("doesn't wait for a page that reads only this repo's words", async () => {
     const fetched = mock.method(globalThis, 'fetch', async () => {
       return new Promise<Response>(() => {});
