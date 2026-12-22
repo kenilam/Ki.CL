@@ -1,8 +1,10 @@
 {
   "coming_soon": "Coming soon",
+  "description_ai_optimization": "My site answered every program with a loading spinner and none of its words. Here’s what search crawlers, AI crawlers and assistants each asked for, why a session check hid the site from them, and how the server now writes the words a person reads.",
   "description_anchor_positioning": "CSS anchor positioning keeps a dropdown next to the button that opens it, and moves it when there’s no room. Here’s how this site uses it, from the design system’s popovers to a sliding highlight.",
   "description_spatial_css": "WebKit’s proposal for placing and arranging 3D objects on web pages using CSS, now available to try in Safari on visionOS 27.3.",
   "published": "Published",
+  "title_ai_optimization": "AI optimization (AIO) on one site",
   "title_anchor_positioning": "CSS anchor positioning",
   "title_spatial_css": "Spatial CSS on visionOS",
   "updated": "Updated"

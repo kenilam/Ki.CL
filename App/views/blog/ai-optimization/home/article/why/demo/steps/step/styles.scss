@@ -1,0 +1,19 @@
+.kicl--views--blog--ai-optimization__why__step {
+  background-color: var(--kicl-surface-color);
+  border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+  transition:
+    border-color var(--kicl-transition-duration-fast),
+    opacity var(--kicl-transition-duration-fast);
+
+  &--passed {
+    border-color: var(--kicl-color-confirm);
+  }
+
+  &--stopped {
+    border-color: var(--kicl-color-error);
+  }
+
+  &--unreached {
+    opacity: 0.48;
+  }
+}

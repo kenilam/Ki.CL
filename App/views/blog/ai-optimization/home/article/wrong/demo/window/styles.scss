@@ -1,0 +1,68 @@
+.kicl--views--blog--ai-optimization__wrong {
+  &__window {
+    --kicl--views--blog--ai-optimization__wrong--check: 1.2s;
+    --kicl--views--blog--ai-optimization__wrong--wait: 3s;
+
+    background-color: var(--kicl-surface-color);
+    block-size: calc(var(--kicl-size-12x) * 2);
+    border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+  }
+
+  &__busy,
+  &__page,
+  &__fault,
+  &__words {
+    padding: var(--kicl-gutter);
+  }
+
+  &__busy {
+    animation: kicl--views--blog--ai-optimization__wrong--leave 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--check) forwards;
+  }
+
+  &__page,
+  &__fault {
+    animation: kicl--views--blog--ai-optimization__wrong--appear 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--check) backwards;
+  }
+
+  // The rule the page itself uses: hidden until the wait is over, unless something removes the words first.
+  &__words {
+    animation: kicl--views--blog--ai-optimization__wrong--appear 1ms
+      var(--kicl--views--blog--ai-optimization__wrong--wait) backwards;
+    font:
+      1rem/1.6 system-ui,
+      sans-serif;
+  }
+
+  &__window--passes &__fault,
+  &__window--passes &__words,
+  &__window--fails &__page,
+  &__window--script &__busy,
+  &__window--script &__page,
+  &__window--script &__fault {
+    display: none;
+  }
+
+  &__window--script &__words {
+    animation: none;
+  }
+}
+
+@keyframes kicl--views--blog--ai-optimization__wrong--appear {
+  from {
+    block-size: 0;
+    overflow: hidden;
+    padding-block: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kicl--views--blog--ai-optimization__wrong--leave {
+  to {
+    block-size: 0;
+    overflow: hidden;
+    padding-block: 0;
+    visibility: hidden;
+  }
+}
