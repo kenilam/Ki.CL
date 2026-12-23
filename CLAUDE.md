@@ -17,8 +17,8 @@ make words            # this repo's English to Ki.CL-i18n at KICL_I18N_URL; word
 make codegen             # run codegen (type generation)
 make start               # yarn install + development (one-step bootstrap)
 make gcp.analytics TYPE=click SINCE=7d   # analytics events from the production logs (pageview by default)
-make resume.pdf          # the public resume PDF, printed from the site running locally and uploaded to the static bucket
-make resume.pdf.private OUT=~/Desktop/resume   # every version, Letter and A4, with the phone number from .env
+make resume.pdf          # the public resume PDF, printed from the site running locally on a local api with Turnstile's test keys, and uploaded to the static bucket
+make resume.pdf.private OUT=/Users/me/Desktop/resume   # every version, Letter and A4, with the phone number from .env; the set already there moves into its archive/
 ```
 
 Other scripts not wrapped by `make`: `yarn lint:oxlint` (oxlint `--fix`), `yarn lint:stylelint` (`App/**/*.{css,scss} --fix`), `yarn lint:staged` (husky pre-commit, prettier+oxlint+stylelint via `lint-staged`). Single test file: `yarn tsx --tsconfig App/.server/tsconfig.json --test App/path/to/file.test.ts`.
