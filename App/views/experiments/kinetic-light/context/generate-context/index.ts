@@ -9,7 +9,10 @@ import {
 } from 'api/client';
 
 // Readers
-import { readSong } from '@/views/experiments/kinetic-light/context/song';
+import {
+  prepareSong,
+  readSong,
+} from '@/views/experiments/kinetic-light/context/song';
 import { useRead } from './use-read';
 
 // Readings
@@ -73,7 +76,7 @@ function useGenerateContext() {
       setGenerated({ id: watched.id, title: watched.title });
       setWatching(null);
     };
-    const piece = watched.arrangement ? null : readSong(watched);
+    const piece = watched.arrangement ? null : readSong(prepareSong(watched));
 
     if (!piece) {
       done();

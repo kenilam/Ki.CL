@@ -53,6 +53,15 @@ along, on an acoustic kit or a drum machine, or not at all.
   exactly twice what fits, that note was read one value too long, so it's
   halved. Aerith's Theme had a dotted whole note in bar 16 where the sheet
   has a dotted half, which pushed the next two notes out of the bar.
+- **`context/marks.ts`** applies the repeats and octave lines the vision model
+  read, after the repair and before the song is read or engraved
+  (`prepareSong` in `context/song.ts`). A repeat is written out: its bars are
+  copied after its last bar, with their chords, and every later bar and chord
+  is renumbered, because the balls and the camera only move forward along the
+  floor. Its last bar moves to the sheet reader's own end repeat sign when the
+  reader found one. Under an octave line the pitches are raised or lowered to
+  what sounds, and an `octave-shift` mark tells the engraver to draw the notes
+  where the sheet prints them, under an 8va line.
 - **`context/sheet.ts`** puts a sheet's two readings together. The model's
   tempo and title replace homr's, which has no tempo and took a chord symbol
   for the title. The chords go on homr's bars at half the loudness.

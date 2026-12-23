@@ -23,8 +23,13 @@ const toGeometry = (svg: string): THREE.BufferGeometry | null => {
         : [];
     const stroked =
       stroke && stroke !== 'none'
-        ? path.subPaths.map((subPath) => {
-            return SVGLoader.pointsToStroke(subPath.getPoints(), style);
+        ? path.subPaths.flatMap((subPath) => {
+            const line: THREE.BufferGeometry | null = SVGLoader.pointsToStroke(
+              subPath.getPoints(),
+              style
+            );
+
+            return line ? [line] : [];
           })
         : [];
 
