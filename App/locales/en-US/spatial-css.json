@@ -11,20 +11,20 @@
       "rule": "This site is built [platform-first](/workshop/design-system). When HTML and CSS can do something, they do it, and JavaScript is the last resort. 3D is where that rule stops.",
       "canvas": "Every 3D scene on this site, such as the voxel mark on the [About page](/about) and the stage in [$t(kinetic-light:experiment)](/experiments/kinetic-light), is drawn with [three.js](https://threejs.org/) inside a `<canvas>`. To the page, a canvas is one picture. CSS can size it, but it can’t select, transition or restyle anything drawn inside it, so a theme change or a preference for less motion has to be handled again in JavaScript.",
       "fair": "three.js is the right tool for that work. It draws custom geometry and shaders, and it runs in every browser today.",
-      "flat": "CSS has had 3D transforms for a long time, but on a flat screen they’re projections. [`perspective`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective) makes an element look as if it tilts away from you, and [John Rhea’s recreation of Apple’s Vision Pro page](https://css-tricks.com/recreating-apples-vision-pro-animation-in-css/) on CSS-Tricks builds its depth from layered images and scroll-driven animation. Both look three-dimensional, but both are painted onto the page.",
+      "flat": "CSS has had 3D transforms for a long time, but on a flat screen, they’re projections. [`perspective`](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective) makes an element look as if it tilts away from you, and [John Rhea’s recreation of Apple’s Vision Pro page](https://css-tricks.com/recreating-apples-vision-pro-animation-in-css/) on CSS-Tricks builds its depth from layered images and scroll-driven animation. Both look three-dimensional, but both are painted onto the page.",
       "depth": "Spatial CSS proposes depth as part of CSS, on a device that can show it. A model is an element, its position is a CSS property and its lighting is an at-rule, so the tools the rest of the page uses can reach it."
     },
     "model": {
       "title": "The model element",
       "element": "Spatial CSS builds on the HTML `<model>` element. Safari turned it on by default in visionOS 26, and WebKit says it’s now in Safari 27 on all platforms. A `<model>` shows a 3D file in the [USDZ](https://openusd.org/release/spec_usdz.html) format, and on Vision Pro it’s drawn in stereo, with a separate image for each eye, so the object has real depth.",
-      "behind": "[Apple’s WWDC25 session](https://developer.apple.com/videos/play/wwdc2025/237/) describes a model as an opening into a space behind the page. It always sits behind the page’s surface, and one centimetre in the file is one centimetre in CSS.",
+      "behind": "[Apple’s WWDC25 session](https://developer.apple.com/videos/play/wwdc2025/237/) describes a model as an opening into a space behind the page. It always sits behind the page’s surface, and one centimeter in the file is one centimeter in CSS.",
       "attributes": "Lighting and interaction are attributes on each model. `environmentmap` names an image that lights it, and `stagemode=\"orbit\"` lets the visitor turn it. Browsers that don’t support the element show what’s inside it instead, such as an `<img>`.",
       "alone": "Each model is a scene of its own, though. A model can’t contain another model, and each one is lit and turned separately, so arranging several objects together meant combining them into one file or drawing the scene another way."
     },
     "portal": {
       "title": "One space for several models",
       "property": "Spatial CSS adds a `spatial` property. Setting `spatial: portal` on an element that can hold children, such as a `<div>` or a `<figure>`, turns it into a portal: a window into one 3D space that all its children share.",
-      "transform": "Inside a portal, `transform` means something new. On a flat page it moves or turns a flat box. Inside a portal it moves the model itself through the shared space, and WebKit’s examples write the distances in centimeters, the same unit as the model files.",
+      "transform": "Inside a portal, `transform` means something new. On a flat page, it moves or turns a flat box. Inside a portal, it moves the model itself through the shared space, and WebKit’s examples write the distances in centimeters, the same unit as the model files.",
       "perspective": "The draft specification also says a portal ignores `perspective`. On a flat page, `perspective` sets how strongly depth is faked. In a portal, depth comes from where the visitor is actually standing."
     },
     "anchor": {
@@ -36,9 +36,9 @@
     "lighting": {
       "title": "Lighting a scene",
       "reflect": "A 3D object looks flat without light to reflect. Models on visionOS are lit by an environment map, a 360° image of a surrounding space, which the model reflects as if it stood in that space.",
-      "rule": "With `<model>`, each element named its map in an attribute. Spatial CSS moves the map into an at-rule shaped like [`@keyframes`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@keyframes). It’s declared once, by name, and any part of the scene can use it.",
+      "rule": "With `<model>`, each element names its map in an attribute. Spatial CSS moves the map into an at-rule shaped like [`@keyframes`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@keyframes). It’s declared once, by name, and any part of the scene can use it.",
       "switch": "Because the lighting is a property, it can change like any other. A class, or a [`prefers-color-scheme`](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) media query, can switch the scene to a different map.",
-      "format": "The images are equirectangular HDR files, the kind of 360° image 3D tools use to light a scene. Apple’s WWDC25 session recommends the [OpenEXR](https://openexr.com/) or Radiance HDR formats, because a JPEG makes a model look dull and flat."
+      "format": "The images are equirectangular HDR files, the kind of 360° image that 3D tools use to light a scene. Apple’s WWDC25 session recommends the [OpenEXR](https://openexr.com/) or Radiance HDR formats, because a JPEG makes a model look dull and flat."
     },
     "orbit": {
       "title": "Letting the visitor turn the scene",
@@ -56,7 +56,7 @@
       "title": "Working with the rest of CSS",
       "animation": "Since the scene is described in CSS, it follows the same rules as the rest of the page. WebKit says the numbers in these properties can be transitioned and animated like any other CSS value, so a model can slide along the desk with a `transition` on its `transform`.",
       "queries": "Media queries apply too. WebKit names aspect ratio, color theme and reduced motion as preferences a scene can respond to, the same way the rest of the page does.",
-      "accessibility": "The draft specification keeps content in a portal interactive and in the [accessibility tree](https://developer.mozilla.org/docs/Glossary/Accessibility_tree), which screen readers read the page from. WebKit’s explainer adds that placing content in depth doesn’t change the reading order, and asks authors to respect [reduced motion](/workshop/design-system/tokens/accessibility/reduced-motion) and keep focus indicators visible on raised content.",
+      "accessibility": "The draft specification keeps content in a portal interactive and in the [accessibility tree](https://developer.mozilla.org/docs/Glossary/Accessibility_tree), which screen readers use to read the page. WebKit’s explainer adds that placing content in depth doesn’t change the reading order and asks authors to respect [reduced motion](/workshop/design-system/tokens/accessibility/reduced-motion) and keep focus indicators visible on raised content.",
       "privacy": "The page isn’t told where the visitor is looking or where they’re standing. The only thing it can ask about the space is how far forward content may come, through the `front-limit` media query."
     },
     "fallback": {
@@ -73,7 +73,7 @@
       "flags": "Go to **Apps** › **Safari** › **Advanced** › **Feature Flags**.",
       "portals": "Turn on **CSS Portals**.",
       "demo": "Once the flag is on, [WebKit’s demo](https://webkit.org/demos/webkids-puzzle-playground/index.html) is a quick way to see it working.",
-      "page": "This page uses `spatial: page` on its headings. With the flag on, they should lift off the page by a centimetre. The 3D scenes on this page are drawn with three.js, so they show on every device."
+      "page": "This page uses `spatial: page` on its headings. With the flag on, they should lift off the page by a centimeter. The 3D scenes on this page are drawn with three.js, so they show on every device."
     },
     "draft": {
       "title": "What the draft adds",
@@ -82,7 +82,7 @@
       "example": "In the draft’s own example, a heading sets `spatial: page`, and a word inside it moves out from the page with `inset-back: 1cm`.",
       "maps": "The draft also proposes cube-shaped environment maps alongside 360° images, and properties for the intensity and rotation of each map.",
       "open": "Several questions are still open in the draft, including what `px` should mean inside a portal and whether `spatial` and `portal-action` are the right names.",
-      "not": "The explainer is also clear about what it isn’t. It doesn’t replace [WebXR](https://developer.mozilla.org/docs/Web/API/WebXR_Device_API), so there’s no hand tracking or controllers, and there are no shaders or custom meshes. The page can’t move the viewer’s camera either."
+      "not": "The explainer is also clear about what the proposal isn’t. It doesn’t replace [WebXR](https://developer.mozilla.org/docs/Web/API/WebXR_Device_API), so it has no hand tracking, controllers, shaders or custom meshes. The page can’t move the viewer’s camera either."
     },
     "limits": {
       "title": "Limits",
