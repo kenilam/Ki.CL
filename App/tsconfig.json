@@ -38,6 +38,11 @@
         "./@mf-types/arm/*",
         "./@mf-types/arm/compiled-types/Client/src/*"
       ],
+      "kinetic-light": ["./@mf-types/kinetic-light"],
+      "kinetic-light/*": [
+        "./@mf-types/kinetic-light/*",
+        "./@mf-types/kinetic-light/compiled-types/Client/src/*"
+      ],
       "music-visualiser": ["./@mf-types/music-visualiser"],
       "music-visualiser/*": [
         "./@mf-types/music-visualiser/*",

@@ -2,6 +2,7 @@ import { PATH as COLOR_SWATCHES } from './views/experiments/color-swatches/const
 import { PATH as EXPERIMENTS } from './views/experiments/constants';
 import { PATH as DAYLIGHT } from './views/experiments/daylight/constants';
 import { PATH as FACTORY_ARM } from './views/experiments/factory-arm/constants';
+import { PATH as KINETIC_LIGHT } from './views/experiments/kinetic-light/constants';
 import { PATH as MUSIC_VISUALISER } from './views/experiments/music-visualiser/constants';
 
 // Where Ki.CL places each unit: everything under `address` goes, without it, to the service whose `paths` it's on, at
@@ -36,6 +37,12 @@ const UNITS = {
   i18n: {
     address: '/i18n',
     services: [{ env: 'KICL_I18N_URL', paths: ['/client'] }],
+  },
+  'kinetic-light': {
+    address: `/${EXPERIMENTS}/${KINETIC_LIGHT}`,
+    services: [
+      { env: 'KICL_KINETIC_LIGHT_URL', paths: ['/client', '/files'] },
+    ],
   },
   'music-visualiser': {
     address: `/${EXPERIMENTS}/${MUSIC_VISUALISER}`,

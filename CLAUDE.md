@@ -80,12 +80,12 @@ A value that differs between machines or deployments, such as a URL, a port, a k
 - `KICL_API_URL`: the api's root. `/api` goes to its `/api`, the graph, and `/api/client` to its `/client`.
 - `KICL_CLIENT_KEY`: the key every service checks first. Both proxies send it as `x-client-key` on everything they forward, and so does the server's own call to the api, so a browser never sees it. Each environment has its own; a `.env` holds the key of the environment its URLs point at. The deploy's `Words` step and `make words` send it to Ki.CL-i18n too; the step reads it from the secret named in the `_CLIENT_KEY_SECRET` substitution.
 - `KICL_CORE_URL`: core's root, where `/assets/taxon-visual/*` and `/assets/static/*` go.
-- `KICL_ARM_URL`, `KICL_ARM_RUNNER_URL`, `KICL_COLOR_SWATCHES_URL`, `KICL_DAYLIGHT_URL`, `KICL_DESIGN_URL`, `KICL_I18N_URL`, `KICL_MOONSHOT_URL`, `KICL_MUSIC_VISUALISER_URL` and `KICL_NOTIFICATION_URL`: each service's root, named by `env` in its unit's entry in `App/units.ts`. `KICL_I18N_URL` is also where `make words` sends this repo's English, and the deploy's `Words` step takes it from the `_I18N_URL` substitution.
+- `KICL_ARM_URL`, `KICL_ARM_RUNNER_URL`, `KICL_COLOR_SWATCHES_URL`, `KICL_DAYLIGHT_URL`, `KICL_DESIGN_URL`, `KICL_I18N_URL`, `KICL_KINETIC_LIGHT_URL`, `KICL_MOONSHOT_URL`, `KICL_MUSIC_VISUALISER_URL` and `KICL_NOTIFICATION_URL`: each service's root, named by `env` in its unit's entry in `App/units.ts`. `KICL_I18N_URL` is also where `make words` sends this repo's English, and the deploy's `Words` step takes it from the `_I18N_URL` substitution.
 - `KICL_GATE_PASSWORD`: optional. When it is set, as on dev, the server asks for it before it sends the shell. Empty, there is no gate, as in production.
 - `KICL_RESUME_PHONE`: optional, and only on this machine. The phone number in the private resume PDFs (`make resume.pdf.private`). Empty, they carry none.
 - `CHROME_PATH` and `CHROME_ARGS`: optional, for the resume export. The Chrome to print with when it isn't installed in the usual place, and extra flags for it, such as `--no-sandbox` in a container that runs as root.
 
-`gcp/.env` holds what `gcp/env.sh`, `make resume.pdf` and the Kinetic Light samples' `upload.sh` read: `PROJECT` and `REGION`, the project the services run in and their region, and `STATIC_BUCKET`, the bucket behind `/assets/static`.
+`gcp/.env` holds what `gcp/env.sh` and `make resume.pdf` read: `PROJECT` and `REGION`, the project the services run in and their region, and `STATIC_BUCKET`, the bucket behind `/assets/static`.
 
 ### Writing comes from the database, through i18next
 

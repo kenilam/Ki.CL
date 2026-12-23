@@ -4,7 +4,6 @@
   "type": "module",
   "workspaces": [
     "tree-of-life",
-    "image-agent",
-    "kinetic-light"
+    "image-agent"
   ]
 }

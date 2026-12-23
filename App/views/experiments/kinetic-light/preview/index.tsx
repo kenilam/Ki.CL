@@ -1,17 +1,27 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
-// Context
-import {
-  Backdrop,
-  KineticLightProvider,
-} from '@/views/experiments/kinetic-light/context';
+const Contents = React.lazy(async () => {
+  try {
+    const { Preview } = await import('kinetic-light/preview');
 
-// The backdrop, for the pages outside this route that show it.
+    return { default: Preview };
+  } catch (error) {
+    // The card still shows, without its preview.
+    console.warn(error);
+
+    return {
+      default: () => {
+        return null;
+      },
+    };
+  }
+});
+
 const Preview: React.FunctionComponent = () => {
   return (
-    <KineticLightProvider>
-      <Backdrop />
-    </KineticLightProvider>
+    <Suspense fallback={null}>
+      <Contents />
+    </Suspense>
   );
 };
 
