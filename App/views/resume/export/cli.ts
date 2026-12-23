@@ -28,8 +28,13 @@ import { launch, type Tab } from './chrome';
 
 /**
  * Prints the resume to PDF from the site running locally, so the PDF is the
- * page and not a second rendering of it. Start the site first (`make run`,
- * with the API and the design system up).
+ * page and not a second rendering of it.
+ *
+ * The site has to be one its headless Chrome can get a session from, and it
+ * never passes Turnstile. So no deployed api will do: start a Ki.CL-api on
+ * this machine with Cloudflare's always-pass `TURNSTILE_SECRET_KEY`, then
+ * this site with the matching test `TURNSTILE_SITE_KEY` and `KICL_API_URL`
+ * at that api, and name the site with `--url`.
  *
  *   make resume.pdf
  *   make resume.pdf.private OUT=/Users/me/Desktop/resume
@@ -145,13 +150,45 @@ const out = values.out ? resolve(values.out) : '';
 /** `$t(links.github)`: a line that carries another, as i18next reads it. */
 const NESTED = /\$t\(((?:[\w-]+:)?[\w.]+)\)/g;
 
-/** `tree-of-life:experiment` is in that namespace's file. Anything else is the resume's. */
+const toFile = (namespace: string) => {
+  return join(APP, 'locales/en-US', `${namespace}.json`);
+};
+
+/**
+ * The namespaces the resume takes a word from that have no file here: they
+ * are another unit's, such as `arm`, and that unit keeps its own English.
+ */
+const THEIRS = [
+  ...new Set(
+    [...JSON.stringify(RESUME).matchAll(NESTED)]
+      .map(([, key]) => {
+        return key.split(':');
+      })
+      .filter(([namespace, name]) => {
+        return name && !existsSync(toFile(namespace));
+      })
+      .map(([namespace]) => {
+        return namespace;
+      })
+  ),
+];
+
+/** Another unit's words by `namespace:field`, as the site's API gave them. */
+const theirs = new Map<string, string>();
+
+/**
+ * `tree-of-life:experiment` is in that namespace's file, and another unit's
+ * word is what the site gave. Anything else is the resume's.
+ */
 const read = (key: string) => {
   const [name, namespace] = key.split(':').reverse();
+
+  if (THEIRS.includes(namespace)) {
+    return theirs.get(key);
+  }
+
   const words = namespace
-    ? JSON.parse(
-        readFileSync(join(APP, 'locales/en-US', `${namespace}.json`), 'utf8')
-      )
+    ? JSON.parse(readFileSync(toFile(namespace), 'utf8'))
     : RESUME;
 
   return name.split('.').reduce<unknown>((branch, step) => {
@@ -247,6 +284,26 @@ const READY = `(async () => {
   };
 })()`;
 
+/**
+ * Runs in the page. Asks the site's API for the English of the namespaces
+ * that are another unit's, the way the page asks for its own words.
+ */
+const WORDS = `(async () => {
+  const response = await fetch('/api', {
+    method: 'POST',
+    headers: { 'Accept-Language': 'en-US', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      operationName: 'kicl_i18nTranslations',
+      query: 'query kicl_i18nTranslations($namespaces: [String!]!) { i18nTranslations(namespaces: $namespaces) { namespace field value } }',
+      variables: { namespaces: ${JSON.stringify(THEIRS)} },
+    }),
+  });
+
+  return (await response.json()).data?.i18nTranslations ?? [];
+})()`;
+
+type Word = { field: string; namespace: string; value: string };
+
 const countPages = (pdf: Buffer) => {
   return (
     pdf.toString('latin1').match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0
@@ -287,6 +344,17 @@ const print = async (tab: Tab, job: Job): Promise<Printed | string> => {
     return `${toUrl(version)} did not render the ${version.slug} version.`;
   }
 
+  if (THEIRS.length && !theirs.size) {
+    const words = await tab.send<{ result: { value?: Word[] } }>(
+      'Runtime.evaluate',
+      { awaitPromise: true, expression: WORDS, returnByValue: true }
+    );
+
+    for (const { field, namespace, value } of words.result.value ?? []) {
+      theirs.set(`${namespace}:${field}`, value);
+    }
+  }
+
   if (ready.fingerprint !== expected(version)) {
     return 'The page does not say what the files in App/locales/en-US say. Send them: make words.';
   }
@@ -297,11 +365,13 @@ const print = async (tab: Tab, job: Job): Promise<Printed | string> => {
 
   // The page links within the site by path. A PDF read anywhere needs the full
   // address, and a path would resolve against the local server it was
-  // printed from.
+  // printed from. The dev server's type checker draws its errors over the
+  // page, and they would print with it.
   await tab.send('Runtime.evaluate', {
     expression: `document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach((link) => {
       link.setAttribute('href', ${JSON.stringify(PUBLIC_ORIGIN)} + link.getAttribute('href'));
-    })`,
+    });
+    document.querySelector('vite-plugin-checker-error-overlay')?.remove();`,
   });
 
   // The margins are the page's own, from `@page`. These only stop Chrome adding its default.

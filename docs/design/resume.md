@@ -128,7 +128,7 @@ make resume.pdf                       # the public master PDF into the static bu
 make resume.pdf.private OUT=/Users/me/Desktop/resume   # all five, Letter and A4, with the phone number
 ```
 
-Both need the site running locally. Both exit non-zero when a version runs past two pages, when the brand typeface did not load, or when the page did not render. One refused version stops the whole run before anything is written.
+Both need the site running locally, on a Ki.CL-api that is also on this machine and runs on Cloudflare's [always-pass Turnstile keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/): the export's headless Chrome never passes the real check, so no deployed api gives it a session. A word the resume takes from another unit, such as the arm's name, is read from the running site's API, since that unit keeps its own English. Both exit non-zero when a version runs past two pages, when the brand typeface did not load, or when the page did not render. One refused version stops the whole run before anything is written.
 
 The private files go to `OUT/<version>/keni-lam-resume.pdf` and `keni-lam-resume-a4.pdf`. The name is the same in every folder, and so is the title inside the PDF, so a file sent to a company says nothing about which version it is. `OUT` holds one set. The version folders already there move into `OUT/archive/<year-month-day-hour-minute-second>/`, named for the moment they were replaced, and a name that is taken gets `-copy-1`. `OUT` is an absolute path: the shell does not expand `~` inside the quotes `make` puts round it.
 
