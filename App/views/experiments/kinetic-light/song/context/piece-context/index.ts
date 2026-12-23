@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 
 // Readers
 import {
+  prepareSong,
   readScore,
   readSong,
-  repairMusicXml,
 } from '@/views/experiments/kinetic-light/context';
 import type { Piece } from '@/views/experiments/kinetic-light/context';
 
@@ -17,6 +17,8 @@ const EMPTY: Pick<
   | 'chords'
   | 'midi'
   | 'musicxml'
+  | 'octaveShifts'
+  | 'repeats'
   | 'source'
   | 'status'
   | 'tempo'
@@ -26,6 +28,8 @@ const EMPTY: Pick<
   chords: [],
   midi: null,
   musicxml: null,
+  octaveShifts: [],
+  repeats: [],
   source: 'FILE',
   status: 'READING',
   tempo: null,
@@ -43,25 +47,48 @@ const SILENCE: Piece = {
 function usePieceContext({
   song,
 }: Pick<ReturnType<typeof useReadingContext>, 'song'>) {
-  const { beatsPerBar, chords, midi, musicxml, source, status, tempo, title } =
-    song ?? EMPTY;
+  const {
+    beatsPerBar,
+    chords,
+    midi,
+    musicxml,
+    octaveShifts,
+    repeats,
+    source,
+    status,
+    tempo,
+    title,
+  } = song ?? EMPTY;
   const { piece, score } = useMemo(() => {
     if (status !== 'READY') {
       return { piece: null, score: null };
     }
 
-    const read = {
+    const read = prepareSong({
       beatsPerBar,
       chords,
       midi,
-      musicxml: musicxml ? repairMusicXml(musicxml) : musicxml,
+      musicxml,
+      octaveShifts,
+      repeats,
       source,
       tempo,
       title,
-    };
+    });
 
     return { piece: readSong(read), score: readScore(read) };
-  }, [beatsPerBar, chords, midi, musicxml, source, status, tempo, title]);
+  }, [
+    beatsPerBar,
+    chords,
+    midi,
+    musicxml,
+    octaveShifts,
+    repeats,
+    source,
+    status,
+    tempo,
+    title,
+  ]);
 
   return useMemo(() => {
     return { piece: piece ?? SILENCE, playable: Boolean(piece), score };

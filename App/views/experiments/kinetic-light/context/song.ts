@@ -2,9 +2,11 @@
 import type { Kicl_KineticLightReadingQuery } from 'api/client';
 
 // Readers
+import { applyMarks } from './marks';
 import { readMidi } from './midi';
 import { readMusicXml } from './musicxml';
 import type { Piece } from './piece';
+import { repairMusicXml } from './repair';
 import { readSheet } from './sheet';
 
 const fromBase64 = (data: string): ArrayBuffer => {
@@ -15,8 +17,32 @@ const fromBase64 = (data: string): ArrayBuffer => {
 
 type Song = Pick<
   NonNullable<Kicl_KineticLightReadingQuery['kineticLightReading']>,
-  'beatsPerBar' | 'chords' | 'midi' | 'musicxml' | 'source' | 'tempo' | 'title'
+  | 'beatsPerBar'
+  | 'chords'
+  | 'midi'
+  | 'musicxml'
+  | 'octaveShifts'
+  | 'repeats'
+  | 'source'
+  | 'tempo'
+  | 'title'
 >;
+
+const prepareSong = (song: Song): Song => {
+  if (!song.musicxml) {
+    return song;
+  }
+
+  const { chords, musicxml } = applyMarks(repairMusicXml(song.musicxml), song);
+
+  return {
+    ...song,
+    chords: [...chords],
+    musicxml,
+    octaveShifts: [],
+    repeats: [],
+  };
+};
 
 const readSong = (song: Song): Piece | null => {
   if (song.midi) {
@@ -30,4 +56,4 @@ const readSong = (song: Song): Piece | null => {
   return readSheet(song);
 };
 
-export { fromBase64, readSong, type Song };
+export { fromBase64, prepareSong, readSong, type Song };
