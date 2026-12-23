@@ -4,6 +4,7 @@
     "title": "Plugins",
     "intro": "A [plugin](https://code.claude.com/docs/en/plugins) adds to Claude Code itself: a row in its interface, a command, or a rule it follows in every session.",
     "plan_progress": "Plan progress",
+    "versions": "Versions",
     "plan_progress_description": "Adds one row under the prompt that shows how many steps of the session’s plan are done, and estimates how long the rest will take.",
     "url_plan_progress": "https://github.com/kenilam/plan-progress"
   }

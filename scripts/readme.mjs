@@ -38,9 +38,30 @@ const readme = Object.fromEntries(
     })
 );
 
+const releases = await fetch(
+  `https://api.github.com/repos${pathname}/releases`
+);
+
+if (!releases.ok) {
+  throw new Error(`Releases answered ${releases.status}`);
+}
+
+const OWN_HEADING = /^## .*\n+/;
+
+// One key per released version, newest first as GitHub lists them. Each is headed by its number here, in place of the heading some release notes start with, and the notes' own headings sit one level under it.
+const versions = Object.fromEntries(
+  (await releases.json()).map(({ tag_name, body }) => {
+    return [
+      tag_name.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+      `### ${tag_name.replace(/^v/, '')}\n\n${body.replace(OWN_HEADING, '').replace(/^###/gm, '####').trim()}`,
+    ];
+  })
+);
+
 writeFileSync(
   `${folder}/${namespace}.json`,
-  `${JSON.stringify({ readme }, null, 2)}\n`
+  `${JSON.stringify({ readme, versions }, null, 2)}\n`
 );
 
 console.log(`${namespace}: ${Object.keys(readme).join(', ')}`);
+console.log(`${namespace} versions: ${Object.keys(versions).join(', ')}`);

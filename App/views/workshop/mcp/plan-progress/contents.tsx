@@ -9,6 +9,7 @@ import { Layout } from 'design/components';
 // Partials
 import { Header } from './header';
 import { Readme } from './readme';
+import { Versions } from './versions';
 
 // Constants
 import { CLASS_NAME, TITLE_ID } from './constants';
@@ -27,6 +28,7 @@ const Contents: React.FunctionComponent = () => {
       >
         <Header />
         <Readme />
+        <Versions />
       </article>
     </Layout>
   );
