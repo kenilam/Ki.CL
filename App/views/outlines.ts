@@ -1,6 +1,5 @@
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
-import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
 import { PATH as TREE_OF_LIFE_PATH } from '@/views/experiments/tree-of-life/constants';
 import { PATH as WORKSHOP_PATH } from '@/views/workshop/constants';
 import { PATH as ARCHITECTURE_PATH } from '@/views/workshop/architecture/constants';
@@ -15,7 +14,6 @@ import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/out
 import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
 import { OUTLINE as SPATIAL_CSS } from './blog/spatial-css-on-visionos/outline';
 import { OUTLINE as IMAGE_AGENT } from './experiments/image-agent/outline';
-import { OUTLINE as KINETIC_LIGHT } from './experiments/kinetic-light/outline';
 import { OUTLINE as TREE_OF_LIFE } from './experiments/tree-of-life/outline';
 import type { Outline } from './outline';
 import { OUTLINE as RESUME } from './resume/outline';
@@ -56,10 +54,6 @@ const OUTLINES = new Map<
     { namespace: 'tree-of-life', outline: TREE_OF_LIFE },
   ],
   [toImageAgentPath(), { namespace: 'image-agent', outline: IMAGE_AGENT }],
-  [
-    toKineticLightPath(),
-    { namespace: 'kinetic-light', outline: KINETIC_LIGHT },
-  ],
 ]);
 
 export { OUTLINES };

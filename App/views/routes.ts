@@ -17,7 +17,7 @@ import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/const
 import { PATH as DAYLIGHT } from '@/views/experiments/daylight/constants';
 import { PATH as FACTORY_ARM } from '@/views/experiments/factory-arm/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
-import { toPath as toKineticLightPath } from '@/views/experiments/kinetic-light/constants';
+import { PATH as KINETIC_LIGHT } from '@/views/experiments/kinetic-light/constants';
 import { PATH as MUSIC_VISUALISER } from '@/views/experiments/music-visualiser/constants';
 import { PATH as TREE_OF_LIFE } from '@/views/experiments/tree-of-life/constants';
 import { PATH as HOME_PATH } from '@/views/home/constants';
@@ -100,7 +100,7 @@ const EXPERIMENTS: readonly Experiment[] = [
     namespace: 'kinetic-light',
     level: 'neutral',
     plate: 'kinetic-light',
-    to: toKineticLightPath(),
+    to: `/${EXPERIMENTS_PATH}/${KINETIC_LIGHT}`,
   },
   {
     namespace: 'color-swatches',
@@ -182,7 +182,7 @@ const POSTS: readonly Post[] = [
 const NOTICES = new Map([
   ['color_swatches', `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`],
   ['image_agent_threads', toImageAgentPath()],
-  ['kinetic_light_readings', toKineticLightPath()],
+  ['kinetic_light_readings', `/${EXPERIMENTS_PATH}/${KINETIC_LIGHT}`],
   ['password_changes', PAGES.password],
   ['tree_of_life', `/${EXPERIMENTS_PATH}/${TREE_OF_LIFE}`],
 ]);

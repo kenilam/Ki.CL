@@ -10,7 +10,6 @@ import type experiments from '@/locales/en-US/experiments.json';
 import type home from '@/locales/en-US/home.json';
 import type imageAgent from '@/locales/en-US/image-agent.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
-import type kineticLight from '@/locales/en-US/kinetic-light.json';
 import type mcp from '@/locales/en-US/mcp.json';
 import type me from '@/locales/en-US/me.json';
 import type planProgress from '@/locales/en-US/plan-progress.json';
@@ -45,7 +44,7 @@ declare module 'i18next' {
       home: typeof home;
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
-      'kinetic-light': typeof kineticLight;
+      'kinetic-light': { description: string; experiment: string };
       mcp: typeof mcp;
       me: typeof me;
       'music-visualiser': {
