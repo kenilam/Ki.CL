@@ -1,5 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -26,18 +32,21 @@ import { launch, type Tab } from './chrome';
  * with the API and the design system up).
  *
  *   make resume.pdf
- *   make resume.pdf.private OUT=~/Desktop/resume/designed
+ *   make resume.pdf.private OUT=/Users/me/Desktop/resume
  *
  * `public` prints the master without a phone number, uploads it to the static
  * bucket named in `gcp/.env`, where the site serves it from, and records what
  * it was made from. Commit the record. It needs `gcloud`, signed in to an
  * account that may write to the bucket. `private` writes every version on
  * Letter and A4 into a folder outside the repository, with the phone number
- * from `KICL_RESUME_PHONE` in `.env`.
+ * from `KICL_RESUME_PHONE` in `.env`. The folder holds one set: the versions
+ * already there move into its `archive/<year-month-day-hour-minute-second>`,
+ * named for the moment they were replaced.
  *
- * Nothing is written for a version that runs past two sheets, that was set in
- * the fallback typeface, that did not render, or whose text in the database is
- * not what the files in `App/locales/en-US` say.
+ * A version is refused when it runs past two sheets, was set in the fallback
+ * typeface, did not render, or when its text in the database is not what the
+ * files in `App/locales/en-US` say. One refusal and nothing is written or
+ * moved, so the folder never holds parts of two sets.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -66,6 +75,8 @@ const FACES = {
 const READY_MS = 90_000;
 
 const NAME = 'keni-lam-resume';
+
+const ARCHIVE = 'archive';
 
 /** Where the site is published, which the links in a PDF point to. */
 const PUBLIC_ORIGIN = 'https://ki-cl.com';
@@ -109,6 +120,12 @@ type Job = {
   version: Version;
 };
 
+type Printed = {
+  job: Job;
+  pages: number;
+  pdf: Buffer;
+};
+
 type Ready = {
   face: boolean;
   fingerprint: string | null;
@@ -122,6 +139,8 @@ const { positionals, values } = parseArgs({
     url: { type: 'string' },
   },
 });
+
+const out = values.out ? resolve(values.out) : '';
 
 /** `$t(links.github)`: a line that carries another, as i18next reads it. */
 const NESTED = /\$t\(((?:[\w-]+:)?[\w.]+)\)/g;
@@ -234,9 +253,9 @@ const countPages = (pdf: Buffer) => {
   );
 };
 
-/** Prints one job. Returns the page count, or why nothing was written. */
-const print = async (tab: Tab, job: Job): Promise<number | string> => {
-  const { file, paper, phone, version } = job;
+/** Prints one job. Returns the PDF, or why it was refused. */
+const print = async (tab: Tab, job: Job): Promise<Printed | string> => {
+  const { paper, phone, version } = job;
 
   // Scripts registered for new documents only run once the page domain is on.
   await tab.send('Page.enable');
@@ -305,20 +324,65 @@ const print = async (tab: Tab, job: Job): Promise<number | string> => {
     return `${pages} pages on ${paper}. The limit is ${MAX_PAGES}: shorten it, or lower --kicl-print-font-size.`;
   }
 
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, pdf);
+  return { job, pages, pdf };
+};
+
+const write = ({ job, pages, pdf }: Printed) => {
+  mkdirSync(dirname(job.file), { recursive: true });
+  writeFileSync(job.file, pdf);
 
   console.info(
     [
-      version.slug.padEnd(13),
-      paper.padEnd(7),
+      job.version.slug.padEnd(13),
+      job.paper.padEnd(7),
       `${pages} pages`,
       `${Math.round(pdf.length / 1024)} KB`.padStart(7),
-      file,
+      job.file,
     ].join('  ')
   );
+};
 
-  return pages;
+/** The folder itself, or the first `-copy-1`, `-copy-2` that is not taken. */
+const free = (folder: string) => {
+  if (!existsSync(folder)) {
+    return folder;
+  }
+
+  let copy = 1;
+
+  while (existsSync(`${folder}-copy-${copy}`)) {
+    copy += 1;
+  }
+
+  return `${folder}-copy-${copy}`;
+};
+
+/** Moves the versions already in the folder into its archive, under the time of the move. */
+const archive = (out: string) => {
+  const replaced = VERSIONS.filter(({ slug }) => {
+    return existsSync(join(out, slug));
+  });
+
+  if (!replaced.length) {
+    return;
+  }
+
+  // Sweden writes a local time as `2027-01-20 14:05:09`.
+  const now = new Date().toLocaleString('sv-SE').replace(/[ :]/g, '-');
+  const named = join(out, ARCHIVE, now);
+  const folder = free(named);
+
+  if (folder !== named) {
+    console.warn(`${named} is taken, so the archive folder is a copy.`);
+  }
+
+  mkdirSync(folder, { recursive: true });
+
+  for (const { slug } of replaced) {
+    renameSync(join(out, slug), join(folder, slug));
+  }
+
+  console.info(`archived  ${folder}`);
 };
 
 const [command] = positionals;
@@ -332,7 +396,10 @@ if (command === 'public') {
     version: MASTER,
   });
 } else if (command === 'private') {
-  const out = values.out ?? fail('Say where they go: OUT=~/Desktop/resume');
+  if (!out) {
+    fail('Say where they go: OUT=<folder>');
+  }
+
   const phone = process.env.KICL_RESUME_PHONE?.trim() || undefined;
 
   if (!phone) {
@@ -346,7 +413,7 @@ if (command === 'public') {
       jobs.push({
         // One name in every folder, so the file says nothing about its version.
         file: join(
-          resolve(out),
+          out,
           version.slug,
           paper === 'letter' ? `${NAME}.pdf` : `${NAME}-${paper}.pdf`
         ),
@@ -360,13 +427,12 @@ if (command === 'public') {
   fail('Usage: cli.ts public | cli.ts private --out <folder> [--url <site>]');
 }
 
-/** Prints every job in one Chrome, and returns the last page count. */
+/** Prints every job in one Chrome. Stops the run when one was refused. */
 const run = async () => {
   const chrome = await launch();
 
   const refused: string[] = [];
-
-  let pages = 0;
+  const printed: Printed[] = [];
 
   try {
     for (const job of jobs) {
@@ -380,7 +446,7 @@ const run = async () => {
       if (typeof outcome === 'string') {
         refused.push(`${job.version.slug} on ${job.paper}: ${outcome}`);
       } else {
-        pages = outcome;
+        printed.push(outcome);
       }
     }
   } finally {
@@ -389,7 +455,7 @@ const run = async () => {
 
   if (refused.length) {
     fail(
-      `Not written:\n${refused
+      `Nothing was written. Refused:\n${refused
         .map((line) => {
           return `  ${line}`;
         })
@@ -397,14 +463,21 @@ const run = async () => {
     );
   }
 
-  return pages;
+  return printed;
 };
 
 run()
-  .then((pages) => {
+  .then((printed) => {
     if (command !== 'public') {
+      archive(out);
+      printed.forEach(write);
+
       return;
     }
+
+    const [master] = printed;
+
+    write(master);
 
     // Before the record: the page offers the file once the record matches.
     upload(STAGED);
@@ -413,7 +486,7 @@ run()
       // The local date, as year-month-day.
       exported: new Date().toLocaleDateString('en-CA'),
       fingerprint: expected(MASTER),
-      pages,
+      pages: master.pages,
     };
 
     writeFileSync(

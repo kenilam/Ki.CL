@@ -125,12 +125,12 @@ A bullet that several versions share is one constant, imported by each. A versio
 
 ```bash
 make resume.pdf                       # the public master PDF into the static bucket, and its record
-make resume.pdf.private OUT=~/Desktop/resume/designed   # all five, Letter and A4, with the phone number
+make resume.pdf.private OUT=/Users/me/Desktop/resume   # all five, Letter and A4, with the phone number
 ```
 
-Both need the site running locally. Both exit non-zero when a version runs past two pages, when the brand typeface did not load, or when the page did not render.
+Both need the site running locally. Both exit non-zero when a version runs past two pages, when the brand typeface did not load, or when the page did not render. One refused version stops the whole run before anything is written.
 
-The private files go to `OUT/<version>/keni-lam-resume.pdf` and `keni-lam-resume-a4.pdf`. The name is the same in every folder, and so is the title inside the PDF, so a file sent to a company says nothing about which version it is.
+The private files go to `OUT/<version>/keni-lam-resume.pdf` and `keni-lam-resume-a4.pdf`. The name is the same in every folder, and so is the title inside the PDF, so a file sent to a company says nothing about which version it is. `OUT` holds one set. The version folders already there move into `OUT/archive/<year-month-day-hour-minute-second>/`, named for the moment they were replaced, and a name that is taken gets `-copy-1`. `OUT` is an absolute path: the shell does not expand `~` inside the quotes `make` puts round it.
 
 ## 4. High-level design
 
