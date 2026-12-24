@@ -1,11 +1,13 @@
 {
   "coming_soon": "Coming soon",
   "description_ai_optimization": "My site answered every program with a loading spinner and none of its words. Here’s what search crawlers, AI crawlers and assistants each asked for, why a session check hid the site from them, and how the server now writes the words a person reads.",
+  "description_ai_translation": "Every language on this site except English is written by a model. Here’s what I send it, what keeps the cost down, and how the site picks the language to answer in.",
   "description_anchor_positioning": "CSS anchor positioning keeps a dropdown next to the button that opens it, and moves it when there’s no room. Here’s how this site uses it, from the design system’s popovers to a sliding highlight.",
   "description_icon_variables": "CSS can’t render a React component, so the tick in this site’s checkbox needed another way in. Here’s how a small Vite plugin turns React icons into CSS variables at build time, and what I tried first.",
   "description_spatial_css": "WebKit’s proposal for placing and arranging 3D objects on web pages using CSS, now available to try in Safari on visionOS 27.3.",
   "published": "Published",
   "title_ai_optimization": "AI optimization (AIO) on one site",
+  "title_ai_translation": "Translating my site into 20 languages with AI",
   "title_anchor_positioning": "CSS anchor positioning",
   "title_icon_variables": "React icons as CSS variables",
   "title_spatial_css": "Spatial CSS on visionOS",

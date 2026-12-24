@@ -10,6 +10,7 @@ import type { ButtonProps } from 'design/components';
 import { PATH as ABOUT_PATH } from '@/views/about/constants';
 import { PATH as BLOG_PATH } from '@/views/blog/constants';
 import { TO as AI_OPTIMIZATION } from './blog/ai-optimization/constants';
+import { TO as AI_TRANSLATION } from './blog/ai-translation/constants';
 import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
@@ -153,7 +154,11 @@ const TOPICS: readonly Topic[] = [
 type Post = {
   /** Its title is `title_<context>` in `blog`, and its description `description_<context>`. */
   context:
-    'ai_optimization' | 'anchor_positioning' | 'icon_variables' | 'spatial_css';
+    | 'ai_optimization'
+    | 'ai_translation'
+    | 'anchor_positioning'
+    | 'icon_variables'
+    | 'spatial_css';
   /** The day of its last change a reader would notice, as `YYYY-MM-DD`. Written by hand with that change, and left out until there is one. */
   modified?: string;
   /** The day it was published, as `YYYY-MM-DD`. */
@@ -163,6 +168,11 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'ai_translation',
+    published: '2026-12-24',
+    to: AI_TRANSLATION,
+  },
   {
     context: 'icon_variables',
     published: '2026-12-23',

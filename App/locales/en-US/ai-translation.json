@@ -1,0 +1,82 @@
+{
+  "article": {
+    "backend": {
+      "asks": "It doesn’t know or ask what language you read.",
+      "complete": "My first rule was that a page is in one language or another, never a mix. A language with one string missing wasn’t offered at all. Then a deploy changed some English, every other language was suddenly incomplete, and the whole site turned English until the translations caught up.",
+      "errors": "Error messages need the same treatment. When you send too many messages through the contact form, the refusal comes from a different service, and it should be in your language too. That service passes your header to the language service, gets back an ordered list such as `fr, de, en-US`, and keeps the answer for a minute. It holds the list in an [`AsyncLocalStorage`](https://nodejs.org/api/async_context.html) for the rest of the request, so the code that refuses can be this short:",
+      "live": "Now a language goes live the first time it’s complete, and it stays live. A new string shows in English until its translation arrives, and the rest of the page stays as it was.",
+      "memory": "The service holds every string in memory and answers from there, so opening a page doesn’t read the database. It says which language it used in the [`Content-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) response header, and the page switches to that. The language menu always shows what’s really on the screen.",
+      "title": "How the backend answers"
+    },
+    "browser": {
+      "address": "That’s all I need, so there’s no language cookie, no query parameter and no `/fr/` in the address. The service sorts the languages by their `q` value and matches each one against what the site has.",
+      "answers_argentina": "Spanish",
+      "answers_dutch": "German, since I have no Dutch",
+      "answers_mexico": "Mexican Spanish",
+      "answers_portuguese": "Brazilian Portuguese",
+      "answers_swiss": "French",
+      "answers_taiwan": "Traditional Chinese",
+      "asks_argentina": "`es-AR`",
+      "asks_dutch": "`nl, de;q=0.8`",
+      "asks_mexico": "`es-MX`",
+      "asks_portuguese": "`pt`",
+      "asks_swiss": "`fr-CH, fr;q=0.9, de;q=0.7`",
+      "asks_taiwan": "`zh-TW`",
+      "choice": "You can still pick a language in the header. Your choice is remembered in the browser and goes to the front of the same `Accept-Language` header, with the browser’s own languages after it. The server doesn’t need to know whether a person or a browser chose.",
+      "column_answers": "The site answers in",
+      "column_asks": "The browser asks for",
+      "header": "Every browser sends an [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header with the languages its user prefers, in order:",
+      "likely": "A plain string comparison isn’t enough. Someone in Taiwan sends `zh-TW`, and I have `zh-Hant`. [`Intl.Locale`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale) fills in what a tag leaves out:",
+      "matching": "The service looks for the same language, script and region first, then for the same language and script. English is always last.",
+      "table": "Six requests and the language each one gets",
+      "title": "The browser already says what you read"
+    },
+    "cost": {
+      "ahead": "**Never translate while someone waits.** No model runs when you open a page. Everything you read was translated before you got here.",
+      "changed": "**Only send what changed.** The `source` comparison means a deploy that changes one sentence sends one sentence per language.",
+      "copy": "**Never translate the same string twice.** Only the development environment translates. Production asks development for the translations of exactly the English it has, and copies them.",
+      "free": "I wrote the first version around Gemini’s free quota, and a lot of the code still shows it. A per-minute limit makes the service wait, a daily limit moves it to the next model, and a provider that’s out of credit is left alone for 24 hours. When every model has said no, the run stops without an error and the next one carries on from there.",
+      "paid": "The project is on a paid tier now, and the quota isn’t close to being a limit. Gemini 3.6 Flash allows 100,000 requests a day, and each Flash-Lite model 350,000. When I checked on December 23, the project’s busiest day in the previous 28 had used 1,390. I’ve kept the limit handling, because a provider can still refuse for other reasons, but it’s sending less that keeps the bill down.",
+      "rows": "The database held about 75,000 rows when I last counted, on December 22. Translating all of them on every deploy would be slow, and I’d be paying for the same words again and again. Most of the saving comes from calling the model less:",
+      "small": "**Use small models.** The service tries three [Gemini](https://ai.google.dev/) Flash models first, two of them Flash-Lite. OpenAI’s `gpt-4o-mini` and then [Groq](https://groq.com/) are there in case Gemini can’t answer.",
+      "title": "Keeping the cost down",
+      "whole": "**Send a whole namespace at once.** One request is one language and one namespace, up to 120,000 characters of English. That limit is mine, not the model’s. The largest namespace is about 116,000 characters, so each one still fits in a single request, and the instructions go out once instead of with every string. If a reply is cut off, it isn’t valid JSON, so the service splits the strings in half and sends each half."
+    },
+    "limits": {
+      "review": "Nobody reviews the translations before they go live. The checks catch a broken link or a missing placeholder, but not a sentence that’s wrong. I can read Chinese and Japanese. For most of the others I rely on the model.",
+      "search": "Keeping one address for every language also has a cost. Googlebot [doesn’t send `Accept-Language`](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages), so it only sees the English pages, and Google recommends a separate address for each language. If I wanted people to find the site by searching in French, I’d need to change that. For now, the languages are for people who already have the link.",
+      "title": "What it doesn’t do"
+    },
+    "model": {
+      "chinese": "**Traditional Chinese.** I’m from Hong Kong, and I wanted standard written Chinese with Hong Kong vocabulary, not a transcript of spoken Cantonese. A language’s row can hold a note that’s added to its prompt, and this one lists the spoken characters to avoid.",
+      "plurals": "**Plurals.** English has two forms, Japanese has one and Arabic has six. [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) knows which forms each language uses, so the service asks for exactly those.",
+      "request": "Each request is one namespace, which is roughly one page, as a JSON object of keys and English strings. The keys help. `action_send` is a button and `error_contact_limit` is an error message, and the prompt says how to read them. It also asks for a plain tone and about the same length as the English, since the text has to fit where the English did.",
+      "special": "Two things needed more than a general prompt:",
+      "title": "What the model gets",
+      "untouched": "Some parts of a string have to come back untouched: `{{count}}`, a link’s address, inline code, Markdown. The prompt asks for that, but I don’t rely on it. The service pulls those parts out of the English and out of the translation and compares them. A string that doesn’t match is sent once more, and if it fails again it’s left for the next run. The visitor never sees a broken link because a model translated the address."
+    },
+    "nightly": {
+      "deploy": "A deploy starts translating straight away, so most strings don’t wait for the night. The nightly run is there for what a deploy didn’t finish: a string that failed its check twice, or a run that stopped partway. Development goes first, and production runs three hours later and copies the results.",
+      "example": "My last post is a good example of a deploy doing most of the work. It added 43 strings. The build step that sends the English gave up waiting after five minutes, but the deploy went ahead and the service kept translating. All 20 languages were done about ten minutes after it started. If it had stopped halfway, the nightly run would have finished the rest.",
+      "title": "The nightly run"
+    },
+    "references": {
+      "accept": "[Accept-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) on MDN",
+      "content": "[Content-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) on MDN",
+      "google": "[How Google crawls locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages), in the Google Search documentation",
+      "locale": "[Intl.Locale](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale) on MDN",
+      "plural": "[Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) on MDN",
+      "storage": "[Asynchronous context tracking](https://nodejs.org/api/async_context.html), in the Node.js documentation",
+      "title": "Further reading"
+    },
+    "source": {
+      "corrections": "It also protects corrections. If I fix a translation by hand, the English hasn’t changed, so the fix stays.",
+      "current": "`source` is the English that the French was made from. If it still matches today’s English, the translation is current. If it doesn’t, or the row isn’t there, the string needs translating. I don’t keep a list of changes anywhere, because comparing the two is enough.",
+      "repositories": "The site is split across twelve repositories, and each one keeps its own English in JSON files next to its code. No other language is in git.",
+      "service": "When a repository deploys, a step in its build sends those files to one service, which owns every language. The service stores one row for each string in each language:",
+      "title": "English is the only thing I write",
+      "work": "Calling the model turned out to be a small part of the work. Most of it was deciding what to send, what to do when a model says no, and which language to answer in when someone opens a page.",
+      "write": "I write this site in English. You can also read it in 20 other languages, and I didn’t translate any of them by hand. A model does it when I deploy, and a nightly run picks up whatever is left."
+    }
+  }
+}

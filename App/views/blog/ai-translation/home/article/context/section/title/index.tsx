@@ -1,0 +1,43 @@
+import React from 'react';
+
+// Libraries
+import classNames from 'classnames';
+
+// Components
+import { Animated } from 'design/components';
+
+// Hooks
+import { useTranslation } from 'design/hooks';
+import { useSeen } from '@/views/use-seen';
+
+// Constants
+import type { Id } from '@/views/blog/ai-translation/home/article/context';
+
+type Props = { id: Id };
+
+const Title: React.FunctionComponent<Props> = ({ id }) => {
+  const { t } = useTranslation('ai-translation');
+  const { ref, seen } = useSeen<HTMLHeadingElement>();
+
+  return (
+    <Animated.Heading
+      className={classNames(
+        'kicl-position-relative',
+        'kicl-scroll-shift-narrow',
+        'kicl-text-wrap-balance'
+      )}
+      easing='ease-expo-out'
+      hold
+      in={seen}
+      is='h2'
+      lookLike='h1'
+      property='slide-from-left'
+      ref={ref}
+      stagger={60}
+    >
+      {t(`article.${id}.title`)}
+    </Animated.Heading>
+  );
+};
+
+export { Title };
