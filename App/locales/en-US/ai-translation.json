@@ -22,7 +22,7 @@
       "asks_portuguese": "`pt`",
       "asks_swiss": "`fr-CH, fr;q=0.9, de;q=0.7`",
       "asks_taiwan": "`zh-TW`",
-      "choice": "You can still pick a language in the header. Your choice is remembered in the browser and goes to the front of the same `Accept-Language` header, with the browser’s own languages after it. The server doesn’t need to know whether a person or a browser chose.",
+      "choice": "You can still pick a language from the menu at the top of the page. Your choice is remembered in the browser and goes to the front of the same `Accept-Language` header, with the browser’s own languages after it. The server doesn’t need to know whether a person or a browser chose.",
       "column_answers": "The site answers in",
       "column_asks": "The browser asks for",
       "header": "Every browser sends an [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header with the languages its user prefers, in order:",
