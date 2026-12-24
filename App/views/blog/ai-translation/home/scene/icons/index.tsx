@@ -1,19 +1,19 @@
 import React from 'react';
 
 // Partials
-import { Card } from './card';
+import { Icon } from './icon';
 
 // Constants
 import { NAMES } from '@/views/blog/ai-translation/home/scene/constants';
 
-const Cards: React.FunctionComponent = () => {
+const Icons: React.FunctionComponent = () => {
   return (
     <>
       {NAMES.map((name) => {
-        return <Card name={name} key={name} />;
+        return <Icon name={name} key={name} />;
       })}
     </>
   );
 };
 
-export { Cards };
+export { Icons };

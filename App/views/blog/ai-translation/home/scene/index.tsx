@@ -4,14 +4,14 @@ import React from 'react';
 import { usePlace } from './use-place';
 
 // Partials
-import { Cards } from './cards';
+import { Icons } from './icons';
 
 const Scene: React.FunctionComponent = () => {
   const node = usePlace();
 
   return (
     <group ref={node}>
-      <Cards />
+      <Icons />
     </group>
   );
 };
