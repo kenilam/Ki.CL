@@ -11,6 +11,8 @@ import { TO as AI_OPTIMIZATION_TO } from './blog/ai-optimization/constants';
 import { OUTLINE as AI_OPTIMIZATION } from './blog/ai-optimization/outline';
 import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/constants';
 import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
+import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/constants';
+import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
 import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
 import { OUTLINE as SPATIAL_CSS } from './blog/spatial-css-on-visionos/outline';
 import { OUTLINE as IMAGE_AGENT } from './experiments/image-agent/outline';
@@ -39,6 +41,7 @@ const OUTLINES = new Map<
     ANCHOR_POSITIONING_TO,
     { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },
   ],
+  [ICON_VARIABLES_TO, { namespace: 'icon-variables', outline: ICON_VARIABLES }],
   [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],
   [
     `/${WORKSHOP_PATH}/${ARCHITECTURE_PATH}`,

@@ -7,6 +7,7 @@ import { Navigate, Route } from 'design/router';
 import { AiOptimization } from './ai-optimization';
 import { CssAnchorPositioning } from './css-anchor-positioning';
 import { Home } from './home';
+import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
 
 // Constants
@@ -17,6 +18,7 @@ const Blog = (
     {Home}
     {AiOptimization}
     {CssAnchorPositioning}
+    {ReactIconsAsCssVariables}
     {SpatialCssOnVisionos}
     <Route path='*' element={<Navigate replace to='..' />} />
   </Route>

@@ -1,0 +1,63 @@
+{
+  "article": {
+    "build": {
+      "asked": "That version was ready to release when I asked whether a [Vite](https://vite.dev/) plugin could do the job instead.",
+      "gone": "The variables now arrive with the CSS that uses them. The hidden `<div>`, the state and the portal are gone, and so is the `Masks` component. To add an icon, I add a line to the list.",
+      "import": "With the plugin added to the Vite config, the site’s main styles import it like the rest.",
+      "markup": "React can already draw a component without a browser. [`renderToStaticMarkup`](https://react.dev/reference/react-dom/server/renderToStaticMarkup) returns its HTML as a string, and it runs in Node. The icons are listed in a file of their own.",
+      "output": "Here is what it returns, with line breaks added and the SVGs cut short.",
+      "plugin": "The plugin turns that list into CSS.",
+      "same": "The four icons are the same for every visitor, on every page. Nothing about them depends on the browser, yet every visitor’s browser was working them out again. The build could do it once.",
+      "title": "Moving it into the build",
+      "virtual": "This is a [virtual module](https://rolldown.rs/apis/plugin-api#virtual-modules): a file that can be imported but doesn’t exist on disk. When something imports `virtual:icon-variables.css`, `resolveId` says that the name belongs to this plugin, and `load` returns the contents. The `\\0` at the start of the resolved name is a convention that tells other plugins to leave it alone. The name ends in `.css`, so Vite treats what comes back like any other stylesheet."
+    },
+    "fits": {
+      "component": "It’s also only for the places a component can’t reach. Anywhere I can render `<TbCheck />`, I still do. It’s simpler, and the page only gets the icons it uses, while every icon in the list is in the stylesheet of every page.",
+      "hand": "For one or two icons that never change, pasting the SVG into the CSS by hand is fine too. I wanted the ones in my CSS to come from the same package as all the others, so that updating the package updates both.",
+      "known": "This works because the icons are known when the site is built. An icon that depends on data, or that a visitor picks, still has to be rendered in the browser.",
+      "title": "When this fits"
+    },
+    "lost": {
+      "empty": "While I was testing the plugin, a build came out with no icons in it. Nothing had failed, and the build before it had been fine.",
+      "restart": "Restarting the watch fixed it. The same applies to the list of icons. The plugin imports it, so it’s loaded along with the config, and a running watch won’t pick up a new icon until it’s restarted.",
+      "title": "The build that lost its icons",
+      "watch": "I had a `vite build --watch` running from the day before. It had read the Vite config when it started, before the plugin existed, and it kept using that version. When I saved a file it built the site its own way, on top of the good build in the same folder."
+    },
+    "mask": {
+      "color": "I use a mask instead of a background image because of the color. An SVG loaded as an image can’t see the page’s colors, so a background image would need one copy of the tick for the light theme and another for the dark one. With a mask, the color comes from `background-color`, and one tick works in both.",
+      "demo": {
+        "caption": "Each box is an empty element filled with one color. Clear the checkbox to see them without their masks.",
+        "toggle": "Use the masks"
+      },
+      "stencil": "An SVG can be written into CSS as a data URI, and a [mask](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask) can use it as a stencil. The box is filled with a color, and only the part under the icon’s lines shows.",
+      "title": "Draw the icon with a mask",
+      "variable": "That leaves the variable. `--kicl-icon-check-line` has to hold the whole SVG, and the SVG lives inside a React component."
+    },
+    "nowhere": {
+      "before": "A checkbox is an `<input>`, and an `<input>` can’t have children. What it can have, once `appearance: none` turns off the browser’s own drawing, is a [`::before`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before) box drawn by CSS. The options in a styled `<select>` are similar: I add a warning or a spinner to them with `::after`.",
+      "component": "The tick in a checkbox on this site is an icon from [Tabler Icons](https://tabler.io/icons), and so is nearly every other icon you see here. Most of them are React components, so using one means rendering it. The tick is different, because there’s nowhere to render it.",
+      "instead": "CSS can’t render a React component into those boxes, so the icon has to get into the stylesheet some other way.",
+      "title": "An icon with nowhere to render"
+    },
+    "page": {
+      "cleanup": "The cleanup I added was wrong too. It removed the tag the component had found when it rendered, not the one the effect had just made. On the first render there was nothing to find, so nothing was removed. If a tag was already there, it would have removed that one and left the page with no icons.",
+      "effect": "So I moved the work into an effect. It read the icons, created a `<style>` element and appended it to the `<head>`. When I tested the page, there were two identical tags. In development, React’s [`StrictMode`](https://react.dev/reference/react/StrictMode) runs every effect one extra time to show up missing cleanup, and mine had none.",
+      "first": "My first answer was to let React draw the icons and then read them back. A component called `Masks` rendered the four icons I needed inside a hidden `<div>`, took each one’s `outerHTML`, and wrote the result into a `<style>` tag as variables.",
+      "hidden": "It worked, and Tabler stayed the only source of the icons. But every page carried a hidden `<div>` with four SVGs that nobody would ever see, and I wanted them gone.",
+      "portal": "The next version gave the tag back to React. The component kept the variables in state, and once it had them it rendered only a `<style>`, sent to the `<head>` with [`createPortal`](https://react.dev/reference/react-dom/createPortal). React added one tag, and would remove it with the component. The hidden `<div>` was gone after the first render.",
+      "title": "Reading the icons back from the page"
+    },
+    "references": {
+      "before": "[::before](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before) on MDN",
+      "markup": "[renderToStaticMarkup](https://react.dev/reference/react-dom/server/renderToStaticMarkup), in the React documentation",
+      "mask": "[mask](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask) on MDN",
+      "strict": "[StrictMode](https://react.dev/reference/react/StrictMode), in the React documentation",
+      "tabler": "[Tabler Icons](https://tabler.io/icons), the icon set",
+      "title": "Further reading",
+      "virtual": "[Virtual modules](https://rolldown.rs/apis/plugin-api#virtual-modules), in the Rolldown plugin documentation"
+    }
+  },
+  "demo": {
+    "label": "A demo for this section"
+  }
+}
