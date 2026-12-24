@@ -1,3 +1,3 @@
-const PARAGRAPHS = ['checks', 'size', 'plurals', 'notes'] as const;
+const PARAGRAPHS = ['size', 'plurals', 'notes'] as const;
 
 export { PARAGRAPHS };

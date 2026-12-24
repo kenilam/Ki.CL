@@ -9,6 +9,7 @@ import { useTranslation } from 'design/hooks';
 // Partials
 import { Limits } from './limits';
 import { Paragraphs } from './paragraphs';
+import { Review } from './review';
 import { Tokens } from './tokens';
 
 const Translating: React.FunctionComponent = () => {
@@ -24,6 +25,8 @@ const Translating: React.FunctionComponent = () => {
       </Text>
       <Text is='p'>{t('article.translating.tokens')}</Text>
       <Tokens />
+      <Text is='p'>{t('article.translating.checks')}</Text>
+      <Review />
       <Paragraphs />
       <Text is='p'>
         <Markdown>{t('article.translating.providers')}</Markdown>

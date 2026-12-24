@@ -3,6 +3,8 @@ const IDS = [
   'model',
   'cost',
   'nightly',
+  'review',
+  'changed',
   'browser',
   'backend',
   'limits',
