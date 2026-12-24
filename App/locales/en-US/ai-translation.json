@@ -34,7 +34,7 @@
     "cost": {
       "ahead": "**Never translate while someone waits.** No model runs when you open a page. Everything you read was translated before you got here.",
       "changed": "**Only send what changed.** The `source` comparison means a deploy that changes one sentence sends one sentence per language.",
-      "copy": "**Never translate the same string twice.** Only the development environment translates. Production asks development for the translations of exactly the English it has, and copies them.",
+      "copy": "**Translate in one place.** Only the development environment translates. Production asks development for the translations of exactly the English it has, and copies them.",
       "free": "I wrote the first version around Gemini’s free quota, and a lot of the code still shows it. A per-minute limit makes the service wait, a daily limit moves it to the next model, and a provider that’s out of credit is left alone for 24 hours. When every model has said no, the run stops without an error and the next one carries on from there.",
       "paid": "The project is on a paid tier now, and the quota isn’t close to being a limit. Gemini 3.6 Flash allows 100,000 requests a day, and each Flash-Lite model 350,000. When I checked on December 23, the project’s busiest day in the previous 28 had used 1,390. I’ve kept the limit handling, because a provider can still refuse for other reasons, but it’s sending less that keeps the bill down.",
       "rows": "The database held about 75,000 rows when I last counted, on December 22. Translating all of them on every deploy would be slow, and I’d be paying for the same words again and again. Most of the saving comes from calling the model less:",
@@ -43,7 +43,7 @@
       "whole": "**Send a whole namespace at once.** One request is one language and one namespace, up to 120,000 characters of English. That limit is mine, not the model’s. The largest namespace is about 116,000 characters, so each one still fits in a single request, and the instructions go out once instead of with every string. If a reply is cut off, it isn’t valid JSON, so the service splits the strings in half and sends each half."
     },
     "limits": {
-      "review": "Nobody reviews the translations before they go live. The checks catch a broken link or a missing placeholder, but not a sentence that’s wrong. I can read Chinese and Japanese. For most of the others I rely on the model.",
+      "review": "No person reads the translations before they go live. The second model only reads new ones, so the 75,000 or so from before it are still as the first model wrote them. And it’s one model checking another. I can read Chinese and Japanese. For most of the others I rely on them.",
       "search": "Keeping one address for every language also has a cost. Googlebot [doesn’t send `Accept-Language`](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages), so it only sees the English pages, and Google recommends a separate address for each language. If I wanted people to find the site by searching in French, I’d need to change that. For now, the languages are for people who already have the link.",
       "title": "What it doesn’t do"
     },
@@ -69,6 +69,14 @@
       "storage": "[Asynchronous context tracking](https://nodejs.org/api/async_context.html), in the Node.js documentation",
       "title": "Further reading",
       "workshop": "[Internationalization](/workshop/i18n), in this site’s workshop, with diagrams and the right-to-left layout"
+    },
+    "review": {
+      "copy": "It runs at night, after the translating, so a deploy never waits for it. Production copies a translation straight away and swaps in the reviewed version once development has one. A weaker translation can be on the site for a day, but nobody waits for the better one.",
+      "fixes": "A fix I make by hand has to survive that. Each row also keeps a short hash of the text the model wrote. If the text no longer matches its hash, I changed it, and neither the reviewer nor production’s copy touches it until the English changes.",
+      "passes": "A score of 8 or more passes. Anything lower goes back to the first model with the reviewer’s reason, at most twice, and the version with the best score stays. Without a limit, two models that disagree could send one button back and forth all night.",
+      "reads": "The checks above compare placeholders, links and formatting. A button that says “open” where the English says “close” passes all of them. So a second model now reads every new translation and scores it from 1 to 10.",
+      "tested": "A reviewer that’s wrong is worse than none, so it had to pass a test first: 44 good translations in German, French, Japanese and Traditional Chinese, and a broken copy of each, with the opposite meaning, the wrong word or half the sentence missing. It caught 43 of the broken ones and sent back none of the good ones. The one it missed was live on this site. “The thread” of a conversation had become 執行緒, the kind of thread a processor runs, and one short string doesn’t say which kind is meant.",
+      "title": "A second model checks the first"
     },
     "source": {
       "corrections": "It also protects corrections. If I fix a translation by hand, the English hasn’t changed, so the fix stays.",

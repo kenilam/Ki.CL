@@ -15,6 +15,7 @@ import { Limits } from './article/limits';
 import { Model } from './article/model';
 import { Nightly } from './article/nightly';
 import { References } from './article/references';
+import { Review } from './article/review';
 import { Source } from './article/source';
 import { Intro } from './intro';
 import { Scene } from './scene';
@@ -42,6 +43,7 @@ const Contents: React.FunctionComponent = () => {
         <Model />
         <Cost />
         <Nightly />
+        <Review />
         <Browser />
         <Backend />
         <Limits />
