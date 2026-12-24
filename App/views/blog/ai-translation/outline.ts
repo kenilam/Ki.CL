@@ -42,6 +42,7 @@ const OUTLINE: Outline<'ai-translation'> = [
   { is: 'p', key: 'article.limits.review' },
   { is: 'p', key: 'article.limits.search' },
   { is: 'h2', key: 'article.references.title' },
+  { is: 'li', key: 'article.references.workshop' },
   { is: 'li', key: 'article.references.accept' },
   { is: 'li', key: 'article.references.content' },
   { is: 'li', key: 'article.references.locale' },

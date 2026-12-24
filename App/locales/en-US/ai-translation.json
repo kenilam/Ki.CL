@@ -2,10 +2,10 @@
   "article": {
     "backend": {
       "asks": "It doesn’t know or ask what language you read.",
-      "complete": "My first rule was that a page is in one language or another, never a mix. A language with one string missing wasn’t offered at all. Then a deploy changed some English, every other language was suddenly incomplete, and the whole site turned English until the translations caught up.",
+      "complete": "My first rule was that a page is in one language or another, never a mix. A language with one string missing wasn’t offered at all. Then a deploy added some English, every other language was suddenly incomplete, and the whole site turned English until the translations caught up.",
       "errors": "Error messages need the same treatment. When you send too many messages through the contact form, the refusal comes from a different service, and it should be in your language too. That service passes your header to the language service, gets back an ordered list such as `fr, de, en-US`, and keeps the answer for a minute. It holds the list in an [`AsyncLocalStorage`](https://nodejs.org/api/async_context.html) for the rest of the request, so the code that refuses can be this short:",
-      "live": "Now a language goes live the first time it’s complete, and it stays live. A new string shows in English until its translation arrives, and the rest of the page stays as it was.",
-      "memory": "The service holds every string in memory and answers from there, so opening a page doesn’t read the database. It says which language it used in the [`Content-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) response header, and the page switches to that. The language menu always shows what’s really on the screen.",
+      "live": "Now a language goes live the first time it’s complete, and it stays live. Until a new string is translated, it shows in the next language you accept, usually English, and the rest of the page stays as it was.",
+      "memory": "The service holds every string in memory and answers from there, so opening a page doesn’t read the database. It names the languages it used in the [`Content-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) response header, and the page switches to the first one. The language menu always shows what’s really on the screen.",
       "title": "How the backend answers"
     },
     "browser": {
@@ -67,7 +67,8 @@
       "locale": "[Intl.Locale](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale) on MDN",
       "plural": "[Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) on MDN",
       "storage": "[Asynchronous context tracking](https://nodejs.org/api/async_context.html), in the Node.js documentation",
-      "title": "Further reading"
+      "title": "Further reading",
+      "workshop": "[Internationalization](/workshop/i18n), in this site’s workshop, with diagrams and the right-to-left layout"
     },
     "source": {
       "corrections": "It also protects corrections. If I fix a translation by hand, the English hasn’t changed, so the fix stays.",

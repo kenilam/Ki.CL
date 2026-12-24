@@ -1,4 +1,5 @@
 const LINKS = [
+  'workshop',
   'accept',
   'content',
   'locale',
