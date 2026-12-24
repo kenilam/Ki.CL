@@ -140,7 +140,7 @@
       "edge_accept": "Accept-Language",
       "edge_content": "Content-Language",
       "edge_read": "read into memory",
-      "edge_seed": "seed",
+      "edge_seed": "load",
       "edge_rows": "rows",
       "edge_translate": "translate"
     },

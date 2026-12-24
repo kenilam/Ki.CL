@@ -5,7 +5,7 @@ import type { TFunction } from 'design/hooks';
 
 const Y = 50;
 const W = 130;
-const H = 70;
+const H = 80;
 
 const CHECKS = [
   { context: 'limits', x: 10 },
@@ -53,7 +53,7 @@ const governing = (t: TFunction<'image-agent'>): DiagramSpec => {
         x: 10,
         y: OUT,
         w: W,
-        h: 70,
+        h: H,
       },
       {
         title: t('diagram.governing.node', { context: 'refusal' }),
@@ -64,7 +64,7 @@ const governing = (t: TFunction<'image-agent'>): DiagramSpec => {
         x: 162,
         y: OUT,
         w: 434,
-        h: 70,
+        h: H,
       },
       {
         title: t('diagram.governing.node', { context: 'question' }),
@@ -72,7 +72,7 @@ const governing = (t: TFunction<'image-agent'>): DiagramSpec => {
         x: 618,
         y: OUT,
         w: W,
-        h: 70,
+        h: H,
       },
     ],
     edges: [

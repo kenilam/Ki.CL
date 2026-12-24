@@ -45,13 +45,13 @@ const drawing = (t: TFunction<'image-agent'>): DiagramSpec => {
         title: t('diagram.drawing.node', { context: 'brief' }),
         x: 10,
         y: Y,
-        w: 100,
+        w: 90,
         h: H,
       },
       {
         title: t('diagram.drawing.node', { context: 'write' }),
         lines: [t('diagram.drawing.line', { context: 'write' })],
-        x: 150,
+        x: 130,
         y: Y,
         w: 140,
         h: H,
@@ -59,7 +59,7 @@ const drawing = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         title: t('diagram.drawing.node', { context: 'draw' }),
         lines: [t('diagram.drawing.line', { context: 'draw' })],
-        x: 330,
+        x: 300,
         y: Y,
         w: 120,
         h: H,
@@ -67,7 +67,7 @@ const drawing = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         title: t('diagram.drawing.node', { context: 'review' }),
         lines: [t('diagram.drawing.line', { context: 'review' })],
-        x: 490,
+        x: 450,
         y: Y,
         w: 120,
         h: H,
@@ -104,9 +104,9 @@ const drawing = (t: TFunction<'image-agent'>): DiagramSpec => {
     ],
     edges: [
       ...[
-        [110, 150],
-        [290, 330],
-        [450, 490],
+        [100, 130],
+        [270, 300],
+        [420, 450],
       ].map(([from, to]) => {
         return {
           accent: 'green' as const,
@@ -119,24 +119,24 @@ const drawing = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         accent: 'green',
         points: [
-          [610, Y + H / 2],
+          [570, Y + H / 2],
           [650, Y + H / 2],
         ],
         label: t('diagram.drawing.edge', { context: 'pass' }),
-        lx: 630,
+        lx: 610,
         ly: Y + H / 2 - 8,
       },
       {
         accent: 'orange',
         dashed: true,
         points: [
-          [550, Y + H],
-          [550, 140],
-          [220, 140],
-          [220, Y + H],
+          [510, Y + H],
+          [510, 140],
+          [200, 140],
+          [200, Y + H],
         ],
         label: t('diagram.drawing.edge', { context: 'fails' }),
-        lx: 385,
+        lx: 355,
         ly: 160,
       },
       ...CHAIN.slice(0, -1).map(({ x }) => {
