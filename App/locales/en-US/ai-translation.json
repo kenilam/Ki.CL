@@ -43,7 +43,7 @@
       "whole": "**Send a whole namespace at once.** One request is one language and one namespace, up to 120,000 characters of English. That limit is mine, not the model’s. The largest namespace is about 116,000 characters, so each one still fits in a single request, and the instructions go out once instead of with every string. If a reply is cut off, it isn’t valid JSON, so the service splits the strings in half and sends each half."
     },
     "limits": {
-      "review": "No person reads the translations before they go live. The second model only reads new ones, so the 75,000 or so from before it are still as the first model wrote them. And it’s one model checking another. I can read Chinese and Japanese. For most of the others I rely on them.",
+      "review": "No person reads the translations before they go live. It’s one model checking another. I can read Chinese and Japanese. For most of the other languages I rely on them.",
       "search": "Keeping one address for every language also has a cost. Googlebot [doesn’t send `Accept-Language`](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages), so it only sees the English pages, and Google recommends a separate address for each language. If I wanted people to find the site by searching in French, I’d need to change that. For now, the languages are for people who already have the link.",
       "title": "What it doesn’t do"
     },
@@ -73,7 +73,7 @@
     "review": {
       "copy": "It runs at night, after the translating, so a deploy never waits for it. Production copies a translation straight away and swaps in the reviewed version once development has one. A weaker translation can be on the site for a day, but nobody waits for the better one.",
       "fixes": "A fix I make by hand has to survive that. Each row also keeps a short hash of the text the model wrote. If the text no longer matches its hash, I changed it, and neither the reviewer nor production’s copy touches it until the English changes.",
-      "passes": "A score of 8 or more passes. Anything lower goes back to the first model with the reviewer’s reason, at most twice, and the version with the best score stays. Without a limit, two models that disagree could send one button back and forth all night.",
+      "passes": "A score that’s too low sends the translation back to the first model with the reviewer’s reason, at most twice, and the version with the best score stays. Without a limit, two models that disagree could send one button back and forth all night.",
       "reads": "The checks above compare placeholders, links and formatting. A button that says “open” where the English says “close” passes all of them. So a second model now reads every new translation and scores it from 1 to 10.",
       "tested": "A reviewer that’s wrong is worse than none, so it had to pass a test first: 44 good translations in German, French, Japanese and Traditional Chinese, and a broken copy of each, with the opposite meaning, the wrong word or half the sentence missing. It caught 43 of the broken ones and sent back none of the good ones. The one it missed was live on this site. “The thread” of a conversation had become 執行緒, the kind of thread a processor runs, and one short string doesn’t say which kind is meant.",
       "title": "A second model checks the first"
@@ -86,6 +86,46 @@
       "title": "English is the only thing I write",
       "work": "Calling the model turned out to be a small part of the work. Most of it was deciding what to send, what to do when a model says no, and which language to answer in when someone opens a page.",
       "write": "I write this site in English. You can also read it in 20 other languages, and I didn’t translate any of them by hand. A model does it when I deploy, and a nightly run picks up whatever is left."
+    },
+    "changed": {
+      "after_hans_case": "A box is queued",
+      "after_hans_contact": "A contact form",
+      "after_hans_floor": "A busy factory floor",
+      "after_hans_last_call": "Closing-time drink in C minor",
+      "after_hant_belt": "Under a conveyor belt",
+      "after_hant_case": "A box is queued",
+      "after_hant_master": "The main resume",
+      "after_hant_station": "Delete the workstation",
+      "after_ja_after_hours": "Late night, neon and after hours",
+      "after_ja_everyone": "Design for everyone",
+      "after_ja_remote": "Remote mode: fully remote",
+      "after_ja_reply": "With a reply already in it",
+      "before_hans_case": "A court case is queued",
+      "before_hans_contact": "A person to contact",
+      "before_hans_floor": "A busy storey of a building",
+      "before_hans_last_call": "Ultimatum in C minor",
+      "before_hant_belt": "Under a leather belt",
+      "before_hant_case": "A person’s case file is queued",
+      "before_hant_master": "A great master",
+      "before_hant_station": "Delete the train station",
+      "before_ja_after_hours": "Late night, neon and “after house”",
+      "before_ja_everyone": "Inclusion",
+      "before_ja_remote": "Remote mode: no seats left",
+      "before_ja_reply": "With a conversation already in it",
+      "column_after": "After",
+      "column_before": "Before",
+      "column_english": "English",
+      "language": "Language",
+      "language_ja": "Japanese",
+      "language_zh-Hans": "Simplified Chinese",
+      "language_zh-Hant": "Traditional Chinese",
+      "missed": "Reading through the changes also turned up two it should have caught: the thread again, and 閉じる不可, a label for “Not closable” that no Japanese interface would use. It had been judging each string alone, so I now tell it to read the whole page first and judge each string against the rest. I also raised the pass mark from 8 to 9.",
+      "tuned": "Then I added eight more mistakes from this site to the test, and gave it a few strings from the same page around the unclear ones. This time it caught all 52 broken translations. It also sent back two or three of the 52 good ones over small points of wording. That only costs another request, because the version with the best score stays.",
+      "once": "Once the reviewer worked, it read the 77,086 translations that were already there, one time, and replaced 1,377 of them, about one in 56. Here are some of those in Chinese and Japanese, the languages I can check myself.",
+      "senses": "Most of these are an English word with more than one meaning. On the [factory arm](/experiments/factory-arm) page, a case is a box on a pallet. In Traditional Chinese it had become a person’s case file, and in Simplified Chinese a court case. A check on placeholders and links can’t see that, because nothing is missing.",
+      "table": "What a translation said before the review and after it",
+      "title": "What the second model changed",
+      "whole": "There’s still a mistake it can’t find. If a whole page uses the wrong word, every string agrees with the others. The thread was wrong in four places in both kinds of Chinese, and those were fixed by hand."
     }
   }
 }

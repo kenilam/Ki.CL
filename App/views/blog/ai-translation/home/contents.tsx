@@ -10,6 +10,7 @@ import { Footer, Menu } from '@/views/context';
 // Partials
 import { Backend } from './article/backend';
 import { Browser } from './article/browser';
+import { Changed } from './article/changed';
 import { Cost } from './article/cost';
 import { Limits } from './article/limits';
 import { Model } from './article/model';
@@ -44,6 +45,7 @@ const Contents: React.FunctionComponent = () => {
         <Cost />
         <Nightly />
         <Review />
+        <Changed />
         <Browser />
         <Backend />
         <Limits />

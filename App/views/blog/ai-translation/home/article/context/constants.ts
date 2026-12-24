@@ -4,6 +4,7 @@ const IDS = [
   'cost',
   'nightly',
   'review',
+  'changed',
   'browser',
   'backend',
   'limits',
