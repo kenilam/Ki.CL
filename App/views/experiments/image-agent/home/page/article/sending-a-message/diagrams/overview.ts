@@ -20,7 +20,7 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         title: t('diagram.node', { context: 'browser' }),
         lines: [t('diagram.overview.line', { context: 'browser' })],
-        x: 20,
+        x: 10,
         y: 150,
         w: 120,
         h: 60,
@@ -32,9 +32,9 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
           t('diagram.overview.line', { context: 'api_turn' }),
           t('diagram.overview.line', { context: 'api_pub_sub' }),
         ],
-        x: 230,
+        x: 240,
         y: 120,
-        w: 160,
+        w: 150,
         h: 120,
       },
       {
@@ -44,10 +44,10 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
           t('diagram.overview.line', { context: 'mongodb_assets' }),
         ],
         shape: 'cylinder',
-        x: 230,
+        x: 240,
         y: 300,
-        w: 160,
-        h: 80,
+        w: 150,
+        h: 90,
       },
       {
         title: t('diagram.node', { context: 'moderation' }),
@@ -98,8 +98,8 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         accent: 'green',
         points: [
-          [140, 165],
-          [230, 165],
+          [130, 165],
+          [240, 165],
         ],
         label: t('diagram.overview.edge', { context: 'send' }),
         lx: 185,
@@ -108,8 +108,8 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         dashed: true,
         points: [
-          [230, 200],
-          [140, 200],
+          [240, 200],
+          [130, 200],
         ],
         label: t('diagram.overview.edge', { context: 'updates' }),
         lx: 185,
@@ -118,12 +118,12 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         both: true,
         points: [
-          [310, 240],
-          [310, 300],
+          [315, 240],
+          [315, 300],
         ],
         label: t('diagram.overview.edge', { context: 'read_write' }),
-        anchor: 'start',
-        lx: 318,
+        anchor: 'end',
+        lx: 307,
         ly: 275,
       },
       {
@@ -170,8 +170,8 @@ const overview = (t: TFunction<'image-agent'>): DiagramSpec => {
       {
         dashed: true,
         points: [
-          [80, 210],
-          [80, 440],
+          [70, 210],
+          [70, 440],
           [595, 440],
           [595, 415],
         ],
