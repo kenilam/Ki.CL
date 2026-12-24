@@ -9,6 +9,8 @@ import { PATH as MCP_PATH } from '@/views/workshop/mcp/constants';
 import { OUTLINE as ABOUT } from './about/outline';
 import { TO as AI_OPTIMIZATION_TO } from './blog/ai-optimization/constants';
 import { OUTLINE as AI_OPTIMIZATION } from './blog/ai-optimization/outline';
+import { TO as AI_TRANSLATION_TO } from './blog/ai-translation/constants';
+import { OUTLINE as AI_TRANSLATION } from './blog/ai-translation/outline';
 import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/constants';
 import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
 import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/constants';
@@ -37,6 +39,7 @@ const OUTLINES = new Map<
     AI_OPTIMIZATION_TO,
     { namespace: 'ai-optimization', outline: AI_OPTIMIZATION },
   ],
+  [AI_TRANSLATION_TO, { namespace: 'ai-translation', outline: AI_TRANSLATION }],
   [
     ANCHOR_POSITIONING_TO,
     { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },

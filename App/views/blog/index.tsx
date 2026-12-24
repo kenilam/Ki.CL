@@ -5,6 +5,7 @@ import { Navigate, Route } from 'design/router';
 
 // Views
 import { AiOptimization } from './ai-optimization';
+import { AiTranslation } from './ai-translation';
 import { CssAnchorPositioning } from './css-anchor-positioning';
 import { Home } from './home';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
@@ -17,6 +18,7 @@ const Blog = (
   <Route path={PATH}>
     {Home}
     {AiOptimization}
+    {AiTranslation}
     {CssAnchorPositioning}
     {ReactIconsAsCssVariables}
     {SpatialCssOnVisionos}

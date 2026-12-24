@@ -2,6 +2,7 @@ import 'i18next';
 
 import type about from '@/locales/en-US/about.json';
 import type aiOptimization from '@/locales/en-US/ai-optimization.json';
+import type aiTranslation from '@/locales/en-US/ai-translation.json';
 import type anchorPositioning from '@/locales/en-US/anchor-positioning.json';
 import type architecture from '@/locales/en-US/architecture.json';
 import type blog from '@/locales/en-US/blog.json';
@@ -30,6 +31,7 @@ declare module 'i18next' {
     resources: {
       about: typeof about;
       'ai-optimization': typeof aiOptimization;
+      'ai-translation': typeof aiTranslation;
       'anchor-positioning': typeof anchorPositioning;
       architecture: typeof architecture;
       arm: { experiment: string; summary: string };
