@@ -46,23 +46,21 @@ const loop = (t: TFunction<'internationalisation'>): DiagramSpec => {
       },
       {
         accent: 'orange',
-        anchor: 'end',
         points: [
           [340, 80],
           [340, 170],
         ],
         label: t('diagram.loop.edge', { context: 'fail' }),
-        lx: 328,
+        lx: 270,
         ly: 128,
       },
       {
-        anchor: 'start',
         points: [
           [410, 170],
           [410, 80],
         ],
         label: t('diagram.loop.edge', { context: 'again' }),
-        lx: 422,
+        lx: 495,
         ly: 128,
       },
       {
