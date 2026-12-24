@@ -5,7 +5,6 @@ const LIMITS: Outline<'internationalisation'> = [
   { is: 'li', key: 'article.limits.review' },
   { is: 'li', key: 'article.limits.variants' },
   { is: 'li', key: 'article.limits.switching' },
-  { is: 'li', key: 'article.limits.html' },
   { is: 'li', key: 'article.limits.rtl' },
   { is: 'li', key: 'article.limits.examples' },
 ];

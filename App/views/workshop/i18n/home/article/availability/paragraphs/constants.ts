@@ -3,8 +3,8 @@ const PARAGRAPHS = [
   'run',
   'switcher',
   'adding',
-  'batch',
-  'batch_order',
+  'new_strings',
+  'new_strings_order',
 ] as const;
 
 export { PARAGRAPHS };

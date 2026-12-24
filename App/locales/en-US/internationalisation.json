@@ -11,18 +11,18 @@
       "source": "English is the source of truth. Every string lives in an English locale file and is referenced by key.",
       "backend": "The same translation system handles frontend content and backend messages, including validation errors, API responses and emails.",
       "platform": "Language negotiation uses the browser’s [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header. There’s no need for a separate cookie, query parameter or custom header to maintain the same information.",
-      "complete": "A page uses one language. If a translation isn’t complete, the system falls back to the next language in the reader’s preferences rather than mixing languages.",
+      "complete": "A new language isn’t offered until every string has been translated. After that, a string that’s still waiting for its translation shows in the next language the reader accepts, and the rest of the page stays in theirs.",
       "no_code": "Adding a language or changing a string shouldn’t require changes to application components."
     },
     "how": {
       "title": "How it works",
       "browser": "The browser already tells the server which languages the reader prefers. It sends an `Accept-Language` header with each request, ordered by preference and optionally weighted with quality values.",
-      "select": "The API uses that information to select the first language with a complete translation. It returns the selected language in the [`Content-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) response header.",
+      "select": "The API uses that information to select the first language that’s live on the site, meaning it has been fully translated at least once. It names the languages it used in the [`Content-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Language) response header.",
       "parts": "The implementation has three main parts:",
       "part_files": "**English locale files** – the source strings, maintained alongside the application code.",
       "part_mongodb": "**[MongoDB](https://www.mongodb.com/)** – stores the English source and generated translations, one record per string and language.",
       "part_job": "**Translation job** – finds missing or outdated translations and generates them using [Gemini](https://ai.google.dev/), [OpenAI](https://openai.com/) or [Groq](https://groq.com/).",
-      "startup": "At startup, the API loads the translations from MongoDB into memory. The English locale files are seeded into the database, and a scheduled job handles the remaining languages.",
+      "startup": "At startup, the API loads the translations from MongoDB into memory. Each deploy writes its English strings to the database, and the translation job fills in the remaining languages.",
       "source": "When the English source changes, its stored copy no longer matches the translated record. The next translation run picks up that string and regenerates it. Unchanged translations are left alone."
     },
     "negotiation": {
@@ -34,18 +34,18 @@
       "matching": "Language matching uses [`Intl.Locale`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale) to account for script and region differences. For example:",
       "match_script": "`zh-TW` resolves to `zh-Hant-TW`, matching Traditional Chinese.",
       "match_region": "`es-AR` resolves to Spanish.",
-      "match_exact": "`es-MX` prefers Mexican Spanish when that translation is complete.",
-      "complete": "Only fully translated languages are eligible. If Mexican Spanish is still being generated, a request for `es-MX` falls back to the next available language in the preference list.",
+      "match_exact": "`es-MX` prefers Mexican Spanish once that language is live.",
+      "complete": "Only live languages are eligible. If Mexican Spanish has never been fully translated, a request for `es-MX` is answered in Spanish, or in the next language on the reader’s list if Spanish isn’t live either.",
       "examples": "A few examples:",
       "column_preference": "Browser preference",
       "column_result": "Result",
-      "preference_untranslated": "`ja`, with Japanese incomplete",
+      "preference_untranslated": "`ja`, with Japanese not live yet",
       "result_untranslated": "English",
-      "preference_incomplete": "`es, fr;q=0.9`, with Spanish incomplete",
+      "preference_incomplete": "`es, fr;q=0.9`, with Spanish not live yet",
       "result_incomplete": "French",
       "preference_script": "`zh-TW`",
       "result_script": "Traditional Chinese",
-      "preference_excluded": "`de;q=0.9, fr;q=0`, with German incomplete",
+      "preference_excluded": "`de;q=0.9, fr;q=0`, with German not live yet",
       "result_excluded": "English",
       "note": "In the last example French isn’t considered, because `q=0` excludes it."
     },
@@ -53,12 +53,12 @@
       "title": "Serving the selected language",
       "once": "The API works out the language list once per request, in a middleware, and stores it in an [`AsyncLocalStorage`](https://nodejs.org/api/async_context.html) for the rest of that request. Any code that runs while the request is handled can read it without the list being passed through every function call.",
       "backend": "This is what lets the backend translate its own messages. A resolver can throw `translate('api', 'error_user_not_found')` without knowing which language the reader prefers. Validation errors, the [Image Agent](/experiments/image-agent)’s fixed replies and emails work the same way. Work that carries on after the request returns, such as the Image Agent drawing a picture, keeps the language list of the request that started it.",
-      "query": "The `Translations` query returns every string for the namespaces a page asks for, in the first eligible language, and names that language in the `Content-Language` response header. The page starts in the language the API selected, so the language switcher always shows the language being displayed.",
+      "query": "The `i18nTranslations` query returns every string for the namespaces a page asks for, each in the first of the reader’s live languages that has it. The `Content-Language` response header names the languages it used, in order. The page starts in the first one, so the language switcher shows the language the page is in.",
       "header_only": "The language is never sent in a request body. The API client sets the `Accept-Language` header itself, with the page’s current language first and the browser’s preferences after it. Choosing a language in the switcher changes that header and nothing else."
     },
     "translating": {
       "title": "Translation",
-      "job": "Translations are generated by a script, `make translations.translate`, which a GitHub workflow runs every day. It works through each language and namespace and only sends strings that are missing or whose English source has changed.",
+      "job": "Translations are generated by a service that owns every language on the site. Each deploy sends it the English from that repo, and in development it translates what’s new straight away. [Cloud Scheduler](https://docs.cloud.google.com/scheduler/docs/overview) also calls it every night, to pick up anything a deploy left behind. It works through each language and namespace and only sends strings that are missing or whose English source has changed. Production never calls a model. It copies the translations development made from the same English.",
       "prompt": "The model receives one namespace’s strings as JSON in a single request, along with the namespace and each string’s key. The keys carry useful context: `action_send` is a button label and `error_user_not_found` is an error message. The prompt asks for a plain tone and a length close to the English.",
       "tokens": "Some parts of a string have to come back exactly as they were sent:",
       "token_placeholders": "placeholders, such as `{{count}}`",
@@ -69,16 +69,16 @@
       "size": "A whole namespace fits in one request because the limit that matters is the reply, not the request. Gemini accepts about a million tokens but returns at most 65,536, and a translation usually runs longer than the English. The largest namespace is about 36,000 tokens in English, and the languages I measured came back up to 27% longer. If a reply is cut off anyway, it can’t be parsed as JSON, so the job splits those strings in half and sends each half again.",
       "plurals": "Plural rules also differ between languages. English has two plural forms, Japanese has one and Arabic has six. The job asks for the forms each language needs, using the plural categories [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) reports for it, and the API uses the same rules to choose between them.",
       "notes": "A language’s name doesn’t always say how it should be written. Traditional Chinese on this site follows the standard written Chinese used in Hong Kong rather than spoken Cantonese, so its record in `locales` carries a note that the prompt includes.",
-      "providers": "Requests go to Gemini first, then OpenAI, then Groq, using the same failover as the Image Agent. What happens when one refuses depends on the limit it reports. A per-minute limit refills on its own, so that model is skipped until it does, and if every model is waiting, the job waits too. A daily limit passes the work to the next model. When every model is out for the day, the run stops and the next one continues where it left off. Running out of quota isn’t treated as a failure."
+      "providers": "Requests go to Gemini first, then OpenAI, then Groq, using the same failover as the Image Agent. What happens when one refuses depends on the limit it reports. A per-minute limit refills on its own, so that model is skipped until it does, and if every model is waiting, the job waits too. A daily limit passes the work to the next model. If every model is out for the day, the run stops without an error and the next one continues where it left off. I built this for Gemini’s free tier. The site is on a paid tier now, and its daily limit is far above what the job uses."
     },
     "availability": {
       "title": "Language availability",
-      "complete": "A language becomes available only when it has a translation for every string. The check compares it with the English source and ignores plural suffixes, because Chinese uses one plural form where English uses two.",
+      "complete": "A language goes live the first time it has a translation for every string, and it stays live after that. The check compares it with the English source and ignores plural suffixes, because Chinese uses one plural form where English uses two.",
       "run": "While the job is translating a language, it keeps a record of the run in MongoDB and updates it before each namespace. A record that hasn’t been updated for five minutes is treated as a run that stopped without cleaning up.",
-      "switcher": "The language switcher subscribes to the status of every language. Complete languages can be selected. Incomplete ones are disabled and show a warning icon, or a spinner while they’re being translated. A language becomes available within about a minute of its last string being written.",
-      "adding": "Adding a language is a data change. `make locales.add TAG=it-CH` adds a record to the `locales` collection, the next translation run fills in every string, and the language becomes available once it’s complete. Its name in the switcher comes from [`Intl.DisplayNames`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames), so nothing else has to be written.",
-      "batch": "The completeness rule makes large additions awkward. Adding hundreds of English strings to production would make every available language incomplete until they were translated, and readers would get English in the meantime.",
-      "batch_order": "So a large batch goes through a development database first. The strings are seeded and translated there, and the translations are copied to production before the English. By the time production counts the new strings, the translations are already in place, so no language drops out. Only the languages that are already available have to be ready, because the others are hidden anyway."
+      "switcher": "The language switcher subscribes to the status of every language. Live languages can be selected. The others are disabled and show a warning icon, or a spinner while they’re being translated. A language goes live within about a minute of its last string being written.",
+      "adding": "Adding a language is a data change. `make locales.add TAG=it-CH` adds a record to the `locales` collection, the next translation run fills in every string, and the language goes live once it’s complete. Its name in the switcher comes from [`Intl.DisplayNames`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames), so nothing else has to be written.",
+      "new_strings": "Staying live matters when a deploy adds strings. The first version checked for completeness all the time, so one new English string took every other language off the site until it was translated. Now readers see that one string in the next language they accept, usually English. A string whose English changed keeps its old translation until the new one arrives.",
+      "new_strings_order": "A deploy sends its English before the new code goes live, so a small change is usually translated first. A release reaches development before production, and production copies what development has already translated. If some translations aren’t ready, the deploy carries on and the nightly run fills them in."
     },
     "rtl": {
       "title": "Right-to-left languages",
@@ -102,14 +102,13 @@
     },
     "implementation": {
       "title": "See the implementation",
-      "code": "The API, the translations in MongoDB and the translation job live in [Ki.CL-core](https://github.com/kenilam/Ki.CL-core). The frontend side, which loads each page’s strings and follows `Content-Language`, lives in [Ki.CL]($t(common:url_host))."
+      "code": "The translation service, its job and the language switcher live in [Ki.CL-i18n](https://github.com/kenilam/Ki.CL-i18n). [Ki.CL-core](https://github.com/kenilam/Ki.CL-core) uses the service for API errors and emails, and the pages that load their strings from it live in [Ki.CL]($t(common:url_host))."
     },
     "limits": {
       "title": "Limits",
       "review": "Every translation is generated by a model and published without human review. A wrong translation can be fixed by editing its record, and the fix stays until the English source changes.",
       "variants": "Each regional variant, such as Canadian French, needs a complete translation of its own.",
       "switching": "The page selects its language when it loads. If a preferred language becomes available while you’re reading, the page switches to it on the next load.",
-      "html": "The page title and description in the HTML, which search engines and link previews read, are always in English. The server fills them in the same way for every visitor.",
       "rtl": "Arabic is the only right-to-left language on the site, so it’s the only one I’ve tested.",
       "examples": "Text inside the design system’s live examples stays in English, because it has to match the code shown under it."
     }
@@ -118,7 +117,7 @@
     "label_dashed": "$t(common:dashed)",
     "overview": {
       "title": "How a sentence gets to you",
-      "description": "The browser sends Accept-Language to the API, and the API answers with Content-Language. The API reads every translation from MongoDB into memory. The English files are seeded into MongoDB. The translate job reads the strings a language is missing from MongoDB, sends them to Gemini, OpenAI or Groq, and writes the answers back.",
+      "description": "The browser sends Accept-Language to the API, and the API answers with Content-Language. The API reads every translation from MongoDB into memory. Each deploy seeds the English files into MongoDB. The translate job runs on each deploy and every night. It reads the strings a language is missing from MongoDB, sends them to Gemini, OpenAI or Groq, and writes the answers back.",
       "legend_dashed": "A response header",
       "node_browser": "Browser",
       "node_api": "API",
@@ -128,12 +127,12 @@
       "node_job": "Translate job",
       "line_browser": "Your languages, in order",
       "line_api_languages": "Works out the languages",
-      "line_api_query": "Translations query",
+      "line_api_query": "i18nTranslations query",
       "line_api_translate": "translate() for errors and emails",
       "line_mongodb": "One row per string and language",
       "line_files": "locales/en-US in each repo",
       "line_models": "Gemini, OpenAI, Groq",
-      "line_job": "Daily, only what’s missing",
+      "line_job": "On deploy and every night",
       "edge_accept": "Accept-Language",
       "edge_content": "Content-Language",
       "edge_read": "read into memory",
@@ -181,19 +180,19 @@
       "edge_request": "one request"
     },
     "release": {
-      "title": "How a large batch ships",
-      "description": "On the development database, the English is seeded and then translated. On production, the translations are copied first and the English second, so every available language stays complete. The code that reads the new strings is released last.",
-      "group_dev": "Development database",
-      "group_production": "Production database",
-      "node_seed": "Seed the English",
+      "title": "How a new string ships",
+      "description": "A deploy to development sends the English, and the service translates what’s new. A deploy to production sends the same English, and the service copies the translations from development. The code that reads the new strings is released last.",
+      "group_dev": "Development",
+      "group_production": "Production",
+      "node_seed": "Send the English",
       "node_translate": "Translate",
       "node_translations": "Copy translations",
-      "node_english": "Copy the English",
+      "node_english": "Send the English",
       "node_release": "Release the code",
-      "line_seed": "Readers see no change",
-      "line_translate": "Readers see no change",
-      "line_translations": "Nothing reads them yet",
-      "line_english": "Languages stay complete",
+      "line_seed": "On every deploy",
+      "line_translate": "Only what’s new",
+      "line_translations": "Made from the same English",
+      "line_english": "On every deploy",
       "line_release": "Pages use the new strings"
     }
   }

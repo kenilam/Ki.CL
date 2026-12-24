@@ -1,10 +1,3 @@
-const LIMITS = [
-  'review',
-  'variants',
-  'switching',
-  'html',
-  'rtl',
-  'examples',
-] as const;
+const LIMITS = ['review', 'variants', 'switching', 'rtl', 'examples'] as const;
 
 export { LIMITS };

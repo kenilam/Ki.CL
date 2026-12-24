@@ -6,8 +6,8 @@ const AVAILABILITY: Outline<'internationalisation'> = [
   { is: 'p', key: 'article.availability.run' },
   { is: 'p', key: 'article.availability.switcher' },
   { is: 'p', key: 'article.availability.adding' },
-  { is: 'p', key: 'article.availability.batch' },
-  { is: 'p', key: 'article.availability.batch_order' },
+  { is: 'p', key: 'article.availability.new_strings' },
+  { is: 'p', key: 'article.availability.new_strings_order' },
 ];
 
 export { AVAILABILITY };

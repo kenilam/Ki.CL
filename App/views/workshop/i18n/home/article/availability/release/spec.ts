@@ -43,16 +43,16 @@ const release = (t: TFunction<'internationalisation'>): DiagramSpec => {
         h: 70,
       },
       {
-        title: t('diagram.release.node', { context: 'translations' }),
-        lines: [t('diagram.release.line', { context: 'translations' })],
+        title: t('diagram.release.node', { context: 'english' }),
+        lines: [t('diagram.release.line', { context: 'english' })],
         x: 300,
         y: 45,
         w: 200,
         h: 70,
       },
       {
-        title: t('diagram.release.node', { context: 'english' }),
-        lines: [t('diagram.release.line', { context: 'english' })],
+        title: t('diagram.release.node', { context: 'translations' }),
+        lines: [t('diagram.release.line', { context: 'translations' })],
         x: 300,
         y: 145,
         w: 200,
@@ -77,9 +77,7 @@ const release = (t: TFunction<'internationalisation'>): DiagramSpec => {
       {
         points: [
           [230, 180],
-          [265, 180],
-          [265, 80],
-          [300, 80],
+          [300, 180],
         ],
       },
       {
