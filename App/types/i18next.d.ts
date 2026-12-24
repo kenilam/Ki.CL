@@ -8,6 +8,7 @@ import type blog from '@/locales/en-US/blog.json';
 import type common from '@/locales/en-US/common.json';
 import type experiments from '@/locales/en-US/experiments.json';
 import type home from '@/locales/en-US/home.json';
+import type iconVariables from '@/locales/en-US/icon-variables.json';
 import type imageAgent from '@/locales/en-US/image-agent.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
 import type mcp from '@/locales/en-US/mcp.json';
@@ -42,6 +43,7 @@ declare module 'i18next' {
       daylight: { description: string; experiment: string; summary: string };
       experiments: typeof experiments;
       home: typeof home;
+      'icon-variables': typeof iconVariables;
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
       'kinetic-light': { description: string; experiment: string };

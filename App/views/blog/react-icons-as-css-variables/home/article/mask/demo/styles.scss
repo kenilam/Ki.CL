@@ -1,0 +1,14 @@
+.kicl--views--blog--icon-variables__demo {
+  border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+}
+
+.kicl--views--blog--icon-variables__demo__icon {
+  background-color: var(--kicl-color-info);
+  block-size: var(--kicl-size-4x);
+  inline-size: var(--kicl-size-4x);
+
+  .kicl--views--blog--icon-variables__demo:has(:checked) & {
+    mask: var(--kicl--views--blog--icon-variables__demo--mask) center / contain
+      no-repeat;
+  }
+}
