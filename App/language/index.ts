@@ -21,7 +21,7 @@ const load = async () => {
   let lng: string = SOURCE;
   let resources = {};
 
-  // The API answers in the first complete language the visitor accepts, and names it in Content-Language.
+  // The API answers in the first live language the visitor accepts, and names it first in Content-Language.
   try {
     const { contentLanguage, translations } = await loadTranslations(
       rememberedLanguage() || navigator.language,
