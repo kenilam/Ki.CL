@@ -40,15 +40,15 @@ const loop = (t: TFunction<'internationalisation'>): DiagramSpec => {
           [485, 45],
           [540, 45],
         ],
-        label: t('diagram.loop.edge', { context: 'pass' }),
+        label: '9–10',
         lx: 512,
         ly: 34,
       },
       {
         accent: 'orange',
         points: [
-          [320, 80],
-          [320, 170],
+          [340, 80],
+          [340, 170],
         ],
         label: t('diagram.loop.edge', { context: 'fail' }),
         lx: 270,
@@ -56,11 +56,11 @@ const loop = (t: TFunction<'internationalisation'>): DiagramSpec => {
       },
       {
         points: [
-          [440, 170],
-          [440, 80],
+          [410, 170],
+          [410, 80],
         ],
         label: t('diagram.loop.edge', { context: 'again' }),
-        lx: 490,
+        lx: 495,
         ly: 128,
       },
       {

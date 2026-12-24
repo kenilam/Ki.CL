@@ -208,11 +208,10 @@
       "node_translator": "First model",
       "node_production": "Production",
       "line_new": "From the first model",
-      "line_reviewer": "Scores it from 1 to 10",
-      "line_reviewed": "The best version stays",
-      "line_translator": "Tries again, given the reason",
-      "line_production": "Copies it on its next run",
-      "edge_pass": "9+",
+      "line_reviewer": "A score from 1 to 10",
+      "line_reviewed": "The best version",
+      "line_translator": "Tries again",
+      "line_production": "Copies the result",
       "edge_fail": "below 9",
       "edge_again": "twice at most"
     }
