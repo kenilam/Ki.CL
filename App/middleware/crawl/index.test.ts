@@ -155,6 +155,7 @@ describe('crawl', () => {
       '@type': string;
       dateModified?: string;
       datePublished?: string;
+      keywords?: string[];
     }[] = JSON.parse(json)['@graph'];
 
     assert.deepEqual(
@@ -164,6 +165,7 @@ describe('crawl', () => {
       ['BlogPosting', 'BreadcrumbList']
     );
     assert.equal(graph[0].datePublished, post.published);
+    assert.equal(graph[0].keywords?.length, post.tags.length);
     assert.equal(graph[0].dateModified, post.modified ?? post.published);
   });
 

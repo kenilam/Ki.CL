@@ -2,4 +2,17 @@ const PATH = 'blog';
 
 const CLASS_NAME = 'kicl--views--blog';
 
-export { CLASS_NAME, PATH };
+/** Each one's name is `tag_<tag>` in `blog`. */
+const TAGS = [
+  'ai',
+  'css',
+  'react',
+  'seo',
+  'translation',
+  'vite',
+  'web_standards',
+] as const;
+
+type Tag = (typeof TAGS)[number];
+
+export { CLASS_NAME, PATH, TAGS, type Tag };

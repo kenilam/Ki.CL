@@ -7,12 +7,11 @@ import { HyperLink } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
-
-// Constants
-import { PAGES } from '@/views/routes';
+import { useBlogLink } from '@/views/use-blog-link';
 
 const Blog: React.FunctionComponent = () => {
   const { t } = useTranslation();
+  const to = useBlogLink();
 
   return (
     <HyperLink
@@ -21,7 +20,7 @@ const Blog: React.FunctionComponent = () => {
       data-track='Header blog'
       lookLikeButton
       size='small'
-      to={PAGES.blog}
+      to={to}
       variant='tertiary'
     >
       <Tb.TbNotebook />

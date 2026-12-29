@@ -1,6 +1,7 @@
 {
   "about": "About",
   "account": "Account",
+  "action_apply": "Apply",
   "action_cancel": "Cancel",
   "action_clear": "Clear",
   "action_close": "Close",
@@ -48,6 +49,7 @@
   "linkedin": "LinkedIn",
   "main": "Main",
   "mcp": "MCP",
+  "medium": "Medium",
   "mentoring_minutes": "21,000",
   "mentoring_sessions": "426",
   "message_sent": "Message sent",
@@ -107,6 +109,11 @@
   "url_github": "https://github.com/kenilam",
   "url_host": "https://github.com/kenilam/Ki.CL",
   "url_linkedin": "https://www.linkedin.com/in/kenilam",
+  "url_medium_ai_optimization": "https://medium.com/@kenilam_43990/ai-optimization-aio-on-one-site-e079443d057c",
+  "url_medium_ai_translation": "https://medium.com/@kenilam_43990/translating-my-site-into-20-languages-with-ai-550f50edc7df",
+  "url_medium_anchor_positioning": "https://medium.com/@kenilam_43990/css-anchor-positioning-35f2bc9f1a0a",
+  "url_medium_icon_variables": "https://medium.com/@kenilam_43990/react-icons-as-css-variables-bcb8cd8e7921",
+  "url_medium_spatial_css": "https://medium.com/@kenilam_43990/spatial-css-on-visionos-ec62e57b12b2",
   "url_moonshot": "https://github.com/kenilam/Ki.CL-moonshot-exercise",
   "workshop": "Workshop"
 }

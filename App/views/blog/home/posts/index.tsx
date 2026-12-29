@@ -3,20 +3,24 @@ import React from 'react';
 // Components
 import { List } from 'design/components';
 
+// Hooks
+import { useFilter } from '@/views/blog/context';
+import { useMatches } from '@/views/blog/home/context';
+
 // Partials
 import { Placeholders } from './placeholders';
 import { Post } from './post';
 
-// Constants
-import { POSTS } from '@/views/routes';
-
 const Posts: React.FunctionComponent = () => {
+  const { filtered } = useFilter();
+  const matches = useMatches();
+
   return (
     <List fill={6} gap='normal'>
-      {POSTS.map(({ to }) => {
+      {matches.map(({ to }) => {
         return <Post key={to} to={to} />;
       })}
-      <Placeholders />
+      {filtered ? null : <Placeholders />}
     </List>
   );
 };
