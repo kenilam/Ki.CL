@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 import {
   Animated,
   Animation,
@@ -45,7 +48,10 @@ const More: React.FunctionComponent = () => {
           <label>
             <Button
               aria-label={t('action', { context: 'recognitions' })}
-              className={`${SECTION}__recognitions__more`}
+              className={classNames(
+                `${SECTION}__recognitions__more`,
+                'kicl-border-radius-full'
+              )}
               command='show-modal'
               commandfor={ALL_ID}
               data-track='Resume recognitions'

@@ -3,7 +3,7 @@ import React from 'react';
 import * as Tb from 'react-icons/tb';
 
 // Components
-import { Button, PopoverTrigger } from 'design/components';
+import { Button, CountBadge, PopoverTrigger } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
@@ -27,15 +27,17 @@ const Trigger: React.FunctionComponent = () => {
     : t('filter');
 
   return (
-    <PopoverTrigger asChild>
-      <Button
-        aria-label={label}
-        block
-        variant={tags.length ? 'primary' : 'secondary'}
-      >
-        <Tb.TbFilter />
-      </Button>
-    </PopoverTrigger>
+    <CountBadge count={tags.length}>
+      <PopoverTrigger asChild>
+        <Button
+          aria-label={label}
+          className='kicl-border-radius-md'
+          variant={tags.length ? 'primary' : 'secondary'}
+        >
+          <Tb.TbFilter />
+        </Button>
+      </PopoverTrigger>
+    </CountBadge>
   );
 };
 

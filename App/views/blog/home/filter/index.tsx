@@ -20,7 +20,7 @@ const Filter: React.FunctionComponent = () => {
         alignItems='center'
         autoFlow='column'
         frames='max-content--1fr'
-        gap='narrow'
+        gap='normal'
       >
         <form {...form}>
           <Tags applied={applied} search={search} />
