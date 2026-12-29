@@ -1,0 +1,33 @@
+.kicl--views--blog--filter--tags {
+  // The list's gap spaces the labels, so they drop the input height.
+  --kicl--components--choice-label--min-block-size: auto;
+
+  flex-direction: column;
+
+  // The tags are short in Chinese and Japanese, which leaves the flyout cramped.
+  min-inline-size: var(--kicl-columns-2);
+  overflow: hidden;
+  padding: 0;
+
+  &:popover-open {
+    display: flex;
+  }
+
+  // Only the tags scroll, so the actions stay in view below them.
+  &__choices {
+    min-block-size: 0;
+    overflow-y: auto;
+    padding: var(--kicl--components--popover--padding);
+    scroll-padding-block: var(--kicl-scroll-fade-distance);
+  }
+
+  &__actions {
+    padding: var(--kicl--components--popover--padding);
+    padding-block-start: 0;
+  }
+}
+
+// The page holds still while the flyout is open, as it does for a select.
+:root:has(.kicl--views--blog--filter--tags:popover-open) {
+  overflow: hidden;
+}

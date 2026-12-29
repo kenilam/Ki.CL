@@ -8,7 +8,7 @@ import type { ButtonProps } from 'design/components';
 
 // Paths
 import { PATH as ABOUT_PATH } from '@/views/about/constants';
-import { PATH as BLOG_PATH } from '@/views/blog/constants';
+import { PATH as BLOG_PATH, type Tag } from '@/views/blog/constants';
 import { TO as AI_OPTIMIZATION } from './blog/ai-optimization/constants';
 import { TO as AI_TRANSLATION } from './blog/ai-translation/constants';
 import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
@@ -163,6 +163,7 @@ type Post = {
   modified?: string;
   /** The day it was published, as `YYYY-MM-DD`. */
   published: string;
+  tags: readonly Tag[];
   to: string;
 };
 
@@ -171,26 +172,31 @@ const POSTS: readonly Post[] = [
   {
     context: 'ai_translation',
     published: '2026-12-24',
+    tags: ['ai', 'translation'],
     to: AI_TRANSLATION,
   },
   {
     context: 'icon_variables',
     published: '2026-12-23',
+    tags: ['css', 'react', 'vite'],
     to: ICON_VARIABLES,
   },
   {
     context: 'ai_optimization',
     published: '2026-12-22',
+    tags: ['ai', 'seo'],
     to: AI_OPTIMIZATION,
   },
   {
     context: 'anchor_positioning',
     published: '2026-12-15',
+    tags: ['css', 'web_standards'],
     to: ANCHOR_POSITIONING,
   },
   {
     context: 'spatial_css',
     published: '2026-11-18',
+    tags: ['css', 'web_standards'],
     to: SPATIAL_CSS,
   },
 ];

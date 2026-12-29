@@ -11,6 +11,7 @@ type Preview = Partial<Pick<Post, 'modified' | 'published'>> & {
   description: string;
   /** The tab's title, on the one page where it isn't the main heading. */
   documentTitle?: string;
+  keywords?: readonly string[];
   section: string;
   title: string;
   to: string;

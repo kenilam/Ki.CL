@@ -7,6 +7,7 @@ import classNames from 'classnames';
 import { Animation, Layout } from 'design/components';
 
 // Partials
+import { Filter } from './filter';
 import { Posts } from './posts';
 import { Title } from './title';
 
@@ -28,6 +29,7 @@ const Contents: React.FunctionComponent = () => {
           )}
         >
           <Title />
+          <Filter />
           <Posts />
         </section>
       </Layout>

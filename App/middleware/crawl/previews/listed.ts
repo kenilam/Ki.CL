@@ -9,10 +9,13 @@ import { home } from './written';
 /** The pages `routes.ts` lists: posts, experiments and workshop topics. A new one gets its entry without a change here. */
 const listed = (texts: Texts): readonly Preview[] => {
   return [
-    ...POSTS.map(({ context, modified, published, to }) => {
+    ...POSTS.map(({ context, modified, published, tags, to }) => {
       return {
         article: 'BlogPosting' as const,
         description: Words.read(texts, 'blog', `description_${context}`),
+        keywords: tags.map((tag) => {
+          return Words.read(texts, 'blog', `tag_${tag}`);
+        }),
         modified,
         published,
         section: Words.read(texts, 'common', 'blog'),

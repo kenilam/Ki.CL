@@ -6,6 +6,7 @@ import { AUTHOR } from './stated';
 const article = ({
   article,
   description,
+  keywords,
   modified,
   published,
   title,
@@ -18,6 +19,7 @@ const article = ({
     datePublished: published,
     description,
     headline: title,
+    keywords,
     image: `${ORIGIN}${toCard(to)}`,
     mainEntityOfPage: `${ORIGIN}${to}`,
   };

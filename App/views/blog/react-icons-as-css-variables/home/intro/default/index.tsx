@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Layout } from 'design/components';
 
 // Views
-import { Published } from '@/views/blog/context';
+import { Links, Published, Tags } from '@/views/blog/context';
 
 // Partials
 import {
@@ -50,6 +50,8 @@ const Default: React.FunctionComponent = () => {
           >
             <Published to={TO} />
             <Lead />
+            <Tags to={TO} />
+            <Links to={TO} />
           </div>
         </Layout>
         <div

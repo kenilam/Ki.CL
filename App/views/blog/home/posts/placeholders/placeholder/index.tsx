@@ -15,14 +15,14 @@ const Placeholder: React.FunctionComponent = () => {
   return (
     <Card
       className={classNames(
-        'kicl-grid-row-span-3',
+        'kicl-grid-row-span-4',
         'kicl-grid-template-rows-subgrid'
       )}
       is='li'
     >
       <CardHeader
         className={classNames(
-          'kicl-grid-row-span-3',
+          'kicl-grid-row-span-4',
           'kicl-grid-template-rows-subgrid'
         )}
       >
