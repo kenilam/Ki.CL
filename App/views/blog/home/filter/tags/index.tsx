@@ -1,14 +1,14 @@
 import React from 'react';
 
-// Libraries
-import classNames from 'classnames';
-
 // Components
 import {
   Checkbox,
   HyperLink,
   Layout,
+  List,
+  ListItem,
   Popover,
+  PopoverActions,
   PopoverContent,
 } from 'design/components';
 
@@ -16,16 +16,11 @@ import {
 import { useTranslation } from 'design/hooks';
 import { useFilter } from '@/views/blog/context';
 
-// Styles
-import './styles.scss';
-
 // Partials
 import { Trigger } from './trigger';
 
 // Constants
 import { TAGS } from '@/views/blog/constants';
-
-const CLASS_NAME = 'kicl--views--blog--filter--tags';
 
 type Props = { applied: boolean; search: string };
 
@@ -38,37 +33,27 @@ const Tags: React.FunctionComponent<Props> = ({ applied, search }) => {
     <Popover>
       <Trigger />
       <PopoverContent
-        className={CLASS_NAME}
+        className='kicl-min-inline-size-columns-2'
         forceMount
         placement='block-end-start'
       >
-        <div
-          className={classNames(`${CLASS_NAME}__choices`, 'kicl-scroll-fade')}
-        >
-          <Layout gap='narrower' justifyItems='start'>
-            <fieldset aria-label={t('filter')}>
-              {TAGS.map((tag) => {
-                return (
-                  <Checkbox
-                    defaultChecked={tags.includes(tag)}
-                    key={tag}
-                    name='tag'
-                    value={tag}
-                  >
-                    {t('tag', { context: tag })}
-                  </Checkbox>
-                );
-              })}
-            </fieldset>
-          </Layout>
-        </div>
-        <Layout
-          className={`${CLASS_NAME}__actions`}
-          autoFlow='column'
-          frames='1fr--1fr'
-          gap='narrower'
-        >
-          <div>
+        <List aria-label={t('filter')} gap='narrower'>
+          {TAGS.map((tag) => {
+            return (
+              <ListItem key={tag}>
+                <Checkbox
+                  defaultChecked={tags.includes(tag)}
+                  name='tag'
+                  value={tag}
+                >
+                  {t('tag', { context: tag })}
+                </Checkbox>
+              </ListItem>
+            );
+          })}
+        </List>
+        <Layout autoFlow='column' frames='1fr--1fr' gap='narrower'>
+          <PopoverActions>
             <HyperLink
               aria-current='false'
               className='kicl-inline-size-full'
@@ -98,7 +83,7 @@ const Tags: React.FunctionComponent<Props> = ({ applied, search }) => {
             >
               {t('action', { context: 'reset', ns: 'common' })}
             </HyperLink>
-          </div>
+          </PopoverActions>
         </Layout>
       </PopoverContent>
     </Popover>
