@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "dependencies": {
     "colors": "1.4.0",
-    "compression": "^1.8.0",
+    "compression": "^1.8.2",
     "express": "5.2.1",
     "hpp": "^0.2.3",
     "http-proxy-middleware": "^3.0.5"
