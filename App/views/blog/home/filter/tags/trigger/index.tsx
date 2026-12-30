@@ -27,12 +27,12 @@ const Trigger: React.FunctionComponent = () => {
     : t('filter');
 
   return (
-    <CountBadge count={tags.length}>
+    <CountBadge count={tags.length} level='confirm'>
       <PopoverTrigger asChild>
         <Button
           aria-label={label}
           className='kicl-border-radius-md'
-          variant={tags.length ? 'primary' : 'secondary'}
+          variant='secondary'
         >
           <Tb.TbFilter />
         </Button>

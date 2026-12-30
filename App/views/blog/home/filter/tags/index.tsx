@@ -27,6 +27,8 @@ type Props = { applied: boolean; search: string };
 const Tags: React.FunctionComponent<Props> = ({ applied, search }) => {
   const { t } = useTranslation(['blog', 'common']);
   const { q, tags } = useFilter();
+  const chosen = new URLSearchParams(search).getAll('tag');
+  const full = chosen.length === TAGS.length - 1;
 
   // The boxes stay in the form while the flyout is closed, so a search sends them too.
   return (
@@ -43,6 +45,7 @@ const Tags: React.FunctionComponent<Props> = ({ applied, search }) => {
               <ListItem key={tag}>
                 <Checkbox
                   defaultChecked={tags.includes(tag)}
+                  disabled={full && !chosen.includes(tag)}
                   name='tag'
                   value={tag}
                 >
