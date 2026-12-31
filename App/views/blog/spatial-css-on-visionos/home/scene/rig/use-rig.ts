@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 // Hooks
 import { useResponsive, useTranslation } from 'design/hooks';
@@ -7,11 +7,10 @@ import { useResponsive, useTranslation } from 'design/hooks';
 import { Fiber, THREE } from '@/three';
 
 // Hooks
-import { usePointer } from './use-pointer';
 import { useRoom } from './use-room';
 
 // Views
-import { SIDES, TILT, YAW } from '@/views/blog/context';
+import { SIDES, TILT, usePointer, YAW } from '@/views/blog/context';
 
 const SWAY = 0.08;
 const FOLLOW = { x: 0.35, y: 0.2 };
@@ -23,24 +22,9 @@ const useRig = () => {
   const group = useRef<THREE.Group>(null);
   const { isWider, prefersReducedMotion: still } = useResponsive();
   const { i18n } = useTranslation();
-  const invalidate = Fiber.useThree(({ invalidate }) => {
-    return invalidate;
-  });
   const side = SIDES[i18n.dir()];
   const pointer = usePointer();
   const room = useRoom();
-
-  useEffect(() => {
-    const redraw = () => {
-      invalidate();
-    };
-
-    window.addEventListener('scroll', redraw, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', redraw);
-    };
-  }, [invalidate]);
 
   Fiber.useFrame(({ clock, size, viewport }, delta) => {
     const node = group.current;

@@ -10,4 +10,6 @@ const TITLE_ID = `${CLASS_NAME}__title`;
 
 const LIFT = `${CLASS_NAME}__lift`;
 
-export { CLASS_NAME, LIFT, PATH, TITLE_ID, TO };
+const LOOK = 'layers';
+
+export { CLASS_NAME, LIFT, LOOK, PATH, TITLE_ID, TO };

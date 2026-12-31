@@ -1,0 +1,75 @@
+{
+  "article": {
+    "events": {
+      "answers_click": "What people do next",
+      "answers_duration": "Whether people stay",
+      "answers_pageview": "Which pages people visit, and how they get there",
+      "answers_read": "Which programs read the site",
+      "answers_scroll": "How far people get down a page",
+      "answers_timing": "How fast the site loads and responds on their device",
+      "column_answers": "What it tells me",
+      "column_event": "Event",
+      "column_records": "What it records",
+      "place": "Each event also includes a region and city. The load balancer in front of the site [estimates both](https://docs.cloud.google.com/load-balancing/docs/https/custom-headers-global) from your network address.",
+      "programs": "`read` is recorded by the server. Most crawlers don't run the page's JavaScript, so they won't send the usual events. Instead, the server records a row when it serves the page.",
+      "records_click": "The link or button's name, and where the link goes",
+      "records_duration": "How long the page stayed visible",
+      "records_pageview": "The page you opened, and the page or site you came from",
+      "records_read": "The name of the crawler or AI assistant, and the page it read",
+      "records_scroll": "How far down the page you got, in quarters",
+      "records_timing": "How long the first page took to load and become responsive",
+      "six": "There are six types of event. Each one helps answer a different question about the site:",
+      "table": "The events this site records",
+      "title": "What I can see"
+    },
+    "limits": {
+      "balancer": "**The visitor count is less reliable than it should be.** The server reads your address from a header that gets passed along by the proxies in front of it. On the live site, it's picking up the load balancer's address instead of yours. That means everyone using the same browser version can end up with the same id for the day. I only spotted it when a visitor in Seattle appeared in the middle of my own visit. Page views, clicks and timings are still recorded correctly because they don't rely on that id.",
+      "logs": "**Your address still exists elsewhere.** Google Cloud keeps its own request logs, including network addresses, for 30 days. Those logs are separate from my analytics and never make it into the BigQuery table, but they're still there.",
+      "missing": "**Some visits won't show up.** A blocker can stop an event from being sent, or someone can close the browser before the request finishes. So I use the numbers to compare pages, not as an exact visitor count.",
+      "title": "What it gets wrong",
+      "visitors": "**The visitor count is an estimate.** Two people in the same office using the same browser can share an id. One person using a phone and a laptop can show up as two.",
+      "words": "**A link can contain part of what you wrote.** The [image agent](/experiments/image-agent) lists past conversations by what people asked for. Opening one records the link's name like any other click, which means the beginning of that request can end up in the table."
+    },
+    "pipeline": {
+      "browser": "The page keeps a short list of events in memory. When you switch tabs or close the page, it sends them together in one request using [`sendBeacon`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon). The browser can finish sending it even after the page has gone.",
+      "server": "The server checks each event, adds a few fields, then prints it as a line of JSON:",
+      "sink": "That's where my code stops. The site runs on [Cloud Run](https://cloud.google.com/run), which turns the server's output into log entries. A log sink, configured in [Cloud Logging](https://docs.cloud.google.com/logging/docs/export/bigquery), picks out the entries matching a filter and sends them to a BigQuery table:",
+      "title": "From a page to a table",
+      "wanted": "I wanted to know which pages people visit, how far they read and what they click. But I didn't want a cookie banner or someone else's tracking script on the page. So I built a small analytics system into the site itself, with the events ending up in [BigQuery](https://cloud.google.com/bigquery), Google's database for querying large tables with SQL."
+    },
+    "private": {
+      "account": "**Your account.** Even if you're signed in, the events don't identify you as a signed-in user.",
+      "address": "**Your network address.** The server uses it to work out an id for the visit, but doesn't put the address in the event. A city is enough to give me a rough idea of where readers are.",
+      "days": "**You, from one day to the next.** The id is made by hashing the date, your network address, your browser's description of itself and a secret. Because the date changes every day, so does the id. Tomorrow, you're someone new.",
+      "query": "**The query part of a link.** Anything after the `?` or `#` can contain a search, token or other information, so I strip it out. The only exception is `utm_source`, which some sites and assistants add to links to tell me where you came from.",
+      "rule": "I started with the questions in the table and left out anything I didn't need to answer them:",
+      "signal": "If your browser sends [Global Privacy Control](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl), the page doesn't record anything. You've already said no, so I don't ask again.",
+      "storage": "**Cookies.** The analytics don't store anything in your browser. A cookie could tell me if you came back next week, but I don't need to know that.",
+      "title": "What I leave out, and why",
+      "typing": "**What you type into a form.** Nothing listens to the fields or records what you enter."
+    },
+    "reading": {
+      "rows": "Each time you leave a tab, the page sends the time you spent reading and how far you got. One visit can therefore produce several rows for each. I add the times together and use the furthest scroll position as the reading depth. This query shows which pages people spend time reading:",
+      "scan": "The table is split into daily partitions, so filtering by `timestamp` means BigQuery only has to read the last 30 days.",
+      "title": "Asking a question"
+    },
+    "references": {
+      "beacon": "[Navigator.sendBeacon()](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon) on MDN",
+      "headers": "[Custom headers in global load balancing](https://docs.cloud.google.com/load-balancing/docs/https/custom-headers-global), in the Google Cloud documentation",
+      "plausible": "[Plausible's data policy](https://plausible.io/data-policy), which explains how it uses a daily visitor id and deletes the secret used to create it",
+      "pricing": "[BigQuery pricing](https://cloud.google.com/bigquery/pricing)",
+      "signal": "[Navigator.globalPrivacyControl](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl) on MDN",
+      "sink": "[View logs routed to BigQuery](https://docs.cloud.google.com/logging/docs/export/bigquery), in the Cloud Logging documentation",
+      "title": "Further reading"
+    },
+    "why": {
+      "columns": "The table changes as the events do. In December, I added a way to record which crawlers read the site, including three fields that the other events don't have. I deployed the change, and the new columns appeared automatically.",
+      "cost": "At this scale, BigQuery's free tier covers 10 GiB of storage and 1 TiB of queries each month. After three months, my table has about 33,000 rows and takes up 20 MB.",
+      "logs": "The events were already in the logs, and that's enough for a quick look. I have a command in the repository that lists the last day's page views. But logs are kept for 30 days by default, and filtering is about all I can do with them. I can find every visit to a page, but I can't add up how long people spent there.",
+      "nothing": "I also didn't have to run anything new. With a database of my own, I'd need a server connection, a schema and some way to handle failed writes. Here, the server just prints a line. If BigQuery has a bad day, the page carries on regardless.",
+      "sql": "BigQuery gives me both. I keep each day's rows for 400 days, and I can use SQL to ask questions, even ones I hadn't thought of when I first recorded the events.",
+      "title": "Why BigQuery",
+      "tradeoff": "The trade-off is that there's no dashboard. A hosted analytics service gives you charts straight away. I get a table, so every chart starts with a query I have to write."
+    }
+  }
+}

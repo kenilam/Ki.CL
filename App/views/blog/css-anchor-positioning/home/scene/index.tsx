@@ -1,22 +1,25 @@
 import React from 'react';
 
-// Hooks
-import { usePlace } from './use-place';
+// Views
+import { Place } from '@/views/blog/context';
 
 // Partials
 import { Dropdown } from './dropdown';
 import { Pointer } from './pointer';
 import { Trigger } from './trigger';
 
-const Scene: React.FunctionComponent = () => {
-  const node = usePlace();
+// Constants
+import { LOOK } from '@/views/blog/css-anchor-positioning/constants';
 
+const SIZE = { height: 4, width: 5 };
+
+const Scene: React.FunctionComponent = () => {
   return (
-    <group ref={node}>
+    <Place look={LOOK} size={SIZE}>
       <Trigger />
       <Dropdown />
       <Pointer />
-    </group>
+    </Place>
   );
 };
 

@@ -1,18 +1,21 @@
 import React from 'react';
 
-// Hooks
-import { usePlace } from './use-place';
+// Views
+import { Place } from '@/views/blog/context';
 
 // Partials
 import { Icons } from './icons';
 
-const Scene: React.FunctionComponent = () => {
-  const node = usePlace();
+// Constants
+import { LOOK } from '@/views/blog/ai-translation/constants';
 
+const SIZE = { height: 4.4, width: 4.4 };
+
+const Scene: React.FunctionComponent = () => {
   return (
-    <group ref={node}>
+    <Place look={LOOK} size={SIZE}>
       <Icons />
-    </group>
+    </Place>
   );
 };
 

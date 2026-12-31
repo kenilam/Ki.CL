@@ -5,7 +5,9 @@ const CLASS_NAME = 'kicl--views--blog';
 /** Each one's name is `tag_<tag>` in `blog`. */
 const TAGS = [
   'ai',
+  'analytics',
   'css',
+  'privacy',
   'react',
   'seo',
   'translation',

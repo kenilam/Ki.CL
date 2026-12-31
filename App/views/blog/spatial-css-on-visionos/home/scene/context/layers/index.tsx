@@ -1,0 +1,29 @@
+import React from 'react';
+
+// Partials
+import {
+  Ball,
+  Pane,
+  Sheet,
+} from '@/views/blog/spatial-css-on-visionos/home/scene/context';
+
+const Layers: React.FunctionComponent = () => {
+  return (
+    <>
+      <group position={[0, 0, -1.4]}>
+        <Pane kind='paper' />
+      </group>
+      <group position={[0, 0, 0]}>
+        <Sheet />
+      </group>
+      <group position={[0.6, -0.3, 0.7]} scale={0.9}>
+        <Ball kind='satin' />
+      </group>
+      <group position={[0, 0, 1.4]}>
+        <Pane kind='glass' />
+      </group>
+    </>
+  );
+};
+
+export { Layers };
