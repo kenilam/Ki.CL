@@ -20,14 +20,14 @@ const Item: React.FunctionComponent<Props> = ({ y }) => {
     return row.y === y;
   }) ?? { width: 0 };
   const geometry = usePlate({ ...SIZE, width });
-  const { ink } = useColours();
+  const { mark } = useColours();
 
   return (
     <mesh
       geometry={geometry}
       position={[EDGE + INSET + width / 2, y, DROPDOWN.depth / 2 + 0.03]}
     >
-      <meshPhysicalMaterial {...GLOSS} color={ink} />
+      <meshPhysicalMaterial {...GLOSS} color={mark} />
     </mesh>
   );
 };

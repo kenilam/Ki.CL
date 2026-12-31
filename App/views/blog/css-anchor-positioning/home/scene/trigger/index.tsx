@@ -19,7 +19,7 @@ const Trigger: React.FunctionComponent = () => {
   const { material, node } = usePress();
   const geometry = usePlate(TRIGGER);
   const label = usePlate(LABEL);
-  const { ink, paper } = useColours();
+  const { mark, paper } = useColours();
   const rim = useRim();
 
   return (
@@ -36,7 +36,7 @@ const Trigger: React.FunctionComponent = () => {
           />
         </mesh>
         <mesh geometry={label} position={[-0.35, 0, FRONT]}>
-          <meshPhysicalMaterial {...GLOSS} color={ink} />
+          <meshPhysicalMaterial {...GLOSS} color={mark} />
         </mesh>
         <Caret at={[0.85, 0, FRONT]} />
       </group>

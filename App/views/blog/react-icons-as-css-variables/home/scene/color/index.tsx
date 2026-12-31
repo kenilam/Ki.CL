@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Views
-import { useColours, usePlate } from '@/views/blog/context';
+import { GLOSS, useColours, usePlate } from '@/views/blog/context';
 
 // Hooks
 import { useSlide } from './use-slide';
@@ -15,11 +15,11 @@ import {
 const Color: React.FunctionComponent = () => {
   const node = useSlide();
   const geometry = usePlate(COLOR);
-  const { accent } = useColours();
+  const { mark } = useColours();
 
   return (
     <mesh geometry={geometry} position={[0, 0, -PLATE.depth]} ref={node}>
-      <meshBasicMaterial color={accent} toneMapped={false} />
+      <meshPhysicalMaterial {...GLOSS} color={mark} />
     </mesh>
   );
 };

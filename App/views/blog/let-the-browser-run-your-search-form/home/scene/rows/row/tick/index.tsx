@@ -23,26 +23,26 @@ const Tick: React.FunctionComponent<Props> = ({ y }) => {
   const face = usePlate(FACE);
   const short = usePlate(SHORT);
   const long = usePlate(LONG);
-  const { accent } = useColours();
+  const { lit, shade } = useColours();
 
   return (
     <group position={[0, 0, BOX.depth / 2 + 0.02]} ref={node}>
       <mesh geometry={face}>
-        <meshBasicMaterial color={accent} toneMapped={false} />
+        <meshBasicMaterial color={lit} />
       </mesh>
       <mesh
         geometry={short}
         position={[-0.09, -0.03, 0.05]}
         rotation={[0, 0, -Math.PI / 4]}
       >
-        <meshBasicMaterial color='#ffffff' />
+        <meshBasicMaterial color={shade} />
       </mesh>
       <mesh
         geometry={long}
         position={[0.045, 0.015, 0.05]}
         rotation={[0, 0, Math.PI / 4]}
       >
-        <meshBasicMaterial color='#ffffff' />
+        <meshBasicMaterial color={shade} />
       </mesh>
     </group>
   );

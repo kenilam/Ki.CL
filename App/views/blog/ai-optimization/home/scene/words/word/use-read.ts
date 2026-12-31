@@ -10,7 +10,7 @@ import { Fiber, THREE } from '@/three';
 import type { WORDS } from '@/views/blog/ai-optimization/home/scene/constants';
 import * as loop from '@/views/blog/ai-optimization/home/scene/loop';
 
-const LIGHT = 1.6;
+const LIGHT = 0.6;
 
 const REACH = 0.2;
 
