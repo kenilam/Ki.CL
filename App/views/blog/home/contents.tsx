@@ -9,7 +9,6 @@ import { Animation, Layout } from 'design/components';
 // Partials
 import { Filter } from './filter';
 import { Posts } from './posts';
-import { Scenes } from './stage';
 import { Title } from './title';
 
 // Constants
@@ -32,7 +31,6 @@ const Contents: React.FunctionComponent = () => {
           <Title />
           <Filter />
           <Posts />
-          <Scenes />
         </section>
       </Layout>
     </Animation>
