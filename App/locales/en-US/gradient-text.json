@@ -10,7 +10,7 @@
       "image": "That works well for a CSS gradient. Mine is drawn on a canvas that updates every frame, though, and a CSS background can only use a color or an image. Firefox has [`-moz-element()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/element), which can use a live element as a background, but other browsers don't support it.",
       "svg": "An SVG [`clipPath`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/clipPath) could clip the canvas to the shape of the text. But the text would need to be laid out inside the SVG, and SVG doesn't wrap text automatically. These titles need to wrap at different screen sizes.",
       "title": "Why not background-clip?",
-      "usual": "The usual way to create gradient text is [`background-clip: text`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip). You give the text an element background, make the letters transparent, and let the background show through. The background is only visible inside the letters, so nothing outside them gets painted."
+      "usual": "The usual way to create gradient text is [`background-clip: text`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip). You give the text element a background, make the letters transparent, and let the background show through. The background is only visible inside the letters, so nothing outside them gets painted."
     },
     "group": {
       "box": "Instead, the title uses [`mix-blend-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode). The text sits over the canvas, with a solid box behind it matching the page color. In dark mode, the letters are white and the box is nearly black. `multiply` lets the canvas show through the white letters while keeping the dark box dark. In light mode, `screen` does the reverse.",
@@ -26,7 +26,7 @@
     "problem": {
       "box": "The gradient only appeared inside the letters, but the title was still covering everything within its box. I wanted to see if modern CSS offered a way around that.",
       "title": "What the title was hiding",
-      "where": "The large title on each post here has a moving gradient running through its letters. WebGL draws the gradient on a [canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). Beside the title is a 3D scene. On the [analytics post](/blog/analytics-in-bigquery), a magnifying glass floats toward the title, but gets cut off in a straight line at its edge."
+      "where": "The large title on each post here has a moving gradient running through its letters. WebGL draws the gradient on a [canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). Beside the title is a 3D scene. On the [analytics post](/blog/analytics-in-bigquery), a magnifying glass floats toward the title, but used to get cut off in a straight line at its edge."
     },
     "references": {
       "blend": "[mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode) on MDN",
