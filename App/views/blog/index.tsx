@@ -6,6 +6,7 @@ import { Navigate, Route } from 'design/router';
 // Views
 import { AiOptimization } from './ai-optimization';
 import { AiTranslation } from './ai-translation';
+import { AnalyticsInBigquery } from './analytics-in-bigquery';
 import { CssAnchorPositioning } from './css-anchor-positioning';
 import { Home } from './home';
 import { LetTheBrowserRunYourSearchForm } from './let-the-browser-run-your-search-form';
@@ -20,6 +21,7 @@ const Blog = (
     {Home}
     {AiOptimization}
     {AiTranslation}
+    {AnalyticsInBigquery}
     {CssAnchorPositioning}
     {LetTheBrowserRunYourSearchForm}
     {ReactIconsAsCssVariables}

@@ -11,7 +11,7 @@ import { Topic } from './topic';
 
 const FILLS = {
   true: 12,
-  false: 4,
+  false: 6,
 } as const;
 
 const Topics: React.FunctionComponent = () => {
@@ -21,7 +21,7 @@ const Topics: React.FunctionComponent = () => {
     <List
       className={classNames(
         'kicl-inline-size-full',
-        'kicl-max-inline-size-columns-8'
+        'kicl-max-inline-size-columns-6'
       )}
       fill={FILLS[String(isNarrow)]}
       gap='normal'

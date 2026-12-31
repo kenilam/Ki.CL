@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Layout } from 'design/components';
 
 // Views
-import { Links, Published, Tags } from '@/views/blog/context';
+import { Back, Links, Published, Tags } from '@/views/blog/context';
 
 // Partials
 import { Slot } from '@/views/blog/context';
@@ -39,6 +39,7 @@ const Narrow: React.FunctionComponent = () => {
             )}
           >
             <Slot look={LOOKS.intro} />
+            <Back />
             <Support />
             <Title />
           </div>

@@ -77,10 +77,11 @@ test:
 
 # Analytics events from the site's logs, newest first.
 # `make gcp.analytics TYPE=click SINCE=7d LIMIT=500`; TYPE is pageview, click, scroll, duration or timing.
+# Production only by default; SERVICE=ki-cl-dev reads dev.ki-cl.com instead.
 # A timing's target is ttfb, fcp, lcp, inp, cls or mount, in milliseconds from the start of the page load, except
 # cls, the layout shift score, in thousandths. Each visit sends them once, from the page it landed on.
 gcp.analytics:
-	@gcloud logging read 'resource.type="cloud_run_revision" AND jsonPayload.analytics.type="$(or $(TYPE),pageview)"' \
+	@gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="$(or $(SERVICE),ki-cl)" AND jsonPayload.analytics.type="$(or $(TYPE),pageview)"' \
 		--freshness="$(or $(SINCE),1d)" --limit="$(or $(LIMIT),200)" \
 		--format='table(timestamp.date(tz=LOCAL):label=TIME, jsonPayload.analytics.region:label=FROM, jsonPayload.analytics.city:label=CITY, jsonPayload.analytics.path:label=PATH, jsonPayload.analytics.target:label=TARGET, jsonPayload.analytics.value:label=VALUE, jsonPayload.analytics.referrer:label=REFERRER, jsonPayload.analytics.source:label=SOURCE, jsonPayload.analytics.reader:label=READER, jsonPayload.analytics.form:label=FORM, jsonPayload.analytics.status:label=STATUS, jsonPayload.analytics.session:label=SESSION)'
 

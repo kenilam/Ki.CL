@@ -1,20 +1,23 @@
 import React from 'react';
 
-// Hooks
-import { usePlace } from './use-place';
+// Views
+import { Place } from '@/views/blog/context';
 
 // Partials
 import { Color } from './color';
 import { Stencil } from './stencil';
 
-const Scene: React.FunctionComponent = () => {
-  const node = usePlace();
+// Constants
+import { LOOK } from '@/views/blog/react-icons-as-css-variables/constants';
 
+const SIZE = { height: 3.2, width: 4.6 };
+
+const Scene: React.FunctionComponent = () => {
   return (
-    <group ref={node}>
+    <Place look={LOOK} size={SIZE}>
       <Color />
       <Stencil />
-    </group>
+    </Place>
   );
 };
 

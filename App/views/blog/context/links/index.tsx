@@ -42,7 +42,7 @@ const Links: React.FunctionComponent<Props> = ({ to }) => {
           <ListItem>
             <HyperLink
               className='kicl-font-family-mono'
-              to={t(`url_medium_${post.context}`)}
+              to={t(`url_medium_${post.context}`, { defaultValue: '' })}
             >
               {t('medium')}
             </HyperLink>

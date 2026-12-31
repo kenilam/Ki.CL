@@ -11,6 +11,7 @@ import { PATH as ABOUT_PATH } from '@/views/about/constants';
 import { PATH as BLOG_PATH, type Tag } from '@/views/blog/constants';
 import { TO as AI_OPTIMIZATION } from './blog/ai-optimization/constants';
 import { TO as AI_TRANSLATION } from './blog/ai-translation/constants';
+import { TO as ANALYTICS } from './blog/analytics-in-bigquery/constants';
 import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
@@ -128,6 +129,7 @@ type Topic = {
   to: string;
 };
 
+/** The home page lays these out in full rows, two by two for four. When one is added or removed, lay them out again in `home/workshop/topics`. */
 const TOPICS: readonly Topic[] = [
   {
     context: 'design_system',
@@ -157,6 +159,7 @@ type Post = {
   context:
     | 'ai_optimization'
     | 'ai_translation'
+    | 'analytics'
     | 'anchor_positioning'
     | 'icon_variables'
     | 'search_form'
@@ -173,9 +176,15 @@ type Post = {
 const POSTS: readonly Post[] = [
   {
     context: 'search_form',
-    published: '2026-12-30',
+    published: '2026-12-31',
     tags: ['react', 'web_standards'],
     to: SEARCH_FORM,
+  },
+  {
+    context: 'analytics',
+    published: '2026-12-31',
+    tags: ['analytics', 'privacy'],
+    to: ANALYTICS,
   },
   {
     context: 'ai_translation',
