@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
 import { List } from 'design/components';
 
@@ -11,7 +14,14 @@ import { LINKS } from './constants';
 
 const Links: React.FunctionComponent = () => {
   return (
-    <List gap='narrower' listStyleType='disc'>
+    <List
+      className={classNames(
+        'kicl-max-inline-size-columns-6',
+        'kicl-scroll-reveal'
+      )}
+      gap='narrower'
+      listStyleType='disc'
+    >
       {LINKS.map((link) => {
         return <Link link={link} key={link} />;
       })}

@@ -1,10 +1,16 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
-import { Details, List } from 'design/components';
+import { List } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Section } from '@/views/context';
 
 // Partials
 import { Limit } from './limit';
@@ -16,13 +22,20 @@ const Limits: React.FunctionComponent = () => {
   const { t } = useTranslation('internationalisation');
 
   return (
-    <Details heading='h2' summary={t('article.limits.title')}>
-      <List gap='narrower' listStyleType='disc'>
+    <Section is='h2' title={t('article.limits.title')}>
+      <List
+        className={classNames(
+          'kicl-max-inline-size-columns-6',
+          'kicl-scroll-reveal'
+        )}
+        gap='narrower'
+        listStyleType='disc'
+      >
         {LIMITS.map((limit) => {
           return <Limit limit={limit} key={limit} />;
         })}
       </List>
-    </Details>
+    </Section>
   );
 };
 

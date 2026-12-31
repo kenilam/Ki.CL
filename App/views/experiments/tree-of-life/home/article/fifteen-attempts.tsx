@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Figure } from './figure';
@@ -23,20 +23,16 @@ const FifteenAttempts: React.FunctionComponent = () => {
   const links = { current: toPath(ROOT_NODE_ID) };
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'fifteen_attempts' })}>
-      <Text is='p'>
-        <Markdown>{t('article.fifteen_attempts.webgl')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.fifteen_attempts.html')}</Text>
+    <Section is='h3' title={t('title', { context: 'fifteen_attempts' })}>
+      <Passage>{t('article.fifteen_attempts.webgl')}</Passage>
+      <Passage>{t('article.fifteen_attempts.html')}</Passage>
       <Figure
         data={V14}
         alt={t('article.fifteen_attempts.alt')}
         caption={t('article.fifteen_attempts.caption_map')}
       />
-      <Text is='p'>
-        <Markdown>{t('article.fifteen_attempts.widest', links)}</Markdown>
-      </Text>
-    </Details>
+      <Passage>{t('article.fifteen_attempts.widest', links)}</Passage>
+    </Section>
   );
 };
 

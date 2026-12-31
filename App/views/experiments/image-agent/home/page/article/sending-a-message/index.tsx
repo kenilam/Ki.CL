@@ -1,10 +1,13 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Markdown, Text } from 'design/components';
+import { Diagram } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { PubSub } from './pub-sub';
@@ -26,19 +29,15 @@ const SendingAMessage: React.FunctionComponent = () => {
   }, [t]);
 
   return (
-    <Details heading='h3' summary={t('article.sending.title')}>
-      <Text is='p'>
-        <Markdown>{t('article.sending.mutation')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.sending.subscription')}</Markdown>
-      </Text>
+    <Section is='h3' title={t('article.sending.title')}>
+      <Passage>{t('article.sending.mutation')}</Passage>
+      <Passage>{t('article.sending.subscription')}</Passage>
       <Diagram spec={specs.overview} />
       <Diagram spec={specs.turn} />
       <Separate />
       <PubSub />
       <Recovering />
-    </Details>
+    </Section>
   );
 };
 

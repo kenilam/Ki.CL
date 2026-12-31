@@ -1,28 +1,21 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 const TuningTheReviewer: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
 
   return (
-    <Details
-      heading='h3'
-      summary={t('title', { context: 'tuning_the_reviewer' })}
-    >
-      <Text is='p'>
-        <Markdown>{t('article.tuning_the_reviewer.p1')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.tuning_the_reviewer.p2')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.tuning_the_reviewer.p3')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.tuning_the_reviewer.p4')}</Text>
-    </Details>
+    <Section is='h3' title={t('title', { context: 'tuning_the_reviewer' })}>
+      <Passage>{t('article.tuning_the_reviewer.p1')}</Passage>
+      <Passage>{t('article.tuning_the_reviewer.p2')}</Passage>
+      <Passage>{t('article.tuning_the_reviewer.p3')}</Passage>
+      <Passage>{t('article.tuning_the_reviewer.p4')}</Passage>
+    </Section>
   );
 };
 

@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage } from '@/views/context';
 
 // Partials
 import { Loop } from './loop';
@@ -14,13 +14,11 @@ const Review: React.FunctionComponent = () => {
 
   return (
     <>
-      <Text is='p'>{t('article.translating.review')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.translating.review_loop')}</Markdown>
-      </Text>
+      <Passage>{t('article.translating.review')}</Passage>
+      <Passage>{t('article.translating.review_loop')}</Passage>
       <Loop />
-      <Text is='p'>{t('article.translating.review_fixes')}</Text>
-      <Text is='p'>{t('article.translating.review_test')}</Text>
+      <Passage>{t('article.translating.review_fixes')}</Passage>
+      <Passage>{t('article.translating.review_test')}</Passage>
     </>
   );
 };

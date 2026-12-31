@@ -47,10 +47,13 @@ const tag = ({ name }) => {
     : name.name;
 };
 
+// A level passed in as a prop is typed by the part that takes it, so `is={is}` counts as named.
 const level = ({ attributes }) => {
-  return attributes.find((attribute) => {
+  const value = attributes.find((attribute) => {
     return attribute.name?.name === 'is';
-  })?.value?.value;
+  })?.value;
+
+  return value?.type === 'JSXExpressionContainer' ? 'passed' : value?.value;
 };
 
 const isMainHeading = (element) => {

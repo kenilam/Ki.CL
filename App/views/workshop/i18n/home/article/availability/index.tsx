@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Section } from '@/views/context';
 
 // Partials
 import { Paragraphs } from './paragraphs';
@@ -14,10 +14,10 @@ const Availability: React.FunctionComponent = () => {
   const { t } = useTranslation('internationalisation');
 
   return (
-    <Details heading='h2' summary={t('article.availability.title')}>
+    <Section is='h2' title={t('article.availability.title')}>
       <Paragraphs />
       <Release />
-    </Details>
+    </Section>
   );
 };
 

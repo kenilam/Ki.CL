@@ -1,10 +1,16 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
-import { CodeBlock, Markdown, Text } from 'design/components';
+import { CodeBlock } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage } from '@/views/context';
 
 // Constants
 import { SOURCE } from './constants';
@@ -14,10 +20,15 @@ const Design: React.FunctionComponent = () => {
 
   return (
     <>
-      <Text is='p'>
-        <Markdown>{t('article.config.design_intro')}</Markdown>
-      </Text>
-      <CodeBlock>{SOURCE}</CodeBlock>
+      <Passage>{t('article.config.design_intro')}</Passage>
+      <CodeBlock
+        className={classNames(
+          'kicl-max-inline-size-columns-6',
+          'kicl-scroll-reveal'
+        )}
+      >
+        {SOURCE}
+      </CodeBlock>
     </>
   );
 };

@@ -1,24 +1,20 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 const TheBackend: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'the_backend' })}>
-      <Text is='p'>{t('article.the_backend.p1')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.the_backend.p2')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.the_backend.p3')}</Markdown>
-      </Text>
-    </Details>
+    <Section is='h3' title={t('title', { context: 'the_backend' })}>
+      <Passage>{t('article.the_backend.p1')}</Passage>
+      <Passage>{t('article.the_backend.p2')}</Passage>
+      <Passage>{t('article.the_backend.p3')}</Passage>
+    </Section>
   );
 };
 

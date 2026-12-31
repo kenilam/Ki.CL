@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Reasons } from './reasons';
@@ -13,22 +13,16 @@ const Origin: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.origin.title')}>
-      <Text is='p'>{t('article.origin.goal')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.origin.browser')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.origin.decision')}</Text>
-      <Text is='p'>{t('article.origin.control')}</Text>
+    <Section is='h2' title={t('article.origin.title')}>
+      <Passage>{t('article.origin.goal')}</Passage>
+      <Passage>{t('article.origin.browser')}</Passage>
+      <Passage>{t('article.origin.decision')}</Passage>
+      <Passage>{t('article.origin.control')}</Passage>
       <Reasons />
-      <Text is='p'>
-        <Markdown>{t('article.origin.effect_origin')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.origin.effect_move')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.origin.production')}</Markdown>
-      </Text>
-    </Details>
+      <Passage>{t('article.origin.effect_origin')}</Passage>
+      <Passage>{t('article.origin.effect_move')}</Passage>
+      <Passage>{t('article.origin.production')}</Passage>
+    </Section>
   );
 };
 

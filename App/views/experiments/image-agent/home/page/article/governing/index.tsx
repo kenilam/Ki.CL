@@ -1,10 +1,13 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Heading, Markdown, Text } from 'design/components';
+import { Diagram, Heading } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Checks } from './checks';
@@ -20,35 +23,33 @@ const Governing: React.FunctionComponent = () => {
   }, [t]);
 
   return (
-    <Details heading='h3' summary={t('article.governing.title')}>
-      <Text is='p'>{t('article.governing.checks')}</Text>
+    <Section is='h3' title={t('article.governing.title')}>
+      <Passage>{t('article.governing.checks')}</Passage>
       <Checks />
-      <Text is='p'>{t('article.governing.clarifier')}</Text>
+      <Passage>{t('article.governing.clarifier')}</Passage>
       <Diagram spec={spec} />
-      <Text is='p'>{t('article.governing.outcomes')}</Text>
-      <Text is='p'>{t('article.governing.questions')}</Text>
+      <Passage>{t('article.governing.outcomes')}</Passage>
+      <Passage>{t('article.governing.questions')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.governing.title', { context: 'rules' })}
       </Heading>
-      <Text is='p'>{t('article.governing.rules_intro')}</Text>
-      <Text is='p'>{t('article.governing.rules')}</Text>
-      <Text is='p'>{t('article.governing.left_off')}</Text>
+      <Passage>{t('article.governing.rules_intro')}</Passage>
+      <Passage>{t('article.governing.rules')}</Passage>
+      <Passage>{t('article.governing.left_off')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.governing.title', { context: 'moderation' })}
       </Heading>
-      <Text is='p'>{t('article.governing.moderation')}</Text>
-      <Text is='p'>{t('article.governing.classifier')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.governing.markers')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.governing.earlier_turns')}</Text>
+      <Passage>{t('article.governing.moderation')}</Passage>
+      <Passage>{t('article.governing.classifier')}</Passage>
+      <Passage>{t('article.governing.markers')}</Passage>
+      <Passage>{t('article.governing.earlier_turns')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.governing.title', { context: 'failed_check' })}
       </Heading>
-      <Text is='p'>{t('article.governing.failed_intro')}</Text>
-      <Text is='p'>{t('article.governing.failed_check')}</Text>
-      <Text is='p'>{t('article.governing.refusals')}</Text>
-    </Details>
+      <Passage>{t('article.governing.failed_intro')}</Passage>
+      <Passage>{t('article.governing.failed_check')}</Passage>
+      <Passage>{t('article.governing.refusals')}</Passage>
+    </Section>
   );
 };
 

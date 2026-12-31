@@ -1,10 +1,16 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
-import { CodeBlock, Markdown, Text } from 'design/components';
+import { CodeBlock } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage } from '@/views/context';
 
 // Constants
 import { SOURCE } from './constants';
@@ -14,13 +20,16 @@ const Api: React.FunctionComponent = () => {
 
   return (
     <>
-      <Text is='p'>
-        <Markdown>{t('article.config.api_intro')}</Markdown>
-      </Text>
-      <CodeBlock>{SOURCE}</CodeBlock>
-      <Text is='p'>
-        <Markdown>{t('article.config.remote_note')}</Markdown>
-      </Text>
+      <Passage>{t('article.config.api_intro')}</Passage>
+      <CodeBlock
+        className={classNames(
+          'kicl-max-inline-size-columns-6',
+          'kicl-scroll-reveal'
+        )}
+      >
+        {SOURCE}
+      </CodeBlock>
+      <Passage>{t('article.config.remote_note')}</Passage>
     </>
   );
 };

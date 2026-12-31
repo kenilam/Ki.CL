@@ -44,6 +44,8 @@ export { Language } from './language';
 export { Effects, Pause, Studio, Voxels, useInk } from './mark';
 export { Menu } from './menu';
 export { NotFound } from './not-found';
+export { Passage } from './passage';
+export { Section } from './section';
 export { SignOut } from './sign-out';
 export { Stage } from './stage';
 export { Top } from './top';
