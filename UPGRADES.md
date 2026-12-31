@@ -62,20 +62,6 @@ Two rules are relaxed in `.oxlintrc.json`:
 
 ---
 
-## Patch: `@react-three/postprocessing` 3.2.0
-
-`.yarn/patches` holds one patch. The package keeps one module-wide vector for
-the renderer size. Each composer reads its renderer's size into it while
-rendering and applies it later, in an effect, so when two composers mount
-together the second one's size wins: Kinetic Light's home preview took the hero
-mark's 308 by 308 and stayed cropped. The patch reads the size again inside the
-effect.
-
-Re-check: 3.2.2 had the same code on 2026-11-28. Drop the patch when a release reads the
-size inside the effect.
-
----
-
 ## Peer warnings that are expected
 
 `yarn install` reports this; it is known and harmless.
