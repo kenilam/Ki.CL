@@ -1,20 +1,18 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 const Implementation: React.FunctionComponent = () => {
   const { t } = useTranslation('internationalisation');
 
   return (
-    <Details heading='h2' summary={t('article.implementation.title')}>
-      <Text is='p'>
-        <Markdown>{t('article.implementation.code')}</Markdown>
-      </Text>
-    </Details>
+    <Section is='h2' title={t('article.implementation.title')}>
+      <Passage>{t('article.implementation.code')}</Passage>
+    </Section>
   );
 };
 

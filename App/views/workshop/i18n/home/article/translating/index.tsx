@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Limits } from './limits';
@@ -16,23 +16,17 @@ const Translating: React.FunctionComponent = () => {
   const { t } = useTranslation('internationalisation');
 
   return (
-    <Details heading='h2' summary={t('article.translating.title')}>
-      <Text is='p'>
-        <Markdown>{t('article.translating.job')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.translating.prompt')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.translating.tokens')}</Text>
+    <Section is='h2' title={t('article.translating.title')}>
+      <Passage>{t('article.translating.job')}</Passage>
+      <Passage>{t('article.translating.prompt')}</Passage>
+      <Passage>{t('article.translating.tokens')}</Passage>
       <Tokens />
-      <Text is='p'>{t('article.translating.checks')}</Text>
+      <Passage>{t('article.translating.checks')}</Passage>
       <Review />
       <Paragraphs />
-      <Text is='p'>
-        <Markdown>{t('article.translating.providers')}</Markdown>
-      </Text>
+      <Passage>{t('article.translating.providers')}</Passage>
       <Limits />
-    </Details>
+    </Section>
   );
 };
 

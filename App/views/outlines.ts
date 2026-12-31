@@ -15,6 +15,8 @@ import { TO as ANALYTICS_TO } from './blog/analytics-in-bigquery/constants';
 import { OUTLINE as ANALYTICS } from './blog/analytics-in-bigquery/outline';
 import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/constants';
 import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
+import { TO as GRADIENT_TEXT_TO } from './blog/gradient-text-over-a-canvas/constants';
+import { OUTLINE as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/outline';
 import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/constants';
 import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
 import { TO as SEARCH_FORM_TO } from './blog/let-the-browser-run-your-search-form/constants';
@@ -49,6 +51,7 @@ const OUTLINES = new Map<
     ANCHOR_POSITIONING_TO,
     { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },
   ],
+  [GRADIENT_TEXT_TO, { namespace: 'gradient-text', outline: GRADIENT_TEXT }],
   [ICON_VARIABLES_TO, { namespace: 'icon-variables', outline: ICON_VARIABLES }],
   [SEARCH_FORM_TO, { namespace: 'search-form', outline: SEARCH_FORM }],
   [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],

@@ -27,14 +27,14 @@ const Row: React.FunctionComponent<Props> = ({
   y,
 }) => {
   const geometry = usePlate({ ...ROW, height, width });
-  const { accent, ink } = useColours();
+  const { lit, mark } = useColours();
 
   return (
     <mesh geometry={geometry} position={[EDGE + width / 2, y, FRONT]}>
       <meshPhysicalMaterial
         {...GLOSS}
-        color={ink}
-        emissive={accent}
+        color={mark}
+        emissive={lit}
         emissiveIntensity={0}
         ref={ref}
       />

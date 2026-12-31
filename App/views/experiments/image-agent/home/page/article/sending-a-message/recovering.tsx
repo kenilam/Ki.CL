@@ -4,13 +4,14 @@ import React from 'react';
 import {
   DiagramLegend,
   Heading,
-  Markdown,
-  Text,
   type DiagramLegendItem,
 } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage } from '@/views/context';
 
 const Recovering: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
@@ -34,13 +35,11 @@ const Recovering: React.FunctionComponent = () => {
       <Heading is='h4' lookLike='h2'>
         {t('article.sending.title', { context: 'recovering' })}
       </Heading>
-      <Text is='p'>
-        <Markdown>{t('article.sending.restart')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.sending.handle')}</Text>
+      <Passage>{t('article.sending.restart')}</Passage>
+      <Passage>{t('article.sending.handle')}</Passage>
       <DiagramLegend items={quiet} />
-      <Text is='p'>{t('article.sending.marks_failed')}</Text>
-      <Text is='p'>{t('article.sending.not_at_startup')}</Text>
+      <Passage>{t('article.sending.marks_failed')}</Passage>
+      <Passage>{t('article.sending.not_at_startup')}</Passage>
     </>
   );
 };

@@ -10,11 +10,11 @@ const SIZE = { depth: 0.08, height: 0.46, radius: 0.23, width: 2.1 };
 
 const Field: React.FunctionComponent = () => {
   const geometry = usePlate(SIZE);
-  const { ink } = useColours();
+  const { mark } = useColours();
 
   return (
     <mesh castShadow geometry={geometry} position={[0, 0.95, FRONT]}>
-      <meshPhysicalMaterial {...GLOSS} color={ink} />
+      <meshPhysicalMaterial {...GLOSS} color={mark} />
     </mesh>
   );
 };

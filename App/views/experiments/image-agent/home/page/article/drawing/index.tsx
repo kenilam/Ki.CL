@@ -1,10 +1,13 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Heading, Text } from 'design/components';
+import { Diagram, Heading } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Steps } from './steps';
@@ -20,30 +23,30 @@ const Drawing: React.FunctionComponent = () => {
   }, [t]);
 
   return (
-    <Details heading='h3' summary={t('article.drawing.title')}>
-      <Text is='p'>{t('article.drawing.order')}</Text>
-      <Text is='p'>{t('article.drawing.into_code')}</Text>
+    <Section is='h3' title={t('article.drawing.title')}>
+      <Passage>{t('article.drawing.order')}</Passage>
+      <Passage>{t('article.drawing.into_code')}</Passage>
       <Steps />
-      <Text is='p'>{t('article.drawing.once')}</Text>
+      <Passage>{t('article.drawing.once')}</Passage>
       <Diagram spec={spec} />
       <Heading is='h4' lookLike='h2'>
         {t('article.drawing.title', { context: 'prompt' })}
       </Heading>
-      <Text is='p'>{t('article.drawing.prompt')}</Text>
-      <Text is='p'>{t('article.drawing.positive')}</Text>
+      <Passage>{t('article.drawing.prompt')}</Passage>
+      <Passage>{t('article.drawing.positive')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.drawing.title', { context: 'review' })}
       </Heading>
-      <Text is='p'>{t('article.drawing.review')}</Text>
-      <Text is='p'>{t('article.drawing.pass')}</Text>
-      <Text is='p'>{t('article.drawing.first_reviewer')}</Text>
-      <Text is='p'>{t('article.drawing.no_reviewer')}</Text>
+      <Passage>{t('article.drawing.review')}</Passage>
+      <Passage>{t('article.drawing.pass')}</Passage>
+      <Passage>{t('article.drawing.first_reviewer')}</Passage>
+      <Passage>{t('article.drawing.no_reviewer')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.drawing.title', { context: 'storage' })}
       </Heading>
-      <Text is='p'>{t('article.drawing.storage')}</Text>
-      <Text is='p'>{t('article.drawing.cache')}</Text>
-    </Details>
+      <Passage>{t('article.drawing.storage')}</Passage>
+      <Passage>{t('article.drawing.cache')}</Passage>
+    </Section>
   );
 };
 

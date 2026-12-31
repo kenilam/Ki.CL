@@ -1,10 +1,13 @@
 import React from 'react';
 
 // Components
-import { Details, Heading, Text } from 'design/components';
+import { Heading } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Timeouts } from './timeouts';
@@ -17,30 +20,30 @@ const Failover: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
 
   return (
-    <Details heading='h3' summary={t('article.failover.title')}>
-      <Text is='p'>{t('article.failover.chains_intro')}</Text>
+    <Section is='h3' title={t('article.failover.title')}>
+      <Passage>{t('article.failover.chains_intro')}</Passage>
       <Chains />
-      <Text is='p'>{t('article.failover.groq')}</Text>
+      <Passage>{t('article.failover.groq')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.failover.title', { context: 'timeouts' })}
       </Heading>
-      <Text is='p'>{t('article.failover.timeouts_intro')}</Text>
+      <Passage>{t('article.failover.timeouts_intro')}</Passage>
       <Timeouts />
-      <Text is='p'>{t('article.failover.timeouts')}</Text>
-      <Text is='p'>{t('article.failover.retries')}</Text>
+      <Passage>{t('article.failover.timeouts')}</Passage>
+      <Passage>{t('article.failover.retries')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.failover.title', { context: 'quota' })}
       </Heading>
-      <Text is='p'>{t('article.failover.alike')}</Text>
-      <Text is='p'>{t('article.failover.quota')}</Text>
-      <Text is='p'>{t('article.failover.before_split')}</Text>
+      <Passage>{t('article.failover.alike')}</Passage>
+      <Passage>{t('article.failover.quota')}</Passage>
+      <Passage>{t('article.failover.before_split')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.failover.title', { context: 'everything' })}
       </Heading>
-      <Text is='p'>{t('article.failover.everything')}</Text>
-      <Text is='p'>{t('article.failover.refill')}</Text>
-      <Text is='p'>{t('article.failover.first_version')}</Text>
-    </Details>
+      <Passage>{t('article.failover.everything')}</Passage>
+      <Passage>{t('article.failover.refill')}</Passage>
+      <Passage>{t('article.failover.first_version')}</Passage>
+    </Section>
   );
 };
 

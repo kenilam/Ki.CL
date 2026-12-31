@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Overview } from './overview';
@@ -14,11 +14,11 @@ const Load: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.load.title')}>
+    <Section is='h2' title={t('article.load.title')}>
       <Overview />
-      <Text is='p'>{t('article.load.intro')}</Text>
+      <Passage>{t('article.load.intro')}</Passage>
       <Steps />
-    </Details>
+    </Section>
   );
 };
 

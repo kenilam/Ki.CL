@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
 import { Table, Text } from 'design/components';
 
@@ -16,7 +19,12 @@ const Teams: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Table>
+    <Table
+      className={classNames(
+        'kicl-max-inline-size-columns-6',
+        'kicl-scroll-reveal'
+      )}
+    >
       <caption>
         <Text is='span'>{t('article.worth.table')}</Text>
       </caption>

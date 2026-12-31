@@ -23,15 +23,15 @@ const Row: React.FunctionComponent<Props> = ({ y }) => {
   })!;
   const box = usePlate(BOX);
   const line = usePlate({ ...LINE, width });
-  const { ink } = useColours();
+  const { mark } = useColours();
 
   return (
     <group position={[START, y, FRONT]}>
       <mesh castShadow geometry={box}>
-        <meshPhysicalMaterial {...GLOSS} color={ink} />
+        <meshPhysicalMaterial {...GLOSS} color={mark} />
       </mesh>
       <mesh geometry={line} position={[0.4 + width / 2, 0, 0]}>
-        <meshPhysicalMaterial {...GLOSS} color={ink} />
+        <meshPhysicalMaterial {...GLOSS} color={mark} />
       </mesh>
       <Tick y={y} />
     </group>

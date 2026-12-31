@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Figure } from './figure';
@@ -16,17 +16,15 @@ const ThePicture: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'the_picture' })}>
-      <Text is='p'>{t('article.the_picture.p1')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.the_picture.p2')}</Markdown>
-      </Text>
+    <Section is='h3' title={t('title', { context: 'the_picture' })}>
+      <Passage>{t('article.the_picture.p1')}</Passage>
+      <Passage>{t('article.the_picture.p2')}</Passage>
       <Figure
         data={ORIGINAL_VISION}
         alt={t('article.the_picture.alt')}
         caption={t('article.the_picture.caption')}
       />
-    </Details>
+    </Section>
   );
 };
 

@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Components
 import { List } from 'design/components';
 
@@ -11,7 +14,14 @@ import { MATCHES } from './constants';
 
 const Matches: React.FunctionComponent = () => {
   return (
-    <List gap='narrower' listStyleType='disc'>
+    <List
+      className={classNames(
+        'kicl-max-inline-size-columns-6',
+        'kicl-scroll-reveal'
+      )}
+      gap='narrower'
+      listStyleType='disc'
+    >
       {MATCHES.map((match) => {
         return <Match match={match} key={match} />;
       })}

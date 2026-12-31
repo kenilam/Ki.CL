@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Heading, Markdown, Text } from 'design/components';
+import { Diagram, Heading } from 'design/components';
 
 // Diagrams
 import { allowance } from './diagrams/allowance';
@@ -9,6 +9,9 @@ import { howItWorks } from './diagrams/how-it-works';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 /** Rate limiting: the limits, who a person is, and what gets counted. */
 const Limits: React.FunctionComponent = () => {
@@ -18,31 +21,23 @@ const Limits: React.FunctionComponent = () => {
   }, [t]);
 
   return (
-    <Details heading='h3' summary={t('article.limits.title')}>
-      <Text is='p'>{t('article.limits.cost')}</Text>
-      <Text is='p'>{t('article.limits.day')}</Text>
+    <Section is='h3' title={t('article.limits.title')}>
+      <Passage>{t('article.limits.cost')}</Passage>
+      <Passage>{t('article.limits.day')}</Passage>
       <Diagram spec={specs.allowance} />
-      <Text is='p'>
-        <Markdown>{t('article.limits.checked')}</Markdown>
-      </Text>
+      <Passage>{t('article.limits.checked')}</Passage>
       <Diagram spec={specs.howItWorks} />
       <Heading is='h4' lookLike='h2'>
         {t('article.limits.title', { context: 'person' })}
       </Heading>
-      <Text is='p'>{t('article.limits.session')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.limits.token')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.limits.turnstile')}</Text>
-      <Text is='p'>{t('article.limits.network')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.limits.counts')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.limits.refused')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.limits.shared')}</Text>
-    </Details>
+      <Passage>{t('article.limits.session')}</Passage>
+      <Passage>{t('article.limits.token')}</Passage>
+      <Passage>{t('article.limits.turnstile')}</Passage>
+      <Passage>{t('article.limits.network')}</Passage>
+      <Passage>{t('article.limits.counts')}</Passage>
+      <Passage>{t('article.limits.refused')}</Passage>
+      <Passage>{t('article.limits.shared')}</Passage>
+    </Section>
   );
 };
 

@@ -1,10 +1,13 @@
 import React from 'react';
 
 // Components
-import { Heading, Markdown, Text } from 'design/components';
+import { Heading } from 'design/components';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage } from '@/views/context';
 
 const PubSub: React.FunctionComponent = () => {
   const { t } = useTranslation('image-agent');
@@ -14,10 +17,8 @@ const PubSub: React.FunctionComponent = () => {
       <Heading is='h4' lookLike='h2'>
         {t('article.sending.title', { context: 'pub_sub' })}
       </Heading>
-      <Text is='p'>{t('article.sending.pub_sub')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.sending.broker')}</Markdown>
-      </Text>
+      <Passage>{t('article.sending.pub_sub')}</Passage>
+      <Passage>{t('article.sending.broker')}</Passage>
     </>
   );
 };

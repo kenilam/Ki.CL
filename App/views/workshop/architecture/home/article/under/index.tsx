@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { State } from './state';
@@ -13,18 +13,12 @@ const Under: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.under.title')}>
-      <Text is='p'>
-        <Markdown>{t('article.under.rewrite')}</Markdown>
-      </Text>
-      <Text is='p'>
-        <Markdown>{t('article.under.boot')}</Markdown>
-      </Text>
+    <Section is='h2' title={t('article.under.title')}>
+      <Passage>{t('article.under.rewrite')}</Passage>
+      <Passage>{t('article.under.boot')}</Passage>
       <State />
-      <Text is='p'>
-        <Markdown>{t('article.under.version')}</Markdown>
-      </Text>
-    </Details>
+      <Passage>{t('article.under.version')}</Passage>
+    </Section>
   );
 };
 

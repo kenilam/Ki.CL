@@ -1,0 +1,52 @@
+{
+  "article": {
+    "blend": {
+      "lighten": "[`lighten`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/blend-mode) compares the two colors one channel at a time and keeps the lighter value. In dark mode, the box is never lighter than the page behind it, so it disappears. The letters are lighter, so they remain visible. [`darken`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/blend-mode) does the opposite in light mode.",
+      "page": "The trick was to blend the finished title with the page behind it as well.",
+      "title": "Blend the whole title too",
+      "try": "The demo below uses the same title component, with a ball moving behind it. Turn off the blend and the box reappears."
+    },
+    "clip": {
+      "image": "That works well for a CSS gradient. Mine is drawn on a canvas that updates every frame, though, and a CSS background can only use a color or an image. Firefox has [`-moz-element()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/element), which can use a live element as a background, but other browsers don't support it.",
+      "svg": "An SVG [`clipPath`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/clipPath) could clip the canvas to the shape of the text. But the text would need to be laid out inside the SVG, and SVG doesn't wrap text automatically. These titles need to wrap at different screen sizes.",
+      "title": "Why not background-clip?",
+      "usual": "The usual way to create gradient text is [`background-clip: text`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip). You give the text an element background, make the letters transparent, and let the background show through. The background is only visible inside the letters, so nothing outside them gets painted."
+    },
+    "group": {
+      "box": "Instead, the title uses [`mix-blend-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode). The text sits over the canvas, with a solid box behind it matching the page color. In dark mode, the letters are white and the box is nearly black. `multiply` lets the canvas show through the white letters while keeping the dark box dark. In light mode, `screen` does the reverse.",
+      "isolate": "[`isolation: isolate`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/isolation) keeps the blend contained within the title. The text blends with the canvas, but nothing outside the title is affected. The browser then composites the result into a single layer, including the solid box behind the text. That box was still blocking the magnifying glass.",
+      "title": "Letters made by blending"
+    },
+    "limits": {
+      "pale": "The letters don't adapt their color to whatever is behind them. In dark mode they're pale, so they can be difficult to read over a pale object. The box is gone, but I still keep the 3D scene beside the title rather than behind it.",
+      "plain": "Blending also needs a fallback. When the page is printed or [forced colors](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors) are enabled, the canvas is hidden and the title falls back to ordinary text.",
+      "tested": "I've only tested this in Chrome 159. I haven't checked Safari or Firefox, or measured the cost of the extra blend while the canvas is being redrawn.",
+      "title": "What it doesn't fix"
+    },
+    "problem": {
+      "box": "The gradient only appeared inside the letters, but the title was still covering everything within its box. I wanted to see if modern CSS offered a way around that.",
+      "title": "What the title was hiding",
+      "where": "The large title on each post here has a moving gradient running through its letters. WebGL draws the gradient on a [canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). Beside the title is a 3D scene. On the [analytics post](/blog/analytics-in-bigquery), a magnifying glass floats toward the title, but gets cut off in a straight line at its edge."
+    },
+    "references": {
+      "blend": "[mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode) on MDN",
+      "clip": "[background-clip](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip) on MDN",
+      "compositing": "[Compositing and Blending](https://www.w3.org/TR/compositing-1/), the W3C specification",
+      "has": "[:has()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has) on MDN",
+      "stacking": "[Stacking context](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context) on MDN",
+      "title": "Further reading"
+    },
+    "wrapper": {
+      "has": "The wrapper needs the blend too. [`:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has) lets me target only wrappers that contain one of these titles, leaving the others unchanged.",
+      "nothing": "But on the actual page, adding the blend made no difference. The title sits inside a wrapper that fades and moves as you scroll. Its [`translate`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/translate) creates a [stacking context](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context). An element can only blend with content inside the same stacking context, so the title was blending against an empty wrapper instead of the scene behind it.",
+      "other": "A few other properties can create stacking contexts too, including `opacity` below 1, `filter`, and `transform`. If a blend mode seems to have no effect, check the parent elements for these properties first.",
+      "title": "Why it did nothing at first"
+    }
+  },
+  "demo": {
+    "blend": "Blend the title with the page",
+    "caption": "The ball stays behind the title as it moves.",
+    "label": "A gradient title with a ball moving behind it",
+    "title": "Gradient text"
+  }
+}

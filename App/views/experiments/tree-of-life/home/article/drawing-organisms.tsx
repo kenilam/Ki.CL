@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Figure } from './figure';
@@ -16,18 +16,15 @@ const DrawingOrganisms: React.FunctionComponent = () => {
   const { t } = useTranslation('tree-of-life');
 
   return (
-    <Details
-      heading='h3'
-      summary={t('title', { context: 'drawing_organisms' })}
-    >
-      <Text is='p'>{t('article.drawing_organisms.p1')}</Text>
+    <Section is='h3' title={t('title', { context: 'drawing_organisms' })}>
+      <Passage>{t('article.drawing_organisms.p1')}</Passage>
       <Figure
         data={PERROT_1854}
         alt={t('article.drawing_organisms.alt')}
         caption={t('article.drawing_organisms.caption')}
       />
-      <Text is='p'>{t('article.drawing_organisms.p2')}</Text>
-    </Details>
+      <Passage>{t('article.drawing_organisms.p2')}</Passage>
+    </Section>
   );
 };
 

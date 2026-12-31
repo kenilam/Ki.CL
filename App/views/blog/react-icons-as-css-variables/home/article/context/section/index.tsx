@@ -1,7 +1,7 @@
 import React, { type PropsWithChildren } from 'react';
 
 // Components
-import { Layout, Separator } from 'design/components';
+import { Layout } from 'design/components';
 
 // Partials
 import { Title } from './title';
@@ -16,7 +16,6 @@ const Section: React.FunctionComponent<Props> = ({ children, id }) => {
     <Layout autoFlow='row' gap='normal'>
       <section className='kicl-padding-block-wider'>
         <Title id={id} />
-        <Separator />
         {children}
       </section>
     </Layout>

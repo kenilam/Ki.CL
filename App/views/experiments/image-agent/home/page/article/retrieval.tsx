@@ -1,13 +1,16 @@
 import React, { useMemo } from 'react';
 
 // Components
-import { Details, Diagram, Heading, Markdown, Text } from 'design/components';
+import { Diagram, Heading } from 'design/components';
 
 // Diagrams
 import { context } from './diagrams/context';
 
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 /** Retrieval: what the models are given, and the one lookup that retrieves. */
 const Retrieval: React.FunctionComponent = () => {
@@ -17,23 +20,21 @@ const Retrieval: React.FunctionComponent = () => {
   }, [t]);
 
   return (
-    <Details heading='h3' summary={t('article.retrieval.title')}>
-      <Text is='p'>{t('article.retrieval.assumed')}</Text>
-      <Text is='p'>{t('article.retrieval.source')}</Text>
+    <Section is='h3' title={t('article.retrieval.title')}>
+      <Passage>{t('article.retrieval.assumed')}</Passage>
+      <Passage>{t('article.retrieval.source')}</Passage>
       <Diagram spec={spec} />
-      <Text is='p'>
-        <Markdown>{t('article.retrieval.plain_text')}</Markdown>
-      </Text>
-      <Text is='p'>{t('article.retrieval.brief')}</Text>
-      <Text is='p'>{t('article.retrieval.rewind')}</Text>
+      <Passage>{t('article.retrieval.plain_text')}</Passage>
+      <Passage>{t('article.retrieval.brief')}</Passage>
+      <Passage>{t('article.retrieval.rewind')}</Passage>
       <Heading is='h4' lookLike='h2'>
         {t('article.retrieval.title', { context: 'similar' })}
       </Heading>
-      <Text is='p'>{t('article.retrieval.similar')}</Text>
-      <Text is='p'>{t('article.retrieval.cheap')}</Text>
-      <Text is='p'>{t('article.retrieval.moved')}</Text>
-      <Text is='p'>{t('article.retrieval.vector_store')}</Text>
-    </Details>
+      <Passage>{t('article.retrieval.similar')}</Passage>
+      <Passage>{t('article.retrieval.cheap')}</Passage>
+      <Passage>{t('article.retrieval.moved')}</Passage>
+      <Passage>{t('article.retrieval.vector_store')}</Passage>
+    </Section>
   );
 };
 

@@ -1,0 +1,41 @@
+.kicl--views--blog--gradient-text__demo__stage {
+  --kicl--views--blog--gradient-text--ball-lit: var(--kicl-color-grey-200);
+  --kicl--views--blog--gradient-text--ball-shade: var(--kicl-color-grey-400);
+
+  isolation: isolate;
+
+  &::before {
+    animation: kicl--views--blog--gradient-text--drift 9s ease-in-out infinite
+      alternate;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--kicl--views--blog--gradient-text--ball-lit),
+      var(--kicl--views--blog--gradient-text--ball-shade)
+    );
+    block-size: 90%;
+    border-radius: 50%;
+    corner-shape: round;
+    content: '';
+    inset-block-start: 5%;
+    inset-inline-start: 12%;
+    position: absolute;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+.kicl--theme--dark .kicl--views--blog--gradient-text__demo__stage {
+  --kicl--views--blog--gradient-text--ball-lit: var(--kicl-color-grey-600);
+  --kicl--views--blog--gradient-text--ball-shade: var(--kicl-color-grey-800);
+}
+
+@keyframes kicl--views--blog--gradient-text--drift {
+  to {
+    inset-inline-start: 58%;
+  }
+}

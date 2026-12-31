@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Needs } from './needs';
@@ -13,11 +13,11 @@ const Why: React.FunctionComponent = () => {
   const { t } = useTranslation('internationalisation');
 
   return (
-    <Details heading='h2' open summary={t('article.why.title')}>
-      <Text is='p'>{t('article.why.rule')}</Text>
-      <Text is='p'>{t('article.why.intro')}</Text>
+    <Section is='h2' title={t('article.why.title')}>
+      <Passage>{t('article.why.rule')}</Passage>
+      <Passage>{t('article.why.intro')}</Passage>
       <Needs />
-    </Details>
+    </Section>
   );
 };
 

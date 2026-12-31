@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Section } from '@/views/context';
 
 // Partials
 import { Links } from './links';
@@ -13,9 +13,9 @@ const References: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.references.title')}>
+    <Section is='h2' title={t('article.references.title')}>
       <Links />
-    </Details>
+    </Section>
   );
 };
 

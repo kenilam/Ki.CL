@@ -10,11 +10,11 @@ type Props = { at: [number, number, number] };
 
 const Caret: React.FunctionComponent<Props> = ({ at }) => {
   const geometry = useTriangle();
-  const { ink } = useColours();
+  const { mark } = useColours();
 
   return (
     <mesh geometry={geometry} position={at}>
-      <meshPhysicalMaterial {...GLOSS} color={ink} />
+      <meshPhysicalMaterial {...GLOSS} color={mark} />
     </mesh>
   );
 };

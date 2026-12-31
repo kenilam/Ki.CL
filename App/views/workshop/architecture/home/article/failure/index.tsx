@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Partials
 import { Orders } from './orders';
@@ -13,13 +13,13 @@ const Failure: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.failure.title')}>
-      <Text is='p'>{t('article.failure.required')}</Text>
-      <Text is='p'>{t('article.failure.optional')}</Text>
-      <Text is='p'>{t('article.failure.release')}</Text>
+    <Section is='h2' title={t('article.failure.title')}>
+      <Passage>{t('article.failure.required')}</Passage>
+      <Passage>{t('article.failure.optional')}</Passage>
+      <Passage>{t('article.failure.release')}</Passage>
       <Orders />
-      <Text is='p'>{t('article.failure.public')}</Text>
-    </Details>
+      <Passage>{t('article.failure.public')}</Passage>
+    </Section>
   );
 };
 

@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details, Markdown, Text } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Passage, Section } from '@/views/context';
 
 // Constants
 import {
@@ -18,13 +18,11 @@ const WhatIGaveUp: React.FunctionComponent = () => {
   const links = { current: toPath(ROOT_NODE_ID) };
 
   return (
-    <Details heading='h3' summary={t('title', { context: 'what_i_gave_up' })}>
-      <Text is='p'>{t('article.what_i_gave_up.one_taxon')}</Text>
-      <Text is='p'>{t('article.what_i_gave_up.p2')}</Text>
-      <Text is='p'>
-        <Markdown>{t('article.what_i_gave_up.p3', links)}</Markdown>
-      </Text>
-    </Details>
+    <Section is='h3' title={t('title', { context: 'what_i_gave_up' })}>
+      <Passage>{t('article.what_i_gave_up.one_taxon')}</Passage>
+      <Passage>{t('article.what_i_gave_up.p2')}</Passage>
+      <Passage>{t('article.what_i_gave_up.p3', links)}</Passage>
+    </Section>
   );
 };
 

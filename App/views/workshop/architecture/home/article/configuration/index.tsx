@@ -1,10 +1,10 @@
 import React from 'react';
 
-// Components
-import { Details } from 'design/components';
-
 // Hooks
 import { useTranslation } from 'design/hooks';
+
+// Views
+import { Section } from '@/views/context';
 
 // Partials
 import { Api } from './api';
@@ -15,11 +15,11 @@ const Configuration: React.FunctionComponent = () => {
   const { t } = useTranslation('architecture');
 
   return (
-    <Details heading='h2' summary={t('article.config.title')}>
+    <Section is='h2' title={t('article.config.title')}>
       <Host />
       <Design />
       <Api />
-    </Details>
+    </Section>
   );
 };
 
