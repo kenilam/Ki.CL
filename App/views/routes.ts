@@ -13,6 +13,7 @@ import { TO as AI_OPTIMIZATION } from './blog/ai-optimization/constants';
 import { TO as AI_TRANSLATION } from './blog/ai-translation/constants';
 import { TO as ANALYTICS } from './blog/analytics-in-bigquery/constants';
 import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
+import { TO as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
@@ -161,6 +162,7 @@ type Post = {
     | 'ai_translation'
     | 'analytics'
     | 'anchor_positioning'
+    | 'gradient_text'
     | 'icon_variables'
     | 'search_form'
     | 'spatial_css';
@@ -174,6 +176,12 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'gradient_text',
+    published: '2026-12-31',
+    tags: ['css', 'web_standards'],
+    to: GRADIENT_TEXT,
+  },
   {
     context: 'search_form',
     published: '2026-12-31',

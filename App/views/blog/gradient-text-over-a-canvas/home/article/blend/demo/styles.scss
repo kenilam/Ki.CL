@@ -1,0 +1,7 @@
+.kicl--views--blog--gradient-text__demo {
+  border: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+
+  &:has(:not(:checked)[role='switch']) {
+    --kicl--components--heading--page-blend: normal;
+  }
+}
