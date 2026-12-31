@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { Layout } from 'design/components';
 
 // Views
-import { Links, Published, Tags } from '@/views/blog/context';
+import { Back, Links, Published, Tags } from '@/views/blog/context';
 
 // Partials
 import {
@@ -36,6 +36,7 @@ const Default: React.FunctionComponent = () => {
               'kicl-scroll-leave-far'
             )}
           >
+            <Back />
             <Title />
           </div>
         </Layout>

@@ -15,3 +15,4 @@ export { useFilter } from './use-filter';
 export { usePlate } from './use-plate';
 export { useRim } from './use-rim';
 
+export { usePointer } from './use-pointer';

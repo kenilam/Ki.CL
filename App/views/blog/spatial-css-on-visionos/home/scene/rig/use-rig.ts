@@ -7,11 +7,10 @@ import { useResponsive, useTranslation } from 'design/hooks';
 import { Fiber, THREE } from '@/three';
 
 // Hooks
-import { usePointer } from './use-pointer';
 import { useRoom } from './use-room';
 
 // Views
-import { SIDES, TILT, YAW } from '@/views/blog/context';
+import { SIDES, TILT, usePointer, YAW } from '@/views/blog/context';
 
 const SWAY = 0.08;
 const FOLLOW = { x: 0.35, y: 0.2 };
