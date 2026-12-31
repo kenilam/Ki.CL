@@ -7,4 +7,3 @@ export { Pane } from './pane';
 export { Print } from './print';
 export { Sheet } from './sheet';
 export { Spot } from './spot';
-export { Layers } from './layers';
