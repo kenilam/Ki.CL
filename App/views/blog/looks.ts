@@ -3,6 +3,7 @@ import { LOOK as AI_TRANSLATION } from './ai-translation/constants';
 import { LOOK as ANALYTICS } from './analytics-in-bigquery/constants';
 import { LOOK as ANCHOR_POSITIONING } from './css-anchor-positioning/constants';
 import { LOOK as ICON_VARIABLES } from './react-icons-as-css-variables/constants';
+import { LOOK as SEARCH_FORM } from './let-the-browser-run-your-search-form/constants';
 import { LOOK as SPATIAL_CSS } from './spatial-css-on-visionos/constants';
 
 // Types
@@ -15,6 +16,7 @@ const LOOKS: Record<Post['context'], string> = {
   analytics: ANALYTICS,
   anchor_positioning: ANCHOR_POSITIONING,
   icon_variables: ICON_VARIABLES,
+  search_form: SEARCH_FORM,
   spatial_css: SPATIAL_CSS,
 };
 

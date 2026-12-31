@@ -9,6 +9,7 @@ import { AiTranslation } from './ai-translation';
 import { AnalyticsInBigquery } from './analytics-in-bigquery';
 import { CssAnchorPositioning } from './css-anchor-positioning';
 import { Home } from './home';
+import { LetTheBrowserRunYourSearchForm } from './let-the-browser-run-your-search-form';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
 
@@ -22,6 +23,7 @@ const Blog = (
     {AiTranslation}
     {AnalyticsInBigquery}
     {CssAnchorPositioning}
+    {LetTheBrowserRunYourSearchForm}
     {ReactIconsAsCssVariables}
     {SpatialCssOnVisionos}
     <Route path='*' element={<Navigate replace to='..' />} />

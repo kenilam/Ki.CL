@@ -1,0 +1,37 @@
+import type { Outline } from '@/views/outline';
+
+const OUTLINE: Outline<'search-form'> = [
+  { is: 'h2', key: 'article.knows.title' },
+  { is: 'p', key: 'article.knows.where' },
+  { is: 'p', key: 'article.knows.state' },
+  { is: 'p', key: 'article.knows.form' },
+  { is: 'h2', key: 'article.read.title' },
+  { is: 'p', key: 'article.read.data' },
+  { is: 'p', key: 'article.read.repeat' },
+  { is: 'h2', key: 'article.address.title' },
+  { is: 'p', key: 'article.address.defaults' },
+  { is: 'p', key: 'article.address.back' },
+  { is: 'p', key: 'article.address.typing' },
+  { is: 'p', key: 'article.address.checked' },
+  { is: 'h2', key: 'article.tick.title' },
+  { is: 'p', key: 'article.tick.notice' },
+  { is: 'p', key: 'article.tick.missed' },
+  { is: 'p', key: 'article.tick.why' },
+  { is: 'p', key: 'article.tick.input' },
+  { is: 'h2', key: 'article.check.title' },
+  { is: 'p', key: 'article.check.enter' },
+  { is: 'p', key: 'article.check.label' },
+  { is: 'h2', key: 'article.kept.title' },
+  { is: 'p', key: 'article.kept.state' },
+  { is: 'p', key: 'article.kept.fits' },
+  { is: 'p', key: 'article.kept.tested' },
+  { is: 'h2', key: 'article.references.title' },
+  { is: 'li', key: 'article.references.data' },
+  { is: 'li', key: 'article.references.params' },
+  { is: 'li', key: 'article.references.reset' },
+  { is: 'li', key: 'article.references.input' },
+  { is: 'li', key: 'article.references.issue' },
+  { is: 'li', key: 'article.references.implicit' },
+];
+
+export { OUTLINE };

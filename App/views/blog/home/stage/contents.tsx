@@ -12,6 +12,7 @@ const Contents: React.FunctionComponent = () => {
       <scenes.Analytics />
       <scenes.AnchorPositioning />
       <scenes.IconVariables />
+      <scenes.SearchForm />
       <scenes.SpatialCss />
     </Stage>
   );

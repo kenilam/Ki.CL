@@ -17,6 +17,8 @@ import { TO as ANCHOR_POSITIONING_TO } from './blog/css-anchor-positioning/const
 import { OUTLINE as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/outline';
 import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/constants';
 import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
+import { TO as SEARCH_FORM_TO } from './blog/let-the-browser-run-your-search-form/constants';
+import { OUTLINE as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/outline';
 import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
 import { OUTLINE as SPATIAL_CSS } from './blog/spatial-css-on-visionos/outline';
 import { OUTLINE as IMAGE_AGENT } from './experiments/image-agent/outline';
@@ -48,6 +50,7 @@ const OUTLINES = new Map<
     { namespace: 'anchor-positioning', outline: ANCHOR_POSITIONING },
   ],
   [ICON_VARIABLES_TO, { namespace: 'icon-variables', outline: ICON_VARIABLES }],
+  [SEARCH_FORM_TO, { namespace: 'search-form', outline: SEARCH_FORM }],
   [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],
   [
     `/${WORKSHOP_PATH}/${ARCHITECTURE_PATH}`,
