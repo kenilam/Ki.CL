@@ -1,3 +1,4 @@
+export { Back } from './back';
 export { Highlight } from './highlight';
 export { Links } from './links';
 export { Published } from './published';
@@ -13,3 +14,4 @@ export { useColours } from './use-colours';
 export { useFilter } from './use-filter';
 export { usePlate } from './use-plate';
 export { useRim } from './use-rim';
+
