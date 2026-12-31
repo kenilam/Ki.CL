@@ -17,6 +17,7 @@ import type me from '@/locales/en-US/me.json';
 import type planProgress from '@/locales/en-US/plan-progress.json';
 import type portfolio from '@/locales/en-US/portfolio.json';
 import type resume from '@/locales/en-US/resume.json';
+import type searchForm from '@/locales/en-US/search-form.json';
 import type spatialCss from '@/locales/en-US/spatial-css.json';
 import type treeOfLife from '@/locales/en-US/tree-of-life.json';
 import type workshop from '@/locales/en-US/workshop.json';
@@ -59,6 +60,7 @@ declare module 'i18next' {
       'plan-progress': typeof planProgress;
       portfolio: typeof portfolio;
       resume: typeof resume;
+      'search-form': typeof searchForm;
       'spatial-css': typeof spatialCss;
       'tree-of-life': typeof treeOfLife;
       workshop: typeof workshop;

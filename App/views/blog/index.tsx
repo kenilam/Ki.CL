@@ -8,6 +8,7 @@ import { AiOptimization } from './ai-optimization';
 import { AiTranslation } from './ai-translation';
 import { CssAnchorPositioning } from './css-anchor-positioning';
 import { Home } from './home';
+import { LetTheBrowserRunYourSearchForm } from './let-the-browser-run-your-search-form';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
 
@@ -20,6 +21,7 @@ const Blog = (
     {AiOptimization}
     {AiTranslation}
     {CssAnchorPositioning}
+    {LetTheBrowserRunYourSearchForm}
     {ReactIconsAsCssVariables}
     {SpatialCssOnVisionos}
     <Route path='*' element={<Navigate replace to='..' />} />

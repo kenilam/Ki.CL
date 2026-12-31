@@ -1,0 +1,56 @@
+{
+  "article": {
+    "address": {
+      "back": "The effect is there for the Back button. When the address changes, React updates each control’s default, but a box someone has ticked stays ticked. Without the effect, Back changed the address and the boxes still showed the later search. [`reset()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) puts every control back to its default, and by then the default is what the address says.",
+      "checked": "Anyone can edit an address, so the blog drops any tag that isn’t on its own list before using it.",
+      "defaults": "Going the other way, the address gives the form its starting values. React sets them once, through [`defaultChecked` and `defaultValue`](https://react.dev/reference/react-dom/components/input), and then leaves the controls to the browser.",
+      "title": "Filling it in from the address",
+      "typing": "The blog’s list also filters while you type, so each letter changes the address. There, the effect skips the reset while the search field has the focus, so it can’t get in the way of what you’re typing."
+    },
+    "check": {
+      "enter": "Pressing Enter to send a form is called [implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission). In Chrome 159, Enter in the search field sends the form with or without a submit button. Enter on a checkbox sends it only when there is one, so the form above has a button.",
+      "label": "Labels matter if the boxes sit in a panel that closes when the focus leaves it. If a box has the focus and you press its label, the focus goes to the nearest parent that can take it, or to nothing, and then back to the box. A panel listening for `focusout` sees the focus leave and can close. In my tests, `tabindex=\"-1\"` on the panel kept the focus inside it. A panel using the browser’s own `popover` attribute stayed open without that.",
+      "title": "Enter keys and labels"
+    },
+    "kept": {
+      "fits": "This works well when the result of a form is an address. When fields depend on each other, or need checking while someone fills them in, I’d still use state or a form library.",
+      "state": "The blog’s form still keeps one value in state, the address that Apply leads to. It’s always worked out from the form or from the current address, so it isn’t something else to keep in step by hand.",
+      "tested": "I tested all of this in Chrome 159 only. I haven’t checked Enter, labels or the reset in Safari or Firefox.",
+      "title": "What’s left in state"
+    },
+    "knows": {
+      "form": "A form already holds it. Each checkbox knows if it’s ticked, the field knows its text, and the browser can read them all at once. So the blog uses a plain form.",
+      "state": "A common way to build that in React is to keep the ticked tags and the text in state, then write code that turns the state into an address and the address back into state. That’s a second copy of what’s on the page, and the two have to agree.",
+      "title": "What a form already holds",
+      "where": "The [blog page](/blog) on this site has a search field and a set of tags to filter by. What you pick goes in the address, so `/blog?tag=css&tag=react&q=site` can be shared, bookmarked and opened again."
+    },
+    "read": {
+      "data": "[`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData) takes a form and gives back the name and value of each control in it. A box that isn’t ticked is left out. [`URLSearchParams`](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) turns those pairs into a query string.",
+      "repeat": "Two ticked tags give `tag=css&tag=react`. That’s how a form sends several values under one name, so I don’t have to choose a separator, and `getAll('tag')` reads them back as a list. An empty search field would still add `q=`, so the function takes it out.",
+      "title": "Reading the form"
+    },
+    "references": {
+      "data": "[FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData) on MDN",
+      "implicit": "[Implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission), in the HTML standard",
+      "input": "[input](https://react.dev/reference/react-dom/components/input), in the React documentation",
+      "issue": "[Form reset lost checkbox onChange event](https://github.com/facebook/react/issues/19078), the React issue",
+      "params": "[URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) on MDN",
+      "reset": "[HTMLFormElement.reset()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset) on MDN",
+      "title": "Further reading"
+    },
+    "tick": {
+      "demo": {
+        "caption": "Each line is the address that handler worked out the last time it ran. Reset clears both.",
+        "handler": "`{{handler}}`: `?{{search}}`"
+      },
+      "input": "`onInput` doesn’t compare anything, so it runs every time. The blog’s form uses that, with a comment beside it saying why.",
+      "missed": "It works until the form is reset. Tick a box, press Reset, then tick the same box again. `onChange` doesn’t run the second time.",
+      "notice": "The blog’s tags open in a small panel with an Apply button. Apply is a link to the address the boxes lead to, so something has to notice when a box changes. In React that’s usually `onChange`.",
+      "title": "The tick React missed",
+      "why": "React remembers the last value it saw in each control, and skips `onChange` if the new one is the same. A reset changes the box without React noticing. It still remembers a ticked box, so the next tick looks like no change. There’s been an [open issue](https://github.com/facebook/react/issues/19078) about it since 2020, and I still see it in React 19.3.1."
+    }
+  },
+  "demo": {
+    "label": "A demo for this section"
+  }
+}

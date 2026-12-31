@@ -13,6 +13,7 @@ import { TO as AI_OPTIMIZATION } from './blog/ai-optimization/constants';
 import { TO as AI_TRANSLATION } from './blog/ai-translation/constants';
 import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
+import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
@@ -158,6 +159,7 @@ type Post = {
     | 'ai_translation'
     | 'anchor_positioning'
     | 'icon_variables'
+    | 'search_form'
     | 'spatial_css';
   /** The day of its last change a reader would notice, as `YYYY-MM-DD`. Written by hand with that change, and left out until there is one. */
   modified?: string;
@@ -169,6 +171,12 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'search_form',
+    published: '2026-12-30',
+    tags: ['react', 'web_standards'],
+    to: SEARCH_FORM,
+  },
   {
     context: 'ai_translation',
     published: '2026-12-24',
