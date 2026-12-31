@@ -4,29 +4,14 @@ import React from 'react';
 import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/scene/use-slide';
 
 // Partials
-import {
-  Ball,
-  Pane,
-  Sheet,
-} from '@/views/blog/spatial-css-on-visionos/home/scene/context';
+import { Layers } from '@/views/blog/spatial-css-on-visionos/home/scene/context';
 
 const Exploded: React.FunctionComponent = () => {
   const node = useSlide('exploded');
 
   return (
     <group ref={node}>
-      <group position={[0, 0, -1.4]}>
-        <Pane kind='paper' />
-      </group>
-      <group position={[0, 0, 0]}>
-        <Sheet />
-      </group>
-      <group position={[0.6, -0.3, 0.7]} scale={0.9}>
-        <Ball kind='satin' />
-      </group>
-      <group position={[0, 0, 1.4]}>
-        <Pane kind='glass' />
-      </group>
+      <Layers />
     </group>
   );
 };

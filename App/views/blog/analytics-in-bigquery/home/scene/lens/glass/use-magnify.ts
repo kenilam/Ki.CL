@@ -33,6 +33,10 @@ const useMagnify = () => {
       return;
     }
 
+    if (!lens.parent?.parent?.visible) {
+      return;
+    }
+
     const { uCentre, uPicture, uReach } = uniforms.current;
     const seen = view.measure({ camera, lens, size });
     const ratio = gl.getPixelRatio();

@@ -1,7 +1,7 @@
 import React from 'react';
 
-// Hooks
-import { usePlace } from './use-place';
+// Views
+import { Place } from '@/views/blog/context';
 
 // Partials
 import { Picture } from './picture';
@@ -9,16 +9,19 @@ import { Scan } from './scan';
 import { Sheet } from './sheet';
 import { Words } from './words';
 
-const Scene: React.FunctionComponent = () => {
-  const node = usePlace();
+// Constants
+import { LOOK } from '@/views/blog/ai-optimization/constants';
 
+const SIZE = { height: 3.6, width: 3 };
+
+const Scene: React.FunctionComponent = () => {
   return (
-    <group ref={node}>
+    <Place look={LOOK} size={SIZE}>
       <Sheet />
       <Picture />
       <Words />
       <Scan />
-    </group>
+    </Place>
   );
 };
 

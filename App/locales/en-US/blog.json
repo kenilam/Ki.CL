@@ -1,5 +1,4 @@
 {
-  "coming_soon": "Coming soon",
   "description_ai_optimization": "My site answered every program with a loading spinner and none of its words. Here’s what search crawlers, AI crawlers and assistants each asked for, why a session check hid the site from them, and how the server now writes the words a person reads.",
   "description_ai_translation": "Every language on this site except English is written by a model. Here’s what I send it, what keeps the cost down, and how the site picks the language to answer in.",
   "description_analytics": "This site records its own visits and keeps them in BigQuery. Here’s why I put them there, what I can see about a visit, and what I leave out on purpose.",

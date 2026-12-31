@@ -1,25 +1,28 @@
 import React from 'react';
 
-// Hooks
-import { usePlace } from './use-place';
+// Views
+import { Place } from '@/views/blog/context';
 
 // Partials
 import { Bars } from './bars';
 import { Hexagon } from './hexagon';
 import { Lens } from './lens';
-import { Turn } from './turn';
+
+// Constants
+import { LOOK } from '@/views/blog/analytics-in-bigquery/constants';
+
+const SIZE = { height: 4.4, width: 4.4 };
+
+/** Turned any further, the glass slides off the bars. */
+const REACH = 0.5;
 
 const Scene: React.FunctionComponent = () => {
-  const node = usePlace();
-
   return (
-    <group ref={node}>
-      <Turn>
-        <Hexagon />
-        <Bars />
-        <Lens />
-      </Turn>
-    </group>
+    <Place look={LOOK} reach={REACH} size={SIZE}>
+      <Hexagon />
+      <Bars />
+      <Lens />
+    </Place>
   );
 };
 

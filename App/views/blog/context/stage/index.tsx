@@ -14,6 +14,7 @@ import { Canvas } from '@/three';
 
 // Partials
 import { Effects } from './effects';
+import { Redraw } from './redraw';
 import { Studio } from './studio';
 
 // Constants
@@ -21,7 +22,10 @@ import { CLASS_NAME as ROOT } from '@/views/blog/constants';
 
 const CLASS_NAME = `${ROOT}__stage`;
 
-const Stage: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
+/** `front` is for a stage drawn over the page, whose slots sit on cards of their own colour. */
+type Props = PropsWithChildren<{ front?: boolean }>;
+
+const Stage: React.FunctionComponent<Props> = ({ children, front }) => {
   const { prefersReducedMotion: still } = useResponsive();
 
   return (
@@ -29,11 +33,11 @@ const Stage: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
       aria-hidden
       className={classNames(
         CLASS_NAME,
-        'kicl-background-color-body',
         'kicl-inset-0',
         'kicl-pointer-events-none',
         'kicl-position-fixed',
-        'kicl-print-hidden'
+        'kicl-print-hidden',
+        { 'kicl-background-color-body': !front }
       )}
     >
       <Canvas
@@ -53,6 +57,7 @@ const Stage: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
         {children}
         <Effects />
         <Pause />
+        <Redraw />
       </Canvas>
     </div>
   );

@@ -9,12 +9,9 @@ import { slots } from '@/views/blog/context';
 // Three
 import { Fiber, THREE } from '@/three';
 
-// Constants
-import { LOOK } from '@/views/blog/ai-translation/constants';
+type Props = Pick<Parameters<typeof slots.follow>[0], 'look' | 'size'>;
 
-const SIZE = { height: 4.4, width: 4.4 };
-
-const usePlace = () => {
+const usePlace = ({ look, size }: Props) => {
   const node = useRef<THREE.Group>(null);
   const { prefersReducedMotion: still } = useResponsive();
   const { i18n } = useTranslation();
@@ -26,14 +23,7 @@ const usePlace = () => {
       return;
     }
 
-    slots.follow({
-      dir: i18n.dir(),
-      group,
-      look: LOOK,
-      size: SIZE,
-      state,
-      still,
-    });
+    slots.follow({ dir: i18n.dir(), group, look, size, state, still });
   });
 
   return node;
