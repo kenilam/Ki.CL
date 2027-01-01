@@ -1,3 +1,3 @@
-const LINKS = ['explainer', 'trial', 'portfolio'] as const;
+const LINKS = ['explainer', 'trial'] as const;
 
 export { LINKS };

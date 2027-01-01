@@ -27,7 +27,6 @@
     },
     "references": {
       "explainer": "[HTML in Canvas](https://github.com/WICG/html-in-canvas), the explainer",
-      "portfolio": "[Sarthak Pany's portfolio](https://sarthakpany.vercel.app/), which inspired the particles",
       "title": "Further reading",
       "trial": "[What changed during Chrome's trial](https://developer.chrome.com/blog/html-in-canvas-ot-changes)"
     },
