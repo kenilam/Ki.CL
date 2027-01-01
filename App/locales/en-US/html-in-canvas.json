@@ -39,6 +39,7 @@
     "webgl": {
       "edges": "The edges of the letters can come out jagged, because WebGL and your blending may not agree on how transparent pixels are stored. If that happens, add this line before the copy:",
       "ordinary": "After that, it's a texture like any other. You can bend it, light it or wrap it around a 3D object.",
+      "example": "The \"Hello World\" at the top of this page is made this way in Chrome. It's a normal paragraph, copied into a texture and drawn 16 times, one behind the other, so the letters look solid.",
       "place": "This time you also need to tell the browser where the element is. A texture could end up anywhere in a 3D scene, so the browser can't work it out by itself. The empty matrix here means the element is drawn exactly where the page would put it.",
       "texture": "[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) works a little differently. Instead of drawing the element, you copy it into a texture:",
       "title": "Using it with WebGL"

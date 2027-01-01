@@ -1,12 +1,14 @@
 import React from 'react';
 
+// Views
+import { Pane } from '@/views/blog/context';
+
 // Hooks
 import { useSlide } from '@/views/blog/spatial-css-on-visionos/home/scene/use-slide';
 
 // Partials
 import {
   Ball,
-  Pane,
   Sheet,
 } from '@/views/blog/spatial-css-on-visionos/home/scene/context';
 
