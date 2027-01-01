@@ -11,12 +11,13 @@ import {
   DaylightPreview,
   ColorSwatchesPreview,
   FactoryArmPreview,
-  GargantuaPreview,
   ImageAgentBackdrop,
   KineticLightPreview,
   MusicVisualiserPreview,
   TreeOfLifePlate,
 } from '@/views/previews';
+
+import { Gargantua } from './gargantua';
 
 // Styles
 import './styles.scss';
@@ -26,7 +27,7 @@ import { CLASS_NAME } from './constants';
 
 const BACKDROPS = {
   daylight: <DaylightPreview />,
-  gargantua: <GargantuaPreview />,
+  gargantua: <Gargantua />,
   'image-agent': <ImageAgentBackdrop />,
   'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiserPreview />,
