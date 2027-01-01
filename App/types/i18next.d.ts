@@ -1,4 +1,5 @@
-import 'i18next';
+import 'i18next';import type webglWords from '@/locales/en-US/webgl-words.json';
+
 
 import type about from '@/locales/en-US/about.json';
 import type aiOptimization from '@/locales/en-US/ai-optimization.json';
@@ -50,6 +51,7 @@ declare module 'i18next' {
       experiments: typeof experiments;
       gargantua: { description: string; experiment: string; summary: string };
       'gradient-text': typeof gradientText;
+      'webgl-words': typeof webglWords;
       home: typeof home;
       'icon-variables': typeof iconVariables;
       'image-agent': typeof imageAgent;

@@ -12,6 +12,7 @@ import { GradientTextOverACanvas } from './gradient-text-over-a-canvas';
 import { Home } from './home';
 import { LetTheBrowserRunYourSearchForm } from './let-the-browser-run-your-search-form';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
+import { RealWordsInAWebglCanvas } from './real-words-in-a-webgl-canvas';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
 
 // Constants
@@ -27,6 +28,7 @@ const Blog = (
     {GradientTextOverACanvas}
     {LetTheBrowserRunYourSearchForm}
     {ReactIconsAsCssVariables}
+    {RealWordsInAWebglCanvas}
     {SpatialCssOnVisionos}
     <Route path='*' element={<Navigate replace to='..' />} />
   </Route>

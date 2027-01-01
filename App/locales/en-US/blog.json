@@ -7,6 +7,7 @@
   "description_icon_variables": "CSS can’t render a React component, so the tick in this site’s checkbox needed another way in. Here’s how a small Vite plugin turns React icons into CSS variables at build time, and what I tried first.",
   "description_search_form": "The search and tags on this site’s blog are a plain form. Here’s how FormData and the address do the work React state often does, and why a box ticked after a reset can go unnoticed.",
   "description_spatial_css": "WebKit’s proposal for placing and arranging 3D objects on web pages using CSS, now available to try in Safari on visionOS 27.3.",
+  "description_webgl_words": "The title on my Gargantua experiment breaks into particles and falls toward two stars. It’s still a heading the whole time. Here’s how HTML-in-Canvas makes that work, and what went wrong on the way.",
   "filter": "Filter by tag",
   "filter_tags": "Tags: {{tags}}",
   "matches_one": "{{count}} post matches",
@@ -23,6 +24,7 @@
   "tag_translation": "Translation",
   "tag_vite": "Vite",
   "tag_web_standards": "Web standards",
+  "tag_webgl": "WebGL",
   "tags": "Tags",
   "title_ai_optimization": "AI optimization (AIO) on one site",
   "title_ai_translation": "Translating my site into 20 languages with AI",
@@ -32,5 +34,6 @@
   "title_icon_variables": "React icons as CSS variables",
   "title_search_form": "Let the browser run your search form",
   "title_spatial_css": "Spatial CSS on visionOS",
+  "title_webgl_words": "Real words in a WebGL canvas",
   "updated": "Updated"
 }
