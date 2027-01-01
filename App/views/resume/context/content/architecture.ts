@@ -49,7 +49,7 @@ const ARCHITECTURE: Version = {
     intro: 'projects.intro',
     items: [
       'projects.items.ki',
-      'projects.items.tree',
+      'projects.items.gargantua',
       'projects.items.factory',
       'projects.items.image',
     ],

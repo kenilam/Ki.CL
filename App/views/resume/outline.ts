@@ -47,7 +47,7 @@ const OUTLINE: Outline<'resume'> = [
   { is: 'h2', key: 'title_projects' },
   { is: 'p', key: 'projects.intro' },
   { is: 'li', key: 'projects.items.ki_master' },
-  { is: 'li', key: 'projects.items.tree_master' },
+  { is: 'li', key: 'projects.items.gargantua_master' },
   { is: 'li', key: 'projects.items.image_master' },
   { is: 'li', key: 'projects.items.factory_arm' },
   { is: 'h2', key: 'title_skills' },

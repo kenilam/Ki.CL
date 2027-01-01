@@ -63,7 +63,7 @@ const MASTER: Version = {
     intro: 'projects.intro',
     items: [
       'projects.items.ki',
-      'projects.items.tree',
+      'projects.items.gargantua',
       'projects.items.image',
       'projects.items.factory_arm',
     ],

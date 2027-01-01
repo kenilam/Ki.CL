@@ -29,7 +29,6 @@ const OUTLINE: Outline<'html-in-canvas'> = [
   { is: 'h2', key: 'article.references.title' },
   { is: 'li', key: 'article.references.explainer' },
   { is: 'li', key: 'article.references.trial' },
-  { is: 'li', key: 'article.references.portfolio' },
 ];
 
 export { OUTLINE };
