@@ -1,0 +1,47 @@
+{
+  "article": {
+    "draw": {
+      "change": "If you change the text later, `paint` fires again, and the drawing stays up to date.",
+      "markup": "Put the HTML inside the canvas. Set `content` to `drawable` on the canvas itself, and add `drawable` to the element you want to draw:",
+      "nothing": "You won't see anything yet. The browser has worked out the size and position of everything, using your fonts and CSS, but it leaves the drawing to you.",
+      "paint": "When there's something to draw, the canvas gets a `paint` event. With a 2D canvas, drawing the element takes one call:",
+      "title": "Drawing your first element"
+    },
+    "html": {
+      "place": "For clicks to work, the browser needs to know where you drew the element. `drawElementImage` takes care of that for you.",
+      "tested": "I checked this in Chrome, but I haven't tried it with a real screen reader yet.",
+      "title": "It's still HTML",
+      "tree": "The heading is still a heading, and the link is still a link. Chrome lists both in its [accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree), which is what screen readers use, and you can click the link or reach it with the keyboard."
+    },
+    "particles": {
+      "example": "I used this for [Gargantua](/experiments/gargantua), a story about a black hole that you scroll through. Its title breaks into particles, which fall toward two stars.",
+      "pixels": "Each particle starts at one pixel of the title and takes that pixel's color. While they all stay in place, you can read the title. When they move, it falls apart, and when you scroll back, they return and the title is whole again.",
+      "stays": "Only the picture breaks apart. The real heading never leaves the page, so the link above it keeps working while the letters are flying around.",
+      "title": "Breaking a title into particles"
+    },
+    "problem": {
+      "layout": "Drawing it isn't easy either. The canvas can draw a line of text for you, but it doesn't wrap long lines or follow your page's CSS. You have to work out where each line goes yourself.",
+      "pixels": "A chart label, a menu in a game or a title with a special effect often ends up on a [canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). It looks like text, but to the browser it's only pixels. A screen reader can't read it, and you can't click a link in it.",
+      "proposal": "[HTML in Canvas](https://github.com/WICG/html-in-canvas) is a proposal that takes care of both. You write normal HTML, the browser lays it out, and you decide how it gets drawn.",
+      "title": "Text on a canvas is only pixels"
+    },
+    "references": {
+      "explainer": "[HTML in Canvas](https://github.com/WICG/html-in-canvas), the explainer",
+      "portfolio": "[Sarthak Pany's portfolio](https://sarthakpany.vercel.app/), which inspired the particles",
+      "title": "Further reading",
+      "trial": "[What changed during Chrome's trial](https://developer.chrome.com/blog/html-in-canvas-ot-changes)"
+    },
+    "support": {
+      "browsers": "HTML in Canvas is on by default in Chrome 159. Safari 26.6 doesn't have it yet, although [WebKit supports the proposal](https://github.com/WebKit/standards-positions/issues/630), and [Mozilla hasn't taken a position](https://github.com/mozilla/standards-positions/issues/1076). Some of the names changed while Chrome was testing it, so they could change again.",
+      "fallback": "For now, you need a fallback. In browsers without it, Gargantua places the real text on top of the canvas and draws a second copy for the particles. It looks almost the same, but I have to find the position of every word myself, which is the work HTML in Canvas saves you.",
+      "title": "Browser support"
+    },
+    "webgl": {
+      "edges": "The edges of the letters can come out jagged, because WebGL and your blending may not agree on how transparent pixels are stored. If that happens, add this line before the copy:",
+      "ordinary": "After that, it's a texture like any other. You can bend it, light it or wrap it around a 3D object.",
+      "place": "This time you also need to tell the browser where the element is. A texture could end up anywhere in a 3D scene, so the browser can't work it out by itself. The empty matrix here means the element is drawn exactly where the page would put it.",
+      "texture": "[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) works a little differently. Instead of drawing the element, you copy it into a texture:",
+      "title": "Using it with WebGL"
+    }
+  }
+}
