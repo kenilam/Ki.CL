@@ -48,6 +48,7 @@ declare module 'i18next' {
       common: typeof common;
       daylight: { description: string; experiment: string; summary: string };
       experiments: typeof experiments;
+      gargantua: { description: string; experiment: string; summary: string };
       'gradient-text': typeof gradientText;
       home: typeof home;
       'icon-variables': typeof iconVariables;

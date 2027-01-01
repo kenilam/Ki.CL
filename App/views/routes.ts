@@ -21,6 +21,7 @@ import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
 import { PATH as DAYLIGHT } from '@/views/experiments/daylight/constants';
 import { PATH as FACTORY_ARM } from '@/views/experiments/factory-arm/constants';
+import { PATH as GARGANTUA } from '@/views/experiments/gargantua/constants';
 import { toPath as toImageAgentPath } from '@/views/experiments/image-agent/constants';
 import { PATH as KINETIC_LIGHT } from '@/views/experiments/kinetic-light/constants';
 import { PATH as MUSIC_VISUALISER } from '@/views/experiments/music-visualiser/constants';
@@ -59,6 +60,7 @@ type Experiment = Pick<ButtonProps, 'level'> & {
   namespace:
     | 'arm'
     | 'daylight'
+    | 'gargantua'
     | 'image-agent'
     | 'kinetic-light'
     | 'color-swatches'
@@ -67,6 +69,7 @@ type Experiment = Pick<ButtonProps, 'level'> & {
   /** Which background Stage/Screen paints. */
   plate:
     | 'daylight'
+    | 'gargantua'
     | 'image-agent'
     | 'kinetic-light'
     | 'color-swatches'
@@ -76,7 +79,7 @@ type Experiment = Pick<ButtonProps, 'level'> & {
   to: string;
 };
 
-/** In the order they were made; the number shown is this order. */
+/** The experiments page shows the last one first, and the number shown is this order. They're in the order they were made, but Gargantua goes after the factory arm on the page. */
 const EXPERIMENTS: readonly Experiment[] = [
   {
     namespace: 'tree-of-life',
@@ -111,6 +114,11 @@ const EXPERIMENTS: readonly Experiment[] = [
     namespace: 'color-swatches',
     plate: 'color-swatches',
     to: `/${EXPERIMENTS_PATH}/${COLOR_SWATCHES}`,
+  },
+  {
+    namespace: 'gargantua',
+    plate: 'gargantua',
+    to: `/${EXPERIMENTS_PATH}/${GARGANTUA}`,
   },
   {
     namespace: 'arm',

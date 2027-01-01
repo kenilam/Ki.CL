@@ -11,6 +11,7 @@ import {
   DaylightPreview,
   ColorSwatchesPreview,
   FactoryArmPreview,
+  GargantuaPreview,
   ImageAgentBackdrop,
   KineticLightPreview,
   MusicVisualiserPreview,
@@ -25,6 +26,7 @@ import { CLASS_NAME } from './constants';
 
 const BACKDROPS = {
   daylight: <DaylightPreview />,
+  gargantua: <GargantuaPreview />,
   'image-agent': <ImageAgentBackdrop />,
   'kinetic-light': <KineticLightPreview />,
   'music-visualiser': <MusicVisualiserPreview />,

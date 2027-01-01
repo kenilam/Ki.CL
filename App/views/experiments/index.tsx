@@ -11,6 +11,7 @@ import { Home } from './home';
 import { ColorSwatches } from './color-swatches';
 import { Daylight } from './daylight';
 import { FactoryArm } from './factory-arm';
+import { Gargantua } from './gargantua';
 import { ImageAgent } from './image-agent';
 import { KineticLight } from './kinetic-light';
 import { MusicVisualiser } from './music-visualiser';
@@ -39,6 +40,7 @@ const Experiments = (
     {MusicVisualiser}
     {ImageAgent}
     {FactoryArm}
+    {Gargantua}
     {Daylight}
     {KineticLight}
     {ColorSwatches}
