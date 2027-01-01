@@ -11,6 +11,7 @@ import { CssAnchorPositioning } from './css-anchor-positioning';
 import { GradientTextOverACanvas } from './gradient-text-over-a-canvas';
 import { Home } from './home';
 import { LetTheBrowserRunYourSearchForm } from './let-the-browser-run-your-search-form';
+import { MovingLoginTokensToEs384 } from './moving-login-tokens-to-es384';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
 import { HtmlInCanvas } from './html-in-canvas';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
@@ -27,6 +28,7 @@ const Blog = (
     {CssAnchorPositioning}
     {GradientTextOverACanvas}
     {LetTheBrowserRunYourSearchForm}
+    {MovingLoginTokensToEs384}
     {ReactIconsAsCssVariables}
     {HtmlInCanvas}
     {SpatialCssOnVisionos}

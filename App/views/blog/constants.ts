@@ -9,6 +9,7 @@ const TAGS = [
   'css',
   'privacy',
   'react',
+  'security',
   'seo',
   'translation',
   'vite',

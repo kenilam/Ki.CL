@@ -1,0 +1,108 @@
+{
+  "article": {
+    "changing": {
+      "checks": "The login service now signs with ES384. I also had to update every service that checks a token, because each one named the algorithm it would accept:",
+      "key": "Node can create the new key without any extra packages:",
+      "repeated": "The downside is that the same value was repeated in several places. The next time I changed the algorithm, I'd have to find and update them all again.",
+      "setting": "That setting is there for a reason. Every token says which algorithm it was signed with, and some servers have been tricked by tokens that claimed to use a different one. When the algorithm is set in the code, the token doesn't get to choose.",
+      "title": "Changing the algorithm"
+    },
+    "checked": {
+      "deadline": "On March 15, 2027, [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Apple](https://github.com/apple/apple-root-program/blob/main/policy.md) plan to stop trusting certificate authorities whose keys use an elliptic curve called P-256. Certificate authorities issue the certificates behind `https`. If a site's certificate comes from one of those keys, people using Chrome will see a full-page warning instead of the site, so I wanted to know if mine was affected.",
+      "look": "You can see the certificates a site uses, and the type of key in each one, with OpenSSL:",
+      "safe": "My certificates are issued by Google and use RSA keys all the way up, so the change doesn't affect them. But certificates aren't the only thing my site signs, so I searched the code for other signing keys too.",
+      "title": "Why I checked my keys"
+    },
+    "choice": {
+      "es384": "I chose ES384, which uses the P-384 curve. That's one of the two curves the NSA doesn't ask people to replace right away, and my complete token is only 308 characters.",
+      "limit": "An ML-DSA-65 signature is over the limit by itself. ML-DSA-44 would fit, but it would add more than 3 KB to every request the browser sends to the API.",
+      "quantum": "The advisory's long-term goal is post-quantum cryptography, which means algorithms designed to stay secure even if someone builds a large quantum computer. For signatures, one of the standards is ML-DSA, and [jose](https://github.com/panva/jose), the library I use for tokens, already supports it.",
+      "size": "The problem is the size of its signatures. My token is stored in a cookie, and browsers limit a cookie to about 4 KB. This is how long each signature is once it's encoded in a token:",
+      "sizes": {
+        "ed25519": "Ed25519: 86 characters",
+        "es384": "ES384: 128 characters",
+        "ml_dsa_44": "ML-DSA-44: 3,227 characters",
+        "ml_dsa_65": "ML-DSA-65: 4,412 characters"
+      },
+      "title": "Why ES384"
+    },
+    "downsides": {
+      "intro": "ES384 isn't better than Ed25519 in every way, and for my site these are the costs:",
+      "outcome": "If speed and support matter most to you, ES256 is the easier choice, and it has no known practical attack either. I didn't pick it because it uses P-256, one of the curves the NSA is asking people to replace.",
+      "points": {
+        "nonce": "**It needs a new random number for every signature.** If the same number is ever used twice with one key, anyone who sees both signatures can work out the private key. That's [how the PlayStation 3's signing key was recovered](https://en.wikipedia.org/wiki/PlayStation_3_homebrew). Ed25519 avoids this by calculating the number from the key and the message. Node uses OpenSSL, which [mixes the key and the message into the random number](https://github.com/openssl/openssl/blob/openssl-3.0.16/crypto/bn/bn_rand.c#L288) to protect against a bad one.",
+        "quantum": "**It isn't post-quantum.** A large enough quantum computer would break P-384 as well as P-256 and Ed25519. I expect to change the algorithm again one day.",
+        "seed": "**Not everyone trusts the curve.** P-384 was generated from a number that [was never explained](https://safecurves.cr.yp.to/rigid.html), so some cryptographers prefer curves like the one behind Ed25519, where each choice has a published reason.",
+        "size": "**It's bigger.** Each signature is 42 characters longer than before, and the browser sends it with every request.",
+        "speed": "**It's slower.** I timed both with Node on my laptop. Checking an ES384 signature took about 0.35 ms, compared with 0.04 ms for Ed25519, and creating one took about 0.4 ms instead of 0.02 ms. I won't notice that on my site, but an API that checks thousands of tokens a second would.",
+        "support": "**Fewer tools support it.** The [JWT standard](https://datatracker.ietf.org/doc/html/rfc7518#section-3.1) recommends RS256 and ES256, but lists ES384 as optional. I control every service that checks my tokens, so this didn't affect me. If other companies check yours, ask them first."
+      },
+      "title": "The downsides of ES384"
+    },
+    "existing": {
+      "refresh": "The usual way to replace a signing key is to publish the old and new keys together until every old token has expired. I didn't do that, because hardly anyone is signed in to my site, and a refused token doesn't sign them out. The browser also has a refresh token, which is a random string that the login service looks up in its database. When an access token is refused, the page uses the refresh token to get a new one.",
+      "release": "So I replaced the key and let the old tokens fail. The services don't all update at the same moment, which means some new tokens could have been refused for a short time during the release too. On a busier site, I'd publish both keys.",
+      "title": "What happened to the old tokens"
+    },
+    "references": {
+      "apple": "[Apple Root Program Policy](https://github.com/apple/apple-root-program/blob/main/policy.md), which has Apple's dates",
+      "chrome": "[Keeping HTTPS connections safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), on the Google blog",
+      "mozilla": "[Mozilla's post-quantum transition](https://blog.mozilla.org/en/mozilla/post-quantum-transition/), on the Mozilla blog",
+      "nsa": "[Immediate Actions to Push Toward Post-Quantum](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), the NSA's advisory",
+      "title": "Further reading"
+    },
+    "replaced": {
+      "advisory": "The NSA published [an advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) in the same week. It's written for US national security systems, not personal sites, but it starts by asking people to look for algorithms that need to be replaced or strengthened. Its examples include EdDSA, the family that Ed25519 belongs to, and elliptic curves other than P-384 and P-521.",
+      "reason": "I haven't found a published attack on Ed25519, so this wasn't an emergency. I changed it because so much depends on that one key. If someone managed to work out the private key from the public one, they could create a valid token for any account whose id they knew. Tokens expire after 15 minutes, but that wouldn't help, because they could keep creating new ones.",
+      "title": "Why I replaced Ed25519"
+    },
+    "shared": {
+      "depends": "This depends on the published key always including `alg`. If yours doesn't, keep the algorithm in your code.",
+      "matches": "When a key has that field, jose only uses it for tokens that claim the same algorithm. The key comes from my own service, so the token still doesn't get to choose, and I could remove the setting from every check:",
+      "published": "Then I found that the login service was already sharing it. The other services download its public key as a [JSON Web Key](https://datatracker.ietf.org/doc/html/rfc7517), and one of the fields in it is the algorithm:",
+      "refused": "I tested this with tokens that should fail: one signed with Ed25519, one signed with the wrong key, one with no signature, and one that used the public key as if it were a shared password, which is a well-known way to fool a careless check. All of them were refused.",
+      "secret": "I first thought about storing the algorithm in a secret manager and sharing it between the services. But it isn't a secret, and every service would need access to it, and a restart whenever it changed.",
+      "switched": "I also switched the published key from Ed25519 to ES384 while a check was running. The first ES384 token didn't match any key it knew, so it downloaded the keys again and then accepted the token. Next time, I only need to update the login service.",
+      "title": "Keeping the algorithm in one place"
+    },
+    "signed": {
+      "ed25519": "Those signatures used Ed25519, an algorithm that's often recommended for new projects. The browsers' deadline is only about P-256 certificates, so it doesn't cover them.",
+      "signature": "The API can't simply believe that id, because anyone can edit a cookie. So the service that handles logins signs each token with a private key that only it has. The API then uses the matching public key to check that the token came from that service and hasn't been changed.",
+      "title": "How login tokens are signed",
+      "token": "When you open my site, it gives your browser an access token and stores it in a cookie. It's a [JSON Web Token](https://datatracker.ietf.org/doc/html/rfc7519) that contains an id for your account, or for an anonymous visitor if you haven't signed in. The browser sends it with every request, and that's how the API knows who is asking."
+    },
+    "yours": {
+      "search": "If you're checking a site for P-256, it's worth looking for other signing algorithms at the same time. Searching the code for `ES256`, `EdDSA`, `Ed25519` and `RS256` is a good start. A browser can warn people about a certificate it doesn't trust, but it can't tell them how your login tokens are signed.",
+      "title": "Checking your own site"
+    }
+  },
+  "diagram": {
+    "label_dashed": "Dashed line",
+    "signing": {
+      "description": "The login service signs a token with its private key and gives it to the browser. The browser sends the token to the API with every request. The API checks the signature with the public key, which it downloads from the login service.",
+      "edge_key": "Public key",
+      "edge_request": "Request + token",
+      "edge_token": "Signed token",
+      "legend_dashed": "downloaded separately, not sent with each request",
+      "line_api": "Checks with the public key",
+      "line_browser": "Keeps the token in a cookie",
+      "line_login": "Signs with the private key",
+      "node_api": "API",
+      "node_browser": "Browser",
+      "node_login": "Login service",
+      "title": "How a login token is signed and checked"
+    },
+    "source": {
+      "description": "The login service publishes a public key that names its algorithm, ES384. The API and the other services download that key and only accept tokens that use the same algorithm, so changing it in the login service is enough.",
+      "edge_downloads": "Download",
+      "edge_publishes": "Publishes",
+      "line_checks": "Accepts what the key says",
+      "line_login": "Chooses the algorithm",
+      "node_api": "API",
+      "node_key": "Public key",
+      "node_login": "Login service",
+      "node_others": "Other services",
+      "title": "Where each service gets the algorithm"
+    }
+  }
+}

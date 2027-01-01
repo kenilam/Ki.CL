@@ -6,6 +6,7 @@
   "description_gradient_text": "The titles on this site show a moving gradient through their letters, and they used to cover whatever was behind them. Here’s why that happened, and how a second blend mode fixed it.",
   "description_html_in_canvas": "HTML in Canvas lets you put real HTML inside a canvas and draw it yourself, so text can have special effects and still be read, clicked and translated. Here’s how it works in 2D and WebGL.",
   "description_icon_variables": "CSS can’t render a React component, so the tick in this site’s checkbox needed another way in. Here’s how a small Vite plugin turns React icons into CSS variables at build time, and what I tried first.",
+  "description_login_tokens": "Chrome and Apple will soon stop trusting certificates issued with P-256 keys. That led me to check every signing key my site uses, and to replace the one behind its login tokens. Here’s why I chose ES384, and how the algorithm ended up in one place.",
   "description_search_form": "The search and tags on this site’s blog are a plain form. Here’s how FormData and the address do the work React state often does, and why a box ticked after a reset can go unnoticed.",
   "description_spatial_css": "WebKit’s proposal for placing and arranging 3D objects on web pages using CSS, now available to try in Safari on visionOS 27.3.",
   "filter": "Filter by tag",
@@ -20,6 +21,7 @@
   "tag_css": "CSS",
   "tag_privacy": "Privacy",
   "tag_react": "React",
+  "tag_security": "Security",
   "tag_seo": "SEO",
   "tag_translation": "Translation",
   "tag_vite": "Vite",
@@ -33,6 +35,7 @@
   "title_gradient_text": "Gradient text that doesn’t hide what’s behind it",
   "title_html_in_canvas": "HTML in Canvas",
   "title_icon_variables": "React icons as CSS variables",
+  "title_login_tokens": "Moving login tokens from Ed25519 to ES384",
   "title_search_form": "Let the browser run your search form",
   "title_spatial_css": "Spatial CSS on visionOS",
   "updated": "Updated"
