@@ -21,8 +21,8 @@ import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/con
 import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
 import { TO as SEARCH_FORM_TO } from './blog/let-the-browser-run-your-search-form/constants';
 import { OUTLINE as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/outline';
-import { TO as WEBGL_WORDS_TO } from './blog/real-words-in-a-webgl-canvas/constants';
-import { OUTLINE as WEBGL_WORDS } from './blog/real-words-in-a-webgl-canvas/outline';
+import { TO as HTML_IN_CANVAS_TO } from './blog/html-in-canvas/constants';
+import { OUTLINE as HTML_IN_CANVAS } from './blog/html-in-canvas/outline';
 import { TO as SPATIAL_CSS_TO } from './blog/spatial-css-on-visionos/constants';
 import { OUTLINE as SPATIAL_CSS } from './blog/spatial-css-on-visionos/outline';
 import { OUTLINE as IMAGE_AGENT } from './experiments/image-agent/outline';
@@ -57,7 +57,7 @@ const OUTLINES = new Map<
   [ICON_VARIABLES_TO, { namespace: 'icon-variables', outline: ICON_VARIABLES }],
   [SEARCH_FORM_TO, { namespace: 'search-form', outline: SEARCH_FORM }],
   [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],
-  [WEBGL_WORDS_TO, { namespace: 'webgl-words', outline: WEBGL_WORDS }],
+  [HTML_IN_CANVAS_TO, { namespace: 'html-in-canvas', outline: HTML_IN_CANVAS }],
   [
     `/${WORKSHOP_PATH}/${ARCHITECTURE_PATH}`,
     { namespace: 'architecture', outline: ARCHITECTURE },
