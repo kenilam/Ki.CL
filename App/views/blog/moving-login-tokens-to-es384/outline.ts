@@ -48,10 +48,13 @@ const OUTLINE: Outline<'login-tokens'> = [
   { is: 'h2', key: 'article.yours.title' },
   { is: 'p', key: 'article.yours.search' },
   { is: 'h2', key: 'article.references.title' },
+  { is: 'li', key: 'article.references.article' },
   { is: 'li', key: 'article.references.chrome' },
   { is: 'li', key: 'article.references.apple' },
   { is: 'li', key: 'article.references.mozilla' },
   { is: 'li', key: 'article.references.nsa' },
+  { is: 'li', key: 'article.references.statement' },
+  { is: 'li', key: 'article.references.nist' },
 ];
 
 export { OUTLINE };
