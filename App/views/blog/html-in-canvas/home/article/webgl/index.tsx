@@ -30,6 +30,7 @@ const WebGl: React.FunctionComponent = () => {
         {snippets.PREMULTIPLY}
       </CodeBlock>
       <Paragraph>{t('article.webgl.ordinary')}</Paragraph>
+      <Paragraph>{t('article.webgl.example')}</Paragraph>
     </Section>
   );
 };

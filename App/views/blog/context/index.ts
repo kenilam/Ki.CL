@@ -1,6 +1,7 @@
 export { Back } from './back';
 export { Highlight } from './highlight';
 export { Links } from './links';
+export { Pane } from './pane';
 export { Place } from './place';
 export { Published } from './published';
 export { Slot } from './slot';
