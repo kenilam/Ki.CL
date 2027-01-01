@@ -1,0 +1,41 @@
+{
+  "article": {
+    "canvas": {
+      "geometry": "The second call tells the browser where I drew the header. WebGL could have put it anywhere, so the browser can't know by itself, and it needs to know for a click to land on the link.",
+      "layout": "The browser lays the heading out as it would anywhere else, with my fonts and my CSS. It doesn't paint it on the page, though. It waits for me to draw it.",
+      "paint": "When the elements have changed, the canvas gets a `paint` event. That's when I copy the browser's own picture of them into a WebGL texture:",
+      "proposal": "[HTML-in-Canvas](https://github.com/WICG/html-in-canvas) is a proposed web standard that lets a canvas draw real elements. You put them inside the canvas and mark them as drawable:",
+      "title": "Putting the heading inside the canvas"
+    },
+    "particles": {
+      "gravity": "At rest, every particle sits at home and you read a title. When the story starts, they're let go and gravity takes over. When you scroll back, each one returns to its pixel.",
+      "heading": "The heading itself never moves. Chrome's [accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree) still lists it while its particles are on the other side of the screen, and the link above it can still be clicked and focused. I haven't listened to the page with a screen reader yet.",
+      "home": "Once the words are a picture, the rest is ordinary WebGL. I read the picture back and list every pixel that has ink on it. Each particle gets one of those pixels as its home, and takes its color.",
+      "title": "From a picture to particles"
+    },
+    "problems": {
+      "edges": "**The letters had jagged edges.** In the dark theme, the soft edges of the white letters came out solid. WebGL gives you colors that aren't multiplied by their transparency, and my blending expected ones that were. One line before the copy fixed it:",
+      "late": "**A new picture could arrive at a bad time.** If you change the language while the title is in pieces, the particles would suddenly have new homes. So I wait until they're back, and ask for another picture with `requestPaint()`.",
+      "tiny": "**Sometimes the title came out tiny.** The browser scales its picture to the canvas's own size in pixels, and mine was set a moment after the page was laid out. If the `paint` event came in between, the title was drawn at the wrong size. Now I compare the two sizes first and skip that picture when they don't match.",
+      "title": "What went wrong"
+    },
+    "references": {
+      "explainer": "[HTML-in-Canvas](https://github.com/WICG/html-in-canvas), the explainer",
+      "portfolio": "[Sarthak Pany's portfolio](https://sarthakpany.vercel.app/), where the idea of words circling a black hole comes from",
+      "title": "Further reading",
+      "trial": "[What changed during Chrome's trial](https://developer.chrome.com/blog/html-in-canvas-ot-changes)"
+    },
+    "title": {
+      "copies": "The usual answer is to keep two copies: the real text in the page, hidden, and a drawn one on the canvas. Then you have to keep them the same, in every language and at every width. I wanted to write the title once.",
+      "pixels": "Everything there is drawn with [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API), on a canvas. And a canvas is only pixels to the browser. If I drew the title there, a screen reader would have nothing to read, a search engine would find no heading, and the link above the title wouldn't be a link.",
+      "story": "Over the holidays I made [Gargantua](/experiments/gargantua), a story about two neutron stars that end up as a black hole. It opens with a title. When you scroll, the title comes apart, and its particles fall toward the stars and start to circle them.",
+      "title": "A title made of particles"
+    },
+    "without": {
+      "cost": "It looks about the same. But it's the two copies I was trying to avoid, and I have to work out fonts, letter spacing and text direction myself. With HTML-in-Canvas, the browser already knows all of that.",
+      "overlay": "So the page checks for it first. If it's missing, the real words lie on top of the canvas as normal text. I draw a copy of them with a [2D canvas](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D), word by word, at the places where the browser laid them out. When the story starts, the real words turn transparent and the particles take over.",
+      "support": "HTML-in-Canvas is on by default in the Chrome I use, version 159. Safari 26.6 doesn't have it, though WebKit [supports the idea](https://github.com/WebKit/standards-positions/issues/630). Mozilla [hasn't taken a position](https://github.com/mozilla/standards-positions/issues/1076), and one of its engineers argued against it there. The names have changed once already, so they may change again.",
+      "title": "Browsers without it"
+    }
+  }
+}

@@ -13,6 +13,7 @@ const TAGS = [
   'translation',
   'vite',
   'web_standards',
+  'webgl',
 ] as const;
 
 type Tag = (typeof TAGS)[number];

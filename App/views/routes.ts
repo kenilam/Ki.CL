@@ -16,6 +16,7 @@ import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constant
 import { TO as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
+import { TO as WEBGL_WORDS } from './blog/real-words-in-a-webgl-canvas/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
 import { PATH as COLOR_SWATCHES } from '@/views/experiments/color-swatches/constants';
@@ -173,7 +174,8 @@ type Post = {
     | 'gradient_text'
     | 'icon_variables'
     | 'search_form'
-    | 'spatial_css';
+    | 'spatial_css'
+    | 'webgl_words';
   /** The day of its last change a reader would notice, as `YYYY-MM-DD`. Written by hand with that change, and left out until there is one. */
   modified?: string;
   /** The day it was published, as `YYYY-MM-DD`. */
@@ -184,6 +186,12 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'webgl_words',
+    published: '2026-12-31',
+    tags: ['react', 'web_standards', 'webgl'],
+    to: WEBGL_WORDS,
+  },
   {
     context: 'gradient_text',
     published: '2026-12-31',
