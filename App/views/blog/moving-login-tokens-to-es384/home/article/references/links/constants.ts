@@ -1,3 +1,11 @@
-const LINKS = ['chrome', 'apple', 'mozilla', 'nsa'] as const;
+const LINKS = [
+  'article',
+  'chrome',
+  'apple',
+  'mozilla',
+  'nsa',
+  'statement',
+  'nist',
+] as const;
 
 export { LINKS };

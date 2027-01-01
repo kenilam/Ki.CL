@@ -8,15 +8,15 @@
       "title": "Changing the algorithm"
     },
     "checked": {
-      "deadline": "On March 15, 2027, [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Apple](https://github.com/apple/apple-root-program/blob/main/policy.md) plan to stop trusting certificate authorities whose keys use an elliptic curve called P-256. Certificate authorities issue the certificates behind `https`. If a site's certificate comes from one of those keys, people using Chrome will see a full-page warning instead of the site, so I wanted to know if mine was affected.",
+      "deadline": "This started with an article by Harsh N., [Your P-256 Keys Now Have a Deadline](https://medium.com/@navadiyaha/your-p-256-keys-now-have-a-deadline-1a4283f47516). It explains that on March 15, 2027, [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) will stop trusting certificate authorities whose keys use an elliptic curve called P-256. [Apple](https://github.com/apple/apple-root-program/blob/main/policy.md) plans to do the same. Certificate authorities issue the certificates behind `https`. If a site's certificate comes from one of those keys, people using Chrome will see a full-page warning instead of the site, so I wanted to know if mine was affected.",
       "look": "You can see the certificates a site uses, and the type of key in each one, with OpenSSL:",
       "safe": "My certificates are issued by Google and use RSA keys all the way up, so the change doesn't affect them. But certificates aren't the only thing my site signs, so I searched the code for other signing keys too.",
       "title": "Why I checked my keys"
     },
     "choice": {
-      "es384": "I chose ES384, which uses the P-384 curve. That's one of the two curves the NSA doesn't ask people to replace right away, and my complete token is only 308 characters.",
+      "es384": "I chose ES384, which uses the P-384 curve. That's one of the two curves the statement leaves off its list, and my complete token is only 308 characters.",
       "limit": "An ML-DSA-65 signature is over the limit by itself. ML-DSA-44 would fit, but it would add more than 3 KB to every request the browser sends to the API.",
-      "quantum": "The advisory's long-term goal is post-quantum cryptography, which means algorithms designed to stay secure even if someone builds a large quantum computer. For signatures, one of the standards is ML-DSA, and [jose](https://github.com/panva/jose), the library I use for tokens, already supports it.",
+      "quantum": "The agencies' long-term goal is post-quantum cryptography, which means algorithms designed to stay secure even if someone builds a large quantum computer. For signatures, one of the standards is ML-DSA, and [jose](https://github.com/panva/jose), the library I use for tokens, already supports it.",
       "size": "The problem is the size of its signatures. My token is stored in a cookie, and browsers limit a cookie to about 4 KB. This is how long each signature is once it's encoded in a token:",
       "sizes": {
         "ed25519": "Ed25519: 86 characters",
@@ -28,10 +28,10 @@
     },
     "downsides": {
       "intro": "ES384 isn't better than Ed25519 in every way, and for my site these are the costs:",
-      "outcome": "If speed and support matter most to you, ES256 is the easier choice, and it has no known practical attack either. I didn't pick it because it uses P-256, one of the curves the NSA is asking people to replace.",
+      "outcome": "If speed and support matter most to you today, ES256 is the easier choice. I didn't pick it because it uses P-256, which is on the same list as Ed25519.",
       "points": {
         "nonce": "**It needs a new random number for every signature.** If the same number is ever used twice with one key, anyone who sees both signatures can work out the private key. That's [how the PlayStation 3's signing key was recovered](https://en.wikipedia.org/wiki/PlayStation_3_homebrew). Ed25519 avoids this by calculating the number from the key and the message. Node uses OpenSSL, which [mixes the key and the message into the random number](https://github.com/openssl/openssl/blob/openssl-3.0.16/crypto/bn/bn_rand.c#L288) to protect against a bad one.",
-        "quantum": "**It isn't post-quantum.** A large enough quantum computer would break P-384 as well as P-256 and Ed25519. I expect to change the algorithm again one day.",
+        "quantum": "**It isn't post-quantum.** A large enough quantum computer would break P-384 as well as P-256 and Ed25519. NIST's new schedule deprecates P-384 after 2028 too, so I'll have to change the algorithm again.",
         "seed": "**Not everyone trusts the curve.** P-384 was generated from a number that [was never explained](https://safecurves.cr.yp.to/rigid.html), so some cryptographers prefer curves like the one behind Ed25519, where each choice has a published reason.",
         "size": "**It's bigger.** Each signature is 42 characters longer than before, and the browser sends it with every request.",
         "speed": "**It's slower.** I timed both with Node on my laptop. Checking an ES384 signature took about 0.35 ms, compared with 0.04 ms for Ed25519, and creating one took about 0.4 ms instead of 0.02 ms. I won't notice that on my site, but an API that checks thousands of tokens a second would.",
@@ -46,14 +46,17 @@
     },
     "references": {
       "apple": "[Apple Root Program Policy](https://github.com/apple/apple-root-program/blob/main/policy.md), which has Apple's dates",
+      "article": "[Your P-256 Keys Now Have a Deadline](https://medium.com/@navadiyaha/your-p-256-keys-now-have-a-deadline-1a4283f47516) by Harsh N., the article that led me to check my own keys",
       "chrome": "[Keeping HTTPS connections safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), on the Google blog",
       "mozilla": "[Mozilla's post-quantum transition](https://blog.mozilla.org/en/mozilla/post-quantum-transition/), on the Mozilla blog",
+      "nist": "[Accelerating Cryptographic Algorithm Transition Timelines](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition), NIST's new dates",
       "nsa": "[Immediate Actions to Push Toward Post-Quantum](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), the NSA's advisory",
+      "statement": "[Joint statement on post-quantum cryptography](https://www.nist.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography), from five US agencies",
       "title": "Further reading"
     },
     "replaced": {
-      "advisory": "The NSA published [an advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) in the same week. It's written for US national security systems, not personal sites, but it starts by asking people to look for algorithms that need to be replaced or strengthened. Its examples include EdDSA, the family that Ed25519 belongs to, and elliptic curves other than P-384 and P-521.",
-      "reason": "I haven't found a published attack on Ed25519, so this wasn't an emergency. I changed it because so much depends on that one key. If someone managed to work out the private key from the public one, they could create a valid token for any account whose id they knew. Tokens expire after 15 minutes, but that wouldn't help, because they could keep creating new ones.",
+      "advisory": "The same article explains that browsers aren't the only ones setting dates. On December 30, five US agencies published [a joint statement](https://www.nist.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) listing the algorithms to move away from first, and Ed25519 is on it, along with P-256. NIST, which sets the US standards for cryptography, [updated its schedule](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition) the same day: both are deprecated now, and can't be used for new signatures after 2027. Those dates are for US federal systems, not personal sites, but I'd rather not wait for them.",
+      "reason": "The agencies say AI labs have made mathematical discoveries that put some of these algorithms at risk, but the statement doesn't explain them. I haven't found a published attack on Ed25519 either, so this wasn't an emergency. I changed it because so much depends on that one key. If someone managed to work out the private key from the public one, they could create a valid token for any account whose id they knew. Tokens expire after 15 minutes, but that wouldn't help, because they could keep creating new ones.",
       "title": "Why I replaced Ed25519"
     },
     "shared": {
@@ -72,7 +75,7 @@
       "token": "When you open my site, it gives your browser an access token and stores it in a cookie. It's a [JSON Web Token](https://datatracker.ietf.org/doc/html/rfc7519) that contains an id for your account, or for an anonymous visitor if you haven't signed in. The browser sends it with every request, and that's how the API knows who is asking."
     },
     "yours": {
-      "search": "If you're checking a site for P-256, it's worth looking for other signing algorithms at the same time. Searching the code for `ES256`, `EdDSA`, `Ed25519` and `RS256` is a good start. A browser can warn people about a certificate it doesn't trust, but it can't tell them how your login tokens are signed.",
+      "search": "If you're checking a site for P-256, it's worth looking for other signing algorithms at the same time. Searching the code for `ES256`, `EdDSA`, `Ed25519` and `RS256` is a good start. [Harsh's article](https://medium.com/@navadiyaha/your-p-256-keys-now-have-a-deadline-1a4283f47516) also has two scripts that can help: one finds these keys in a project's files, and the other checks a site's certificates. A browser can warn people about a certificate it doesn't trust, but it can't tell them how your login tokens are signed.",
       "title": "Checking your own site"
     }
   },
