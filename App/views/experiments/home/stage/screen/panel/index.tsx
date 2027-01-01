@@ -46,6 +46,7 @@ const Panel: React.FunctionComponent = () => {
         // These plates are dark in both themes, as on their own pages.
         {
           'kicl--theme--dark':
+            experiment.plate === 'gargantua' ||
             experiment.plate === 'image-agent' ||
             experiment.plate === 'kinetic-light',
         },

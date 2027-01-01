@@ -1,4 +1,5 @@
 export { Preview as DaylightPreview } from '@/views/experiments/daylight/preview';
+export { Preview as GargantuaPreview } from '@/views/experiments/gargantua/preview';
 export { Backdrop as ImageAgentBackdrop } from '@/views/experiments/image-agent/context';
 export { Preview as KineticLightPreview } from '@/views/experiments/kinetic-light/preview';
 export { Preview as MusicVisualiserPreview } from '@/views/experiments/music-visualiser/preview';

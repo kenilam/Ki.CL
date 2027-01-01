@@ -33,6 +33,11 @@
         "./@mf-types/daylight/*",
         "./@mf-types/daylight/compiled-types/Client/src/*"
       ],
+      "gargantua": ["./@mf-types/gargantua"],
+      "gargantua/*": [
+        "./@mf-types/gargantua/*",
+        "./@mf-types/gargantua/compiled-types/Client/src/*"
+      ],
       "arm": ["./@mf-types/arm"],
       "arm/*": [
         "./@mf-types/arm/*",
