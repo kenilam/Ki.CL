@@ -16,6 +16,7 @@ import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constant
 import { TO as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
+import { TO as LOGIN_TOKENS } from './blog/moving-login-tokens-to-es384/constants';
 import { TO as HTML_IN_CANVAS } from './blog/html-in-canvas/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
 import { PATH as EXPERIMENTS_PATH } from '@/views/experiments/constants';
@@ -173,6 +174,7 @@ type Post = {
     | 'anchor_positioning'
     | 'gradient_text'
     | 'icon_variables'
+    | 'login_tokens'
     | 'search_form'
     | 'spatial_css'
     | 'html_in_canvas';
@@ -186,6 +188,12 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'login_tokens',
+    published: '2026-12-31',
+    tags: ['security'],
+    to: LOGIN_TOKENS,
+  },
   {
     context: 'html_in_canvas',
     published: '2026-12-31',

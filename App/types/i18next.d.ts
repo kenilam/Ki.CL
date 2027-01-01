@@ -14,6 +14,7 @@ import type gradientText from '@/locales/en-US/gradient-text.json';
 import type home from '@/locales/en-US/home.json';
 import type iconVariables from '@/locales/en-US/icon-variables.json';
 import type imageAgent from '@/locales/en-US/image-agent.json';
+import type loginTokens from '@/locales/en-US/login-tokens.json';
 import type internationalisation from '@/locales/en-US/internationalisation.json';
 import type mcp from '@/locales/en-US/mcp.json';
 import type me from '@/locales/en-US/me.json';
@@ -53,6 +54,7 @@ declare module 'i18next' {
       'gradient-text': typeof gradientText;
       'html-in-canvas': typeof htmlInCanvas;
       home: typeof home;
+      'login-tokens': typeof loginTokens;
       'icon-variables': typeof iconVariables;
       'image-agent': typeof imageAgent;
       internationalisation: typeof internationalisation;
