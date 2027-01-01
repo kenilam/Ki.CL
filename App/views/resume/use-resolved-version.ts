@@ -10,7 +10,7 @@ const useResolvedVersion = (slug?: string) => {
   const translations = {
     common: useTranslation(),
     // The projects name experiments, nested from each one's own words.
-    resume: useTranslation(['resume', 'arm', 'image-agent', 'tree-of-life']),
+    resume: useTranslation(['resume', 'arm', 'gargantua', 'image-agent']),
   };
 
   const found = findVersion(slug);

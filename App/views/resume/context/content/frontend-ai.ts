@@ -53,7 +53,7 @@ const FRONTEND_AI: Version = {
     intro: 'projects.intro',
     items: [
       'projects.items.image',
-      'projects.items.tree',
+      'projects.items.gargantua',
       'projects.items.writing',
       'projects.items.factory_arm',
       'projects.items.ki',

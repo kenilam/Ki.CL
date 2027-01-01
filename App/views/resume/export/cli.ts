@@ -177,7 +177,7 @@ const THEIRS = [
 const theirs = new Map<string, string>();
 
 /**
- * `tree-of-life:experiment` is in that namespace's file, and another unit's
+ * `image-agent:experiment` is in that namespace's file, and another unit's
  * word is what the site gave. Anything else is the resume's.
  */
 const read = (key: string) => {
