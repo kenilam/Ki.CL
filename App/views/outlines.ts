@@ -21,6 +21,8 @@ import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/con
 import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
 import { TO as SEARCH_FORM_TO } from './blog/let-the-browser-run-your-search-form/constants';
 import { OUTLINE as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/outline';
+import { TO as EMPTY_CACHE_TO } from './blog/stale-while-revalidate-with-an-empty-cache/constants';
+import { OUTLINE as EMPTY_CACHE } from './blog/stale-while-revalidate-with-an-empty-cache/outline';
 import { TO as LOGIN_TOKENS_TO } from './blog/moving-login-tokens-to-es384/constants';
 import { OUTLINE as LOGIN_TOKENS } from './blog/moving-login-tokens-to-es384/outline';
 import { TO as HTML_IN_CANVAS_TO } from './blog/html-in-canvas/constants';
@@ -57,6 +59,7 @@ const OUTLINES = new Map<
   ],
   [GRADIENT_TEXT_TO, { namespace: 'gradient-text', outline: GRADIENT_TEXT }],
   [ICON_VARIABLES_TO, { namespace: 'icon-variables', outline: ICON_VARIABLES }],
+  [EMPTY_CACHE_TO, { namespace: 'empty-cache', outline: EMPTY_CACHE }],
   [LOGIN_TOKENS_TO, { namespace: 'login-tokens', outline: LOGIN_TOKENS }],
   [SEARCH_FORM_TO, { namespace: 'search-form', outline: SEARCH_FORM }],
   [SPATIAL_CSS_TO, { namespace: 'spatial-css', outline: SPATIAL_CSS }],

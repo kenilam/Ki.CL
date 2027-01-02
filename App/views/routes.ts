@@ -16,6 +16,7 @@ import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constant
 import { TO as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
+import { TO as EMPTY_CACHE } from './blog/stale-while-revalidate-with-an-empty-cache/constants';
 import { TO as LOGIN_TOKENS } from './blog/moving-login-tokens-to-es384/constants';
 import { TO as HTML_IN_CANVAS } from './blog/html-in-canvas/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
@@ -177,7 +178,8 @@ type Post = {
     | 'login_tokens'
     | 'search_form'
     | 'spatial_css'
-    | 'html_in_canvas';
+    | 'html_in_canvas'
+    | 'empty_cache';
   /** The day of its last change a reader would notice, as `YYYY-MM-DD`. Written by hand with that change, and left out until there is one. */
   modified?: string;
   /** The day it was published, as `YYYY-MM-DD`. */
@@ -188,6 +190,12 @@ type Post = {
 
 /** Newest first. */
 const POSTS: readonly Post[] = [
+  {
+    context: 'empty_cache',
+    published: '2027-01-02',
+    tags: ['caching', 'web_standards'],
+    to: EMPTY_CACHE,
+  },
   {
     context: 'login_tokens',
     published: '2026-12-31',

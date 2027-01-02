@@ -10,6 +10,7 @@ import type architecture from '@/locales/en-US/architecture.json';
 import type blog from '@/locales/en-US/blog.json';
 import type common from '@/locales/en-US/common.json';
 import type experiments from '@/locales/en-US/experiments.json';
+import type emptyCache from '@/locales/en-US/empty-cache.json';
 import type gradientText from '@/locales/en-US/gradient-text.json';
 import type home from '@/locales/en-US/home.json';
 import type iconVariables from '@/locales/en-US/icon-variables.json';
@@ -51,6 +52,7 @@ declare module 'i18next' {
       daylight: { description: string; experiment: string; summary: string };
       experiments: typeof experiments;
       gargantua: { description: string; experiment: string; summary: string };
+      'empty-cache': typeof emptyCache;
       'gradient-text': typeof gradientText;
       'html-in-canvas': typeof htmlInCanvas;
       home: typeof home;
