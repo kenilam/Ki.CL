@@ -8,10 +8,7 @@ import { useDisc } from './use-disc';
 import { useFill } from './use-fill';
 
 // Constants
-import {
-  DISC,
-  type LAYERS,
-} from '@/views/blog/stale-while-revalidate-with-an-empty-cache/home/scene/layers/constants';
+import type { LAYERS } from '@/views/blog/stale-while-revalidate-with-an-empty-cache/home/scene/layers/constants';
 
 type Props = (typeof LAYERS)[number];
 
