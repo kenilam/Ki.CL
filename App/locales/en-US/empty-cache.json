@@ -1,0 +1,69 @@
+{
+  "article": {
+    "empty": {
+      "first": "The first request for a key gets the fallback. `refresh` has only just started, so the real answer arrives too late for that request.",
+      "restart": "A cache in memory is empty again every time the server restarts. This can happen after each deploy, for every key and on every instance of the server.",
+      "title": "When the cache is empty"
+    },
+    "example": {
+      "found": "I found the problem while loading pages in other languages with [headless Chrome](https://developer.chrome.com/docs/automation-and-testing/headless). A few of them came back in English, and when I loaded them again they were translated.",
+      "languages": "This site is available in 20 languages. The translations come from another service, and the server caches them by the [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header that each browser sends. The fallback is English.",
+      "readers": "In a normal browser you wouldn't notice, because the app draws the page again in your language when it starts. But [readers that don't run JavaScript](/blog/ai-optimization) only get what the server sends.",
+      "title": "What happened on my site"
+    },
+    "failed": {
+      "down": "When the service is down, the code above waits on every request for that key. You could avoid that by caching the fallback:",
+      "mine": "I did something similar in my first fix, and it caused another bug. When the translations didn't arrive in time, I saved English as the language for that header. The server then treated it like any other English header, and on a busy server the page could stay in English long after the service was working again.",
+      "retry": "For the next minute, send the fallback for those keys without waiting. Then ask the service again. My server works this way now.",
+      "separate": "Instead, keep the keys that failed in a separate map, with the time:",
+      "title": "Don't cache the fallback"
+    },
+    "headers": {
+      "same": "The fallback can also be stored by the browser or a [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN). My Markdown pages were sent with the same headers whether they were translated or not:",
+      "store": "To prevent it, send the fallback with [`Cache-Control: no-store`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#no-store). I chose not to do that on my site, so an English page sent as a fallback can still be stored for an hour.",
+      "title": "Check the HTTP headers",
+      "vary": "These headers let a cache keep a page for an hour, and [`Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) gives each `Accept-Language` its own copy. So the English page could have been stored as the Russian one. I don't know if that ever happened."
+    },
+    "pattern": {
+      "cache": "A server often caches the answers from a slower service, so it doesn't have to ask every time. With [`stale-while-revalidate`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#stale-while-revalidate), it sends the copy it has and gets a newer one in the background. The name comes from an HTTP header, but you can do the same in your own code:",
+      "fallback": "`fallback` is what you send when the key isn't in the cache yet, such as a default price or the English version of a page.",
+      "title": "What stale-while-revalidate does"
+    },
+    "references": {
+      "cache": "[Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) on MDN",
+      "race": "[Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race) on MDN",
+      "stale": "[RFC 5861](https://datatracker.ietf.org/doc/html/rfc5861), which defines `stale-while-revalidate`",
+      "title": "Further reading",
+      "vary": "[Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) on MDN"
+    },
+    "reproduce": {
+      "header": "On my site the key is the whole header, so I made one up. `ru;q=0.731` asks for Russian, the same as `ru`, but the server had never seen it:",
+      "key": "Loading the same page again doesn't show the problem, because the first request has already filled the cache. You need a key that isn't in the cache, or a server that has just restarted.",
+      "local": "For this post I ran the old code again, with a test service that takes 400 ms to answer:",
+      "production": "The first response was in English. I ran the same command a few seconds later and got Russian.",
+      "status": "Both responses had status 200, so monitoring that only looks for errors wouldn't catch it.",
+      "times": {
+        "first": "First request: English, in 3 ms",
+        "second": "Second request: Russian, in 2 ms"
+      },
+      "title": "How to reproduce it"
+    },
+    "wait": {
+      "load": "`load` asks the service and stores the answer in the cache. It has to catch its own errors, so that a failed request gets the fallback. [`Promise.race()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race) stops waiting after three seconds if the service is slow.",
+      "measured": "On my site, with the same test service, the first request now takes about 420 ms and comes back in Russian. The second takes 3 ms.",
+      "missing": "If the key isn't in the cache, wait for the service before you respond. Requests for a key that is in the cache still get the stored copy right away:",
+      "title": "Wait for the first answer",
+      "together": "If several requests ask for the same new key at the same time, let them share one `load`, so the service is only asked once."
+    },
+    "yours": {
+      "intro": "These steps show what your server sends when the cache is empty:",
+      "steps": {
+        "read": "Look at the first response, including its headers.",
+        "restart": "Restart the server, or use a key it hasn't seen.",
+        "start": "Start the service again, wait for the retry, and check that the key gets its real answer.",
+        "stop": "Stop the service and request another new key."
+      },
+      "title": "Test your own cache"
+    }
+  }
+}
