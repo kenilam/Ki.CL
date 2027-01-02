@@ -6,6 +6,7 @@ const CLASS_NAME = 'kicl--views--blog';
 const TAGS = [
   'ai',
   'analytics',
+  'caching',
   'css',
   'privacy',
   'react',

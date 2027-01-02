@@ -16,7 +16,7 @@ import { TO as ANCHOR_POSITIONING } from './blog/css-anchor-positioning/constant
 import { TO as GRADIENT_TEXT } from './blog/gradient-text-over-a-canvas/constants';
 import { TO as ICON_VARIABLES } from './blog/react-icons-as-css-variables/constants';
 import { TO as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/constants';
-import { TO as FIRST_REQUEST } from './blog/why-the-first-request-came-back-in-english/constants';
+import { TO as FIRST_REQUEST } from './blog/the-bug-only-the-first-request-sees/constants';
 import { TO as LOGIN_TOKENS } from './blog/moving-login-tokens-to-es384/constants';
 import { TO as HTML_IN_CANVAS } from './blog/html-in-canvas/constants';
 import { TO as SPATIAL_CSS } from './blog/spatial-css-on-visionos/constants';
@@ -193,7 +193,7 @@ const POSTS: readonly Post[] = [
   {
     context: 'first_request',
     published: '2027-01-02',
-    tags: ['seo', 'translation', 'web_standards'],
+    tags: ['caching', 'web_standards'],
     to: FIRST_REQUEST,
   },
   {

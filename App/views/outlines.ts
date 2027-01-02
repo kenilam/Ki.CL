@@ -21,8 +21,8 @@ import { TO as ICON_VARIABLES_TO } from './blog/react-icons-as-css-variables/con
 import { OUTLINE as ICON_VARIABLES } from './blog/react-icons-as-css-variables/outline';
 import { TO as SEARCH_FORM_TO } from './blog/let-the-browser-run-your-search-form/constants';
 import { OUTLINE as SEARCH_FORM } from './blog/let-the-browser-run-your-search-form/outline';
-import { TO as FIRST_REQUEST_TO } from './blog/why-the-first-request-came-back-in-english/constants';
-import { OUTLINE as FIRST_REQUEST } from './blog/why-the-first-request-came-back-in-english/outline';
+import { TO as FIRST_REQUEST_TO } from './blog/the-bug-only-the-first-request-sees/constants';
+import { OUTLINE as FIRST_REQUEST } from './blog/the-bug-only-the-first-request-sees/outline';
 import { TO as LOGIN_TOKENS_TO } from './blog/moving-login-tokens-to-es384/constants';
 import { OUTLINE as LOGIN_TOKENS } from './blog/moving-login-tokens-to-es384/outline';
 import { TO as HTML_IN_CANVAS_TO } from './blog/html-in-canvas/constants';
