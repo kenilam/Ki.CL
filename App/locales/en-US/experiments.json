@@ -1,7 +1,6 @@
 {
   "action_open_title": ": {{title}}",
-  "action_share": "Share this page",
-  "message_more": "More are in the making.",
   "number": "No. {{number}}",
-  "title_more": "Come back soon."
+  "title_about": "More about me",
+  "title_inspiration": "Made from things that inspired me"
 }

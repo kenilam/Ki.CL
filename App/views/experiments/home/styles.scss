@@ -1,7 +1,23 @@
 /*
- * Shared tokens for the index. The partials (Stage, Screen, More) read
- * these; each styles its own elements in its own file.
+ * Depth: a part that sets `--travel` drifts against the scroll while it crosses the window, and is in its own place at
+ * the middle. A positive travel starts low and ends high, so the part passes faster than the page. A negative one
+ * passes slower.
  */
-:root {
-  --kicl--views--experiments__home--screen: 100dvb;
+@keyframes kicl--views--experiments__home--drift {
+  from {
+    translate: 0 var(--kicl--views--experiments__home--travel);
+  }
+
+  to {
+    translate: 0 calc(var(--kicl--views--experiments__home--travel) * -1);
+  }
+}
+
+.kicl--views--experiments__home__drift {
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: kicl--views--experiments__home--drift linear both;
+      animation-timeline: view();
+    }
+  }
 }

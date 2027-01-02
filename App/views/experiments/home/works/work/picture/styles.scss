@@ -1,0 +1,18 @@
+// Arrives low and too tall, and snaps into shape.
+.kicl--views--experiments__home__works__work__picture {
+  --kicl--views--experiments__home--travel: -4dvb;
+
+  // The whole picture is the link, so no live drawing takes the press or the swipe.
+  > * {
+    pointer-events: none;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transform-origin: top;
+    transition: transform 0.75s var(--kicl-ease-cubic-out);
+
+    &:not(.is-arrived) {
+      transform: translateY(10dvb) scaleY(1.6);
+    }
+  }
+}

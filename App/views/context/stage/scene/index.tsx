@@ -1,24 +1,29 @@
-import React from 'react';
+import React, { Suspense, useState } from 'react';
 
 import classNames from 'classnames';
 
-import { useResponsive } from 'design/hooks';
-
-import { Canvas } from '@/three';
-
-import { Effects, Pause, Studio, Voxels } from '@/views/context';
-
 import { useStageContext } from '@/views/context/stage/context';
-import { Debris } from './debris';
-import { Drive } from './drive';
-import { Rig } from './rig';
-import { Settle } from './settle';
+const Cubes = React.lazy(async () => {
+  const { Cubes } = await import('./cubes');
+
+  return { default: Cubes };
+});
+
+const Rods = React.lazy(async () => {
+  const { Rods } = await import('./rods');
+
+  return { default: Rods };
+});
 
 const CLASS_NAME = 'kicl--views--stage';
 
 const Scene: React.FunctionComponent = () => {
-  const { prefersReducedMotion: still } = useResponsive();
+  const [isMissing, setMissing] = useState(false);
   const { node } = useStageContext();
+
+  const miss = () => {
+    setMissing(true);
+  };
 
   return (
     <div
@@ -40,37 +45,9 @@ const Scene: React.FunctionComponent = () => {
         )}
         ref={node}
       />
-      <Canvas
-        camera={{ fov: 30, position: [0, 0, 19] }}
-        className={classNames(
-          'kicl-block-size-full',
-          'kicl-inline-size-full',
-          'kicl-inset-0',
-          'kicl-position-absolute'
-        )}
-        dpr={[1, 1.25]}
-        frameloop={still ? 'demand' : 'always'}
-        gl={{ antialias: true }}
-        shadows
-      >
-        <Drive>
-          <Rig>
-            <Studio />
-            <Voxels />
-          </Rig>
-          <Debris />
-          <Effects />
-          <Pause />
-          <Settle />
-        </Drive>
-      </Canvas>
-      <div
-        className={classNames(
-          'kicl-inset-0',
-          'kicl-position-absolute',
-          'kicl-tone-clamp'
-        )}
-      />
+      <Suspense fallback={null}>
+        {isMissing ? <Cubes /> : <Rods onMissing={miss} />}
+      </Suspense>
     </div>
   );
 };

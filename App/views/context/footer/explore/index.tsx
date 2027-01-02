@@ -13,8 +13,24 @@ import { Title } from './title';
 
 import { CLASS_NAME } from './constants';
 
-const Explore: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+type Lead = {
+  label: string;
+  title: string;
+  to: string;
+};
+
+type Props = { lead?: Lead };
+
+const Explore: React.FunctionComponent<Props> = ({ lead }) => {
+  const translations = {
+    common: useTranslation(),
+    home: useTranslation('home'),
+  };
+  const { label, title, to } = lead ?? {
+    label: translations.common.t('experiments'),
+    title: translations.home.t('explore'),
+    to: PAGES.experiments,
+  };
   const inverse = useInverse();
 
   return (
@@ -31,7 +47,7 @@ const Explore: React.FunctionComponent = () => {
       <Layout autoFlow='row' gap='normal'>
         <HyperLink
           className={classNames('kicl-display-grid', 'kicl-inline-size-full')}
-          to={PAGES.experiments}
+          to={to}
           unstyled
         >
           <Text
@@ -43,13 +59,13 @@ const Explore: React.FunctionComponent = () => {
             lookLike='small'
             variant='secondary'
           >
-            {t('experiments')}
+            {label}
           </Text>
-          <Title />
+          <Title>{title}</Title>
         </HyperLink>
       </Layout>
     </section>
   );
 };
 
-export { Explore };
+export { Explore, type Lead };

@@ -1,0 +1,16 @@
+// Reaches up over the picture's edge.
+.kicl--views--experiments__home__works__work__words.is-below {
+  margin-block-start: calc(var(--kicl-gutter-wide) * -1);
+}
+
+// Arrives low and too tall, like the picture, and settles.
+.kicl--views--experiments__home__works__work__words {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transform-origin: top;
+    transition: transform 0.75s var(--kicl-ease-cubic-out);
+
+    &:not(.is-arrived) {
+      transform: translateY(10dvb) scaleY(1.6);
+    }
+  }
+}

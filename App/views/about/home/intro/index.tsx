@@ -5,9 +5,6 @@ import classNames from 'classnames';
 import { Layout, Spinner } from 'design/components';
 import { useResponsive } from 'design/hooks';
 
-import { useMoment } from '@/views/use-moment';
-
-import { OPENING } from '@/views/constants';
 import { TITLE_ID } from './constants';
 
 const VERSIONS = {
@@ -35,7 +32,6 @@ const WIDTHS = {
 
 const Intro: React.FunctionComponent = () => {
   const { isNarrow, isWider } = useResponsive();
-  const ref = useMoment<HTMLElement>(OPENING);
 
   const Version = VERSIONS[isNarrow ? 'narrow' : WIDTHS[String(isWider)]];
 
@@ -50,7 +46,6 @@ const Intro: React.FunctionComponent = () => {
           'kicl-scroll-leave',
           'kicl-scroll-snap-align-start'
         )}
-        ref={ref}
       >
         <Suspense fallback={<Spinner position='inline' />}>
           <Version />

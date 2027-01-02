@@ -1,0 +1,6 @@
+// Leans with the scroll's speed, which `useSpeed` writes on the list.
+.kicl--views--experiments__home__works__work {
+  transform: skewY(
+    calc(var(--kicl--views--experiments__home__works--speed, 0) * 8deg)
+  );
+}
