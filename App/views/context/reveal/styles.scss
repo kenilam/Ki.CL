@@ -1,37 +1,33 @@
 /*
  * At rest it has no `translate`, unlike the component's own. A moved page is a layer of its own, where a gradient title
  * can't blend with the graphic and shows its box. While it moves, the whole page blends instead, as the title does.
- */
-.kicl--views--reveal {
-  translate: none;
-
-  /* The component's own distance, not the shared one, which every slide inside the page would take as well. */
-  &:not([data-animation-in]) {
-    translate: 0 5rem;
-  }
-
-  /* Only once it is let in: an animation on the class alone would start, and end, while the graphic still loads. */
-  &[data-animation-in] {
-    @media screen and (prefers-reduced-motion: no-preference) {
-      animation: kicl--views--reveal--blend
-        var(--kicl--components--animation--transition-duration)
-        var(--kicl--components--animation--transition-delay) backwards;
-    }
-  }
-}
-
-@keyframes kicl--views--reveal--blend {
-  from,
-  to {
-    mix-blend-mode: var(--kicl--components--heading--page-blend);
-  }
-}
-
-/*
- * Snapping would follow the page while it is low, and leave it scrolled. It comes back once the page is in place, which
- * takes two seconds at most. `!important` because the utility that turns it on is in a later layer.
+ *
+ * On screen only. This layer is above the component's print styles, so a page printed while it waits would start low on
+ * the paper and could run on to another sheet.
  */
 @media screen {
+  .kicl--views--reveal {
+    translate: none;
+
+    /* The component's own distance, not the shared one, which every slide inside the page would take as well. */
+    &:not([data-animation-in]) {
+      translate: 0 5rem;
+    }
+
+    /* Only once it is let in: an animation on the class alone would start, and end, while the graphic still loads. */
+    &[data-animation-in] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: kicl--views--reveal--blend
+          var(--kicl--components--animation--transition-duration)
+          var(--kicl--components--animation--transition-delay) backwards;
+      }
+    }
+  }
+
+  /*
+   * Snapping would follow the page while it is low, and leave it scrolled. It comes back once the page is in place,
+   * which takes two seconds at most. `!important` because the utility that turns it on is in a later layer.
+   */
   :root:has(.kicl--views--reveal) {
     transition: scroll-snap-type 0s 2s allow-discrete;
   }
@@ -39,5 +35,12 @@
   :root:has(.kicl--views--reveal:not([data-animation-in])) {
     scroll-snap-type: none !important;
     transition: none;
+  }
+}
+
+@keyframes kicl--views--reveal--blend {
+  from,
+  to {
+    mix-blend-mode: var(--kicl--components--heading--page-blend);
   }
 }
