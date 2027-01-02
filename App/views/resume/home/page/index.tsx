@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Footer, Menu, Stage, Top } from '@/views/context';
+import { Footer, Menu, Top } from '@/views/context';
 
 import { MASTER } from '@/views/resume/context';
 import { useResumeHomeContext } from '@/views/resume/home/context';
@@ -18,7 +18,6 @@ const Page: React.FunctionComponent = () => {
       {version.slug !== MASTER.slug ? (
         <meta content='noindex' name='robots' />
       ) : null}
-      <Stage />
       <Article />
       <Footer>
         <Menu />

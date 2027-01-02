@@ -9,6 +9,8 @@ import { Background } from 'design/widgets';
 import { TITLE_ID } from '@/views/home/hero/constants';
 import { useInverse } from '@/views/use-inverse';
 
+import { useHeroContext } from '@/views/home/hero/context';
+
 import { useAdvance } from './use-advance';
 
 // Context
@@ -16,7 +18,8 @@ import { DocumentTitle } from '@/views/context';
 
 const Title: React.FunctionComponent = () => {
   const { t } = useTranslation('home');
-  const { header, heading } = useAdvance();
+  const { ready } = useHeroContext();
+  const { header, heading } = useAdvance({ ready });
   const inverse = useInverse();
 
   return (
@@ -37,7 +40,9 @@ const Title: React.FunctionComponent = () => {
             'kicl-padding-block-extreme',
             'kicl-scroll-exit-trail'
           )}
+          hold
           id={TITLE_ID}
+          in={ready}
           is='h1'
           lookLike='display'
           media={<Background className={inverse} />}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useResponsive } from 'design/hooks';
 
+import type { useHeroContext } from '@/views/home/hero/context';
 import { getRest } from '@/views/home/hero/rest';
 
 import { glide } from './glide';
@@ -10,7 +11,10 @@ const WAIT = 600;
 
 const INTERRUPTIONS = ['keydown', 'touchmove', 'wheel'] as const;
 
-const useAdvance = () => {
+type Options = Pick<ReturnType<typeof useHeroContext>, 'ready'>;
+
+/** Once the page is in and its words have played, it scrolls on to the mark. */
+const useAdvance = ({ ready }: Options) => {
   const header = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const { prefersReducedMotion } = useResponsive();
@@ -18,7 +22,7 @@ const useAdvance = () => {
   useEffect(() => {
     const [outer, inner] = [header.current, heading.current];
 
-    if (prefersReducedMotion || !outer || !inner) {
+    if (!ready || prefersReducedMotion || !outer || !inner) {
       return;
     }
 
@@ -63,7 +67,7 @@ const useAdvance = () => {
     void advance();
 
     return interrupt;
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, ready]);
 
   return { header, heading };
 };

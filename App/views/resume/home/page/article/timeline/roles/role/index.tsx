@@ -1,16 +1,13 @@
-import React, { Suspense, useDeferredValue } from 'react';
+import React, { Suspense, useDeferredValue, useRef } from 'react';
 
 import classNames from 'classnames';
 
 import { ListItem, Spinner } from 'design/components';
 import { useResponsive } from 'design/hooks';
 
-import { useMoment } from '@/views/use-moment';
 import { useSnap } from '@/views/use-snap';
 
 import type { Resolved } from '@/views/resume/context';
-
-import { MOMENTS } from '@/views/resume/constants';
 
 type Props = Pick<Resolved['experience'][number], 'id'>;
 
@@ -29,7 +26,7 @@ const VERSIONS = {
 
 const Role: React.FunctionComponent<Props> = ({ id }) => {
   const { isNarrow } = useResponsive();
-  const ref = useMoment<HTMLLIElement>(MOMENTS[id]);
+  const ref = useRef<HTMLLIElement>(null);
   const snap = useSnap(ref);
 
   const narrow = useDeferredValue(String(isNarrow));

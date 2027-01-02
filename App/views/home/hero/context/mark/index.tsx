@@ -1,19 +1,32 @@
-import React from 'react';
+import React, { Suspense, useState } from 'react';
 
 import classNames from 'classnames';
 
-import { useResponsive } from 'design/hooks';
-
-import { Canvas } from '@/three';
-
-import { Effects, Pause, Studio, Voxels } from '@/views/context';
-
-import { Drive } from './drive';
+import { useHeroContext } from '@/views/home/hero/context';
 
 import { CLASS_NAME } from './constants';
 
+const Blob = React.lazy(async () => {
+  const { Blob } = await import('./blob');
+
+  return { default: Blob };
+});
+
+const Cubes = React.lazy(async () => {
+  const { Cubes } = await import('./cubes');
+
+  return { default: Cubes };
+});
+
 const Mark: React.FunctionComponent = () => {
-  const { prefersReducedMotion: still } = useResponsive();
+  const [isMissing, setMissing] = useState(false);
+
+  const { settle } = useHeroContext();
+
+  const miss = () => {
+    settle();
+    setMissing(true);
+  };
 
   return (
     <div
@@ -28,26 +41,9 @@ const Mark: React.FunctionComponent = () => {
         'kicl-position-relative'
       )}
     >
-      <Canvas
-        camera={{ fov: 30, position: [0, 0, 19] }}
-        className={classNames(
-          'kicl-block-size-full',
-          'kicl-inline-size-full',
-          'kicl-inset-0',
-          'kicl-position-absolute'
-        )}
-        dpr={[1, 2]}
-        frameloop={still ? 'demand' : 'always'}
-        gl={{ antialias: true }}
-        shadows
-      >
-        <Drive>
-          <Studio />
-          <Voxels />
-          <Effects />
-          <Pause />
-        </Drive>
-      </Canvas>
+      <Suspense fallback={null}>
+        {isMissing ? <Cubes /> : <Blob onDrawn={settle} onMissing={miss} />}
+      </Suspense>
     </div>
   );
 };

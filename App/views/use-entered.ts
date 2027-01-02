@@ -1,8 +1,8 @@
 import { useInView, useResponsive } from 'design/hooks';
 
-const useEntered = () => {
+const useEntered = <Element extends HTMLElement = HTMLHeadingElement>() => {
   const { prefersReducedMotion } = useResponsive();
-  const { inView, ref } = useInView<HTMLHeadingElement>({
+  const { inView, ref } = useInView<Element>({
     once: true,
     rootMargin: '0px 0px -35% 0px',
   });

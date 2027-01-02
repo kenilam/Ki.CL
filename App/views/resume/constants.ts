@@ -26,18 +26,7 @@ const FILE = `/assets/static/${OBJECT}`;
  */
 const PHONE_KEY = 'kicl-resume-phone';
 
-/** The mark behind each row: the employer's two letters, or About's web shape for the earlier work. */
-const MOMENTS = {
-  apple: 'apple',
-  earlier: 'web',
-  ebay: 'ebay',
-  indeed: 'indeed',
-  rakuten: 'rakuten',
-  retail: 'apple',
-  tesla: 'tesla',
-} as const;
-
 // A tailored version's segment, matched against its `slug`.
 const PARAM = 'slug';
 
-export { CLASS_NAME, FILE, MOMENTS, OBJECT, PARAM, PATH, PHONE_KEY };
+export { CLASS_NAME, FILE, OBJECT, PARAM, PATH, PHONE_KEY };

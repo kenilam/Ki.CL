@@ -10,41 +10,59 @@ import { Heading, Layout, ScrollIndicator } from 'design/components';
 import { useTranslation } from 'design/hooks';
 
 // Partials
-import { More } from './more';
-import { Stage } from './stage';
+import { Background } from './background';
+import { Inspiration } from './inspiration';
+import { Works } from './works';
 
 // Styles
 import './styles.scss';
 
 // Constants
+import { PAGES } from '@/views/routes';
 import { CLASS_NAME } from './constants';
 
 // Context
-import { DocumentTitle } from '@/views/context';
+import { HomeProvider } from './context';
+import { DocumentTitle, Footer, Menu } from '@/views/context';
 
-/**
- * The experiments index: a pinned stage of full-screen panels, then a
- * closing section in normal flow.
- */
+/** The experiments index, in normal flow: where the ideas come from, every experiment, then who made them. */
 const Contents: React.FunctionComponent = () => {
-  const { t } = useTranslation();
+  const translations = {
+    common: useTranslation(),
+    experiments: useTranslation('experiments'),
+  };
   const titleId = useId();
 
   return (
-    <Layout gap='none' justifyItems='stretch'>
-      <section
-        aria-labelledby={titleId}
-        className={classNames(CLASS_NAME, 'kicl-inline-size-full')}
+    <HomeProvider>
+      <ScrollIndicator />
+      <Background>
+        <Layout gap='none' justifyItems='stretch'>
+          <section
+            aria-labelledby={titleId}
+            className={classNames(CLASS_NAME, 'kicl-inline-size-full')}
+          >
+            <DocumentTitle>
+              {translations.common.t('experiments')}
+            </DocumentTitle>
+            <Heading className='kicl-hidden' id={titleId}>
+              {translations.common.t('experiments')}
+            </Heading>
+            <Inspiration />
+            <Works />
+          </section>
+        </Layout>
+      </Background>
+      <Footer
+        lead={{
+          label: translations.common.t('about'),
+          title: translations.experiments.t('title', { context: 'about' }),
+          to: PAGES.about,
+        }}
       >
-        <DocumentTitle>{t('experiments')}</DocumentTitle>
-        <Heading className='kicl-hidden' id={titleId}>
-          {t('experiments')}
-        </Heading>
-        <ScrollIndicator />
-        <Stage />
-        <More />
-      </section>
-    </Layout>
+        <Menu />
+      </Footer>
+    </HomeProvider>
   );
 };
 

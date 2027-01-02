@@ -3,7 +3,6 @@ import React from 'react';
 import * as Tb from 'react-icons/tb';
 
 import { Animated, Animation } from 'design/components';
-import { useTranslation } from 'design/hooks';
 
 import './styles.scss';
 
@@ -11,9 +10,9 @@ import { CLASS_NAME as EXPLORE } from '@/views/context/footer/explore/constants'
 
 const CLASS_NAME = `${EXPLORE}__title__reveal`;
 
-const Reveal: React.FunctionComponent = () => {
-  const { t } = useTranslation('home');
+type Props = { children: string };
 
+const Reveal: React.FunctionComponent<Props> = ({ children }) => {
   return (
     <>
       <Animated.Text
@@ -23,7 +22,7 @@ const Reveal: React.FunctionComponent = () => {
         property='slide-from-left'
         unstyled
       >
-        {t('explore')}
+        {children}
       </Animated.Text>
       <Animation
         className={CLASS_NAME}

@@ -2,6 +2,7 @@ import React from 'react';
 
 import classNames from 'classnames';
 
+import { Stage } from '@/views/context';
 import { fingerprint } from '@/views/resume/context';
 import { useResumeHomeContext } from '@/views/resume/home/context';
 import { useHashScroll } from '@/views/use-hash-scroll';
@@ -22,27 +23,29 @@ const Article: React.FunctionComponent = () => {
   useHashScroll();
 
   return (
-    <article
-      className={classNames(
-        CLASS_NAME,
-        'kicl-inline-size-full',
-        'kicl-position-relative'
-      )}
-      data-fingerprint={fingerprint(version)}
-      data-version={version.slug}
-    >
-      <Intro />
-      <div
+    <Stage>
+      <article
         className={classNames(
-          `${CLASS_NAME}__content`,
+          CLASS_NAME,
+          'kicl-inline-size-full',
           'kicl-position-relative'
         )}
+        data-fingerprint={fingerprint(version)}
+        data-version={version.slug}
       >
-        <Pages />
-        <Timeline />
-        <Sections />
-      </div>
-    </article>
+        <Intro />
+        <div
+          className={classNames(
+            `${CLASS_NAME}__content`,
+            'kicl-position-relative'
+          )}
+        >
+          <Pages />
+          <Timeline />
+          <Sections />
+        </div>
+      </article>
+    </Stage>
   );
 };
 

@@ -37,6 +37,7 @@ const useViewsContext = () => {
 
 export { ViewsProvider, useViewsContext };
 
+export { Cubes } from './cubes';
 export { DocumentTitle } from './document-title';
 export { ErrorPage } from './error-page';
 export { Footer } from './footer';
@@ -45,6 +46,7 @@ export { Effects, Pause, Studio, Voxels, useInk } from './mark';
 export { Menu } from './menu';
 export { NotFound } from './not-found';
 export { Passage } from './passage';
+export { Reveal } from './reveal';
 export { Section } from './section';
 export { SignOut } from './sign-out';
 export { Stage } from './stage';

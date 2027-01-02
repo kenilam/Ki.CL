@@ -1,14 +1,11 @@
-import React, { Suspense, useDeferredValue } from 'react';
+import React, { Suspense, useDeferredValue, useRef } from 'react';
 
 import classNames from 'classnames';
 
 import { Spinner } from 'design/components';
 import { useResponsive } from 'design/hooks';
 
-import { useMoment } from '@/views/use-moment';
 import { useSnap } from '@/views/use-snap';
-
-import { MOMENTS } from '@/views/resume/constants';
 
 const VERSIONS = {
   true: React.lazy(async () => {
@@ -25,7 +22,7 @@ const VERSIONS = {
 
 const Earlier: React.FunctionComponent = () => {
   const { isNarrow } = useResponsive();
-  const ref = useMoment<HTMLElement>(MOMENTS.earlier);
+  const ref = useRef<HTMLElement>(null);
   const snap = useSnap(ref);
   const narrow = useDeferredValue(String(isNarrow));
 

@@ -4,12 +4,15 @@ import classNames from 'classnames';
 
 import { Layout } from 'design/components';
 
-import { Explore } from './explore';
+import { Explore, type Lead } from './explore';
 import { useInverse } from '@/views/use-inverse';
 
-const Footer: React.FunctionComponent<React.PropsWithChildren> = ({
-  children,
-}) => {
+type Props = React.PropsWithChildren<{
+  /** The page the large link opens. The experiments when left out. */
+  lead?: Lead;
+}>;
+
+const Footer: React.FunctionComponent<Props> = ({ children, lead }) => {
   const inverse = useInverse();
 
   return (
@@ -28,7 +31,7 @@ const Footer: React.FunctionComponent<React.PropsWithChildren> = ({
           'kicl-scroll-snap-align-start'
         )}
       >
-        <Explore />
+        <Explore lead={lead} />
         {children}
       </footer>
     </Layout>

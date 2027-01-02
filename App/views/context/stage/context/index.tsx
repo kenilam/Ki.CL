@@ -8,15 +8,13 @@ import React, {
 import { useViewsContext } from '@/views/context';
 
 // Hooks
-import { useActiveContext } from './active-context';
 import { useAnchorContext } from './anchor-context';
-import { useReadyContext } from './ready-context';
 import { useResizeContext } from './resize-context';
+import { useReady } from '@/views/use-ready';
 
 type ContextValue = ReturnType<typeof useViewsContext> &
-  ReturnType<typeof useActiveContext> &
   ReturnType<typeof useAnchorContext> &
-  ReturnType<typeof useReadyContext> &
+  ReturnType<typeof useReady> &
   ReturnType<typeof useResizeContext>;
 
 const Context = createContext<ContextValue | null>(null);
@@ -25,12 +23,11 @@ const StageProvider: React.FunctionComponent<PropsWithChildren> = ({
   children,
 }) => {
   const parent = useViewsContext();
-  const active = useActiveContext();
   const anchor = useAnchorContext();
-  const ready = useReadyContext();
+  const ready = useReady();
   const resize = useResizeContext();
 
-  const value = { ...parent, ...active, ...anchor, ...ready, ...resize };
+  const value = { ...parent, ...anchor, ...ready, ...resize };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 };

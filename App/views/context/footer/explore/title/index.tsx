@@ -5,14 +5,14 @@ import classNames from 'classnames';
 import * as Tb from 'react-icons/tb';
 
 import { Heading } from 'design/components';
-import { useTranslation } from 'design/hooks';
 
 import { useEntered } from '@/views/use-entered';
 
 import { Reveal } from './reveal';
 
-const Title: React.FunctionComponent = () => {
-  const { t } = useTranslation('home');
+type Props = { children: string };
+
+const Title: React.FunctionComponent<Props> = ({ children }) => {
   const { entered, ref } = useEntered();
 
   return (
@@ -28,10 +28,10 @@ const Title: React.FunctionComponent = () => {
       ref={ref}
     >
       {entered ? (
-        <Reveal />
+        <Reveal>{children}</Reveal>
       ) : (
         <>
-          {t('explore')}
+          {children}
           <Tb.TbArrowRight aria-hidden className='kicl-rtl-mirror' />
         </>
       )}

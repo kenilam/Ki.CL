@@ -1,0 +1,7 @@
+/* As tall as the body's 40 cells, 64 to the window, so a rod that swings out isn't cut off at the edge of the canvas. On a phone that is wider than the page, which would then scroll sideways. */
+.kicl--views--home__hero__mark__blob {
+  block-size: 62.5vh;
+  inline-size: min(62.5vh, 90vw);
+  inset: -100vh;
+  margin: auto;
+}

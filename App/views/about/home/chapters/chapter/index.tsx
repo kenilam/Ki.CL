@@ -1,11 +1,10 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useRef } from 'react';
 
 import classNames from 'classnames';
 
 import { ListItem, Spinner } from 'design/components';
 import { useResponsive } from 'design/hooks';
 
-import { useMoment } from '@/views/use-moment';
 import { useSnap } from '@/views/use-snap';
 
 import type { Chapter as Id } from '@/views/about/constants';
@@ -27,7 +26,7 @@ const VERSIONS = {
 
 const Chapter: React.FunctionComponent<Props> = ({ id }) => {
   const { isNarrow } = useResponsive();
-  const ref = useMoment<HTMLLIElement>(id);
+  const ref = useRef<HTMLLIElement>(null);
   const snap = useSnap(ref);
 
   const Version = VERSIONS[String(isNarrow)];
