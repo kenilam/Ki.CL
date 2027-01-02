@@ -8,7 +8,7 @@
     "example": {
       "found": "I found the problem while loading pages in other languages with [headless Chrome](https://developer.chrome.com/docs/automation-and-testing/headless). A few of them came back in English, and when I loaded them again they were translated.",
       "languages": "This site is available in 20 languages. The translations come from another service, and the server caches them by the [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header that each browser sends. The fallback is English.",
-      "readers": "In a normal browser you wouldn't notice, because the app draws the page again in your language when it starts. But [readers that don't run JavaScript](/blog/ai-optimization) only get what the server sends.",
+      "readers": "In a normal browser you wouldn't notice, because the app draws the page again in your language when it starts. But [readers that don't run JavaScript](/blog/ai-optimization) only get what the server sends, as HTML or as a Markdown copy of the page.",
       "title": "What happened on my site"
     },
     "failed": {
