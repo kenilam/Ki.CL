@@ -4,14 +4,14 @@ import React from 'react';
 import { Layer } from './layer';
 
 // Constants
-import { LAYERS, LEAN } from './constants';
+import { LEAN, PLACES } from './constants';
 
-/** The cache: it starts empty and fills from the bottom. */
+/** The cache: its oldest layer leaves from the bottom, and a new one lands on top. */
 const Layers: React.FunctionComponent = () => {
   return (
-    <group position={[0.3, 0.14, 0.5]} rotation={[LEAN, 0, 0]}>
-      {LAYERS.map((layer) => {
-        return <Layer {...layer} key={layer.y} />;
+    <group position={[0.3, 0.02, 0.5]} rotation={[LEAN, 0, 0]}>
+      {PLACES.map((place) => {
+        return <Layer key={place} place={place} />;
       })}
     </group>
   );
