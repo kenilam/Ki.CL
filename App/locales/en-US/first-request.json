@@ -1,0 +1,63 @@
+{
+  "article": {
+    "cached": {
+      "html": "In the HTML, the mistake was easy to recover from. The page said `lang=\"en-US\"`, so it was labelled as English. It’s also sent with [`no-cache`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#no-cache), which means a stored copy has to be checked with the server before it’s used again.",
+      "markdown": "The Markdown was worse. Nothing in it said which language it was in, and it was sent with these headers:",
+      "title": "The copy a cache could keep",
+      "vary": "[`Vary`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) tells a cache to keep a separate copy for each `Accept-Language`. So a cache could have kept the English text as the Russian page for an hour. I don’t know whether one ever did."
+    },
+    "cause": {
+      "instances": "Each new instance of the server starts with an empty memory. So this could happen again after every deploy, once for each header on each instance.",
+      "memory": "The translations come from another service. Asking it on every request would slow down every page, so the server keeps the words it has fetched in memory, with an entry for each `Accept-Language` header it has seen. A page was written from whatever was in memory, and the server asked for newer words in the background. This is a shorter version of the code:",
+      "stale": "That works well once a language is there. It’s the same idea as [`stale-while-revalidate`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#stale-while-revalidate): answer with the old copy, and fetch a new one for next time. But a header the server had never seen had no old copy, so its first answer was English.",
+      "title": "What the first request got"
+    },
+    "left": {
+      "cacheable": "When the translations don’t come in time, the English Markdown is still sent with `max-age=3600`, so a cache can still keep it for an hour. I chose to leave that. Sending `no-store` with those answers would avoid it.",
+      "headers": "`ru` and `ru;q=0.9` are also still two entries, so each of them waits once on each instance. Keeping one entry for each language would be better, but the server would have to work out the language from the header itself, and today the translation service does that.",
+      "title": "What I left as it is"
+    },
+    "references": {
+      "accept": "[Accept-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) on MDN",
+      "cache": "[Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) on MDN",
+      "stale": "[RFC 5861](https://datatracker.ietf.org/doc/html/rfc5861), which defines `stale-while-revalidate`",
+      "title": "Further reading",
+      "vary": "[Vary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary) on MDN"
+    },
+    "reproduce": {
+      "local": "For this post, I ran the old code again with a stand-in for the translation service that takes 400 ms to answer:",
+      "production": "The first answer was in English. A few seconds later, the same command answered in Russian.",
+      "reload": "Reloading the page hid the bug, because the request that got the wrong answer also fetched the right one. To see it again, I needed a header the server had never seen. That was easy to make up. The server uses the whole header as the key, and `ru;q=0.731` asks for Russian just as `ru` does:",
+      "status": "Both had status 200, so nothing about the first one looked like an error.",
+      "times": {
+        "first": "First request: 3 ms, in English",
+        "second": "Second request, a second later: 2 ms, in Russian"
+      },
+      "title": "Making it happen again"
+    },
+    "symptom": {
+      "found": "I was loading the pages in other languages with headless Chrome when a few of them came back in English. I loaded the same pages again, and they were translated.",
+      "hidden": "In a normal browser, I wouldn’t have noticed. The app starts and draws the page again in the visitor’s language. Headless Chrome doesn’t get past the site’s session check, so the app never started, and I saw what the server had written.",
+      "languages": "This site is available in 20 languages. The server writes each page’s words into its HTML, and again as Markdown at addresses like `/about.md`, for [readers that don’t run JavaScript](/blog/ai-optimization). It picks the language from the [`Accept-Language`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language) header.",
+      "title": "English, but only once"
+    },
+    "unanswered": {
+      "again": "They still get English without another wait, and the server asks for their language again a minute later.",
+      "checked": "I checked this by running that version with the service back up and the clock moved ahead by more than two minutes. The page was still in English.",
+      "english": "Sometimes the translation service doesn’t answer in time, for example when it has only just started. The page is then sent in English. I didn’t want the next request to wait all over again, so my first version saved English as that header’s language:",
+      "mistaken": "That turned a missing answer into a real one. The server now treated the header as an English reader’s, and it only asked again when its English words were old. Other requests kept those fresh, so on a busy server the page could stay in English long after the service was back.",
+      "separate": "The headers that got no answer are now kept in a set of their own:",
+      "title": "The bug in my first fix"
+    },
+    "wait": {
+      "measured": "With the same stand-in, the first request now takes about 420 ms and comes back in Russian. The second takes 3 ms, because the words are already in memory.",
+      "title": "Waiting for the first answer",
+      "together": "If several requests with the same new header arrive together, they wait for one question to the translation service instead of each asking their own.",
+      "write": "The fix was to wait when there’s nothing in memory yet. The server writes the page, and if it has never had an answer for that header, it waits for one and writes the page again:"
+    },
+    "yours": {
+      "test": "If your server answers from memory and refreshes in the background, look at what it sends when there’s nothing in memory. Restart it, use a key it has never seen, and read the first response, not the second.",
+      "title": "Check the first request"
+    }
+  }
+}

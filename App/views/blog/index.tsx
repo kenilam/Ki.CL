@@ -15,6 +15,7 @@ import { MovingLoginTokensToEs384 } from './moving-login-tokens-to-es384';
 import { ReactIconsAsCssVariables } from './react-icons-as-css-variables';
 import { HtmlInCanvas } from './html-in-canvas';
 import { SpatialCssOnVisionos } from './spatial-css-on-visionos';
+import { WhyTheFirstRequestCameBackInEnglish } from './why-the-first-request-came-back-in-english';
 
 // Constants
 import { PATH } from './constants';
@@ -32,6 +33,7 @@ const Blog = (
     {ReactIconsAsCssVariables}
     {HtmlInCanvas}
     {SpatialCssOnVisionos}
+    {WhyTheFirstRequestCameBackInEnglish}
     <Route path='*' element={<Navigate replace to='..' />} />
   </Route>
 );
