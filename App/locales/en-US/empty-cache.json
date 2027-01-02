@@ -26,7 +26,7 @@
     },
     "pattern": {
       "cache": "A server often caches the answers from a slower service, so it doesn't have to ask every time. With [`stale-while-revalidate`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#stale-while-revalidate), it sends the copy it has and gets a newer one in the background. The name comes from an HTTP header, but you can do the same in your own code:",
-      "fallback": "`fallback` is what you send when the key isn't in the cache yet, such as a default price or the English version of a page.",
+      "fallback": "If the key isn't in the cache yet, this returns `fallback`, a default value you choose.",
       "title": "What stale-while-revalidate does"
     },
     "references": {
